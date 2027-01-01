@@ -1,4 +1,5 @@
 {
+  "ACCESSIBILITY_LOADING_TIP_1": "「テーマ」設定でライトテーマかダークテーマを選べます。",
   "ACCESSIBILITY_LOADING_TIP_10": "$[](F6Hook) でDiscordのセクション間をジャンプ可能。$[](tabHook) でスタートです。",
   "ACCESSIBILITY_LOADING_TIP_13": "アクセシビリティ設定でチャットのフォントサイズを変更できます。",
   "ACCESSIBILITY_LOADING_TIP_14": "キーボードがない？テーマ設定で「メッセージを送る」ボタンを有効にすれば、チャットも心配ご無用。",

@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "จัดลำดับ {widgetName} ใหม่",
   "GUILD_STICKERS_UPDATE": "อัปเดต",
   "GUILD_STICKER_FILE_TOO_BIG": "สติกเกอร์ใหญ่เกินไป! สติกเกอร์ต้องมีขนาดไม่เกิน {maxSize}",
+  "GUILD_STICKER_INVALID_FILE": "ไฟล์สติกเกอร์ไม่ถูกต้อง",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "ตัวอย่างสติกเกอร์ในธีมมืด",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "ตัวอย่างสติกเกอร์ในธีมสว่าง",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "ไฟล์ควรเป็น APNG, JPG, PNG, Lottie หรือ GIF (สูงสุด {fileSize})",

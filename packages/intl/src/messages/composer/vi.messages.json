@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Gửi GIF",
   "COMMANDS": "Lệnh",
   "COMMANDS_MATCHING": "Câu Lệnh khớp với **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Bạn không có quyền sử dụng bất kỳ lệnh nào từ **{applicationName}**",
   "COPIED": "Đã sao chép",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Danh Mục Bộ Chọn Biểu Cảm",
   "EXPRESSION_PICKER_GIF": "Ảnh động",

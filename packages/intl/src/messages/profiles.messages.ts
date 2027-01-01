@@ -121,6 +121,7 @@ export default defineMessages({
   USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5:
     "Your friends haven't met their friends yet - time for a legendary crossover! ⚡️",
   USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING: "You don't have any friends in common",
+  USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER: 'Mutual Friends',
   USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL: '{name}, view profile',
   USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL: '{name}, {presence}, view profile',
   USER_PROFILE_MUTUAL_GUILDS: '{count, plural, one {# Mutual Server} other {# Mutual Servers}}',

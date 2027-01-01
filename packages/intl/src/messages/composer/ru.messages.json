@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Отправить GIF",
   "COMMANDS": "Команды",
   "COMMANDS_MATCHING": "Команды, названия которых содержат **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "У вас нет права использовать команды **{applicationName}**",
   "COPIED": "Скопировано",
   "EMOJI": "Эмодзи",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Категории меню выбора реакции",

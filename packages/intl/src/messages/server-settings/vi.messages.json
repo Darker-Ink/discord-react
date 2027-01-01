@@ -91,6 +91,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Sắp xếp lại {widgetName}",
   "GUILD_STICKERS_UPDATE": "Cập nhật",
   "GUILD_STICKER_FILE_TOO_BIG": "Sticker đó quá lớn! Sticker phải dưới {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Tệp sticker không hợp lệ",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Xem trước sticker trên giao diện tối",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Xem trước sticker trên giao diện sáng",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Tệp phải ở định dạng APNG, JPG, PNG, Lottie hoặc GIF (tối đa {fileSize})",

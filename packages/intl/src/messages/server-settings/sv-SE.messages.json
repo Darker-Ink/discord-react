@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Ändra ordning på {widgetName}",
   "GUILD_STICKERS_UPDATE": "Uppdatera",
   "GUILD_STICKER_FILE_TOO_BIG": "Den där dekalen var för stor! Dekaler måste vara mindre än {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Ogiltig dekalfil",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Dekalförhandsgranskning på mörkt tema",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Dekalförhandsgranskning på ljust tema",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Filen ska vara APNG, JPG, PNG, Lottie eller GIF ({fileSize} max)",

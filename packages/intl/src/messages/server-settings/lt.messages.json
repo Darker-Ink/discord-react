@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Keisti {widgetName} eiliškumą",
   "GUILD_STICKERS_UPDATE": "Atnaujinti",
   "GUILD_STICKER_FILE_TOO_BIG": "Lipdukas buvo per didelis! Lipdukai turi būti iki {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Netinkamas lipduko failas",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Lipduko peržiūra naudojant tamsų dizainą",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Lipduko peržiūra naudojant šviesų dizainą",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Failas turėtų būti APNG, JPG, PNG, Lottie arba GIF (maks. {fileSize})",

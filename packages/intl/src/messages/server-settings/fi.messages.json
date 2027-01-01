@@ -91,6 +91,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Järjestä {widgetName} uudelleen",
   "GUILD_STICKERS_UPDATE": "Päivitä",
   "GUILD_STICKER_FILE_TOO_BIG": "Tuo tarra oli liian suuri! Tarrojen enimmäiskoko on {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Virheellinen tarratiedosto",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Tarrojen esikatselu – tumma teema",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Tarrojen esikatselu – vaalea teema",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Tiedostomuodon on oltava APNG, JPG, PNG, Lottie tai GIF (koko enintään {fileSize})",

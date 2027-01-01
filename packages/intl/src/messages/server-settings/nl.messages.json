@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} herschikken",
   "GUILD_STICKERS_UPDATE": "Updaten",
   "GUILD_STICKER_FILE_TOO_BIG": "Die sticker was te groot! Stickers moeten kleiner zijn dan {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Ongeldig stickertype",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Stickervoorbeeld op donker thema",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Stickervoorbeeld op licht thema",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Het moet een APNG-, JPG-, PNG-, Lottie- of GIF-bestand zijn (max. {fileSize})",

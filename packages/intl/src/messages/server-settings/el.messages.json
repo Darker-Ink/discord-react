@@ -91,6 +91,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Αναδιάταξη {widgetName}",
   "GUILD_STICKERS_UPDATE": "Ενημέρωση",
   "GUILD_STICKER_FILE_TOO_BIG": "Το αυτοκόλλητο ήταν πολύ μεγάλο! Τα αυτοκόλλητα πρέπει να είναι κάτω από {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Μη έγκυρο αρχείο αυτοκόλλητου",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Προεπισκόπηση αυτοκόλλητου σε σκοτεινό θέμα",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Προεπισκόπηση αυτοκόλλητου σε φωτεινό θέμα",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Το αρχείο πρέπει να είναι APNG, JPG, PNG, Lottie ή GIF ({fileSize} το μέγιστο)",

@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} को रीऑर्डर करें",
   "GUILD_STICKERS_UPDATE": "अपडेट करें",
   "GUILD_STICKER_FILE_TOO_BIG": "वह स्टीकर बहुत बड़ी थी! स्टीकर {maxSize} से कम होनी चाहिए.",
+  "GUILD_STICKER_INVALID_FILE": "स्टीकर फ़ाइल सही नहीं है",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "डार्क थीम में स्टीकर प्रीव्यू",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "लाइट थीम में स्टीकर प्रीव्यू",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "फ़ाइल APNG, JPG, PNG, Lottie या GIF में होनी चाहिए (अधिकतम फ़ाइल साइज़{fileSize})",

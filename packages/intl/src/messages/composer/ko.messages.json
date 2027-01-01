@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "GIF 보내기",
   "COMMANDS": "명령어",
   "COMMANDS_MATCHING": "명령어 검색 결과 **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "**{applicationName}**에서 명령어를 사용할 권한이 없어요.",
   "COPIED": "복사됨",
   "EMOJI": "이모지",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "표현 선택기 카테고리",

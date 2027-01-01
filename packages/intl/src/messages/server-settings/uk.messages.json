@@ -92,6 +92,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Перемістити віджет «{widgetName}»",
   "GUILD_STICKERS_UPDATE": "Оновити",
   "GUILD_STICKER_FILE_TOO_BIG": "Цей стікер завеликий! Розмір стікера не має перевищувати {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Недійсний файл стікера",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Попередній перегляд стікерів у темній темі",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Попередній перегляд стікерів у світлій темі",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Файл має бути APNG, JPG, PNG, Lottie або GIF (максимальний розмір: {fileSize})",

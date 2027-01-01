@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Skicka GIF",
   "COMMANDS": "Kommandon",
   "COMMANDS_MATCHING": "Kommandon som matchar **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Du har inte behörighet att använda kommandon från **{applicationName}**",
   "COPIED": "Kopierad",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Kategorier för uttrycksväljare",
   "EXPRESSION_PICKER_GIF": "GIF-filer",

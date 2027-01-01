@@ -1,33 +1,76 @@
-import { readFileSync } from 'node:fs';
-import { DEFAULT_LOCALE } from './paths.ts';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { hashMessageKey } from '@discord/intl-loader-core';
+import path from 'node:path';
 
-/** A message in the file with all of Discord's text. */
 interface SourceMessage {
-  /** Its short name in hex, backwards. */
-  hash: string;
+  /** Its short name in hex, backwards. Messages that only canary's build has come with the short name instead. */
+  hash?: string;
+
+  shortName?: string;
 
   /** By language. */
   strings: Record<string, string>;
 }
 
+/** All of Discord's text, by the names of the messages. */
 export type Source = Record<string, SourceMessage>;
 
-/** English that's wrong in the file. This is what the client has. */
-const CORRECTIONS: Record<string, string> = {
-  POLL_SELECT_ONE_ANSWER: 'Select one answer',
+/** What we called messages whose real name isn't known, with the short names that Discord has for them. */
+type OwnNames = Record<string, string>;
+
+const OWN_NAMES = path.join(import.meta.dirname, 'ownNames.json');
+
+const readOwnNames = (): OwnNames => JSON.parse(readFileSync(OWN_NAMES, 'utf8'));
+
+/** The name canary has in its code, like `dyU5c5`. */
+export const getShortName = ({ hash, shortName }: SourceMessage) => {
+  return (
+    shortName ??
+    Buffer.from(hash ?? '', 'hex')
+      .reverse()
+      .toString('base64')
+      .slice(0, 6)
+  );
+};
+
+/** Names in the file that aren't real ones, like `UNKNOWN_f0da908642395eae` and `?dyU5c5`. */
+export const isNameless = (name: string) => /^(?:UNKNOWN_[\da-f]{16}|\?.{6})$/.test(name);
+
+export const findByShortName = (source: Source, shortName: string) => {
+  return Object.keys(source).find((name) => getShortName(source[name]!) === shortName);
 };
 
 export const readSource = (file: string) => {
   const source: Source = JSON.parse(readFileSync(file, 'utf8'));
+  const named = new Map(Object.entries(source).map(([name, message]) => [getShortName(message), name]));
 
-  for (const [name, english] of Object.entries(CORRECTIONS)) {
-    source[name]!.strings[DEFAULT_LOCALE] = english;
+  for (const [ownName, shortName] of Object.entries(readOwnNames())) {
+    const name = named.get(shortName);
+
+    if (name) {
+      source[ownName] = source[name]!;
+      delete source[name];
+    }
   }
 
   return source;
 };
 
-/** The name canary has in its code, like `dyU5c5`. */
-export const getShortName = ({ hash }: SourceMessage) => {
-  return Buffer.from(hash, 'hex').reverse().toString('base64').slice(0, 6);
+/** Gives a message a name for good, so that its text can be updated later. */
+export const nameMessage = (source: Source, name: string, ownName: string) => {
+  const isRealName = hashMessageKey(ownName) === getShortName(source[name]!);
+
+  if (ownName in source || !/^[A-Z][A-Z\d]*(?:_[A-Z\d]+)+$/.test(ownName) || isNameless(ownName)) {
+    throw new Error(`${ownName} is taken, or it isn't a name like PINS_POPOUT_EMPTY_TIP.`);
+  }
+
+  source[ownName] = source[name]!;
+  delete source[name];
+
+  // The library makes the short name from the real one by itself. Only names that we made up have to be kept.
+  if (!isRealName) {
+    const names = Object.entries({ ...readOwnNames(), [ownName]: getShortName(source[ownName]!) }).sort();
+
+    writeFileSync(OWN_NAMES, `${JSON.stringify(Object.fromEntries(names), null, 2)}\n`);
+  }
 };

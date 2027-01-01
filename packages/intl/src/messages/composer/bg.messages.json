@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Изпращане на GIF",
   "COMMANDS": "Команди",
   "COMMANDS_MATCHING": "Съвпадение на команди **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Нямаш разрешение да използваш никоя от командите от **{applicationName}**",
   "COPIED": "Копирано",
   "EMOJI": "Емотикони",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Категории в инструмента за избор на изражение",

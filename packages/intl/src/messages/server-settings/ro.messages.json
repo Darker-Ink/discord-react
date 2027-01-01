@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Reordonează {widgetName}",
   "GUILD_STICKERS_UPDATE": "Actualizează",
   "GUILD_STICKER_FILE_TOO_BIG": "Stickerul a fost prea mare! Trebuie să aibă sub {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Fișier sticker nevalid",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Previzualizare sticker în tema întunecată",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Previzualizare sticker în tema luminoasă",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Fișierul trebuie să fie de tip APNG, JPG, PNG, Lottie sau GIF (maximum {fileSize})",

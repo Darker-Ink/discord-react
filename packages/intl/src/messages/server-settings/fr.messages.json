@@ -92,6 +92,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Réorganiser {widgetName}",
   "GUILD_STICKERS_UPDATE": "Mettre à jour",
   "GUILD_STICKER_FILE_TOO_BIG": "Cet autocollant était trop volumineux ! Les autocollants ne doivent pas dépasser {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Fichier d'autocollant invalide",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Aperçu de l'autocollant avec le thème sombre",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Aperçu de l'autocollant avec le thème clair",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Le fichier doit être au format APNG, JPG, PNG, Lottie ou GIF ({fileSize} max)",

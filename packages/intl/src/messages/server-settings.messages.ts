@@ -110,10 +110,13 @@ export default defineMessages({
   GUILD_SETTINGS_ONBOARDING_RESOURCE_TITLE_PLACEHOLDER: '#rules might be Rules',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD: '4. Upload a custom thumbnail',
   GUILD_SETTINGS_ONBOARDING_RESOURCE_UPLOAD_EXPLAINER: '72x72 minimum. 1:1 aspect ratio. PNG, JPG',
+  GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_BODY:
+    'Are you sure you want to delete **{soundName}**? This action cannot be undone.',
   GUILD_SETTINGS_SOUNDBOARD_DELETE_SOUND_TITLE: "Delete '{soundName}'",
   GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL: 'Reorder {widgetName}',
   GUILD_STICKERS_UPDATE: 'Update',
   GUILD_STICKER_FILE_TOO_BIG: 'That sticker was too big! Stickers must be under {maxSize}.',
+  GUILD_STICKER_INVALID_FILE: 'Invalid sticker file',
   GUILD_STICKER_PREVIEW_IMG_ALT_DARK: 'Sticker preview on dark theme',
   GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT: 'Sticker preview on light theme',
   GUILD_STICKER_UPLOAD_DESCRIPTION: 'File should be APNG, JPG, PNG, Lottie, or GIF ({fileSize} max)',

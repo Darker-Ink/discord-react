@@ -91,6 +91,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} Yeniden Düzenle",
   "GUILD_STICKERS_UPDATE": "Güncelle",
   "GUILD_STICKER_FILE_TOO_BIG": "Bu çıkartma çok büyük! Çıkartmalar en fazla {maxSize} olabilir.",
+  "GUILD_STICKER_INVALID_FILE": "Geçersiz çıkartma dosyası",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Koyu temada çıkartma önizlemesi",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Açık temada çıkartma önizlemesi",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Dosya türü APNG, JPG, PNG, Lottie veya GIF olmalı (maks. {fileSize})",

@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Αποστολή GIF",
   "COMMANDS": "Εντολές",
   "COMMANDS_MATCHING": "Εντολές που αντιστοιχούν σε **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Δεν έχεις άδεια για να χρησιμοποιήσεις οποιεσδήποτε εντολές από την εφαρμογή **{applicationName}**",
   "COPIED": "Αντιγράφηκε",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Κατηγορίες επιλογής εκφράσεων",
   "EXPRESSION_PICKER_GIF": "GIF",

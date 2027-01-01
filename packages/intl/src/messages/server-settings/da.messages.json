@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Omarranger {widgetName}",
   "GUILD_STICKERS_UPDATE": "Opdater",
   "GUILD_STICKER_FILE_TOO_BIG": "Stickeren var for stor. Stickere skal være mindre end {maxSize} KB.",
+  "GUILD_STICKER_INVALID_FILE": "Ugyldig sticker-fil",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Forhåndsvisning af sticker på mørkt tema",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Forhåndsvisning af sticker på lyst tema",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Filen skal være i formatet APNG, JPG, PNG, Lottie eller GIF (maks. {fileSize})",

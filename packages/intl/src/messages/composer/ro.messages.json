@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Trimite GIF",
   "COMMANDS": "Comenzi",
   "COMMANDS_MATCHING": "Comenzi care corespund cu **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Nu ai permisiunea să folosești nicio comandă din **{applicationName}**",
   "COPIED": "Copiat",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Categorii pentru selectorul de expresii",
   "EXPRESSION_PICKER_GIF": "GIF-uri",

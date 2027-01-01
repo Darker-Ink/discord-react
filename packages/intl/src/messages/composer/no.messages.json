@@ -14,6 +14,7 @@
   "CHAT_INPUT_BUTTON_INSERT_EMOJI": "Legg til emoji",
   "COMMANDS": "Kommandoer",
   "COMMANDS_MATCHING": "Samsvarende kommandoer **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Du har ikke tillatelse til å bruke kommandoer fra **{applicationName}**",
   "COPIED": "Kopiert",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Uttrykksvelger: kategorier",
   "EXPRESSION_PICKER_GIF": "GIF-er",

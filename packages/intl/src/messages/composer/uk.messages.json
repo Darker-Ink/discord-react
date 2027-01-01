@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Надіслати GIF",
   "COMMANDS": "Команди",
   "COMMANDS_MATCHING": "Команди, назви яких містять **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Ви не маєте права використовувати команди **{applicationName}**",
   "COPIED": "Скопійовано",
   "EMOJI": "Емодзі",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Категорії меню вибору реакції",

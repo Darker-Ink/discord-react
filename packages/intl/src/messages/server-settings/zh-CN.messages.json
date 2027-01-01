@@ -92,6 +92,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "重新排列{widgetName}",
   "GUILD_STICKERS_UPDATE": "更新",
   "GUILD_STICKER_FILE_TOO_BIG": "这个贴纸体积太大了！贴纸体积必须小于 {maxSize}。",
+  "GUILD_STICKER_INVALID_FILE": "无效贴纸文件",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "在酷黑主题中预览贴纸",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "在明亮主题中预览贴纸",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "文件应为 APNG、JPG、PNG、Lottie 或 GIF（最大 {fileSize}）",

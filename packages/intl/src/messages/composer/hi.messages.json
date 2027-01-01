@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "GIF भेजें",
   "COMMANDS": "कमांड",
   "COMMANDS_MATCHING": "कमांड मैच करती हैं **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "**{applicationName}** से किसी कमांड का इस्तेमाल करने की परमिशन आपको नहीं है",
   "COPIED": "कॉपी किया गया",
   "EMOJI": "इमोजी",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "एक्सप्रेशन पिकर कैटेगरी",

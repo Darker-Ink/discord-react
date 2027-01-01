@@ -91,6 +91,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Переместить виджет «{widgetName}»",
   "GUILD_STICKERS_UPDATE": "Обновить",
   "GUILD_STICKER_FILE_TOO_BIG": "Этот стикер слишком большой! Размер не должен превышать {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Недопустимый файл для стикера",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Предпросмотр стикера в тёмной теме",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Предпросмотр стикера в светлой теме",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Допускаются файлы APNG, JPG, Lottie, PNG или GIF (не более {fileSize})",

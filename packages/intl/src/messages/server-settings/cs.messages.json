@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Změnit pořadí {widgetName}",
   "GUILD_STICKERS_UPDATE": "Aktualizovat",
   "GUILD_STICKER_FILE_TOO_BIG": "Tato samolepka je moc velká! Samolepky musí být menší než {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Neplatný soubor samolepky",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Náhled samolepky ve tmavém motivu",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Náhled samolepky ve světlém motivu",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Soubor musí mít typ APNG, JPG, PNG, Lottie nebo GIF (velikost max. {fileSize})",

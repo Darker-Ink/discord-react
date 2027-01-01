@@ -89,6 +89,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Zmień kolejność: {widgetName}",
   "GUILD_STICKERS_UPDATE": "Aktualizuj",
   "GUILD_STICKER_FILE_TOO_BIG": "Ta naklejka była za duża! Naklejki muszą mieć mniej niż {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Nieprawidłowy plik naklejki",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Podgląd naklejki dla ciemnego motywu",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Podgląd naklejki dla jasnego motywu",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Plik powinien być w formacie APNG, JPG, PNG, Lottie lub GIF (maks. {fileSize})",

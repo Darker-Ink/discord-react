@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Lähetä GIF",
   "COMMANDS": "Komennot",
   "COMMANDS_MATCHING": "Komennot, joita vastaa **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Sinulla ei ole käyttöoikeutta minkään sovelluksen **{applicationName}** komennon käyttämiseen",
   "COPIED": "Kopioitu",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Ilmeenvalitsimen luokat",
   "EXPRESSION_PICKER_GIF": "GIFit",

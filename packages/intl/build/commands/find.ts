@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE } from '../paths.ts';
-import { getShortName, type Source } from '../source.ts';
+import { getShortName, isNameless, type Source } from '../source.ts';
 
 const LIMIT = 40;
 
@@ -20,7 +20,9 @@ export const find = (source: Source, queries: string[]) => {
     console.log(`\n${query}: ${found.length} found`);
 
     for (const [name, message] of found.slice(0, LIMIT)) {
-      console.log(`  ${getShortName(message)}  ${name}  ${JSON.stringify(message.strings[DEFAULT_LOCALE])}`);
+      console.log(
+        `  ${getShortName(message)}  ${isNameless(name) ? '(no name)' : name}  ${JSON.stringify(message.strings[DEFAULT_LOCALE])}`,
+      );
     }
   }
 };

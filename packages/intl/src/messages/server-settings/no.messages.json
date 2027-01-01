@@ -89,6 +89,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Flytt {widgetName}",
   "GUILD_STICKERS_UPDATE": "Oppdater",
   "GUILD_STICKER_FILE_TOO_BIG": "Klistremerket var for stort! Klistremerker må være under {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Ugyldig klistremerkefil",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Forhåndsvisning av klistremerke med mørkt tema",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Forhåndsvisning av klistremerke med lyst tema",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Du må bruke APNG-, JPG-, PNG-, Lottie- eller GIF-filer (maks {fileSize})",

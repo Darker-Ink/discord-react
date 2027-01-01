@@ -91,6 +91,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Riordina {widgetName}",
   "GUILD_STICKERS_UPDATE": "Aggiorna",
   "GUILD_STICKER_FILE_TOO_BIG": "Quell'adesivo era troppo grande! Gli adesivi devono occupare meno di {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "File dell'adesivo non valido",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Anteprima dell'adesivo sul tema scuro",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Anteprima dell'adesivo sul tema chiaro",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Il file deve essere di formato APNG, JPG, PNG, Lottie o GIF (massimo {fileSize})",

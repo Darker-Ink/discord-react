@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "发送 GIF",
   "COMMANDS": "命令",
   "COMMANDS_MATCHING": "符合 **{prefix}**的命令",
+  "COMMANDS_NO_PERMISSION": "您不具备使用**{applicationName}**命令的权限",
   "COPIED": "已复制",
   "EMOJI": "表情符号",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "表情包选取器分类",

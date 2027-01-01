@@ -89,6 +89,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "A(z) {widgetName} átrendezése",
   "GUILD_STICKERS_UPDATE": "Frissítés",
   "GUILD_STICKER_FILE_TOO_BIG": "A matrica mérete túl nagy! A matrica méretének {maxSize} alatt kell lennie.",
+  "GUILD_STICKER_INVALID_FILE": "Érvénytelen matricafájl",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Matrica előnézete sötét témán",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Matrica előnézete világos témán",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Elfogadott fájlformátumok: APNG, JPG, PNG, Lottie vagy GIF (legfeljebb {fileSize})",

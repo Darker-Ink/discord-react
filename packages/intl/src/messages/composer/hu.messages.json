@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "GIF küldése",
   "COMMANDS": "Parancsok",
   "COMMANDS_MATCHING": "Parancsok, melyek egyeznek ezzel: **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Nincs jogosultságod a(z) **{applicationName}** parancsainak használatához",
   "COPIED": "Kimásolva",
   "EMOJI": "Emotikon",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Kifejezésválasztó kategóriák",

@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "ส่ง GIF",
   "COMMANDS": "คำสั่ง",
   "COMMANDS_MATCHING": "คำสั่งที่ตรงกับ **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "คุณไม่ได้รับอนุญาตให้ใช้คำสั่งใด ๆ จาก **{applicationName}**",
   "COPIED": "คัดลอกแล้ว",
   "EMOJI": "อีโมจิ",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "หมวดหมู่การเลือกการแสดงความรู้สึก",

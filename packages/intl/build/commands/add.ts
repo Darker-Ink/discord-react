@@ -1,19 +1,43 @@
 import { existsSync } from 'node:fs';
+import { hashMessageKey } from '@discord/intl-loader-core';
 import { getEnglishText, getMessageNames, readMessages } from '../database.ts';
 import { DEFAULT_LOCALE, findAreas, getEnglishPath } from '../paths.ts';
-import { getShortName, type Source } from '../source.ts';
+import { findByShortName, getShortName, isNameless, nameMessage, type Source } from '../source.ts';
 import { writeArea } from '../writeArea.ts';
 import { writeTypes } from '../writeTypes.ts';
 
-const findName = (source: Source, nameOrShortName: string) => {
-  if (nameOrShortName in source) {
-    return nameOrShortName;
+/** `LOGIN`, `dKhVQE`, or `OUR_NAME=dKhVQE` for a message whose real name isn't known. */
+const findName = (source: Source, wanted: string) => {
+  const [nameOrShortName = '', ownName] = wanted.split(/(?<=^[A-Z\d_]+)=/).reverse();
+
+  const name =
+    nameOrShortName in source
+      ? nameOrShortName
+      : // A real name can be recognized, because Discord's short name is made from it.
+        (findByShortName(source, nameOrShortName) ?? findByShortName(source, hashMessageKey(nameOrShortName)));
+
+  if (!name) {
+    throw new Error("isn't one of Discord's messages");
   }
 
-  return Object.keys(source).find((name) => getShortName(source[name]!) === nameOrShortName);
+  if (!isNameless(name)) {
+    return name;
+  }
+
+  const newName = ownName ?? (hashMessageKey(nameOrShortName) === getShortName(source[name]!) ? nameOrShortName : null);
+
+  if (!newName) {
+    throw new Error(
+      `has no name. Make one up from ${JSON.stringify(source[name]!.strings[DEFAULT_LOCALE])} and where it's used, in Discord's style, and add it as PINS_POPOUT_EMPTY_TIP=${getShortName(source[name]!)}`,
+    );
+  }
+
+  nameMessage(source, name, newName);
+
+  return newName;
 };
 
-/** Adds messages to an area, by their name or by the short name that canary has in its code. */
+/** Adds messages to an area in every language. */
 export const add = async (source: Source, locales: string[], [area, ...wanted]: string[]) => {
   if (!area || !/^[a-z][a-z-]*$/.test(area) || wanted.length === 0) {
     throw new Error('It needs an area and at least one message, like `add all.json auth LOGIN dKhVQE`.');
@@ -25,11 +49,20 @@ export const add = async (source: Source, locales: string[], [area, ...wanted]: 
   const problems: string[] = [];
 
   for (const wantedName of wanted) {
-    const name = findName(source, wantedName);
-    const english = name && source[name]?.strings[DEFAULT_LOCALE];
+    let name: string;
 
-    if (!name || english === undefined) {
-      problems.push(`${wantedName}: ${name ? 'has no English text' : "isn't one of Discord's messages"}`);
+    try {
+      name = findName(source, wantedName);
+    } catch (error) {
+      problems.push(`${wantedName}: ${(error as Error).message}`);
+
+      continue;
+    }
+
+    const english = source[name]!.strings[DEFAULT_LOCALE];
+
+    if (english === undefined) {
+      problems.push(`${wantedName}: has no English text`);
 
       continue;
     }

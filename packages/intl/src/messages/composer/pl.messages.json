@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Wyślij GIF",
   "COMMANDS": "Komendy",
   "COMMANDS_MATCHING": "Komendy pasujące do **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Nie masz uprawnień do używania poleceń z aplikacji **{applicationName}**",
   "COPIED": "Skopiowano",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Wybór ikon nastroju – kategorie",
   "EXPRESSION_PICKER_GIF": "GIF-y",

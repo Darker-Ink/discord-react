@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "GIF gönder",
   "COMMANDS": "Komutlar",
   "COMMANDS_MATCHING": "**{prefix}** ile eşleşen komutlar",
+  "COMMANDS_NO_PERMISSION": "**{applicationName}** uygulamasındaki komutları kullanmak için iznin yok.",
   "COPIED": "Kopyalandı",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "İfade Seçici Kategorileri",
   "EXPRESSION_PICKER_GIF": "GIF'ler",

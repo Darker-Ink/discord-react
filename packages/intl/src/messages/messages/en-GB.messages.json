@@ -1,13 +1,11 @@
 {
   "GDM_INVITE_EMBED_INVALID_HEADER_TEXT": "You’ve been invited, but",
   "GDM_INVITE_EMBED_INVITED_HEADER_TEXT": "You’ve been invited to",
-  "GIF": "GIF",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "This server’s features are limited",
   "HUB_INVITE_ANOTHER_SCHOOL_LINK": "Go to a different school or uni? [Join here](onClick)",
   "INSTANT_INVITE_BANNED_INFO": "Oops. Looks like you've been banned.",
   "INTERACTION_PREMIUM_BUTTON_CTA": "{skuName} – {price}",
   "INVITE_ACCEPT_UNDER_MINIMUM_AGE_DESCRIPTION": "You can’t join this server because of your age group.",
-  "INVITE_BUTTON_TITLE_INVITER_STREAM": "You sent an invite to watch a stream",
   "JUMP_TO_ORIGINAL_MESSAGE": "Jump to Original Message",
   "JUMP_TO_PRESENT": "Jump to Present",
   "JUMP_TO_REPLY": "Jump to Reply",

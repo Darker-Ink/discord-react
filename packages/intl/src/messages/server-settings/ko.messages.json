@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} 재정렬",
   "GUILD_STICKERS_UPDATE": "업데이트",
   "GUILD_STICKER_FILE_TOO_BIG": "스티커가 너무 커요! 스티커는 {maxSize} 미만이어야 해요.",
+  "GUILD_STICKER_INVALID_FILE": "스티커 파일이 올바르지 않아요",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "어두운 테마에서 스티커 미리 보기",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "밝은 테마에서 스티커 미리 보기",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "파일은 APNG, JPG, PNG, Lottie 또는 GIF(최대 {fileSize})여야 해요",

@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Pošalji GIF",
   "COMMANDS": "Naredbe",
   "COMMANDS_MATCHING": "Naredbe koje odgovaraju **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Nemaš dozvole za upotrebu nijedne naredbe iz aplikacije **{applicationName}**",
   "COPIED": "Kopirano",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Kategorije radnje pickera izraza",
   "EXPRESSION_PICKER_GIF": "GIF-ovi",

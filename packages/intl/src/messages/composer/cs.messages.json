@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Poslat GIF",
   "COMMANDS": "Příkazy",
   "COMMANDS_MATCHING": "Příkazy odpovídající **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Nemáš oprávnění používat žádné příkazy z aplikace **{applicationName}**",
   "COPIED": "Zkopírováno",
   "EMOJI": "Smajlíci",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Kategorie výběru výrazů",

@@ -90,6 +90,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Преподреждане на {widgetName}",
   "GUILD_STICKERS_UPDATE": "Актуализирай",
   "GUILD_STICKER_FILE_TOO_BIG": "Този стикер е твърде голям! Стикерите трябва да са по-малки от {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Невалиден файл със стикери",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Визуализация на стикери при тъмна тема",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Визуализация на стикери при светла тема",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Файлът трябва да е APNG, JPG, PNG Lottie или GIF (до {fileSize})",

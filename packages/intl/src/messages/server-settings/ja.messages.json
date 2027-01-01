@@ -89,6 +89,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName}を並び替え",
   "GUILD_STICKERS_UPDATE": "アップデート",
   "GUILD_STICKER_FILE_TOO_BIG": "スタンプが大きすぎます！ サイズを {maxSize} 未満に収めてください。",
+  "GUILD_STICKER_INVALID_FILE": "無効なスタンプファイル",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "ダークテーマでのスタンプのプレビュー",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "ライトテーマでのスタンプのプレビュー",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "ファイルはAPNG、JPG、PNG、Lottie、GIF形式のいずれかである必要があります（最大{fileSize}）",

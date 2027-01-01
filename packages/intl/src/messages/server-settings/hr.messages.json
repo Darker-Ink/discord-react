@@ -89,6 +89,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Promijeni redoslijed uloge {widgetName}",
   "GUILD_STICKERS_UPDATE": "Ažuriraj",
   "GUILD_STICKER_FILE_TOO_BIG": "Ta je naljepnica bila prevelika! Naljepnice moraju biti manje od {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Nevažeća datoteka naljepnice",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Pregled naljepnice uz tamnu temu",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Pregled naljepnice uz svijetlu temu",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Datoteka mora biti u formatu APNG, JPG, PNG, Lottie ili GIF (ne veća od {fileSize})",

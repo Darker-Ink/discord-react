@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Siųsti GIF",
   "COMMANDS": "Komandos",
   "COMMANDS_MATCHING": "Komandų atitikmenys **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Neturi leidimo naudoti bet kokias komandas iš **{applicationName}**",
   "COPIED": "Nukopijuota",
   "EMOJI": "Jaustukas",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Išraiškų pasirinkimo kategorijos",

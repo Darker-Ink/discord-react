@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "GIFを送信",
   "COMMANDS": "コマンド",
   "COMMANDS_MATCHING": "**{prefix}**に一致するコマンド",
+  "COMMANDS_NO_PERMISSION": "**{applicationName}**のコマンドを使用する権限がありません。",
   "COPIED": "コピーされました",
   "EMOJI": "絵文字",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "絵文字・GIF・スタンプピッカーカテゴリー",

@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Invia GIF",
   "COMMANDS": "Comandi",
   "COMMANDS_MATCHING": "Comandi trovati per **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Non hai il permesso di usare nessun comando da **{applicationName}**",
   "COPIED": "Copiato",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Categorie selettore espressioni",
   "EXPRESSION_PICKER_GIF": "GIF",

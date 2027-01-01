@@ -15,6 +15,7 @@
   "CHAT_INPUT_BUTTON_INSERT_GIF": "Gifje versturen",
   "COMMANDS": "Opdrachten",
   "COMMANDS_MATCHING": "Opdrachten die overeenkomen met **{prefix}**",
+  "COMMANDS_NO_PERMISSION": "Je hebt geen toestemming om opdrachten te gebruiken van **{applicationName}**",
   "COPIED": "Gekopieerd",
   "EXPRESSION_PICKER_CATEGORIES_A11Y_LABEL": "Categorieën expressiekiezer",
   "EXPRESSION_PICKER_GIF": "Gifs",

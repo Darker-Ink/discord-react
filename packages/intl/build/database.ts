@@ -8,6 +8,7 @@ import {
   type IntlDatabaseInsertStrategy,
 } from '@discord/intl-loader-core';
 import { DEFAULT_LOCALE, findAreas, findLocales, getEnglishPath, getTranslationPath } from './paths.ts';
+import { isNameless } from './source.ts';
 
 type Compiled = Record<string, unknown>;
 
@@ -43,8 +44,22 @@ const readArea = (area: string) => {
   }
 };
 
+/** Names like `UNKNOWN_f0da908642395eae` say nothing to whoever reads the code. */
+const assertNamed = (area: string) => {
+  const nameless = getMessageNames(area).find(isNameless);
+
+  if (nameless) {
+    throw new Error(`${area}: ${nameless} needs a real name. \`pnpm messages add\` explains how.`);
+  }
+};
+
 /** Call it again after any message file changed. */
-export const readMessages = () => findAreas().forEach(readArea);
+export const readMessages = () => {
+  const areas = findAreas();
+
+  areas.forEach(readArea);
+  areas.forEach(assertNamed);
+};
 
 export const getMessageNames = (area: string) => Object.values(database.getSourceFileKeyMap(toDefinitionsId(area)));
 

@@ -91,6 +91,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "{widgetName} neu anordnen",
   "GUILD_STICKERS_UPDATE": "Aktualisieren",
   "GUILD_STICKER_FILE_TOO_BIG": "Der Sticker war zu groß! Sticker können maximal {maxSize} sein.",
+  "GUILD_STICKER_INVALID_FILE": "Ungültige Stickerdatei",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Stickervorschau bei dunklem Schema",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Stickervorschau bei hellem Schema",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "Datei muss im APNG-, JPG-, PNG-, Lottie- oder GIF-Format sein (max. {fileSize})",

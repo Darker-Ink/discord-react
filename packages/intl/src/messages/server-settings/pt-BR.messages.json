@@ -92,6 +92,7 @@
   "GUILD_SPACE_WIDGET_REORDER_A11Y_LABEL": "Reorganizar {widgetName}",
   "GUILD_STICKERS_UPDATE": "Atualizar",
   "GUILD_STICKER_FILE_TOO_BIG": "A figurinha era grande demais! Figurinhas devem ter menos de {maxSize}.",
+  "GUILD_STICKER_INVALID_FILE": "Arquivo de figurinha inválido",
   "GUILD_STICKER_PREVIEW_IMG_ALT_DARK": "Prévia da figurinha no tema escuro",
   "GUILD_STICKER_PREVIEW_IMG_ALT_LIGHT": "Prévia da figurinha no tema claro",
   "GUILD_STICKER_UPLOAD_DESCRIPTION": "O arquivo deve ser APNG, JPG, PNG, Lottie ou GIF (máx. {fileSize})",
