@@ -1,5 +1,4 @@
 import type { SavedCustomTheme } from '@discord/settings';
-import { showToast } from 'discord-mana';
 import type { Destination } from '@/features/message-modals/lib/destinations';
 import { getDestinationChannelId } from '@/features/message-modals/lib/forward';
 import { client } from '@/shared/lib/client';
@@ -31,9 +30,5 @@ export const shareTheme = async (theme: SavedCustomTheme, destinations: Destinat
 
   if (failures.length === results.length) {
     throw failures[0].reason;
-  }
-
-  if (failures.length > 0) {
-    showToast({ text: `Failed to share to ${failures.length} of ${results.length} places.`, variant: 'critical' });
   }
 };
