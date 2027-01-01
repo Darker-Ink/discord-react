@@ -27,14 +27,18 @@ export const EditOccurrenceModal = ({ event, occurrenceId, ...props }: EditOccur
     setSchedule({ start: nextStart, end: nextEnd && nextEnd < nextStart ? addHours(nextStart, 1) : nextEnd });
   };
 
+  // The modal closes without waiting, and nothing says when it didn't work.
+  const save = () => {
+    void client.scheduledEvents.updateOccurrence(event, occurrenceId, schedule).catch(() => undefined);
+  };
+
   return (
     <FormModal
       {...props}
       title={intl.string(t.EDIT_THIS_EVENT)}
       submitText={intl.string(t.SAVE_EVENT)}
       canSubmit={hasChanges}
-      showsErrorAsText
-      onSubmit={() => client.scheduledEvents.updateOccurrence(event, occurrenceId, schedule)}
+      onSubmit={save}
     >
       <ScheduleFields
         className={styles.schedule}

@@ -5,11 +5,25 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   gap: var(--space-8);
 }
 
+/* From this dot to the next one. */
+.item:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 1px;
+  z-index: -1;
+  width: 2px;
+  height: calc(100% + 4px);
+  background-color: var(--background-base-lowest);
+  content: '';
+}
+
 .dot {
+  position: relative;
   flex-shrink: 0;
   width: 4px;
   height: 4px;

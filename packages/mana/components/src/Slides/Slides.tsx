@@ -44,7 +44,6 @@ export const Slides = ({ activeSlide, width, centered = true, onSlideReady, chil
 
   const { ref: activeRef, height = 0 } = useElementSize(activeSlide);
   const motion = move.direction === 0 ? 'animate-never' : 'respect-motion-settings';
-  const offset = centered ? '-50%' : '0';
   const size = useSpring({ height, config: SPRING_CONFIG }, motion);
 
   const transitions = useTransition(
@@ -73,12 +72,13 @@ export const Slides = ({ activeSlide, width, centered = true, onSlideReady, chil
           ref={id === activeSlide ? activeRef : null}
           className={clsx(styles.slide, { [styles.centered]: centered })}
           inert={id !== activeSlide}
-          style={
-            reducedMotion.enabled
-              ? { opacity: position.to((value) => 1 - Math.abs(value)), transform: `translate3d(0, ${offset}, 0)` }
-              : // Also at rest it's a transform, which keeps dropdowns inside of the slide.
-                { transform: position.to((value) => `translate3d(${value * 100}%, ${offset}, 0)`) }
-          }
+          style={{
+            // Also at rest it's a transform, which keeps dropdowns inside of the slide.
+            transform: centered ? 'translate3d(0, -50%, 0)' : 'scale(1)',
+            ...(reducedMotion.enabled
+              ? { opacity: position.to((value) => 1 - Math.abs(value)) }
+              : { left: position.to((value) => `${value * 100}%`) }),
+          }}
         >
           {slides.find((slide) => slide.props.id === id)?.props.children}
         </animated.div>

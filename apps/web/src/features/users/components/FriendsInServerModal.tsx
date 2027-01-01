@@ -1,52 +1,43 @@
 import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
-import {
-  MemberListItem,
-  Modal,
-  Spinner,
-  getUserDisplayName,
-  type MemberListItemProps,
-  type ModalRenderProps,
-} from 'discord-mana';
+import { MessageActionsContext, Modal, Spinner, type MessageActions, type ModalRenderProps } from 'discord-mana';
+import { ProfilePopout } from '@/features/user-profile';
+import { useFriendsInServer } from '@/features/users/hooks/useFriendsInServer';
+import { ResolversProvider } from '@/shared/components/ResolversProvider';
+import { useResolvers } from '@/shared/hooks/useResolvers';
+import { FriendInServerRow } from './FriendInServerRow';
 
-import styles from './FriendsInServerModal.module.css';
-
-interface Friend extends Pick<MemberListItemProps, 'member' | 'presence'> {
-  user: NonNullable<MemberListItemProps['user']>;
-}
+const ACTIONS: MessageActions = {
+  openLink: (url) => window.open(url, '_blank', 'noopener,noreferrer'),
+  renderUserPopout: (target) => <ProfilePopout {...target} />,
+};
 
 interface FriendsInServerModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name' | 'owner_id'>;
-
-  /** The ones found so far. */
-  friends: Friend[];
-
-  isLoading?: boolean;
 }
 
-const getName = ({ user, member }: Friend) => member?.nick || getUserDisplayName(user);
+export const FriendsInServerModal = ({ guild, ...props }: FriendsInServerModalProps) => {
+  const { friends, isLoading } = useFriendsInServer(guild.id);
+  const resolvers = useResolvers(guild.id);
 
-export const FriendsInServerModal = ({ guild, friends, isLoading = false, ...props }: FriendsInServerModalProps) => (
-  <Modal
-    {...props}
-    title={intl.string(t.GUILD_FRIENDS)}
-    subtitle={intl.formatToPlainString(
-      isLoading ? t.GUILD_FRIENDS_MODAL_HEADER_LOADING : t.GUILD_FRIENDS_MODAL_HEADER,
-      { guildName: guild.name, numFriends: friends.length },
-    )}
-  >
-    {isLoading && <Spinner />}
+  return (
+    <ResolversProvider resolvers={resolvers}>
+      <MessageActionsContext.Provider value={ACTIONS}>
+        <Modal
+          {...props}
+          title={intl.string(t.GUILD_FRIENDS)}
+          subtitle={intl.formatToPlainString(
+            isLoading ? t.GUILD_FRIENDS_MODAL_HEADER_LOADING : t.GUILD_FRIENDS_MODAL_HEADER,
+            { guildName: guild.name, numFriends: friends.length },
+          )}
+        >
+          {isLoading && <Spinner />}
 
-    {friends
-      .toSorted((a, b) => getName(a).localeCompare(getName(b)))
-      .map((friend) => (
-        <MemberListItem
-          key={friend.user.id}
-          {...friend}
-          guildId={guild.id}
-          isOwner={friend.user.id === guild.owner_id}
-          className={styles.friend}
-        />
-      ))}
-  </Modal>
-);
+          {friends.map((userId) => (
+            <FriendInServerRow key={userId} userId={userId} guildId={guild.id} isOwner={userId === guild.owner_id} />
+          ))}
+        </Modal>
+      </MessageActionsContext.Provider>
+    </ResolversProvider>
+  );
+};

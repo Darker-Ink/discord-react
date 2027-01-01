@@ -97,7 +97,7 @@ export const ReportStepView = ({ node, subject, flow, isReady, onClose }: Report
           <Heading
             ref={titleRef}
             tabIndex={-1}
-            className={styles.title}
+
             variant="heading-lg/semibold"
             color="text-strong"
           >

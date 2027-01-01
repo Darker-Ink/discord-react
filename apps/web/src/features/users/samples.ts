@@ -1,10 +1,13 @@
+import { RelationshipType, type User } from '@discord/core';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { sampleReportMenu, startSampleAt } from './lib/report/sampleReportMenu';
 import { acceptStranger } from './lib/relationships';
 import type { CustomStatus } from './lib/customStatus';
 import { userModals } from './modals';
+import { client } from '@/shared/lib/client';
+import type { Person } from '@/shared/lib/names';
 
-const { me, nelly, phibi, cap, graggle } = sampleUsers;
+const { me, nelly, phibi, cap, graggle, locke } = sampleUsers;
 
 const log = (value?: unknown) => console.info('Saved', value);
 
@@ -42,6 +45,19 @@ const soup = { id: null, name: '🍲', animated: false };
 
 const openSampleStatus = (current: CustomStatus) => {
   return userModals.customStatus.open({ user: me, current, onSave: log });
+};
+
+const friends = [nelly, phibi, cap, graggle, locke];
+
+/** Isn't in the server. */
+const newFriend = { ...locke, id: '1399999999999999999', username: 'newfriend' };
+
+const openSampleFriends = (people: Person[]) => {
+  for (const user of people) {
+    client.dispatch('RELATIONSHIP_ADD', { id: user.id, type: RelationshipType.Friend, user: user as User });
+  }
+
+  return userModals.friendsInServer.open({ guild: sampleGuild });
 };
 
 export const samples: ModalSamples = {
@@ -111,12 +127,8 @@ export const samples: ModalSamples = {
 
     'Turn off DMs': () => userModals.turnOffDms.open({ guild: sampleGuild, onTurnOff: log }),
 
-    'Friends in server': () => {
-      return userModals.friendsInServer.open({
-        guild: sampleGuild,
-        friends: [{ user: nelly, member: { nick: 'Soup person' } }, { user: phibi }, { user: cap }],
-      });
-    },
+    'Friends in server': () => openSampleFriends(friends),
+    'Friends in server, loading': () => openSampleFriends([...friends, newFriend]),
 
     'Verify device': () => {
       return userModals.verifyDevice.open({

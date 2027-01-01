@@ -22,7 +22,11 @@ interface ReportNextStepsProps {
 export const ReportNextSteps = ({ node, subject }: ReportNextStepsProps) => {
   const user = getReportedUser(subject);
   const { isIgnored, isBlocked } = useIsUnwanted(user?.id ?? '');
+  const [hasIgnored, setHasIgnored] = useState(false);
   const [isDeleted, setIsDeleted] = useState(false);
+
+  // The gateway says it a moment later.
+  const isQuiet = isIgnored || isBlocked || hasIgnored;
 
   const deleteMessage = (message: APIMessage) => {
     setIsDeleted(true);
@@ -37,9 +41,9 @@ export const ReportNextSteps = ({ node, subject }: ReportNextStepsProps) => {
         key="ignore"
         title={intl.formatToPlainString(t.IAR_UPSELLS_IGNORE_TITLE, { username: getDisplayName(user) })}
         description={intl.string(t.IAR_UPSELLS_IGNORE_DESCRIPTION)}
-        buttonText={intl.string(isIgnored || isBlocked ? t.IAR_UPSELLS_IGNORED_BUTTON : t.IAR_UPSELLS_IGNORE_BUTTON)}
-        disabled={isIgnored || isBlocked}
-        onClick={() => void ignoreUser(user)}
+        buttonText={intl.string(isQuiet ? t.IAR_UPSELLS_IGNORED_BUTTON : t.IAR_UPSELLS_IGNORE_BUTTON)}
+        disabled={isQuiet}
+        onClick={async () => setHasIgnored(await ignoreUser(user))}
       />
     ),
     user && has('block_users') && (

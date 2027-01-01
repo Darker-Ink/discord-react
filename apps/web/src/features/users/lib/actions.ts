@@ -51,12 +51,17 @@ export const unblockUser = async (user: Person) => {
   }
 };
 
+/** Whether it worked. */
 export const ignoreUser = async (user: Person) => {
   try {
     await client.relationships.ignore(user.id);
     showSuccess(intl.formatToPlainString(t.IGNORED_USER_SUCCESS_TOAST, { username: getDisplayName(user) }));
+
+    return true;
   } catch {
     showFailure();
+
+    return false;
   }
 };
 
