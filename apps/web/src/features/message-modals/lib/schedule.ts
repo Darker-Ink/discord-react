@@ -35,11 +35,3 @@ export const getScheduleError = (date: Date, scheduledMessageId?: string) => {
 
   return date > getLatestSchedule(scheduledMessageId) ? 'Scheduled time is too far away' : undefined;
 };
-
-/** "January 2 at 9:00 AM" */
-export const formatSchedule = (date: Date) => {
-  const day = date.toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
-  const time = date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-
-  return `${day} at ${time}`;
-};

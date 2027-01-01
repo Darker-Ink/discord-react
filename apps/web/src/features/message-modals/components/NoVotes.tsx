@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { Heading, Text } from 'discord-mana';
 import noVotes from '@/features/message-modals/assets/no-votes.svg';
 import styles from './NoVotes.module.css';
@@ -7,11 +8,11 @@ export const NoVotes = () => (
     <img className={styles.image} src={noVotes} alt="" width={106} height={100} />
 
     <Heading variant="heading-lg/semibold" color="text-muted">
-      Nothing to see here
+      {intl.string(t.POLL_VOTES_NO_RESULTS_TITLE)}
     </Heading>
 
     <Text className={styles.note} variant="body-md/normal" color="text-muted">
-      There are no votes for this answer
+      {intl.string(t.POLL_VOTES_NO_RESULTS_SUBTITLE)}
     </Text>
   </div>
 );

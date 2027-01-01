@@ -1,6 +1,6 @@
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Clickable, Emoji, Text, Tooltip, type APIPollMedia } from 'discord-mana';
-import { pluralize } from '@/shared/lib/pluralize';
 import styles from './PollAnswerTab.module.css';
 
 interface PollAnswerTabProps {
@@ -14,7 +14,7 @@ export const PollAnswerTab = ({ media: { emoji, text }, votes, isSelected, onSel
   <Clickable
     role="tab"
     aria-selected={isSelected}
-    aria-label={`${pluralize(votes, 'vote')} for ${text}`}
+    aria-label={intl.formatToPlainString(t.POLL_ANSWER_VOTES_MODAL_VOTE_TAB, { numVotes: votes, option: text })}
     tabIndex={isSelected ? 0 : -1}
     className={clsx(styles.tab, { [styles.selected]: isSelected })}
     onClick={onSelect}
@@ -30,7 +30,7 @@ export const PollAnswerTab = ({ media: { emoji, text }, votes, isSelected, onSel
     </Text>
 
     <Text className={styles.votes} variant="body-md/semibold" color="text-default">
-      ({votes.toLocaleString()})
+      ({intl.data.formatNumber(votes)})
     </Text>
   </Clickable>
 );

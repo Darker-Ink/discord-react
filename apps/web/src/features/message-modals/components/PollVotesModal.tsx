@@ -1,10 +1,10 @@
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { BaseModal, ModalHeader, type APIMessage, type APIPoll, type ModalRenderProps } from 'discord-mana';
 import { useLiveMessage } from '@/features/message-modals/hooks/useLiveMessage';
 import { loadPollVoters } from '@/features/message-modals/lib/people';
 import { openFullProfile } from '@/features/user-profile';
 import { useChannel } from '@/shared/hooks/useEntities';
-import { pluralize } from '@/shared/lib/pluralize';
 import { NoVotes } from './NoVotes';
 import { PagedPeopleList } from './PagedPeopleList';
 import { PersonRow } from './PersonRow';
@@ -34,7 +34,7 @@ export const PollVotesModal = ({ message, initialAnswerId, ...props }: PollVotes
   const selectedVotes = votes.get(selectedId) ?? 0;
 
   const tabs = (
-    <VerticalTabs label="Poll answers">
+    <VerticalTabs label={intl.string(t.POLL_ANSWER_VOTES_MODAL_TAB_GROUP_LABEL)}>
       {answers.map(({ answer_id: id, poll_media: media }) => (
         <PollAnswerTab
           key={id}
@@ -49,12 +49,18 @@ export const PollVotesModal = ({ message, initialAnswerId, ...props }: PollVotes
 
   return (
     <BaseModal {...props} size="lg" aria-label={question.text}>
-      <ModalHeader title={question.text} subtitle={pluralize(totalVotes, 'vote')} />
+      <ModalHeader
+        title={question.text}
+        subtitle={intl.formatToPlainString(t.POLL_VOTES_COUNT, { count: totalVotes })}
+      />
 
       <SplitBody
         className={styles.body}
         sidebar={tabs}
-        panelLabel={`${pluralize(selectedVotes, 'vote')} for ${selected?.poll_media.text}`}
+        panelLabel={intl.formatToPlainString(t.POLL_ANSWER_VOTES_MODAL_VOTE_TAB, {
+          numVotes: selectedVotes,
+          option: selected?.poll_media.text,
+        })}
       >
         {selectedVotes > 0 ? (
           <PagedPeopleList
