@@ -2,17 +2,17 @@
   padding-bottom: var(--space-16);
 }
 
-/* It slides in over the bar. */
+/* It slides in over the bar, in the room that the page leaves at the top. */
 .task {
   position: relative;
   top: var(--space-md);
-  margin-block-end: var(--space-xs);
+  margin-block: calc(-1 * var(--space-lg)) calc(var(--space-lg) + var(--space-xs));
   border-radius: var(--radius-sm);
 }
 
 .inGallery {
   top: 0;
-  margin-block-end: var(--space-sm);
+  margin-block: 0 var(--space-sm);
 }
 
 .bar,

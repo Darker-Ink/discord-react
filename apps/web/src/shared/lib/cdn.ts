@@ -63,9 +63,9 @@ export const getGuideHeaderURL = ({ id, home_header: header }: Guild) => {
   return header ? `${cdn}/home-headers/${id}/${header}.png?size=1280` : null;
 };
 
-/** The picture of something in the server guide. */
+/** The picture of something in the server guide. Unlike others, these don't come as WebP. */
 export const getGuideIconURL = (kind: 'resource-channels' | 'new-member-actions', channelId: string, icon: string) => {
-  return getImageURL(`${kind}/${channelId}`, icon, { size: 128, isAnimated: true });
+  return `${cdn}/${kind}/${channelId}/${icon}.${icon.startsWith('a_') ? 'gif' : 'png'}?size=128`;
 };
 
 /** The picture next to an invite, for servers with enough boosts. */
