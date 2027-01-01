@@ -19,7 +19,7 @@ interface ShareOptionsMenuProps {
   isDevice: boolean;
 
   /** The microphone that goes with a capture card. */
-  microphoneId: string | null;
+  microphoneId: string;
 
   onMicrophoneChange: (id: string) => void;
   onClose: () => void;

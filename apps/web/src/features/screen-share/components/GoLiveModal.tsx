@@ -23,6 +23,9 @@ import { SystemPickerStep } from './SystemPickerStep';
 
 type Tab = ScreenSourceKind | 'device';
 
+/** What the system uses when nobody chose another one. */
+const USUAL_MICROPHONE = 'default';
+
 /** In the desktop app: what to share, and how. */
 export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
   const hasSystemPicker = window.desktop?.screens.hasSystemPicker ?? false;
@@ -31,7 +34,7 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
   const [cameraId, setCameraId] = useState<string | null>(null);
 
   const [microphoneId, setMicrophoneId] = useState(() => {
-    return client.stores.voiceSettings.getState().settings.inputDeviceId;
+    return client.stores.voiceSettings.getState().settings.inputDeviceId ?? USUAL_MICROPHONE;
   });
 
   const isDevice = tab === 'device';
@@ -111,7 +114,6 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
 
           <div className={styles.buttons}>
             {renderButton()}
-
             <ShareOptionsButton isDevice={isDevice} microphoneId={microphoneId} onMicrophoneChange={setMicrophoneId} />
           </div>
         </div>

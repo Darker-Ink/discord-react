@@ -13,8 +13,6 @@ import { client } from '@/shared/lib/client';
 import { useStreamer } from './useStreamer';
 import { useStreamSettings } from './useStreamSettings';
 
-const LOCK = { type: 'icon', icon: LockIcon } as const;
-
 /** What the user chooses themselves, from `minHeight` lines on. The ones that need Nitro or boosts have a lock. */
 export const useQualityItems = (minHeight = 0) => {
   const settings = useStreamSettings();
@@ -49,7 +47,7 @@ export const useQualityItems = (minHeight = 0) => {
           id={`stream-height-${height}`}
           group="stream-height"
           label={getHeightText(height)}
-          leadingAccessory={isHeightLocked ? LOCK : undefined}
+          leftIcon={isHeightLocked ? LockIcon : undefined}
           disabled={isHeightLocked}
           checked={height === current.height}
           action={() => choose({ height })}
@@ -66,7 +64,7 @@ export const useQualityItems = (minHeight = 0) => {
           id={`stream-frame-rate-${frameRate}`}
           group="stream-frame-rate"
           label={getFrameRateText(frameRate)}
-          leadingAccessory={isRateLocked ? LOCK : undefined}
+          leftIcon={isRateLocked ? LockIcon : undefined}
           disabled={isRateLocked}
           checked={frameRate === current.frameRate}
           action={() => choose({ frameRate })}
