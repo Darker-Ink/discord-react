@@ -1,5 +1,6 @@
 import type { ConnectionState } from '@core/gateway';
 import type { ExpressionClientEvents } from './client/expressions';
+import type { GameClientEvents } from './client/games';
 import type { GuildClientEvents } from './client/guilds';
 import type { InteractionClientEvents } from './client/interactions';
 import type { MemberClientEvents } from './client/members';
@@ -27,6 +28,7 @@ export type LogoutReason = 'user' | 'invalid-token' | 'switch';
 export interface ClientEvents
   extends
     ExpressionClientEvents,
+    GameClientEvents,
     GuildClientEvents,
     InteractionClientEvents,
     MemberClientEvents,

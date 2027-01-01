@@ -683,6 +683,11 @@ export const Routes = {
     token: (tokenId: string) => route`/oauth2/tokens/${tokenId}`,
   },
 
+  games: {
+    all: '/games',
+    autocomplete: '/games/autocomplete',
+  },
+
   gifs: {
     search: '/gifs/search',
     suggest: '/gifs/suggest',

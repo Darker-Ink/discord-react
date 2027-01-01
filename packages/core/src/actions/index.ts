@@ -12,6 +12,7 @@ import type { ActionContext } from './context';
 import { createDiscoveryActions } from './discovery';
 import { createDraftActions } from './drafts';
 import { createExpressionActions } from './expressions';
+import { createGameActions } from './games';
 import { createGifActions } from './gifs';
 import { createGuildListActions } from './guildList';
 import { createGuildManagementActions } from './guildManagement';
@@ -132,6 +133,7 @@ export const createActions = (context: ActionContext) => {
     discovery: createDiscoveryActions(context),
     drafts: createDraftActions(context),
     expressions: createExpressionActions(context),
+    games: createGameActions(context),
     gifs: createGifActions(context),
     guildList: createGuildListActions(context, settings),
     guilds: { ...createGuildSettingsActions(context), ...createGuildManagementActions(context) },

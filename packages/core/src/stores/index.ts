@@ -10,6 +10,7 @@ export * from './createStores';
 export * from './currentUser';
 export type { FriendsState } from './friends';
 export * from './friendSuggestions';
+export type { GamesState } from './games';
 export type { GuildListState } from './guildList';
 export * from './drafts';
 export * from './featureReadStates';

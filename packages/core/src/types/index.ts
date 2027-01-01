@@ -4,6 +4,7 @@ export * from './command';
 export * from './draft';
 export * from './expressions';
 export * from './forum';
+export * from './game';
 export * from './guild';
 export * from './guildEntry';
 export * from './guildSettings';

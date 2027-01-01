@@ -8,6 +8,7 @@ import { createCurrentUserStore } from './currentUser';
 import { createForumPostsStore } from './forumPosts';
 import { createFriendsStore } from './friends';
 import { createFriendSuggestionsStore } from './friendSuggestions';
+import { createGamesStore } from './games';
 import { createGuildListStore } from './guildList';
 import { createDraftsStore } from './drafts';
 import { createFeatureReadStatesStore } from './featureReadStates';
@@ -83,6 +84,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     calls: createCallsStore(dispatcher),
     friendSuggestions: createFriendSuggestionsStore(dispatcher),
     presences: createPresencesStore(dispatcher, { currentUser }),
+    games: createGamesStore(dispatcher),
     guilds: createGuildsStore(dispatcher),
     members: createMembersStore(dispatcher),
     memberLists: createMemberListsStore(dispatcher),
