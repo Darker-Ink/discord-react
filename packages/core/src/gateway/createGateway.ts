@@ -15,6 +15,9 @@ const MAX_RETRIES_WITH_SESSION = 4;
 /** Discord doesn't keep sessions for much longer without a heartbeat. */
 const SESSION_LIFETIME = 3 * MINUTE;
 
+/** How long the answer with a new token can take after the connection ended. */
+const NEW_TOKEN_TIMEOUT = 3 * SECOND;
+
 /** The version of the web client's heartbeat. */
 const HEARTBEAT_VERSION = 32;
 
@@ -169,17 +172,28 @@ export const createGateway = ({ endpoints, getProperties, dispatcher, onInvalidT
     }
   };
 
+  /** A new password or two-factor method ends the connection, and replaces the token at about the same time. */
+  const handleRefusedToken = () => {
+    if (token && token !== usedToken) {
+      retries = 0;
+      setState('reconnecting');
+      open();
+    } else {
+      onInvalidToken();
+    }
+  };
+
   const handleClose = (code: number) => {
+    const wasEstablished = isEstablished;
+
     drop();
 
     if (code === CloseCode.AuthenticationFailed) {
-      if (usedToken === token) {
-        onInvalidToken();
-
-        return;
-      }
-
       forgetSession();
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(handleRefusedToken, wasEstablished ? NEW_TOKEN_TIMEOUT : 0);
+
+      return;
     }
 
     // The server that kept the session may be what's down.
