@@ -51,6 +51,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Impossible de mettre à jour tes favoris. Merci de réessayer.",
   "FAVORITES_RENAME_CATEGORY": "Renommer la catégorie",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Ce nom n'apparaîtra que dans tes favoris.",
+  "FOLLOW": "Suivre",
   "FOLLOW_MODAL_BODY": "Sélectionne l'endroit où tu souhaites recevoir ces mises à jour. Tu peux revenir sur ce choix à tout moment dans Paramètres du serveur > Intégrations > Salons suivis.",
   "FOLLOW_MODAL_FAIL": "L'abonnement au salon a échoué. Réessaie, s'il te plaît.",
   "FOLLOW_MODAL_HINT": "Seuls les serveurs et les salons dont tu as les autorisations de webhook sont affichés.",

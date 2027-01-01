@@ -68,6 +68,7 @@ export default defineMessages({
   FAVORITES_GUILD_THREAD_SETTINGS_ERROR: 'We couldn’t update your Favorites. Please try again.',
   FAVORITES_RENAME_CATEGORY: 'Rename Category',
   FAVORITES_SET_NICKNAME_DESCRIPTION: 'This name will only appear in your favorites.',
+  FOLLOW: 'Follow',
   FOLLOW_MODAL_BODY:
     'Select where you want these updates to go. You can remove this at any time in Server Settings > Integrations > Channels Followed.',
   FOLLOW_MODAL_FAIL: 'Failed to follow the channel, please try again.',

@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "无法更新您的收藏。请重试。",
   "FAVORITES_RENAME_CATEGORY": "重命名类别",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "此名称仅会显示在您的收藏中。",
+  "FOLLOW": "关注",
   "FOLLOW_MODAL_BODY": "选择您想接收更新的位置。您可以随时访问服务器设置 > 集成 > 频道并移除此选项。",
   "FOLLOW_MODAL_FAIL": "关注频道失败，请再试一次。",
   "FOLLOW_MODAL_HINT": "仅显示您拥有 webhook 权限的服务器和频道。",

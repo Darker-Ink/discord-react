@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "즐겨찾기를 업데이트할 수 없어요. 다시 시도해 주세요.",
   "FAVORITES_RENAME_CATEGORY": "카테고리 이름 변경",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "이 이름은 즐겨찾기에서만 표시돼요.",
+  "FOLLOW": "팔로우",
   "FOLLOW_MODAL_BODY": "업데이트를 보낼 곳을 선택하세요. 서버 설정 > 연동 > 팔로우한 채널에서 언제든지 제거할 수 있어요.",
   "FOLLOW_MODAL_FAIL": "채널을 팔로우하지 못했어요. 다시 시도해 주세요.",
   "FOLLOW_MODAL_HINT": "웹후크 권한을 가진 서버와 채널만 표시된답니다.",

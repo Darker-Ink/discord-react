@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Vi kunne ikke opdatere dine favoritter. Prøv igen.",
   "FAVORITES_RENAME_CATEGORY": "Omdøb kategori",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Dette navn vil kun blive vist under dine favoritter.",
+  "FOLLOW": "Følg",
   "FOLLOW_MODAL_BODY": "Bestem selv, hvor du vil have vist disse opdateringer. Du kan altid fjerne dette i Serverindstillinger > Integration > Kanaler der følges.",
   "FOLLOW_MODAL_FAIL": "Det var ikke muligt at følge kanalen, prøv venligst igen.",
   "FOLLOW_MODAL_HINT": "Kun servere og kanaler, du har webhook-tilladelser til, vises.",

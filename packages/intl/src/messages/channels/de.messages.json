@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Wir konnten deine Favoriten nicht aktualisieren. Bitte versuch es noch einmal.",
   "FAVORITES_RENAME_CATEGORY": "Kategorie umbenennen",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Dieser Name wird nur in deinen Favoriten angezeigt.",
+  "FOLLOW": "Folgen",
   "FOLLOW_MODAL_BODY": "Wähle aus, wo die Updates gepostet werden. Diese Einstellungen kannst du jederzeit unter „Servereinstellungen“ > „Integrationen“ > „Kanäle, denen du folgst“ ändern.",
   "FOLLOW_MODAL_FAIL": "Das mit dem Folgen hat nicht geklappt. Bitte versuch es noch mal.",
   "FOLLOW_MODAL_HINT": "Es werden nur Server und Kanäle angezeigt, für die du WebHook-Berechtigungen hast.",

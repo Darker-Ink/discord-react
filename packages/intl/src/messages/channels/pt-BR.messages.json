@@ -49,6 +49,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Não foi possível atualizar seus Favoritos. Tente novamente.",
   "FAVORITES_RENAME_CATEGORY": "Renomear categoria",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Este nome só vai aparecer nos seus favoritos.",
+  "FOLLOW": "Seguir",
   "FOLLOW_MODAL_BODY": "Selecione para onde você deseja enviar as atualizações. Você pode remover isso a qualquer momento em Configurações do Servidor > Integrações > Canais Seguidos.",
   "FOLLOW_MODAL_FAIL": "Falha ao seguir o canal. Tente novamente.",
   "FOLLOW_MODAL_HINT": "Apenas servidores e canais nos quais você tenha permissões de webhooks são exibidos.",

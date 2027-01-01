@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Vi kunde inte uppdatera dina Favoriter. Försök igen.",
   "FAVORITES_RENAME_CATEGORY": "Döp om kategori",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Detta namn kommer enbart att synas i dina favoriter.",
+  "FOLLOW": "Följ",
   "FOLLOW_MODAL_BODY": "Välj vart du vill att dessa uppdateringar skickas. Du kan ta bort det här när du vill i Serverinställningar > Integrationer > Kanaler som följs.",
   "FOLLOW_MODAL_FAIL": "Misslyckades med att följa kanalen. Försök igen.",
   "FOLLOW_MODAL_HINT": "Endast servrar och kanaler som du har webhook-behörigheter i visas.",

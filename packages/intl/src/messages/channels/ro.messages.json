@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Nu ți-am putut actualiza Favoritele. Încearcă din nou.",
   "FAVORITES_RENAME_CATEGORY": "Redenumește categoria",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Această denumire va apărea numai în favoritele tale.",
+  "FOLLOW": "Urmărește",
   "FOLLOW_MODAL_BODY": "Selectează unde vrei să apară actualizările. Le poți elimina oricând din Setări server > Integrări > Canale urmărite.",
   "FOLLOW_MODAL_FAIL": "Canalul nu a putut fi urmărit. Te rugăm să încerci din nou.",
   "FOLLOW_MODAL_HINT": "Sunt afișate doar serverele și canalele în care ai permisiuni pentru webhook.",

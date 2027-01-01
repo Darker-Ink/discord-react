@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Chúng tôi không thể cập nhật Ưa thích của bạn. vui lòng thử lại.",
   "FAVORITES_RENAME_CATEGORY": "Đổi tên danh mục",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Tên này sẽ chỉ xuất hiện trong mục ưa thích của bạn.",
+  "FOLLOW": "Theo dõi",
   "FOLLOW_MODAL_BODY": "Chọn nơi hiển thị cập nhật. Bạn có thể gỡ bỏ thiết lập này bất cứ lúc nào trong Cài Đặt Máy Chủ > Tích Hợp > Theo Dõi Kênh.",
   "FOLLOW_MODAL_FAIL": "Không thể theo dõi kênh, vui lòng thử lại.",
   "FOLLOW_MODAL_HINT": "Chỉ những máy chủ và kênh bạn có quyền webhook mới được hiển thị.",

@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Det skjedde en feil da Favoritter skulle oppdateres. Prøv igjen.",
   "FAVORITES_RENAME_CATEGORY": "Gi nytt navn til kategori",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Dette navnet vil bare vises i favorittene dine.",
+  "FOLLOW": "Følg",
   "FOLLOW_MODAL_BODY": "Velg hvor du vil at disse oppdateringene skal legges. Du kan fjerne dem når som helst i Serverinnstillinger > Integrasjon > Kanaler som følges.",
   "FOLLOW_MODAL_FAIL": "Kunne ikke følge kanalen. Prøv igjen.",
   "FOLLOW_MODAL_HINT": "Bare servere og kanaler du har webhook-tillatelser i, vises.",

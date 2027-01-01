@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Favorilerini güncelleyemedik. Lütfen tekrar dene.",
   "FAVORITES_RENAME_CATEGORY": "Kategoriyi Yeniden Adlandır",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Bu isim sadece favorilerinde gözükür.",
+  "FOLLOW": "Takip Et",
   "FOLLOW_MODAL_BODY": "Bu güncellemelerin gitmesini istediğin yeri seç. Bunu Sunucu Ayarları > Entegrasyonlar > Takip Edilen Kanallar içinden istediğin zaman kaldırabilirsin.",
   "FOLLOW_MODAL_FAIL": "Kanal takibe alınamadı, lütfen tekrar dene.",
   "FOLLOW_MODAL_HINT": "Sadece webhook izinlerine sahip olduğun sunucular ve kanallar gösteriliyor.",

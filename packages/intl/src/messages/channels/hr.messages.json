@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Nismo uspjeli ažurirati tvoje Omiljene. Pokušaj ponovno.",
   "FAVORITES_RENAME_CATEGORY": "Preimenuj kategoriju",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Ovo ime će se pojaviti samo u tvojim favoritima.",
+  "FOLLOW": "Prati",
   "FOLLOW_MODAL_BODY": "Odaberi kamo želiš da ti se novosti šalju. To možeš promijeniti u bilo kojem trenutku u Postavkama servera > Integracije > Praćeni kanali.",
   "FOLLOW_MODAL_FAIL": "Praćenje kanala nije uspjelo, pokušaj ponovno.",
   "FOLLOW_MODAL_HINT": "Prikazani su samo serveri i kanali u kojima imaš dopuštenja za webhook.",

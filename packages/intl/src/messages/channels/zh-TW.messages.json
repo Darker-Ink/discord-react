@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "無法更新最愛項目，請再試一次。",
   "FAVORITES_RENAME_CATEGORY": "重新命名類別",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "該名稱只會出現在您的最愛項目上。",
+  "FOLLOW": "追蹤",
   "FOLLOW_MODAL_BODY": "選擇您想接收公告更新資訊的伺服器。您隨時都可前往「伺服器設定」>「整合」>「已追蹤的頻道」移除此設定。",
   "FOLLOW_MODAL_FAIL": "無法追蹤頻道，請再試一次。",
   "FOLLOW_MODAL_HINT": "系統只會顯示您擁有 Webhook 權限的伺服器和頻道。",

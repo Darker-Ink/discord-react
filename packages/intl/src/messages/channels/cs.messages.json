@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "Nepodařilo se aktualizovat tvé oblíbené. Zkus to prosím znovu.",
   "FAVORITES_RENAME_CATEGORY": "Přejmenovat kategorii",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Tento název se zobrazí jenom v tvých oblíbených položkách.",
+  "FOLLOW": "Sledovat",
   "FOLLOW_MODAL_BODY": "Vyber, kam chceš aktualizace posílat. Můžeš je kdykoli zrušit v Nastavení serveru > Propojení > Sledované kanály.",
   "FOLLOW_MODAL_FAIL": "Nepodařilo se sledovat kanál. Zkus to prosím znovu.",
   "FOLLOW_MODAL_HINT": "Zobrazují se pouze servery a kanály, u kterých máš oprávnění pro webhooky.",

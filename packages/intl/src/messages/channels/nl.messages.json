@@ -52,6 +52,7 @@
   "FAVORITES_GUILD_THREAD_SETTINGS_ERROR": "We konden je favorieten niet updaten. Probeer het opnieuw.",
   "FAVORITES_RENAME_CATEGORY": "Categorie een nieuwe naam geven",
   "FAVORITES_SET_NICKNAME_DESCRIPTION": "Deze naam verschijnt alleen in je favorieten.",
+  "FOLLOW": "Volgen",
   "FOLLOW_MODAL_BODY": "Selecteer de locatie waar de updates naartoe moeten worden gestuurd. Je kunt dit op elk moment verwijderen in Serverinstellingen > Integraties > Gevolgde kanalen.",
   "FOLLOW_MODAL_FAIL": "Volgen van kanaal mislukt. Probeer het opnieuw.",
   "FOLLOW_MODAL_HINT": "Alleen servers en kanalen waarvoor je webhookmachtiging hebt, worden getoond.",
