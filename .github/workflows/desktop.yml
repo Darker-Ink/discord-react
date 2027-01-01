@@ -1,0 +1,88 @@
+# Builds the desktop app on every system, starts it, and keeps a picture and the installers for a week.
+#
+# Runs when something of the desktop app changes. "Run workflow" in the Actions tab works too. Nothing is released.
+name: Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - apps/desktop/**
+      - packages/core/src/voice/native/**
+      - .github/workflows/desktop.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Get Electron
+        run: node apps/desktop/node_modules/electron/install.js
+
+      - name: Build
+        run: pnpm build:desktop
+
+      - name: Start it
+        if: runner.os != 'Linux'
+        working-directory: apps/desktop
+        run: node scripts/tryOut.mjs picture.png
+
+      - name: Start it
+        if: runner.os == 'Linux'
+        working-directory: apps/desktop
+        run: xvfb-run -a node scripts/tryOut.mjs picture.png --no-sandbox
+
+      - name: Keep the picture
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: picture-${{ matrix.os }}
+          path: apps/desktop/picture.png
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Make the installer
+        run: pnpm --filter @discord/desktop package
+        env:
+          # There's no certificate to sign it with.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@v6
+        with:
+          name: installer-${{ matrix.os }}
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.AppImage
+          retention-days: 7
