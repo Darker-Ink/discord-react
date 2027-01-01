@@ -9,9 +9,11 @@
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
     "start": "electron .",
+    "pin:modules": "node scripts/pinModules.mjs",
     "package": "electron-builder --config electron-builder.config.ts"
   },
   "devDependencies": {
+    "@discord-mana/tokens": "workspace:*",
     "@discord/core": "workspace:*",
     "@types/node": "catalog:",
     "electron": "^45.8.3",

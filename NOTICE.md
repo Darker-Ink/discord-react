@@ -12,6 +12,8 @@ Inkcord's own code is under the [MIT license](LICENSE).
 
 Everything from Discord that we didn't write ourselves belongs to Discord Inc. and its licensors. That includes the Discord name and logos, artwork, icons, illustrations, sounds, fonts, colors, the design of the interface and the text in it. All rights to it stay with them, and our license gives you no rights to any of it.
 
+The desktop app uses some of the native modules of Discord's own app, like the one for calls. They aren't in this repo or in our installers: the app downloads them from Discord when it starts. They belong to Discord too.
+
 ## Other third-party work
 
 Packages, fonts and code from others stay under their own licenses. Where code was copied in, its license file is next to it.

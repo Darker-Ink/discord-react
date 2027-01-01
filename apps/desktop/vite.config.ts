@@ -28,13 +28,17 @@ export default defineConfig({
     main: environment('src/main.ts', 'es', 'main.js'),
 
     // A sandboxed preload can't be an ES module.
-    preload: environment('src/preload.ts', 'cjs', 'preload.cjs'),
+    preload: environment('src/preload/sandboxed.ts', 'cjs', 'preload.cjs'),
+
+    // It loads native modules, and a sandbox doesn't let it.
+    nativePreload: environment('src/preload/native.ts', 'cjs', 'nativePreload.cjs'),
   },
 
   builder: {
     buildApp: async ({ build, environments }) => {
       await build(environments.main!);
       await build(environments.preload!);
+      await build(environments.nativePreload!);
     },
   },
 });

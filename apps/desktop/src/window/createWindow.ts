@@ -2,6 +2,7 @@ import { BrowserWindow } from 'electron';
 import { join } from 'node:path';
 import { isAppUrl, START_URL } from '@desktop/appUrl';
 import { canHideInTray, isStartingMinimized } from '@desktop/system';
+import { getNativePreferences } from '@desktop/nativeModules/preferences';
 import { delayClose } from './delayClose';
 import { servePopouts } from './popouts';
 import { WEB_PREFERENCES, WINDOW_OPTIONS } from './windowOptions';
@@ -18,7 +19,11 @@ export const createWindow = () => {
     show: false,
     ...WINDOW_OPTIONS,
     trafficLightPosition: { x: 9, y: 9 },
-    webPreferences: { ...WEB_PREFERENCES, preload: join(import.meta.dirname, 'preload.cjs') },
+    webPreferences: {
+      ...WEB_PREFERENCES,
+      preload: join(import.meta.dirname, 'preload.cjs'),
+      ...getNativePreferences(),
+    },
   });
 
   mainWindow = window;

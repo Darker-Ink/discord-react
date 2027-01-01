@@ -1,0 +1,72 @@
+{
+  "win32-x64": {
+    "discord_voice": {
+      "version": "1.0.1445.2",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/win/x64/1.0.1445/discord_voice/2/full.distro",
+      "sha256": "393d7681e664565d21218c758ce1504457a72d7dc3f945d53a6db6fa44d45470",
+      "size": 15257469
+    },
+    "discord_utils": {
+      "version": "1.0.1445.8",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/win/x64/1.0.1445/discord_utils/8/full.distro",
+      "sha256": "93e92d55f89583a8962594c11824896c57a1b0cbc9e15b98363cc141f4864daa",
+      "size": 1363305
+    }
+  },
+  "win32-arm64": {
+    "discord_voice": {
+      "version": "1.0.784.2",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/win/arm64/1.0.784/discord_voice/2/full.distro",
+      "sha256": "7a3944d53f4bb54f7fdfbd26f837bcc584aed70b86dd7796d8220df046d56a33",
+      "size": 8121297
+    },
+    "discord_utils": {
+      "version": "1.0.784.8",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/win/arm64/1.0.784/discord_utils/8/full.distro",
+      "sha256": "e18bccbcb1c0e73527e78eadc01701cc2b33c912a1d49cfcbf35bdd0963ee792",
+      "size": 1265436
+    }
+  },
+  "darwin-x64": {
+    "discord_voice": {
+      "version": "0.0.1681.2",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1681/discord_voice/2/full.distro",
+      "sha256": "d97e0f204052522c08c926f2f5b94f99150a9ad6112bfe9a57f507ef676f86af",
+      "size": 34007171
+    },
+    "discord_utils": {
+      "version": "0.0.1681.8",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1681/discord_utils/8/full.distro",
+      "sha256": "bb77c2ac62edf1006d3abf3b4c1402fa7319ff14898736586f68a69b2ae4a2cc",
+      "size": 495297
+    }
+  },
+  "darwin-arm64": {
+    "discord_voice": {
+      "version": "0.0.1681.2",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1681/discord_voice/2/full.distro",
+      "sha256": "d97e0f204052522c08c926f2f5b94f99150a9ad6112bfe9a57f507ef676f86af",
+      "size": 34007171
+    },
+    "discord_utils": {
+      "version": "0.0.1681.8",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/osx/universal/0.0.1681/discord_utils/8/full.distro",
+      "sha256": "bb77c2ac62edf1006d3abf3b4c1402fa7319ff14898736586f68a69b2ae4a2cc",
+      "size": 495297
+    }
+  },
+  "linux-x64": {
+    "discord_voice": {
+      "version": "1.0.2600.2",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_voice/2/full.distro",
+      "sha256": "da6169933fa89d3236a0e8d9b9c0acfa76a5981fd1f1e42b8e7bef70acb5d421",
+      "size": 39367530
+    },
+    "discord_utils": {
+      "version": "1.0.2600.8",
+      "url": "https://canary.dl2.discordapp.net/distro/app/canary/linux/x64/1.0.2600/discord_utils/8/full.distro",
+      "sha256": "506852dc401412f4d65480f97e1226a67ae3749cc4e3e94d8d1a09e2383d401b",
+      "size": 5492591
+    }
+  }
+}

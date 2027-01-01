@@ -71,6 +71,9 @@ importers:
 
   apps/desktop:
     devDependencies:
+      '@discord-mana/tokens':
+        specifier: workspace:*
+        version: link:../../packages/mana/tokens
       '@discord/core':
         specifier: workspace:*
         version: link:../../packages/core

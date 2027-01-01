@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'gg sans';
+  font-weight: 500;
+  src: url('FONT') format('woff2');
+}
+
+* {
+  box-sizing: border-box;
+  cursor: default;
+  user-select: none;
+}
+
+html,
+body {
+  width: 300px;
+  height: 300px;
+  margin: 0;
+  overflow: hidden;
+  background: #282b30;
+  -webkit-app-region: drag;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.text {
+  position: relative;
+  top: -30px;
+}
+
+.status {
+  color: #fff;
+  font:
+    500 16px 'gg sans',
+    'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 180px;
+  height: 8px;
+  margin: 10px auto 0;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.fill {
+  width: 0;
+  height: 100%;
+  border-radius: 4px;
+  background: #737f8d;
+  box-shadow:
+    0 2px 4px 0 rgb(0 0 0 / 10%),
+    inset 0 1px 0 0 rgb(255 255 255 / 10%);
+}

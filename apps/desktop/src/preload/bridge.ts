@@ -1,17 +1,18 @@
 import type { DesktopBridge, PowerState } from '@discord/core';
-import { contextBridge, ipcRenderer, webFrame } from 'electron';
-import { PLUGIN_CHANNELS } from './plugins/channels';
-import { POWER_CHANNELS } from './power/channels';
-import { SHORTCUT_CHANNELS } from './shortcuts/channels';
-import { SPOTIFY_CHANNELS } from './spotify/channels';
-import { STREAMING_CHANNELS } from './streaming/channels';
-import { SYSTEM_CHANNELS } from './system/channels';
-import { SCREEN_CHANNELS } from './screens/channels';
-import { hasSystemPicker } from './screens/hasSystemPicker';
-import { TOKEN_CHANNELS } from './tokenStore/channels';
-import { WINDOW_CHANNELS } from './window/channels';
+import { ipcRenderer, webFrame } from 'electron';
+import { PLUGIN_CHANNELS } from '@desktop/plugins/channels';
+import { POWER_CHANNELS } from '@desktop/power/channels';
+import { SHORTCUT_CHANNELS } from '@desktop/shortcuts/channels';
+import { SPOTIFY_CHANNELS } from '@desktop/spotify/channels';
+import { STREAMING_CHANNELS } from '@desktop/streaming/channels';
+import { SYSTEM_CHANNELS } from '@desktop/system/channels';
+import { SCREEN_CHANNELS } from '@desktop/screens/channels';
+import { hasSystemPicker } from '@desktop/screens/hasSystemPicker';
+import { TOKEN_CHANNELS } from '@desktop/tokenStore/channels';
+import { WINDOW_CHANNELS } from '@desktop/window/channels';
 
-const bridge: DesktopBridge = {
+/** What the page can ask of the main process. */
+export const bridge: DesktopBridge = {
   platform: process.platform as DesktopBridge['platform'],
   versions: { electron: process.versions.electron, chrome: process.versions.chrome },
 
@@ -93,5 +94,3 @@ const bridge: DesktopBridge = {
     },
   },
 };
-
-contextBridge.exposeInMainWorld('desktop', bridge);

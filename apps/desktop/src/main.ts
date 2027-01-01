@@ -12,6 +12,7 @@ import { applySystemSettings, serveSystem } from './system';
 import { serveScreens } from './screens';
 import { serveTokenStore } from './tokenStore';
 import { setUserAgent } from './userAgent';
+import { prepareModules } from './splash/prepareModules';
 import { createWindow, focusWindow, serveWindow, watchQuit } from './window';
 
 const start = async () => {
@@ -44,7 +45,11 @@ const start = async () => {
   servePlugins();
   serveSpotify();
   serveApp();
+
+  const splash = await prepareModules();
+
   createWindow();
+  splash?.close();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {

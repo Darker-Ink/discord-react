@@ -15,6 +15,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./fonts.css": "./src/fonts.css",
+    "./fonts/*": "./src/fonts/*",
     "./primitives.css": "./src/primitives.css",
     "./themes/*.css": "./src/themes/*.css",
     "./base.css": "./src/base.css"
