@@ -1,5 +1,7 @@
+/* In the chat it depends on a setting, but not here. */
 .divider {
-  margin-block: 48px 32px;
+  margin-block: 48px 32px !important;
+  margin-inline: 0 !important;
 }
 
 .dividerText {

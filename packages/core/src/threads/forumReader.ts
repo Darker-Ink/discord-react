@@ -122,11 +122,11 @@ export const createForumReader = (
       }).length;
     },
 
-    /** Whether a post was made since the user last looked at the forum, and they didn't open it yet. */
+    /** Whether a post was made since the user last looked at the forum, and they didn't open it yet. False until then. */
     isNewPost: (post: Channel) => {
       const seenId = getReadState(post.parent_id ?? '')?.lastReadIdOnOpen;
 
-      return unreads.isNewPost(post, getReadState(post.id), seenId);
+      return Boolean(seenId) && unreads.isNewPost(post, getReadState(post.id), seenId);
     },
   };
 };

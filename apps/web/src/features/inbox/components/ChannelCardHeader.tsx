@@ -1,5 +1,6 @@
 import { ChannelType, isPrivateChannel, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { tokens } from 'discord-mana';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useChannel, useGuild } from '@/shared/hooks/useEntities';
 import { ChannelIcon } from '@/shared/components/ChannelIcon';
@@ -47,7 +48,13 @@ export const ChannelCardHeader = ({ channel, ...props }: ChannelCardHeaderProps)
       picture={<ChannelPicture channel={channel} />}
       icon={
         !isPrivateChannel(channel) && (
-          <ChannelIcon className={styles.icon} channel={channel} rulesChannelId={rulesChannelId} size="xxs" />
+          <ChannelIcon
+            className={styles.icon}
+            channel={channel}
+            rulesChannelId={rulesChannelId}
+            size="xxs"
+            color={tokens.colors.INTERACTIVE_ICON_DEFAULT}
+          />
         )
       }
       name={useChannelName(channel)}

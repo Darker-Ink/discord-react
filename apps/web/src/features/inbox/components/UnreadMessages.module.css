@@ -3,9 +3,10 @@
   padding-inline-end: var(--space-16);
 }
 
+/* In the chat it depends on a setting, but not here. */
 .day {
-  margin-block: 16px;
-  margin-inline-start: 16px;
+  margin-block: 16px !important;
+  margin-inline: 16px 0 !important;
 }
 
 .more {
