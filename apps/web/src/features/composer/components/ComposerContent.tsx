@@ -1,4 +1,5 @@
 import { ChannelType, isBlocked, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import { useEmphasis } from '@/features/composer/hooks/useEmphasis';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -20,8 +21,8 @@ export const ComposerContent = ({ channel }: { channel: Channel }) => {
   if (recipient?.system) {
     return (
       <ChatBlocker
-        message="This chat is reserved for official Discord notifications."
-        subtitle="Discord will never ask you for your password or account token."
+        message={intl.string(t.SYSTEM_DM_CHANNEL_DESCRIPTION)}
+        subtitle={intl.string(t.SYSTEM_DM_CHANNEL_DESCRIPTION_SUBTEXT)}
       />
     );
   }
@@ -31,7 +32,7 @@ export const ComposerContent = ({ channel }: { channel: Channel }) => {
   }
 
   if (member?.pending) {
-    return <ChatBlocker message="You must complete a few more steps before you can start talking in this server." />;
+    return <ChatBlocker message={intl.string(t.MEMBER_VERIFICATION_CHAT_BLOCKER_TEXT)} />;
   }
 
   return (

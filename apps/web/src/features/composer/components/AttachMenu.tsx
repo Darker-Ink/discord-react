@@ -69,19 +69,25 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
         spacing={8}
         animation={Popout.Animation.NONE}
         renderPopout={({ closePopout }) => (
-          <Menu navId="channel-attach" aria-label="More message options" onClose={closePopout} onSelect={undefined}>
-            {canUpload && renderItem('Upload a File', FileUpIcon, () => inputRef.current?.click())}
+          <Menu
+            navId="channel-attach"
+            aria-label={intl.string(t.CHANNEL_ACTIONS_MENU_LABEL)}
+            onClose={closePopout}
+            onSelect={undefined}
+          >
+            {canUpload &&
+              renderItem(intl.string(t.CHAT_ATTACH_UPLOAD_A_FILE), FileUpIcon, () => inputRef.current?.click())}
 
             {canCreateThreads &&
               renderItem(intl.string(t.CREATE_THREAD), ThreadPlusIcon, () => openNewThread(channel.id))}
 
-            {canSendPolls && renderItem('Create Poll', PollsIcon, createPoll)}
-            {!isDisabled && renderItem('Use Apps', AppsIcon)}
+            {canSendPolls && renderItem(intl.string(t.CREATE_POLL), PollsIcon, createPoll)}
+            {!isDisabled && renderItem(intl.string(t.CHAT_ATTACH_USE_SLASH_COMMAND), AppsIcon)}
 
             {!isDisabled && (
               <MenuItem
                 id="schedule"
-                label="Schedule Message"
+                label={intl.string(t.SCHEDULED_MESSAGES_SCHEDULE_MESSAGE)}
                 leadingAccessory={{ type: 'icon', icon: CalendarPlusIcon }}
               >
                 {getScheduleLabels().map((label) => (
@@ -89,7 +95,7 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
                 ))}
 
                 <MenuSeparator />
-                <MenuItem id="custom-time" label="Custom..." />
+                <MenuItem id="custom-time" label={intl.string(t.SCHEDULED_MESSAGES_CUSTOM_DUE)} />
               </MenuItem>
             )}
           </Menu>

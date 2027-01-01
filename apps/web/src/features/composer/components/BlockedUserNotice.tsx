@@ -1,4 +1,5 @@
 import { getErrorMessage } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { Button } from 'discord-mana';
 import { useState } from 'react';
 import { client } from '@/shared/lib/client';
@@ -23,9 +24,17 @@ export const BlockedUserNotice = ({ userId }: { userId: string }) => {
 
   return (
     <ChatBlocker
-      message="You cannot send messages to a user you have blocked."
+      message={intl.string(t.DM_VERIFICATION_TEXT_BLOCKED)}
       subtitle={error}
-      action={<Button text="Unblock" variant="secondary" size="sm" loading={isBusy} onClick={() => void unblock()} />}
+      action={
+        <Button
+          text={intl.string(t.UNBLOCK)}
+          variant="secondary"
+          size="sm"
+          loading={isBusy}
+          onClick={() => void unblock()}
+        />
+      }
     />
   );
 };

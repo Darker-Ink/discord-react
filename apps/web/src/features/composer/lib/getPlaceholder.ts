@@ -1,4 +1,5 @@
 import { ChannelType, isThread, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 
 const SYMBOLS: Partial<Record<ChannelType, string>> = {
   [ChannelType.DM]: '@',
@@ -7,5 +8,8 @@ const SYMBOLS: Partial<Record<ChannelType, string>> = {
 };
 
 export const getPlaceholder = (channel: Channel, name: string) => {
-  return isThread(channel) ? `Message "${name}"` : `Message ${SYMBOLS[channel.type] ?? ''}${name}`;
+  const target = isThread(channel) ? `"${name}"` : `${SYMBOLS[channel.type] ?? ''}${name}`;
+  const text = channel.type === ChannelType.DM ? t.DM_TEXTAREA_PLACEHOLDER : t.TEXTAREA_PLACEHOLDER;
+
+  return intl.formatToPlainString(text, { channel: target });
 };

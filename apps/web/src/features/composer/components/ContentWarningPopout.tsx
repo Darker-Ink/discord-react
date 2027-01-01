@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Button, CircleInformationIcon, Dialog, Text } from 'discord-mana';
 import type { SubmitEvent } from 'react';
 import type { ContentWarning } from '@/features/composer/lib/contentWarnings';
@@ -21,7 +22,7 @@ export const ContentWarningPopout = ({ warning, onAnswer }: ContentWarningPopout
     <Dialog aria-labelledby={LABEL_ID}>
       <form className={styles.popout} onSubmit={send}>
         <div className={styles.body}>
-          <div className={styles.title}>Hold Up!</div>
+          <div className={styles.title}>{intl.string(t.SELF_XSS_HEADER)}</div>
 
           <Text id={LABEL_ID} variant="body-sm/normal" className={styles.text}>
             {warning.text}
@@ -29,18 +30,18 @@ export const ContentWarningPopout = ({ warning, onAnswer }: ContentWarningPopout
 
           <div className={styles.actions}>
             <div className={styles.action}>
-              <Button variant="secondary" text="Edit Message" onClick={() => onAnswer(false)} />
+              <Button variant="secondary" text={intl.string(t.EDIT_MESSAGE)} onClick={() => onAnswer(false)} />
 
               <Text variant="body-xs/normal" className={styles.hint}>
-                <strong>ESC</strong> to edit
+                {intl.format(t.EVERYONE_POPOUT_ESC, {})}
               </Text>
             </div>
 
             <div className={styles.action}>
-              <Button type="submit" variant="primary" text="Send Now" autoFocus />
+              <Button type="submit" variant="primary" text={intl.string(t.EVERYONE_POPOUT_SEND_NOW)} autoFocus />
 
               <Text variant="body-xs/normal" className={styles.hint}>
-                <strong>ENTER</strong> to send
+                {intl.format(t.EVERYONE_POPOUT_ENTER, {})}
               </Text>
             </div>
           </div>

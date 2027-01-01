@@ -1,4 +1,5 @@
 import { ChannelType, getMessageLimit, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { ChannelTextArea, type UserPopoutMessageInputProps } from 'discord-mana';
 import { useMemo, useState } from 'react';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
@@ -48,7 +49,7 @@ export const DirectMessageInput = (props: UserPopoutMessageInputProps) => {
       guildId={null}
       channelId=""
       value={text}
-      placeholder={`Message @${displayName}`}
+      placeholder={intl.formatToPlainString(t.QUICK_DM_USER, { name: displayName })}
       maxCharacterCount={limit}
       resolvers={resolvers}
       emojiPickerProps={emojiPicker}

@@ -1,4 +1,5 @@
 import { APIError, ErrorCode, getMessageLimit, MessageFlags, type Channel, type Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { AccessibilityAnnouncer, ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
@@ -18,11 +19,12 @@ interface MessageEditorInputProps {
   message: Message;
 }
 
-const Operation = ({ name, onClick }: { name: string; onClick: () => void }) => (
-  <button type="button" className={styles.operation} onClick={onClick}>
-    {name}
-  </button>
-);
+interface ShortcutsProps {
+  onCancel: () => void;
+  onSave: () => void;
+}
+
+const Shortcuts = ({ onCancel, onSave }: ShortcutsProps) => intl.format(t.EDIT_TEXTAREA_HELP, { onCancel, onSave });
 
 const isBlocked = (error: unknown) => error instanceof APIError && error.code === ErrorCode.AutomodMessageBlocked;
 
@@ -71,9 +73,15 @@ export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps
     // The new text is lost when it fails. Discord does it like this, and only tells screen readers.
     try {
       await client.messages.edit(message, content);
-      AccessibilityAnnouncer.announce('message edited');
+      AccessibilityAnnouncer.announce(intl.string(t.A11Y_ANNOUNCEMENT_MESSAGE_EDITED));
     } catch (error) {
-      AccessibilityAnnouncer.announce(isBlocked(error) ? 'edit blocked by automod' : 'failed to update message');
+      AccessibilityAnnouncer.announce(
+        intl.string(
+          isBlocked(error)
+            ? t.A11Y_ANNOUNCEMENT_MESSAGE_EDITED_AUTOMOD_BLOCKED
+            : t.A11Y_ANNOUNCEMENT_MESSAGE_EDITED_FAILED,
+        ),
+      );
     }
 
     stopEditing();
@@ -99,7 +107,6 @@ export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps
         guildId={channel.guild_id}
         channelId={channel.id}
         value={text}
-        placeholder="Edit Message"
         maxCharacterCount={limit}
         resolvers={resolvers}
         emojiPickerProps={emojiPicker}
@@ -109,8 +116,7 @@ export const MessageEditorInput = ({ channel, message }: MessageEditorInputProps
       />
 
       <div className={styles.operations}>
-        escape to <Operation name="cancel" onClick={stopEditing} /> • enter to{' '}
-        <Operation name="save" onClick={submit} />
+        <Shortcuts onCancel={stopEditing} onSave={submit} />
       </div>
     </div>
   );

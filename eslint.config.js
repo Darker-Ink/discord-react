@@ -13,6 +13,7 @@ const TRANSLATED = [
   'features/account-panel/**',
   'features/auth/**',
   'features/chat/**',
+  'features/composer/**',
   'features/friends/**',
   'features/guild-list/**',
   'features/guilds/**',

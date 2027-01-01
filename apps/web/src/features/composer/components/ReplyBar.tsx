@@ -1,4 +1,5 @@
 import type { Channel, Message } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import {
   AtIcon,
   CircleXIcon,
@@ -29,11 +30,11 @@ interface MentionToggleProps {
 }
 
 const MentionToggle = ({ isOn, onChange }: MentionToggleProps) => (
-  <Tooltip text={`Click to ${isOn ? 'disable' : 'enable'} pinging the original author.`}>
+  <Tooltip text={intl.string(isOn ? t.REPLY_MENTION_ON_TOOLTIP : t.REPLY_MENTION_OFF_TOOLTIP)}>
     <Clickable
       role="switch"
       aria-checked={isOn}
-      aria-label="Mention"
+      aria-label={intl.string(t.MENTION)}
       className={styles.mention}
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => onChange(!isOn)}
@@ -41,7 +42,7 @@ const MentionToggle = ({ isOn, onChange }: MentionToggleProps) => (
       <AtIcon size="custom" width={16} height={16} color="currentColor" />
 
       <Text variant="body-sm/semibold" color="currentColor">
-        {isOn ? 'ON' : 'OFF'}
+        {intl.string(isOn ? t.REPLY_MENTION_ON : t.REPLY_MENTION_OFF)}
       </Text>
     </Clickable>
   </Tooltip>
@@ -63,7 +64,7 @@ export const ReplyBar = ({ channel, message, mention }: ReplyBarProps) => {
     <div className={styles.bar}>
       <Link href={getChannelPath(guildId, id, message.id)} className={styles.target}>
         <Text variant="body-sm/normal" color="text-default" lineClamp={1}>
-          Replying to <AuthorName {...author} />
+          {intl.format(t.REPLYING_TO, { userHook: (_text, key) => <AuthorName key={key} {...author} /> })}
         </Text>
       </Link>
 
@@ -74,7 +75,7 @@ export const ReplyBar = ({ channel, message, mention }: ReplyBarProps) => {
         </>
       )}
 
-      <Clickable className={styles.close} aria-label="Cancel reply" onClick={() => stopReply(id)}>
+      <Clickable className={styles.close} aria-label={intl.string(t.CANCEL_REPLYING_TO)} onClick={() => stopReply(id)}>
         <CircleXIcon size="custom" width={16} height={16} color="currentColor" />
       </Clickable>
     </div>

@@ -10,6 +10,10 @@
   text-align: center;
 }
 
+.name p {
+  margin: 0;
+}
+
 .description {
   margin-block-start: var(--space-8);
   text-align: center;

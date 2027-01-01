@@ -1,1 +1,17 @@
-{}
+{
+  "ATTACHMENT_UPLOAD_ABORT_CLOUD_NOT_FOUND_BODY": "We couldn’t find your file upload. Try removing the attachment and adding it again.",
+  "ATTACHMENT_UPLOAD_ABORT_TOTAL_SIZE_BODY": "Your attachment(s) is too large. Maximum total size is {maxSizeMb} MB.",
+  "BOT_DM_SEND_FAILED_FRIENDS": "Your message could not be delivered. Send a friend request first and start the conversation once they’ve accepted.\n\nHere is the full list of reasons why your message could not be delivered: {helpUrl}",
+  "BOT_DM_SEND_MESSAGE_INVALID_FOR_GAME_FRIEND": "This user does not allow messages from Game Friends in Discord. Try sending them a message in game instead!",
+  "GUILD_COMMUNICATION_DISABLED_CHAT_NOTICE_DESCRIPTION": "You can not chat, reply, react or join voice channels during time-out. [Learn more]({link})",
+  "GUILD_COMMUNICATION_DISABLED_NOTICE_HEADER": "Timed out",
+  "GUILD_MESSAGE_UPDATE_RATE_LIMIT_EXCEEDED": "Server is too busy. Please try again later.",
+  "MISSING_PERMISSION_ERROR_BODY": "You don’t have permission to do that here.",
+  "SCHEDULED_MESSAGES_NEXT_WEEK": "Monday at 9:00 AM",
+  "SCHEDULED_MESSAGES_TODAY_AFTERNOON": "Today at 1:00 PM",
+  "SCHEDULED_MESSAGES_TODAY_MORNING": "Today at 9:00 AM",
+  "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Tomorrow at 1:00 PM",
+  "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Tomorrow at 9:00 AM",
+  "SELF_XSS_HEADER": "Wait!",
+  "THREE_USERS_TYPING": "**{a}**, **{b}** and **{c}** are typing..."
+}

@@ -1,10 +1,12 @@
+import { intl, t } from '@discord-react/intl';
+
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-const split = (seconds: number) => ({
+export const splitDuration = (seconds: number) => ({
   hours: Math.floor(seconds / HOUR),
   minutes: Math.floor((seconds % HOUR) / MINUTE),
   seconds: seconds % MINUTE,
@@ -12,27 +14,25 @@ const split = (seconds: number) => ({
 
 /** 65 → `1:05`, 3665 → `1:01:05`. */
 export const formatClock = (total: number) => {
-  const { hours, minutes, seconds } = split(total);
+  const { hours, minutes, seconds } = splitDuration(total);
 
   return hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${minutes}:${pad(seconds)}`;
 };
 
-/** 65 → `1 minute 5 seconds`. */
-export const formatDuration = (total: number) => {
-  return Object.entries(split(total))
-    .filter(([, value]) => value > 0)
-    .map(([unit, value]) => `${value} ${value === 1 ? unit.slice(0, -1) : unit}`)
-    .join(' ');
-};
-
-/** 65 → `1m 5s`. */
+/** 65 → `00h 01m 05s`. Days are only there when it takes that long. */
 export const formatCountdown = (total: number) => {
-  const { hours, minutes, seconds } = split(total % DAY);
-  const parts = Object.entries({ d: Math.floor(total / DAY), h: hours, m: minutes, s: seconds });
-  const first = parts.findIndex(([, value]) => value > 0);
+  const { hours, minutes, seconds } = splitDuration(total % DAY);
+  const days = Math.floor(total / DAY);
 
-  return parts
-    .slice(first)
-    .map(([unit, value]) => `${value}${unit}`)
-    .join(' ');
+  const parts = [
+    { value: hours, unit: t.COUNTDOWN_UNITS_HOURS },
+    { value: minutes, unit: t.COUNTDOWN_UNITS_MINUTES },
+    { value: seconds, unit: t.COUNTDOWN_UNITS_SECONDS },
+  ];
+
+  if (days > 0) {
+    parts.unshift({ value: days, unit: t.COUNTDOWN_UNITS_DAYS });
+  }
+
+  return parts.map(({ value, unit }) => `${pad(value)}${intl.string(unit)}`).join(' ');
 };

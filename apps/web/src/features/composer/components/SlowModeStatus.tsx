@@ -1,8 +1,10 @@
 import type { Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { Text, TimerIcon, Tooltip } from 'discord-mana';
 import { useCooldown, useIsSlowModeImmune } from '@/features/composer/hooks/useSlowMode';
-import { formatClock, formatDuration } from '@/features/composer/lib/formatDuration';
+import { describeSlowMode } from '@/features/composer/lib/describeSlowMode';
+import { formatClock } from '@/features/composer/lib/formatDuration';
 import styles from './SlowModeStatus.module.css';
 
 interface SlowModeStatusProps {
@@ -21,15 +23,15 @@ export const SlowModeStatus = ({ channel, isEmphasized }: SlowModeStatusProps) =
     return null;
   }
 
-  const waiting = cooldown > 0 ? formatClock(cooldown) : 'Slowmode is enabled.';
+  const waiting = cooldown > 0 ? formatClock(cooldown) : intl.string(t.CHANNEL_SLOWMODE_DESC_SHORT);
 
   return (
-    <Tooltip text={`Slowmode is enabled. Members can send one message every ${formatDuration(interval)}.`}>
+    <Tooltip text={describeSlowMode(interval)}>
       <div className={clsx(styles.status, isEmphasized && styles.emphasized)}>
         <TimerIcon size="xxs" color="currentColor" />
 
         <Text variant="body-xs/medium" color="currentColor" tabularNumbers>
-          {isImmune ? 'Slowmode Immune' : waiting}
+          {isImmune ? intl.string(t.CHANNEL_SLOWMODE_DESC_IMMUNE_VISUAL_REFRESH) : waiting}
         </Text>
       </div>
     </Tooltip>

@@ -1,4 +1,5 @@
 import { getMemberListId, isThread, Permissions, type Channel } from '@discord-react/core';
+import { intl, t } from '@discord-react/intl';
 import { client } from '@/shared/lib/client';
 import { getPermissions } from '@/shared/lib/getPermissions';
 
@@ -38,7 +39,7 @@ const countAudience = (channel: Channel, mention: string) => {
 const roundDown = (count: number) => {
   const magnitude = 10 ** Math.floor(Math.log10(count));
 
-  return (Math.floor(count / magnitude) * magnitude).toLocaleString();
+  return intl.data.formatNumber(Math.floor(count / magnitude) * magnitude);
 };
 
 const getMentionWarning = (channel: Channel, content: string): ContentWarning | null => {
@@ -55,8 +56,12 @@ const getMentionWarning = (channel: Channel, content: string): ContentWarning | 
   }
 
   return {
-    text: `By using ${mention}, you are about to mention ${roundDown(audience)}+ people${isThread(channel) ? ' in this thread' : ''}. Are you sure?`,
-    footer: 'Maybe try mentioning a role or individual users instead?',
+    text: intl.formatToPlainString(isThread(channel) ? t.EVERYONE_POPOUT_BODY_THREAD : t.EVERYONE_POPOUT_BODY, {
+      role: mention,
+      count: roundDown(audience),
+    }),
+
+    footer: intl.string(t.EVERYONE_POPOUT_FOOTER),
   };
 };
 
@@ -68,7 +73,5 @@ export const getContentWarning = (channel: Channel, content: string): ContentWar
     return warning;
   }
 
-  return {
-    text: 'This message may contain a Discord authentication token, which can grant an attacker access to your account. Are you sure you want to send it?',
-  };
+  return { text: intl.string(t.TOKEN_POPOUT_BODY) };
 };
