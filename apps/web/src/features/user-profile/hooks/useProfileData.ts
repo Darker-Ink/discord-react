@@ -2,6 +2,7 @@ import { ME, type Member } from '@discord-react/core';
 import { isNonUserBot, type APIProfileUser, type APIUserProfile, type UserProfileDataProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useNote } from '@/features/user-profile/hooks/useNote';
+import { useWidgetData } from '@/features/user-profile/hooks/useWidgetData';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuild, useMember } from '@/shared/hooks/useEntities';
 import { usePresence } from '@/shared/hooks/usePresence';
@@ -34,6 +35,7 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   const presence = usePresence(userId);
   const relationship = useClientStore('relationships', ({ relationships }) => relationships[userId]);
   const note = useNote(userId);
+  const widgetData = useWidgetData(userId);
   const loaded = useClientStore('profiles', ({ profiles }) => profiles[userId]?.[guildId ?? ME]);
   const profile = loaded?.profile as APIUserProfile | null | undefined;
   const isOld = loaded?.loadedAt === 0;
@@ -47,12 +49,13 @@ export const useProfileData = (user: APIProfileUser, guildId: string | null) => 
   return useMemo(
     () =>
       ({
+        ...widgetData,
         profile: profile ? getVisibleProfile(profile, member, parts) : null,
         presence: presence ?? { status: 'offline' },
         relationshipType: relationship?.type ?? null,
         note: note ?? null,
         guild: guild ? { ...guild, roles: Object.values(guild.roles) } : null,
       }) as UserProfileDataProps,
-    [profile, member, parts, presence, relationship, note, guild],
+    [profile, member, parts, presence, relationship, note, guild, widgetData],
   );
 };
