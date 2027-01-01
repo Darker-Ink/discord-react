@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "참고",
+  "JUMP": "이동하기",
+  "LOAD_MORE_MESSAGES": "더 보기",
+  "NO_PINS_IN_CHANNEL": "이 채널에는\n고정된 메시지가 없네요... 아직은.",
+  "NO_PINS_IN_DM": "이 다이렉트 메시지에는\n고정된 메시지가 없네요... 아직은.",
+  "PINNED_MESSAGES": "고정된 메시지",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "\"메시지 고정\" 권한이 있는 사용자는 컨텍스트 메뉴에서 메시지를 고정할 수 있어요.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "컨텍스트 메뉴에서 메시지를 고정할 수 있어요.",
+  "UNPIN_MESSAGE": "메시지 고정 해제하기"
+}

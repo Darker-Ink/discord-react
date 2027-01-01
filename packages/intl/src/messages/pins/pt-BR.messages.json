@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Fica a dica",
+  "JUMP": "Ir para mensagem",
+  "LOAD_MORE_MESSAGES": "Carregar mais mensagens",
+  "NO_PINS_IN_CHANNEL": "Este canal não tem\nmensagens fixadas... por enquanto.",
+  "NO_PINS_IN_DM": "Esta mensagem direta não tem\nmensagens fixadas... ainda.",
+  "PINNED_MESSAGES": "Mensagens fixadas",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Usuários com a permissão “Fixar mensagens” podem fixar uma mensagem no menu contextual.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Você pode fixar uma mensagem a partir do menu contextual.",
+  "UNPIN_MESSAGE": "Desafixar mensagem"
+}

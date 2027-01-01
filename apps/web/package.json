@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@discord-react/core": "workspace:*",
+    "@discord-react/intl": "workspace:*",
     "@discord-react/settings": "workspace:*",
     "clsx": "catalog:",
     "discord-api-types": "^0.38.65",

@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Protips",
+  "JUMP": "Hopp",
+  "LOAD_MORE_MESSAGES": "Last inn flere meldinger",
+  "NO_PINS_IN_CHANNEL": "Denne kanalen har ingen festede\nmeldinger … enda.",
+  "NO_PINS_IN_DM": "Denne direktemeldingen har\ningen festede meldinger … enda.",
+  "PINNED_MESSAGES": "Festede meldinger",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Brukere med «Feste meldinger»-tillatelse kan feste en melding fra den tilhørende hurtigmenyen.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Du kan feste en melding fra den tilhørende hurtigmenyen.",
+  "UNPIN_MESSAGE": "Løsne meldingen"
+}

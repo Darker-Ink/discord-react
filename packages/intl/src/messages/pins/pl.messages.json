@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Dobra rada",
+  "JUMP": "Skocz",
+  "LOAD_MORE_MESSAGES": "Wczytaj więcej wiadomości",
+  "NO_PINS_IN_CHANNEL": "Ten kanał nie ma żadnych\nprzypiętych wiadomości... jeszcze.",
+  "NO_PINS_IN_DM": "Ta rozmowa prywatna nie ma żadnych\nprzypiętych wiadomości... jeszcze.",
+  "PINNED_MESSAGES": "Przypięte wiadomości",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Użytkownicy z uprawnieniem „Przypinanie wiadomości” mogą przypiąć wiadomość z poziomu jej menu kontekstowego.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Możesz przypiąć wiadomość z poziomu jej menu kontekstowego.",
+  "UNPIN_MESSAGE": "Odepnij wiadomość"
+}

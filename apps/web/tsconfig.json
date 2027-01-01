@@ -5,5 +5,5 @@
     "incremental": true,
     "tsBuildInfoFile": "../../.cache/tsc/web.tsbuildinfo"
   },
-  "include": ["src", "../../packages/mana/types", "../../packages/mana/*/src/**/*.d.ts"]
+  "include": ["src", "../../packages/intl/types", "../../packages/mana/types", "../../packages/mana/*/src/**/*.d.ts"]
 }

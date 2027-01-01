@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Consejo",
+  "JUMP": "Ir",
+  "LOAD_MORE_MESSAGES": "Cargar más mensajes",
+  "NO_PINS_IN_CHANNEL": "Este canal no tiene ningún\nmensaje fijado... aún.",
+  "NO_PINS_IN_DM": "Este mensaje directo no tiene\nningún mensaje fijado... aún.",
+  "PINNED_MESSAGES": "Mensajes fijados",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Los usuarios con el permiso «Fijar mensajes» pueden fijar un mensaje desde su menú contextual.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Puedes fijar un mensaje desde su menú contextual.",
+  "UNPIN_MESSAGE": "Retirar mensaje"
+}

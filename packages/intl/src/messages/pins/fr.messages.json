@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Conseil de pro",
+  "JUMP": "Y aller",
+  "LOAD_MORE_MESSAGES": "Charger plus de messages",
+  "NO_PINS_IN_CHANNEL": "Ce salon n'a pas encore de\nmessage épinglé... pour l'instant.",
+  "NO_PINS_IN_DM": "Cette conversation privée n'a pas encore\nde message épinglé... pour l'instant.",
+  "PINNED_MESSAGES": "Messages épinglés",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Les utilisateurs ayant la permission « Épingler les messages » peuvent épingler un message depuis son menu contextuel.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Tu peux épingler un message depuis son menu contextuel.",
+  "UNPIN_MESSAGE": "Désépingler le message"
+}

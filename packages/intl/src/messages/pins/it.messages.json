@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Suggerimento",
+  "JUMP": "Vai",
+  "LOAD_MORE_MESSAGES": "Carica altri messaggi",
+  "NO_PINS_IN_CHANNEL": "Questo canale non ha messaggi \nattaccati... per ora.",
+  "NO_PINS_IN_DM": "Questo messaggio diretto non ha messaggi \nattaccati... per ora.",
+  "PINNED_MESSAGES": "Messaggi attaccati",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Gli utenti con il permesso \"Attacca messaggi\" possono attaccare un messaggio dal suo menu di contesto.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Puoi attaccare un messaggio dal suo menu di contesto.",
+  "UNPIN_MESSAGE": "Stacca il messaggio"
+}

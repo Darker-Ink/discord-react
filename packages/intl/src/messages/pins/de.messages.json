@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Protipp",
+  "JUMP": "Springen",
+  "LOAD_MORE_MESSAGES": "Mehr Nachrichten laden",
+  "NO_PINS_IN_CHANNEL": "Dieser Kanal hat noch keine\nangepinnten Nachrichten.",
+  "NO_PINS_IN_DM": "Dieser Direkt-Chat hat noch keine\nangepinnten Nachrichten.",
+  "PINNED_MESSAGES": "Angepinnte Nachrichten",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Benutzer mit der Berechtigung „Nachrichten anpinnen“ können eine Nachricht aus ihrem Kontextmenü anpinnen.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Du kannst eine Nachricht aus dem Kontextmenü anheften.",
+  "UNPIN_MESSAGE": "Nachricht loslösen"
+}

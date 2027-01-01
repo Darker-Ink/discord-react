@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "小贴士",
+  "JUMP": "跳到",
+  "LOAD_MORE_MESSAGES": "加载更多信息",
+  "NO_PINS_IN_CHANNEL": "此频道还没有任何的\n标注消息。",
+  "NO_PINS_IN_DM": "目前没有任何\n被标注的私信。",
+  "PINNED_MESSAGES": "已标注消息",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "拥有“标注消息”权限的用户可以从其语境菜单中标注一条消息。",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "您可以从其语境菜单中标注一条消息。",
+  "UNPIN_MESSAGE": "移除消息标注"
+}

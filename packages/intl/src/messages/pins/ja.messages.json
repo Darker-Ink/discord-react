@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "アドバイス",
+  "JUMP": "ジャンプ",
+  "LOAD_MORE_MESSAGES": "メッセージをさらに表示",
+  "NO_PINS_IN_CHANNEL": "このチャンネルに\nピン留めされたメッセージはありません…今はね。",
+  "NO_PINS_IN_DM": "このダイレクトメッセージに\nピン留めされたメッセージはありません…今はね。",
+  "PINNED_MESSAGES": "ピン留めされたメッセージ",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "「メッセージをピン留め」の権限を持つユーザーはコンテキストメニューからメッセージをピン留めできます。",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "コンテキストメニューからメッセージをピン留めできます。",
+  "UNPIN_MESSAGE": "メッセージのピン留めを解除"
+}

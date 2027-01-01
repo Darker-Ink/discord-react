@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "專家提示",
+  "JUMP": "跳到",
+  "LOAD_MORE_MESSAGES": "載入更多訊息",
+  "NO_PINS_IN_CHANNEL": "這個頻道\n暫時還沒有任何已釘選的訊息…暫時。",
+  "NO_PINS_IN_DM": "這個私人訊息\n還沒有任何已釘選的訊息... 但。",
+  "PINNED_MESSAGES": "已釘選的訊息",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "擁有「釘選訊息」權限的使用者可以從操作功能選單釘選訊息。",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "您可以從操作功能選單釘選一則訊息。",
+  "UNPIN_MESSAGE": "解釘訊息"
+}

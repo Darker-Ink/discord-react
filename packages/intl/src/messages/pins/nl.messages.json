@@ -1,0 +1,10 @@
+{
+  "JUMP": "Spring",
+  "LOAD_MORE_MESSAGES": "Laad meer berichten",
+  "NO_PINS_IN_CHANNEL": "Dit kanaal heeft geen\nvastgepinde berichten, althans nog niet.",
+  "NO_PINS_IN_DM": "Dit privébericht heeft geen\nvastgepinde berichten, althans nog niet.",
+  "PINNED_MESSAGES": "Vastgepinde berichten",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Gebruikers met de machtiging 'Berichten vastpinnen' kunnen een bericht vastpinnen via het contextmenu.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Je kunt een bericht vastpinnen in het contextmenu ervan.",
+  "UNPIN_MESSAGE": "Bericht vastpinnen ongedaan maken"
+}

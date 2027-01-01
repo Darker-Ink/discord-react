@@ -1,10 +1,12 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+// eslint-disable-next-line no-restricted-imports -- Vite doesn't read the path aliases for its own config.
+import { intl } from '../../packages/intl/build/plugin.ts';
 import { createClassNames } from './build/classNames.ts';
 import { clientProperties } from './build/clientProperties/index.ts';
 
 export default defineConfig({
-  plugins: [react(), clientProperties()],
+  plugins: [intl(), react(), clientProperties()],
   resolve: { tsconfigPaths: true },
   css: { modules: { generateScopedName: createClassNames() } },
 });

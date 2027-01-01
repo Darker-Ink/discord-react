@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Pro savjet",
+  "JUMP": "Skoči",
+  "LOAD_MORE_MESSAGES": "Učitaj više poruka",
+  "NO_PINS_IN_CHANNEL": "Ovaj kanal nema nikakvih prikvačenih poruka... za sad.",
+  "NO_PINS_IN_DM": "Ova izravna poruka nema nijednu \nprikvačenu poruku... zasad.",
+  "PINNED_MESSAGES": "Prikvačene poruke",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Korisnici s dopuštenjem za kvačenje poruka mogu prikvačiti poruku iz njenog kontekstnog izbornika.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Poruku je moguće prikvačiti iz kontekstualnog izbornika.",
+  "UNPIN_MESSAGE": "Otkvači poruku"
+}

@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Rada",
+  "JUMP": "Skočit",
+  "LOAD_MORE_MESSAGES": "Načíst více zpráv",
+  "NO_PINS_IN_CHANNEL": "Tento kanál nemá žádné\npřipnuté zprávy… zatím.",
+  "NO_PINS_IN_DM": "Tato zpráva nemá\nžádné připnuté zprávy… zatím.",
+  "PINNED_MESSAGES": "Připnuté zprávy",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Uživatelé s oprávněním „Připínat zprávy“ můžou připnout zprávu z její kontextové nabídky.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Zprávu můžeš připnout z její kontextové nabídky.",
+  "UNPIN_MESSAGE": "Odepnout zprávu"
+}

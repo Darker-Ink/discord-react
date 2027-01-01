@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Tüyo",
+  "JUMP": "Git",
+  "LOAD_MORE_MESSAGES": "Daha fazla mesaj yükle",
+  "NO_PINS_IN_CHANNEL": "Bu kanalın hiçbir\nsabitlenmiş mesajı yok... henüz.",
+  "NO_PINS_IN_DM": "Bu direkt mesajın\nhiçbir sabitlenmiş mesajı yok... henüz.",
+  "PINNED_MESSAGES": "Sabitlenmiş Mesajlar",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "\"Mesajı Sabitle\" iznine sahip kullanıcılar, içerik menüsünden bir mesajı sabitleyebilir.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "İçerik menüsünden bir mesajı sabitleyebilirsin.",
+  "UNPIN_MESSAGE": "Mesaj Sabitlemesini Kaldır"
+}

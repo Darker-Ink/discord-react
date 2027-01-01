@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Tipp",
+  "JUMP": "Ugrás",
+  "LOAD_MORE_MESSAGES": "További üzenetek betöltése",
+  "NO_PINS_IN_CHANNEL": "Ennek a csatornának nincs\nkitűzött üzenete... egyelőre.",
+  "NO_PINS_IN_DM": "Ennek a beszélgetésnek nincs\nkitűzött üzenete... egyelőre.",
+  "PINNED_MESSAGES": "Kitűzött üzenetek",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Az „Üzenetek kitűzése” jogosultsággal rendelkező felhasználók kitűzhetnek egy üzenetet a hozzá tartozó helyi menüből.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Rögzíthetsz egy üzenetet a hozzá tartozó helyi menüből.",
+  "UNPIN_MESSAGE": "Üzenet kitűzésének megszüntetése"
+}

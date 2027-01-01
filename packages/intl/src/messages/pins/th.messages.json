@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "เคล็ดลับ",
+  "JUMP": "กระโดด",
+  "LOAD_MORE_MESSAGES": "โหลดข้อความเพิ่มเติม",
+  "NO_PINS_IN_CHANNEL": "ช่องนี้ยังไม่มี\nข้อความปักไว้... เลย",
+  "NO_PINS_IN_DM": "ข้อความโดยตรงนี้ยังไม่มี\nข้อความปักไว้... เลย",
+  "PINNED_MESSAGES": "ข้อความที่ปักหมุด",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "ผู้ใช้ที่มีสิทธิ์ \"ปักข้อความ\" สามารถปักข้อความได้จากเมนูเฉพาะ",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "คุณสามารถปักข้อความได้จากเมนูเฉพาะ",
+  "UNPIN_MESSAGE": "เลิกตรึงข้อความ"
+}

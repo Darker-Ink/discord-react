@@ -3,6 +3,7 @@ dist/
 release/
 *.tsbuildinfo
 .cache/
+packages/intl/src/generated/
 .vite/
 .DS_Store
 *.log

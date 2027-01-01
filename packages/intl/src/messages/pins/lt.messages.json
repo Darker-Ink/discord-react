@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Patarimas",
+  "JUMP": "Peršokti",
+  "LOAD_MORE_MESSAGES": "Įkelti daugiau pranešimų",
+  "NO_PINS_IN_CHANNEL": "Šis kanalas neturi jokių\nprisegtų žinučių... Kol kas.",
+  "NO_PINS_IN_DM": "Ši tiesioginė žinutė neturi\njokių prisegtų žinučių... Kol kas.",
+  "PINNED_MESSAGES": "Prisegtos Žinutės",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Naudotojai su leidimu „Prisegti žinutes“ gali prisegti žinutę naudodami jos kontekstinį meniu.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Gali prisegti žinutę naudodamas (-a) kontekstinį meniu.",
+  "UNPIN_MESSAGE": "Atsegti Pranešimą"
+}

@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Lời khuyên",
+  "JUMP": "Chuyển",
+  "LOAD_MORE_MESSAGES": "Tải thêm các tin nhắn",
+  "NO_PINS_IN_CHANNEL": "Kênh này không có bất cứ\ntin nhắn nào được ghim.",
+  "NO_PINS_IN_DM": "Tin nhắn trực tiếp này chưa có bất cứ\ntin nhắn nào được ghim.",
+  "PINNED_MESSAGES": "Tin Nhắn Đã Được Ghim",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Người dùng có quyền 'Ghim Tin Nhắn' có thể ghim một tin nhắn từ menu ngữ cảnh của nó.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Bạn có thể ghim tin nhắn từ menu ngữ cảnh của tin nhắn đó.",
+  "UNPIN_MESSAGE": "Bỏ ghim tin nhắn"
+}

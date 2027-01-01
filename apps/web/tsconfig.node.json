@@ -5,5 +5,5 @@
     "incremental": true,
     "tsBuildInfoFile": "../../.cache/tsc/web-node.tsbuildinfo"
   },
-  "include": ["build", "vite.config.ts"]
+  "include": ["build", "../../packages/intl/build", "vite.config.ts"]
 }

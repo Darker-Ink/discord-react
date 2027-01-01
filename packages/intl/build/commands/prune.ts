@@ -1,0 +1,49 @@
+import { readFileSync } from 'node:fs';
+import { glob } from 'node:fs/promises';
+import path from 'node:path';
+import { getEnglishText, readMessages } from '../database.ts';
+import { findAreas, REPO } from '../paths.ts';
+import { findAccesses } from '../shortenNames.ts';
+import type { Source } from '../source.ts';
+import { writeArea } from '../writeArea.ts';
+import { writeTypes } from '../writeTypes.ts';
+
+const FILES = ['apps/*/src/**/*.{ts,tsx}', 'packages/{intl,settings,plugin-api}/src/**/*.{ts,tsx}'];
+
+const findUsedNames = async () => {
+  const used = new Set<string>();
+
+  for await (const file of glob(FILES, { cwd: REPO })) {
+    const code = readFileSync(path.join(REPO, file), 'utf8');
+
+    findAccesses(file, code).forEach(({ name }) => used.add(name));
+  }
+
+  return used;
+};
+
+/** Removes messages that no code uses. */
+export const prune = async (source: Source, locales: string[]) => {
+  const used = await findUsedNames();
+
+  readMessages();
+
+  for (const area of findAreas()) {
+    const messages = Object.entries(getEnglishText(area));
+    const unused = messages.filter(([name]) => !used.has(name)).map(([name]) => name);
+
+    if (unused.length === 0) {
+      continue;
+    }
+
+    console.log(`${area}: ${unused.join(', ')}`);
+
+    // Our own text is written by hand, so it's also removed by hand.
+    if (messages.some(([name]) => name in source)) {
+      await writeArea(area, Object.fromEntries(messages.filter(([name]) => used.has(name))), source, locales);
+    }
+  }
+
+  readMessages();
+  writeTypes();
+};

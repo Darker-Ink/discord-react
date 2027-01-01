@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Proffstips",
+  "JUMP": "Hoppa till",
+  "LOAD_MORE_MESSAGES": "Läs in fler meddelanden",
+  "NO_PINS_IN_CHANNEL": "Den här kanalen har inga\nfästa meddelanden ... ännu.",
+  "NO_PINS_IN_DM": "Den här konversationen har inga\nfästa meddelanden ... ännu.",
+  "PINNED_MESSAGES": "Fästa meddelanden",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Användare med behörigheten ”Fäst meddelanden” kan fästa ett meddelande från dess kontextmeny.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Du kan fästa ett meddelande från dess kontextmeny.",
+  "UNPIN_MESSAGE": "Lossa meddelande"
+}

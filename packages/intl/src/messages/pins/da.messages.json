@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Et godt tip",
+  "JUMP": "Hop",
+  "LOAD_MORE_MESSAGES": "Indlæs flere beskeder",
+  "NO_PINS_IN_CHANNEL": "Denne kanal har ikke nogen\nfastgjorte meddelelser… endnu.",
+  "NO_PINS_IN_DM": "Denne direkte besked har\ningen fastgjorte beskeder… endnu.",
+  "PINNED_MESSAGES": "Fastgjorte beskeder",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Brugere med tilladelsen 'Fastgør beskeder' kan fastgøre en besked fra dens kontekstmenu.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Du kan fastgøre en besked fra dens kontekstmenu.",
+  "UNPIN_MESSAGE": "Frigør besked"
+}

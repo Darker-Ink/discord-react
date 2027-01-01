@@ -20,6 +20,7 @@
     "paths": {
       "@/*": ["./apps/web/src/*"],
       "@core/*": ["./packages/core/src/*"],
+      "@intl/*": ["./packages/intl/src/*"],
       "@settings/*": ["./packages/settings/src/*"],
       "@desktop/*": ["./apps/desktop/src/*"]
     }

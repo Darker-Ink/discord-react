@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Sfat",
+  "JUMP": "Sari",
+  "LOAD_MORE_MESSAGES": "Încarcă mai multe mesaje",
+  "NO_PINS_IN_CHANNEL": "Acest canal nu are niciun\nmesaj fixat... încă.",
+  "NO_PINS_IN_DM": "Acest mesaj direct nu are\nniciun mesaj fixat.. încă.",
+  "PINNED_MESSAGES": "Mesaje fixate",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Utilizatorii cu permisiunea „Fixează mesajele” pot fixa un mesaj din cadrul meniului său contextual.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Poți fixa un mesaj din cadrul meniului său contextual.",
+  "UNPIN_MESSAGE": "Anulează fixarea mesajului"
+}

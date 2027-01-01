@@ -1,0 +1,23 @@
+{
+  "name": "@discord-react/intl",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The text of the client, in every language.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@discord/intl": "0.37.0",
+    "discord-mana": "workspace:*",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@discord/intl-loader-core": "0.37.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "prettier": "^3.10.3",
+    "vite": "catalog:"
+  }
+}

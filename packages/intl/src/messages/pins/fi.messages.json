@@ -1,0 +1,11 @@
+{
+  "FORM_LABEL_ROLES_PRO_TIP": "Vinkki",
+  "JUMP": "Siirry",
+  "LOAD_MORE_MESSAGES": "Lataa lisää viestejä",
+  "NO_PINS_IN_CHANNEL": "Tällä kanavalla ei ole\nkiinnitettyjä viestejä... vielä.",
+  "NO_PINS_IN_DM": "Tässä yksityisviestissä ei ole\nkiinnitettyjä viestejä... vielä.",
+  "PINNED_MESSAGES": "Kiinnitetyt viestit",
+  "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Käyttäjät, joilla on Kiinnitä viestejä ‑käyttöoikeus, voivat kiinnittää viestejä niiden pikavalikosta käsin.",
+  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "Voit kiinnittää viestin sen pikavalikosta käsin.",
+  "UNPIN_MESSAGE": "Poista viestin kiinnitys"
+}
