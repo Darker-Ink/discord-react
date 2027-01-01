@@ -1,4 +1,4 @@
-import type { CaptureError, VoiceSettings } from '@core/types';
+import type { CaptureError, LevelListener, VoiceSettings } from '@core/types';
 import type { SoundGain, SoundMeter, VoiceBrowser } from '@core/voice/browser';
 import { createCapture } from './createCapture';
 import { createVoiceActivity } from './createVoiceActivity';
@@ -152,7 +152,7 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
     updateVolume: () => onTrack(applyVolume()),
 
     /** Says how loud the microphone is while it's open, in decibels from -100 to 0. */
-    watchLevel: (onLevel: (level: number) => void) => {
+    watchLevel: (onLevel: LevelListener) => {
       let meter: SoundMeter | null = null;
       let measured: MediaStreamTrack | null = null;
 
@@ -163,7 +163,9 @@ export const createMicrophone = ({ browser, getSettings, onTrack, onSpeaking, on
           meter = track && browser.createMeter(track);
         }
 
-        onLevel(Math.max(meter?.getPeak() ?? SILENCE, SILENCE));
+        const level = Math.max(meter?.getPeak() ?? SILENCE, SILENCE);
+
+        onLevel(level, level > getSettings().threshold);
       }, LEVEL_INTERVAL);
 
       return () => {

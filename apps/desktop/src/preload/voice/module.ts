@@ -48,14 +48,14 @@ export interface VoiceModule extends Pick<
   setImageDataAllocator: (create: (width: number, height: number) => ImageData) => void;
 
   setNoInputThreshold: (decibels: number) => void;
-  setOnVoiceCallback: (onVoice: (level: number) => void) => void;
+  setOnVoiceCallback: (onVoice: (level: number, speaking: number) => void) => void;
   setEmitVADLevel2: (isOn: boolean) => void;
 
   getInputDevices: (onDevices: (devices: ModuleDevice[]) => void) => void;
   getOutputDevices: (onDevices: (devices: ModuleDevice[]) => void) => void;
   getVideoInputDevices: (onDevices: (devices: ModuleDevice[]) => void) => void;
-  
-/** Lets the window of the system show. */
+
+  /** Lets the window of the system show. */
   setNativeDesktopVideoSourcePickerActive: (isActive: boolean) => void;
 
   presentNativeScreenSharePicker: (kind: string) => void;

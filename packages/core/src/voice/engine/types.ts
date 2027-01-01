@@ -1,4 +1,5 @@
 import type { ScreenChoice } from '@core/desktop';
+import type { LevelListener } from '@core/types';
 import type { MediaEnvironment, MediaConnection, MediaOptions, VideoFormat } from '@core/voice/media/types';
 import type { VoiceDevice } from '@core/voice/browser';
 
@@ -11,7 +12,7 @@ export interface Microphone {
   request: () => Promise<void>;
 
   /** Says how loud it is while it's open, in decibels from -100 to 0. Returns how to stop. */
-  watchLevel: (onLevel: (level: number) => void) => () => void;
+  watchLevel: (onLevel: LevelListener) => () => void;
 
   /** For push to mute. Others don't see it. */
   setMuteKeyHeld: (isHeld: boolean) => void;
@@ -71,7 +72,7 @@ interface MicrophoneTestOptions {
   isHeard: boolean;
 
   /** From -100 to 0. */
-  onLevel: (level: number) => void;
+  onLevel: LevelListener;
 }
 
 /**
@@ -89,6 +90,9 @@ export interface VoiceEngine {
 
   /** Browsers on phones can't. */
   canShareScreen: boolean;
+
+  /** It finds out by itself from when on the user is heard. */
+  hasAutomaticThreshold: boolean;
 
   /** In frames of sound. The voice server waits that long before it counts the user as silent. */
   getSpeakingDelay: () => number;

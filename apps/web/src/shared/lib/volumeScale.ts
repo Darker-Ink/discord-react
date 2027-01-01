@@ -1,5 +1,8 @@
 const MAX = 100;
 
+/** How far sliders for what the user hears go. Browsers can't play anything louder than it is. */
+export const MAX_SLIDER_VOLUME = window.desktop ? 2 * MAX : MAX;
+
 /** Loudness isn't heard evenly, so the lower half of a slider gets more room. */
 const CURVE = 2.8;
 

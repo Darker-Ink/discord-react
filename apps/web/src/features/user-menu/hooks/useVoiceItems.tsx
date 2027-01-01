@@ -9,6 +9,7 @@ import { usePermissions } from '@/shared/hooks/usePermissions';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { client } from '@/shared/lib/client';
 import { renderMoveItem } from '@/features/user-menu/lib/renderMoveItem';
+import { MAX_SLIDER_VOLUME } from '@/shared/lib/volumeScale';
 
 /** Nothing else on the screen says that it didn't work, and Discord doesn't either. */
 const run = (request: Promise<unknown>) => void request.catch(() => undefined);
@@ -122,6 +123,7 @@ export const useVoiceItems = (user: User, guildId: string | null, channelId: str
         id: 'user-volume',
         label: intl.string(t.USER_VOLUME),
         volume,
+        max: MAX_SLIDER_VOLUME,
         onChange: (next) => client.voice.setVolume(userId, next),
       }),
 

@@ -44,6 +44,7 @@ export const createBrowserEngine = (context: ActionContext, browser: VoiceBrowse
     },
 
     canShareScreen: browser.canShareScreen,
+    hasAutomaticThreshold: false,
     getSpeakingDelay: () => SPEAKING_DELAYS[getSettings().inputMode],
     connectVoice: createConnect(source),
     connectViewer: createConnect(createSource(CAMERA_FORMAT).source),
@@ -62,7 +63,12 @@ export const createBrowserEngine = (context: ActionContext, browser: VoiceBrowse
       const track = await browser.openMicrophone(await getMicrophoneConstraints(browser, settings));
       const meter = browser.createMeter(track);
       const player = isHeard ? browser.createPlayer(track, () => undefined) : null;
-      const timer = setInterval(() => onLevel(Math.max(meter.getPeak(), SILENCE)), LEVEL_INTERVAL);
+
+      const timer = setInterval(() => {
+        const level = Math.max(meter.getPeak(), SILENCE);
+
+        onLevel(level, level > getSettings().threshold);
+      }, LEVEL_INTERVAL);
 
       player?.setDevice(settings.outputDeviceId);
 

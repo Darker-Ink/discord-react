@@ -1,6 +1,8 @@
 import type { NativeVoice } from '@discord/core';
+import { ipcRenderer } from 'electron';
 import { mkdirSync } from 'node:fs';
 import { release } from 'node:os';
+import { SYSTEM_CHANNELS } from '@desktop/system/channels';
 import type { ProcessFinder } from './desktopSource';
 import { listDevices } from './devices';
 import type { ModuleCodec, VoiceModule } from './module';
@@ -9,6 +11,9 @@ import { wrapConnection } from './wrapConnection';
 
 /** In decibels. */
 const NO_INPUT_THRESHOLD = -100;
+
+/** One bit of what the module says about someone who speaks. */
+const SPEAKING_VOICE = 1;
 
 /** Writes no log. They can have addresses in them. */
 const NO_LOG = -1;
@@ -58,6 +63,7 @@ export const createVoice = (voice: VoiceModule, finder: ProcessFinder | null, da
       source: preferences.MAINTAIN_FRAMERATE_AND_RESOLUTION,
     },
 
+    askForAccess: (kind) => ipcRenderer.invoke(SYSTEM_CHANNELS.askForAccess, kind),
     setOptions: (options) => voice.setTransportOptions(options),
     listDevices: () => listDevices(voice),
     onDevicesChange: (run) => voice.setDeviceChangeCallback(() => run()),
@@ -69,7 +75,7 @@ export const createVoice = (voice: VoiceModule, finder: ProcessFinder | null, da
     setLoopback: (isOn, options) => voice.setLoopback(isOn, options),
 
     setLevelListener: (listener) => {
-      voice.setOnVoiceCallback((level) => listener?.(level));
+      voice.setOnVoiceCallback((level, speaking) => listener?.(level, (speaking & SPEAKING_VOICE) !== 0));
       voice.setEmitVADLevel2(listener !== null);
     },
 

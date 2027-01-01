@@ -1,6 +1,6 @@
 import { SaveDelay, SECOND } from '@core/constants';
 import { getUserVolume, changeSavedVolume, getKindOfVolume, type UserVolume } from '@core/voice/volumes';
-import type { RtcKind, VoiceSettings } from '@core/types';
+import type { LevelListener, RtcKind, VoiceSettings } from '@core/types';
 import type { ShownVideo } from '@core/voice/connection/types';
 import type { CameraPreview } from '@core/voice/engine/types';
 import { DEFAULT_VOICE_SETTINGS } from '@core/stores';
@@ -90,6 +90,9 @@ export const createVoiceDeviceActions = (
     /** Browsers on phones can't share a screen. */
     canShareScreen: session?.engine.canShareScreen ?? false,
 
+    /** Only the desktop app can find out by itself from when on the user is heard. */
+    hasAutomaticThreshold: session?.engine.hasAutomaticThreshold ?? false,
+
     /** On this device only. */
     setSettings: (change: Partial<VoiceSettings>) => dispatcher.dispatch('VOICE_SETTINGS_CHANGE', change),
 
@@ -115,7 +118,7 @@ export const createVoiceDeviceActions = (
     /**
      * Says how loud the user's microphone is in a call, in decibels from -100 to 0. Returns a function that stops it.
      */
-    watchMicrophone: (onLevel: (level: number) => void) => {
+    watchMicrophone: (onLevel: LevelListener) => {
       return session?.engine.microphone.watchLevel(onLevel) ?? (() => undefined);
     },
 
@@ -135,7 +138,7 @@ export const createVoiceDeviceActions = (
      * back. Throws when the user doesn't allow it.
      */
     testMicrophone: async (
-      onLevel: (level: number) => void,
+      onLevel: LevelListener,
       { isHeard = true }: { isHeard?: boolean } = {},
     ): Promise<MicrophoneTest | null> => {
       return session && { stop: await session.engine.testMicrophone({ isHeard, onLevel }) };

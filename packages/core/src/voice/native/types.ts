@@ -1,4 +1,5 @@
 import type { ScreenSourceKind } from '@core/desktop';
+import type { LevelListener } from '@core/types';
 import type { VoiceDevice } from '@core/voice/browser';
 
 /**
@@ -16,6 +17,9 @@ export interface NativeVoice {
 
   /** For the microphone and everything that's played. Only what's in it changes. */
   setOptions: (options: NativeOptions) => void;
+
+  /** macOS asks the user the first time. */
+  askForAccess: (kind: 'microphone' | 'camera') => Promise<boolean>;
 
   listDevices: () => Promise<VoiceDevice[]>;
   onDevicesChange: (run: () => void) => void;
@@ -37,7 +41,7 @@ export interface NativeVoice {
   setLoopback: (isOn: boolean, options: NativeOptions) => void;
 
   /** How loud the microphone is, in decibels. It's open until the listener is null. */
-  setLevelListener: (listener: ((level: number) => void) | null) => void;
+  setLevelListener: (listener: LevelListener | null) => void;
 
   /**
    * Lets the user pick a screen or window in the system's own window, where apps can't see them. Then a connection can

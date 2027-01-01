@@ -1,58 +1,53 @@
-import { intl, t } from '@discord/i18n';
-import { InlineNotice, Slider, Stack } from 'discord-mana';
 import { applyInputProfile } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import { InlineNotice, Stack } from 'discord-mana';
 import { useMicrophoneLevel } from '@/features/settings/pages/voice-and-video/hooks/useMicrophoneLevel';
 import { useIsMicrophoneAllowed } from '@/features/settings/pages/voice-and-video/hooks/useIsMicrophoneAllowed';
-import { voiceSetting } from '@/features/settings/pages/voice-and-video/lib/voiceSetting';
-import { SILENCE } from '@/features/voice';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
+import { AutomaticSensitivity } from './AutomaticSensitivity';
+import { SensitivitySlider } from './SensitivitySlider';
 
 /** The microphone isn't opened for someone who only scrolls past. */
 const OPEN_DELAY = 1000;
 
-const threshold = voiceSetting('threshold');
+const allow = async () => {
+  // Nothing more to say when they don't want to.
+  const test = await client.voice.testMicrophone(() => undefined, { isHeard: false }).catch(() => null);
 
-/** From when on others hear the user, over how loud they are right now. */
+  test?.stop();
+  await client.voice.loadDevices();
+};
+
+/** From when on others hear the user. */
 export const InputSensitivity = () => {
   const isAllowed = useIsMicrophoneAllowed();
-  const level = useMicrophoneLevel({ isOn: isAllowed, isHeard: false, delay: OPEN_DELAY });
+  const { level, isSpeaking } = useMicrophoneLevel({ isOn: isAllowed, isHeard: false, delay: OPEN_DELAY });
 
   const isDisabled = useClientStore('voiceSettings', ({ settings }) => {
     return applyInputProfile(settings).inputMode !== 'voice-activity';
   });
 
-  const allow = async () => {
-    // Nothing more to say when they don't want to.
-    const test = await client.voice.testMicrophone(() => undefined, { isHeard: false }).catch(() => null);
+  const notice = !isAllowed && (
+    <InlineNotice
+      type="warning"
+      role="status"
+      message={intl.format(t.FORM_WARNING_INPUT_SENSITIVTY, { onEnableClick: () => void allow() })}
+    />
+  );
 
-    test?.stop();
-    await client.voice.loadDevices();
-  };
+  if (client.voice.hasAutomaticThreshold) {
+    return (
+      <AutomaticSensitivity level={level} isSpeaking={isSpeaking} isDisabled={isDisabled}>
+        {notice}
+      </AutomaticSensitivity>
+    );
+  }
 
   return (
     <Stack gap={8}>
-      <Slider
-        label={intl.string(t.FORM_LABEL_INPUT_SENSITIVTY)}
-        description={intl.string(t.USER_SETTINGS_INPUT_SENSITIVTY_MANUAL_DESCRIPTION)}
-        disabled={isDisabled}
-        minValue={SILENCE}
-        maxValue={0}
-        defaultValue={threshold.useValue()}
-        onChangeEnd={threshold.setValue}
-        formatValue={(value) => `${value.toFixed(0)}dB`}
-        fillColor="var(--yellow-300)"
-        barColor="var(--green-360)"
-        level={isDisabled ? 0 : level - SILENCE}
-      />
-
-      {!isAllowed && (
-        <InlineNotice
-          type="warning"
-          role="status"
-          message={intl.format(t.FORM_WARNING_INPUT_SENSITIVTY, { onEnableClick: () => void allow() })}
-        />
-      )}
+      <SensitivitySlider isLabelHidden={false} level={level} isDisabled={isDisabled} />
+      {notice}
     </Stack>
   );
 };

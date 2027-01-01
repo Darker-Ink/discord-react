@@ -24,6 +24,8 @@ export default defineMessages({
   DEFAULT_DEVICE_SYSTEM: 'System Default',
   DEFAULT_DEVICE_WINDOWS: 'Windows Default',
   GUILD_VERIFICATION_VOICE_NOT_CLAIMED: 'You must claim and verify your account before you can speak in this server.',
+  INPUT_SENSITIVITY_NOT_SPEAKING: 'Not speaking',
+  INPUT_SENSITIVITY_SPEAKING: 'Speaking',
   INTERACTION_REQUIRED_BODY:
     'Browsers require user interaction before they will play audio. Just click okay to continue.',
   INTERACTION_REQUIRED_TITLE: 'Interaction Required',

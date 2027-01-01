@@ -1,0 +1,21 @@
+.meter {
+  height: 40px;
+}
+
+.bar {
+  height: 8px;
+  background-color: var(--primary-400);
+  border-radius: var(--radius-xs);
+}
+
+:global(.theme-light) .bar {
+  background-color: var(--primary-200);
+}
+
+.bar.isSpeaking {
+  background-color: var(--green-230);
+}
+
+.bar.isDisabled {
+  opacity: 0.6;
+}

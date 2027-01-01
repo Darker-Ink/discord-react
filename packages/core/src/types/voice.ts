@@ -137,6 +137,9 @@ export interface VoiceSettings {
   outputVolume: number;
 }
 
+/** Gets decibels from -100 to 0, and whether others would hear it. */
+export type LevelListener = (level: number, isSpeaking: boolean) => void;
+
 /** Why a microphone, camera or screen can't be used. */
 export type CaptureError = 'denied' | 'not-found' | 'failed';
 

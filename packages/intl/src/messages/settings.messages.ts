@@ -415,10 +415,12 @@ export default defineMessages({
   FORM_HELP_VOICE_VIDEO_TROUBLESHOOTING_GUIDE: 'Need help? Check out our [troubleshooting guide]({guideURL}).',
   FORM_LABEL_ACCESSIBILITY_CHAT_INPUT: 'Chat Input',
   FORM_LABEL_AUTOMATIC_VAD: 'Automatically determine input sensitivity',
+  FORM_LABEL_AUTO_INPUT_SENSITIVTY: 'Automatically Adjust Input Sensitivity',
   FORM_LABEL_HOIST_DESCRIPTION: 'Display role members separately from online members',
   FORM_LABEL_INPUT_DEVICE: 'Input Device',
   FORM_LABEL_INPUT_MODE: 'Input Mode',
   FORM_LABEL_INPUT_PROFILE: 'Input Profile',
+  FORM_LABEL_INPUT_SENSITIVITY_FIELD_SET: 'Input Sensitivity Settings',
   FORM_LABEL_INPUT_SENSITIVTY: 'Input Sensitivity',
   FORM_LABEL_MENTIONABLE: 'Allow anyone to **@mention** this role',
   FORM_LABEL_MENTIONABLE_DESCRIPTION:
@@ -1064,6 +1066,8 @@ export default defineMessages({
     'Activates your mic only when you hold down a designated key. Push to Talk (Limited) will only work when the browser tab has focus. [Download](onDownloadClick) the desktop application to get system-wide Push to Talk.',
   USER_SETTINGS_INPUT_MODE_PTT_LIMITED_LABEL: 'Push to Talk (Limited)',
   USER_SETTINGS_INPUT_MODE_PTT_RELEASE_DELAY_LABEL: 'Push to Talk Release Delay',
+  USER_SETTINGS_INPUT_SENSITIVTY_AUTO_DESCRIPTION:
+    'Controls how much sound Discord transmits from your mic. Speak to test your mic — if the meter is filled, Discord is transmitting your beautiful voice.',
   USER_SETTINGS_INPUT_SENSITIVTY_MANUAL_DESCRIPTION: 'Controls how much sound Discord transmits from your mic.',
   USER_SETTINGS_KEYBINDS_CUSTOM_KEYBINDS_DESCRIPTION:
     'Keybinds are custom keyboard shortcuts that let you perform specific actions in Discord without needing to click through menus.',

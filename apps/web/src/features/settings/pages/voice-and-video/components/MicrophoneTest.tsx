@@ -47,7 +47,7 @@ const useDeafenDuring = (isTesting: boolean) => {
 export const MicrophoneTest = () => {
   const [isTesting, setTesting] = useState(false);
   const isConnected = useClientStore('ownVoice', ({ channelId }) => channelId !== null);
-  const level = useMicrophoneLevel({ isOn: isTesting, isHeard: true });
+  const { level } = useMicrophoneLevel({ isOn: isTesting, isHeard: true });
   const isSilent = useIsSilent(level, isTesting);
   const start = intl.string(t.USER_SETTINGS_VOICE_MIC_TEST_TITLE);
   const stop = intl.string(t.USER_SETTINGS_VOICE_MIC_TEST_BUTTON_ACTIVE);

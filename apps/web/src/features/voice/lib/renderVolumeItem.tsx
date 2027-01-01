@@ -8,11 +8,14 @@ interface VolumeItemOptions {
   /** In percent. */
   volume: number;
 
+  /** What the slider goes up to, in percent. */
+  max?: number;
+
   onChange: (volume: number) => void;
 }
 
 /** A slider in a menu. Menus read their children, so it can't be a component. */
-export const renderVolumeItem = ({ id, label, volume, onChange }: VolumeItemOptions) => (
+export const renderVolumeItem = ({ id, label, volume, max = 100, onChange }: VolumeItemOptions) => (
   <MenuControlItem
     id={id}
     label={label}
@@ -21,7 +24,8 @@ export const renderVolumeItem = ({ id, label, volume, onChange }: VolumeItemOpti
       <MenuSliderControl
         {...props}
         ref={ref}
-        value={Math.min(toSliderValue(volume), 100)}
+        value={Math.min(toSliderValue(volume), max)}
+        maxValue={max}
         onChange={(value) => onChange(fromSliderValue(value))}
         aria-label={label}
       />

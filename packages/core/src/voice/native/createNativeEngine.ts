@@ -104,6 +104,7 @@ export const createNativeEngine = (context: ActionContext, browser: VoiceBrowser
     updateMute,
     loadEncryption: async () => voice.encryptionVersion,
     canShareScreen: true,
+    hasAutomaticThreshold: true,
 
     // The module adds the sound before a word by itself.
     getSpeakingDelay: () => 0,

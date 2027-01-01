@@ -9,6 +9,7 @@ import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { client } from '@/shared/lib/client';
 import styles from './TileMenu.module.css';
+import { MAX_SLIDER_VOLUME } from '@/shared/lib/volumeScale';
 
 interface StreamMenuProps {
   stream: CallStream;
@@ -84,6 +85,7 @@ export const StreamMenu = ({ stream, channel, onClose }: StreamMenuProps) => {
             id: 'user-volume',
             label: intl.string(t.STREAM_VOLUME),
             volume,
+            max: MAX_SLIDER_VOLUME,
             onChange: (next) => client.voice.setVolume(userId, next, 'stream'),
           })}
         </MenuGroup>

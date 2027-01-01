@@ -1,6 +1,6 @@
 import type { ActionContext } from '@core/actions/context';
 import { isEqual } from '@core/lib';
-import type { VoiceSettings } from '@core/types';
+import type { LevelListener, VoiceSettings } from '@core/types';
 import type { Microphone } from '@core/voice/engine/types';
 import { applyInputProfile } from '@core/voice/inputProfile';
 import { CAMERA_FORMAT } from '@core/voice/media/videoQuality';
@@ -22,7 +22,7 @@ const SILENCE = -100;
 export const createNativeMicrophone = (context: ActionContext, voice: NativeVoice) => {
   const { dispatcher, stores, permissions } = context;
   const getSettings = () => applyInputProfile(stores.voiceSettings.getState().settings);
-  const levelListeners = new Set<(level: number) => void>();
+  const levelListeners = new Set<LevelListener>();
 
   let isMuteKeyHeld = false;
   let isCameraWanted = false;
@@ -54,13 +54,16 @@ export const createNativeMicrophone = (context: ActionContext, voice: NativeVoic
 
   /** Cameras have no usual one, so without a choice it's the first. */
   const openCamera = async () => {
+    const isAllowed = await voice.askForAccess('camera');
     const { cameraDeviceId } = getSettings();
     const cameras = (await voice.listDevices()).filter(({ kind }) => kind === 'camera');
     const camera = cameras.find(({ id }) => id === cameraDeviceId) ?? cameras[0];
 
-    dispatcher.dispatch('VOICE_CAPTURE_CHANGE', { kind: 'camera', error: camera ? null : 'not-found' });
+    const error = camera ? null : 'not-found';
 
-    if (!camera) {
+    dispatcher.dispatch('VOICE_CAPTURE_CHANGE', { kind: 'camera', error: isAllowed ? error : 'denied' });
+
+    if (!isAllowed || !camera) {
       dispatcher.dispatch('VOICE_SELF_UPDATE', { selfVideo: false });
     } else if (isVideoOn()) {
       voice.setCamera(camera.id);
@@ -118,7 +121,9 @@ export const createNativeMicrophone = (context: ActionContext, voice: NativeVoic
     const isWatched = levelListeners.size > 0;
 
     voice.setLevelListener(
-      isWatched ? (level) => levelListeners.forEach((listener) => listener(Math.max(level, SILENCE))) : null,
+      isWatched
+        ? (level, isSpeaking) => levelListeners.forEach((listener) => listener(Math.max(level, SILENCE), isSpeaking))
+        : null,
     );
   };
 
@@ -141,7 +146,9 @@ export const createNativeMicrophone = (context: ActionContext, voice: NativeVoic
     setActive: () => undefined,
 
     request: async () => {
-      dispatcher.dispatch('VOICE_CAPTURE_CHANGE', { kind: 'microphone', error: null });
+      const isAllowed = await voice.askForAccess('microphone');
+
+      dispatcher.dispatch('VOICE_CAPTURE_CHANGE', { kind: 'microphone', error: isAllowed ? null : 'denied' });
     },
 
     watchLevel: (onLevel) => {

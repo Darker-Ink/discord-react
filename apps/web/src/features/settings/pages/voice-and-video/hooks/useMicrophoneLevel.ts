@@ -14,9 +14,10 @@ interface LevelOptions {
   delay?: number;
 }
 
-/** How loud the microphone is, in decibels, while it's on. Opens it again when it's another one or is used differently. */
+/** How loud the microphone is, in decibels, and whether others would hear it, while it's on. Opens it again when it's another one or is used differently. */
 export const useMicrophoneLevel = ({ isOn, isHeard, delay = 0 }: LevelOptions) => {
   const [level, setLevel] = useState(SILENCE);
+  const [isSpeaking, setSpeaking] = useState(false);
 
   const setup = useClientStore('voiceSettings', ({ settings }) =>
     [
@@ -37,9 +38,14 @@ export const useMicrophoneLevel = ({ isOn, isHeard, delay = 0 }: LevelOptions) =
     let test: MicrophoneTest | null = null;
     let isGone = false;
 
+    const update = (next: number, isNowSpeaking: boolean) => {
+      setLevel(next);
+      setSpeaking(isNowSpeaking);
+    };
+
     const open = async () => {
       // Without permission it stays silent.
-      test = await client.voice.testMicrophone(setLevel, { isHeard }).catch(() => null);
+      test = await client.voice.testMicrophone(update, { isHeard }).catch(() => null);
 
       if (isGone) {
         test?.stop();
@@ -52,9 +58,9 @@ export const useMicrophoneLevel = ({ isOn, isHeard, delay = 0 }: LevelOptions) =
       isGone = true;
       clearTimeout(timer);
       test?.stop();
-      setLevel(SILENCE);
+      update(SILENCE, false);
     };
   }, [isOn, isHeard, delay, setup]);
 
-  return level;
+  return { level, isSpeaking };
 };
