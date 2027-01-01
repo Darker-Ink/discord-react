@@ -1,3 +1,4 @@
+import { intl, t } from '@discord/i18n';
 import { ListNavigatorProvider, SearchBar, type ModalRenderProps } from 'discord-mana';
 import { useDestinationList } from '@/features/message-modals/hooks/useDestinationList';
 import { useDestinations } from '@/features/message-modals/hooks/useDestinations';
@@ -23,8 +24,8 @@ export const AddToFavoritesModal = ({ destinations, onAdd, ...props }: AddToFavo
 
   const { navigator, listProps } = useDestinationList({
     destinations: matches,
-    emptyText:
-      'We searched far and wide. Unfortunately, no results were found. Join a server or start a DM to add your first Favorite.',
+
+    emptyText: intl.string(t.FAVORITES_GUILD_ADD_MODAL_NO_RESULTS),
 
     renderDestination: (destination) => (
       <DestinationRow
@@ -43,9 +44,13 @@ export const AddToFavoritesModal = ({ destinations, onAdd, ...props }: AddToFavo
     <ListNavigatorProvider navigator={navigator}>
       <FormModal
         {...props}
-        title="Add to Favorites"
+        title={intl.string(t.FAVORITES_GUILD_ADD_MODAL_TITLE)}
         cancelText={null}
-        submitText={selected.length > 1 ? `Add to Favorites (${selected.length})` : 'Add to Favorites'}
+        submitText={
+          selected.length > 1
+            ? intl.formatToPlainString(t.FAVORITES_GUILD_ADD_MODAL_ADD_SEPARATELY, { count: selected.length })
+            : intl.string(t.FAVORITES_GUILD_ADD_MODAL_ADD)
+        }
         canSubmit={selected.length > 0}
         onSubmit={add}
         input={<SearchBar {...searchProps} />}

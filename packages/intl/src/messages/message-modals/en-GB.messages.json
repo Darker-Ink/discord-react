@@ -1,5 +1,10 @@
 {
+  "FAVORITES_GUILD_ADD_MODAL_ADD": "Add to Favourites",
+  "FAVORITES_GUILD_ADD_MODAL_ADD_SEPARATELY": "Add to Favourites ({count, number})",
+  "FAVORITES_GUILD_ADD_MODAL_NO_RESULTS": "We searched far and wide. Unfortunately, no results were found. Join a server or start a DM to add your first Favourite.",
+  "FAVORITES_GUILD_ADD_MODAL_TITLE": "Add to Favourites",
   "PUBLISH_FOLLOWED_NEWS_BODY": "This message will be sent to all servers following this channel. You can edit or delete this message later and it will update correspondingly in each following server.",
   "PUBLISH_FOLLOWED_NEWS_BODY_REACH": "This message will be sent to **{numGuildsFollowing, plural, one {# server} other {# servers}}** following this channel. You can edit or delete this message later and it will update correspondingly in each following server.",
-  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Uh-oh, a pop-up box."
+  "PUBLISH_FOLLOWED_NEWS_FAIL_TITLE": "Uh-oh, a pop-up box.",
+  "USER_SUMMARY_THREE_AND_OTHERS": "{first}, {second}, {third} and {count, plural, one {# other} other {# others}}"
 }

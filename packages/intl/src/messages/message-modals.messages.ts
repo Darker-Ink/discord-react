@@ -3,6 +3,7 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './message-modals' };
 
 export default defineMessages({
+  A11Y_FORWARD_SEND_BUTTON: 'Send to {names}',
   CREATE_POLL_ADD_ANSWER_BUTTON: 'Add another answer',
   CREATE_POLL_ADD_EMOJI_ARIA: 'Add emoji, answer {answerNumber}',
   CREATE_POLL_ANSWERS_FIELDSET_LABEL: 'Answers',
@@ -31,9 +32,33 @@ export default defineMessages({
   CREATE_POLL_REMOVE_EMOJI: 'Remove Emoji',
   CREATE_POLL_REPLACE_EMOJI: 'Replace Emoji',
   CREATE_POLL_UPDATE_EMOJI_MENU_ARIA: 'Update emoji',
+  FAVORITES_GUILD_ADD_MODAL_ADD: 'Add to Favorites',
+  FAVORITES_GUILD_ADD_MODAL_ADD_SEPARATELY: 'Add to Favorites ({count, number})',
+  FAVORITES_GUILD_ADD_MODAL_NO_RESULTS:
+    'We searched far and wide. Unfortunately, no results were found. Join a server or start a DM to add your first Favorite.',
+  FAVORITES_GUILD_ADD_MODAL_TITLE: 'Add to Favorites',
+  ITEM_SELECTED_FROM_LIST_A11Y_LABEL: '{text}, selected',
+  MESSAGES_FORWARD_MAX_DESTINATION_COUNT: 'Maximum {count, number} places at once.',
+  MESSAGES_SEND_SEPARATELY: 'Send ({count, number})',
+  MESSAGE_ACTION_FORWARD_TO: 'Forward To',
+  MESSAGE_CHANNEL_ATTACHMENTS_DISABLED: 'Attachments are disabled in this channel.',
+  MESSAGE_CHANNEL_EMBEDS_DISABLED: 'Embeds are disabled in this channel.',
+  MESSAGE_CHANNEL_VOICE_MESSAGES_DISABLED: 'Voice messages are disabled in this channel.',
+  MESSAGE_FORWARDING_NSFW_NOT_ALLOWED: 'Messages cannot be forwarded from age-restricted to unrestricted channels.',
+  MESSAGE_FORWARD_FAILED: 'Forward Failed',
+  MESSAGE_FORWARD_FAILED_BODY:
+    'The message could not be forwarded to the following {count, plural, one {location} other {locations}}:',
+  MESSAGE_FORWARD_SLOWMODE_WARNING:
+    'The message you added will not be sent to slowmode {count, plural, one {channel} other {channels}}: {channelNames}.',
+  MESSAGE_FORWARD_SUBTITLE: 'Select where you want to share this message.',
   MESSAGE_FORWARD_SUCCESS: 'Message forwarded!',
   MESSAGE_REMINDERS_CREATE_SUCCESS: 'Reminder added.',
   MESSAGE_REMINDERS_SET_CUSTOM: 'Set Custom Reminder',
+  NUM_ATTACHMENTS: '{count, plural, one {# file} other {# files}}',
+  NUM_IMAGES: '{count, plural, one {# image} other {# images}}',
+  NUM_IMAGES_VIDEOS:
+    '{image_count, plural, one {# image} other {# images}}, {video_count, plural, one {# video} other {# videos}}',
+  NUM_VIDEOS: '{count, plural, one {# video} other {# videos}}',
   PIN_MESSAGE_TOO_MANY_BODY:
     'Discord is unable to pin that message. You may have hit the limit of {maxPins} pins in channel #{channelName}.',
   PIN_MESSAGE_TOO_MANY_BODY_PRIVATE_CHANNEL:
@@ -59,4 +84,7 @@ export default defineMessages({
   TRY_AGAIN: 'Try Again',
   UNPIN_MESSAGE_FAILED_BODY: 'Discord failed to unpin that message for some reason. Sorry about that.',
   UNPIN_MESSAGE_FAILED_TITLE: 'The Pin Is Stuck!',
+  USER_SUMMARY_ONE: '{first}',
+  USER_SUMMARY_THREE: '{first}, {second}, {third}',
+  USER_SUMMARY_THREE_AND_OTHERS: '{first}, {second}, {third}, and {count, plural, one {# other} other {# others}}',
 });
