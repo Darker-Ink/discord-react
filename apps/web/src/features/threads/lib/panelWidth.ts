@@ -5,8 +5,10 @@ import { createStore } from 'zustand/vanilla';
 /** In pixels. */
 export const MIN_PANEL_WIDTH = 450;
 
+const DEFAULT_WIDTH = 480;
+
 const store = createStore<{ width: number }>()(
-  persist(() => ({ width: MIN_PANEL_WIDTH }), {
+  persist(() => ({ width: DEFAULT_WIDTH }), {
     name: 'discord-react:thread-panel-width',
     storage: createJSONStorage(() => localStorage),
   }),

@@ -1,7 +1,7 @@
 import { getMessageLimit, Permissions, type Channel, type OutgoingFile } from '@discord-react/core';
 import { intl, t } from '@discord-react/intl';
-import { AttachButton, ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
-import { useEffect, useRef, type Ref } from 'react';
+import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
+import { useEffect, type Ref } from 'react';
 import { useDraft } from '@/features/composer/hooks/useDraft';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';
 import { useUploads } from '@/features/composer/hooks/useUploads';
@@ -36,7 +36,6 @@ interface StarterInputProps {
 export const StarterInput = ({ channel, hasError, inputRef, onSubmit }: StarterInputProps) => {
   const { id } = channel;
   const uploadsId = getThreadUploadsId(id);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useDraft(id, 'thread');
   const uploads = useUploads(uploadsId);
   const limit = getMessageLimit(useCurrentUser());
@@ -79,17 +78,6 @@ export const StarterInput = ({ channel, hasError, inputRef, onSubmit }: StarterI
     <>
       <Uploads channelId={uploadsId} />
 
-      <input
-        ref={fileInputRef}
-        type="file"
-        multiple
-        hidden
-        onChange={({ target }) => {
-          addUploads(uploadsId, [...(target.files ?? [])]);
-          target.value = '';
-        }}
-      />
-
       <ChannelTextArea
         ref={inputRef}
         className={styles.input}
@@ -102,9 +90,6 @@ export const StarterInput = ({ channel, hasError, inputRef, onSubmit }: StarterI
         maxCharacterCount={limit}
         resolvers={useEditorResolvers(channel, emojiPicker.guilds)}
         emojiPickerProps={emojiPicker}
-        renderAttachButton={(className) =>
-          canUpload && <AttachButton className={className} onClick={() => fileInputRef.current?.click()} />
-        }
         onPaste={({ clipboardData }) => {
           const files = [...clipboardData.files];
 

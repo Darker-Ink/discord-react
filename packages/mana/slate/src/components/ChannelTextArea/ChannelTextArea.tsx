@@ -13,7 +13,7 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import type { Descendant } from 'slate';
-import { FocusRing } from '@discord-mana/components';
+import { FocusRing, useResizeObserver } from '@discord-mana/components';
 import type { MarkdownRules } from '@discord-mana/markdown/internal';
 import { ChatInputLayouts, ChatInputTypes, type ChatInputType, type ChatInputTypeName } from '../../chatInputTypes';
 import {
@@ -84,6 +84,9 @@ export interface SubmitCommand {
   /** The files picked for the command's attachment options, in the order of its options. */
   attachments: SubmitCommandAttachment[];
 }
+
+/** Narrower than this, the GIF and sticker buttons are left out. */
+const ALL_BUTTONS_MIN_WIDTH = 450;
 
 export interface ChannelTextAreaProps {
   ref?: Ref<ChannelTextAreaHandle>;
@@ -236,6 +239,14 @@ export const ChannelTextArea = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const pickerAnchorRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const [showAllButtons, setShowAllButtons] = useState(true);
+
+  const updateButtons = useCallback(({ borderBoxSize }: ResizeObserverEntry) => {
+    setShowAllButtons(borderBoxSize[0].inlineSize > ALL_BUTTONS_MIN_WIDTH);
+  }, []);
+
+  useResizeObserver(containerRef, updateButtons, [], { fireOnMount: true });
+
   useImperativeHandle(ref, () => editorRef.current!, []);
 
   // Like `Message`, the given resolvers add to the ones of the surrounding tree (e.g. emoji artwork for the app).
@@ -377,6 +388,7 @@ export const ChannelTextArea = ({
   // Sending only grays the bar out (types with `useDisabledStylesOnSubmit`); the editor stays editable.
   const showDisabledStyles = disabled || (submitting && type.submit?.useDisabledStylesOnSubmit === true);
   const isEdit = type === ChatInputTypes.EDIT;
+  const isThreadCreation = type.analyticsName === ChatInputTypes.THREAD_CREATION.analyticsName;
   const attachButton =
     activeCommand != null ? (
       renderApplicationCommandIcon != null ? (
@@ -426,6 +438,7 @@ export const ChannelTextArea = ({
         type={type}
         disabled={disabled}
         isEmpty={textValue.trim().length === 0}
+        showAllButtons={showAllButtons}
         onSubmit={() => editorRef.current?.submit()}
         pickerAnchorRef={pickerAnchorRef}
         renderEmojiPicker={(closePopout) => (
@@ -496,7 +509,7 @@ export const ChannelTextArea = ({
               className={clsx(styles.inner, {
                 [styles.innerDisabled]: showDisabledStyles,
                 [styles.sansAttachButton]: !isEdit && (attachButton != null || showDisabledStyles),
-                [styles.sansAttachButtonCreateThread]: type === ChatInputTypes.THREAD_CREATION,
+                [styles.sansAttachButtonCreateThread]: isThreadCreation,
                 [styles.sansAttachButtonCreatePost]:
                   type === ChatInputTypes.CREATE_FORUM_POST || type === ChatInputTypes.FORWARD_MESSAGE_INPUT,
                 [styles.sansAttachButtonUserProfileReply]: type === ChatInputTypes.USER_PROFILE_REPLY,
@@ -512,7 +525,7 @@ export const ChannelTextArea = ({
                   context={context}
                   className={clsx(
                     {
-                      [styles.textAreaThreadCreation]: type === ChatInputTypes.THREAD_CREATION,
+                      [styles.textAreaThreadCreation]: isThreadCreation,
                       [styles.profileBioInput]: type === ChatInputTypes.PROFILE_BIO_INPUT,
                       [styles.overlayInlineReply]: type === ChatInputTypes.OVERLAY_INLINE_REPLY,
                     },

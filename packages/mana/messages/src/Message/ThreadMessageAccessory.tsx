@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { BlockInteractions, Clickable, HiddenVisually, Text, textVariantClassNames } from '@discord-mana/components';
 import { useMessageActions } from '../MessageComponents/MessageActions';
 import { createResolver, useMessageResolvers } from '../MessageComponents/resolvers';
+import { MessageGuildTagChip, UserGuildTag } from '../UserProfile/GuildTag';
 import { BotTag } from './BotTag';
 import { useRenderMarkdown } from './markdown';
 import { getSnowflakeTimestamp } from './MessageContent';
@@ -73,6 +74,13 @@ const ThreadMessageAccessoryMessage = ({ message }: { message: APIMessage }) => 
       <MessageUsername
         compact
         author={author}
+        guildTag={
+          <UserGuildTag
+            primaryGuild={user.primary_guild}
+            Component={MessageGuildTagChip}
+            className={messageStyles.clanTagChiplet}
+          />
+        }
         systemTag={
           tagType != null ? (
             <BotTag className={clsx(messageStyles.botTagCompact, messageStyles.botTag)} type={tagType} useRemSizes />
