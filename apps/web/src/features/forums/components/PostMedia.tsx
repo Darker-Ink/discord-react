@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Clickable, ImagePlusIcon, MessageUploads } from 'discord-mana';
 import { useRef } from 'react';
 import { useStore } from 'zustand';

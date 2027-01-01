@@ -1,4 +1,4 @@
-import type { DesktopBridge, PowerState } from '@discord-react/core';
+import type { DesktopBridge, PowerState } from '@discord/core';
 import { contextBridge, ipcRenderer } from 'electron';
 import { POWER_CHANNELS } from './power/channels';
 import { TOKEN_CHANNELS } from './tokenStore/channels';

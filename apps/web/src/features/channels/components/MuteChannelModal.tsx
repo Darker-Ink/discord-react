@@ -1,7 +1,7 @@
 import type { ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import { DIRECT_MESSAGES } from '@discord-react/core';
+import { DIRECT_MESSAGES } from '@discord/core';
 
 interface MuteChannelModalProps extends ModalRenderProps {
   /** The app's conversation. */

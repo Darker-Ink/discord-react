@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { createGroupInvite } from '@/features/dms/lib/actions';
 import { getInviteUrl } from '@/features/invites/lib/inviteText';

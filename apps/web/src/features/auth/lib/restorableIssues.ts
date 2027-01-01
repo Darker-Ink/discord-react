@@ -1,5 +1,5 @@
-import type { LoginIssue } from '@discord-react/core';
-import { t, type PlainMessage } from '@discord-react/intl';
+import type { LoginIssue } from '@discord/core';
+import { t, type PlainMessage } from '@discord/i18n';
 
 /** An account that can be had back, by logging in once more. */
 export type RestorableIssue = Extract<LoginIssue, 'disabled' | 'scheduled-for-deletion'>;

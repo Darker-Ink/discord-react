@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FriendsIcon } from 'discord-mana';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { getChannelPath } from '@/shared/lib/routes';

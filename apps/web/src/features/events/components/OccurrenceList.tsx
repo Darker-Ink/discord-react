@@ -1,5 +1,5 @@
-import { getOccurrenceId, getOccurrences } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getOccurrenceId, getOccurrences } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import { Heading, ScrollerThin, TextButton } from 'discord-mana';
 import type { EventDetails } from '@/features/events/lib/types';

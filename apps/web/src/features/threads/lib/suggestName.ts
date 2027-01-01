@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import { toPlainText } from '@/shared/lib/toPlainText';
 import { toNameLine } from './toNameLine';
 

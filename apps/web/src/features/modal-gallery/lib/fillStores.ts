@@ -1,4 +1,4 @@
-import { type Channel, type Guild, type Member, type Presence, type Status, type User } from '@discord-react/core';
+import { type Channel, type Guild, type Member, type Presence, type Status, type User } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { sampleChannels, sampleGuild, sampleRoles, sampleUsers } from './sampleData';
 

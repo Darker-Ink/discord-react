@@ -7,7 +7,7 @@ import {
   RelationshipType,
   type Channel,
   type User,
-} from '@discord-react/core';
+} from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { compareLatestMessages } from '@/shared/lib/getLatestMessageId';
 import type { Destination } from './destinations';

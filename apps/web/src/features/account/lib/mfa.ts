@@ -1,12 +1,12 @@
-import type { MfaPromptType } from '@discord-react/core';
-import { t, type PlainMessage } from '@discord-react/intl';
+import type { MfaPromptType } from '@discord/core';
+import { t, type PlainMessage } from '@discord/i18n';
 import { UserError } from '@/features/modals';
 
 export type {
   MfaPrompt as MfaChallenge,
   MfaPromptMethod as MfaMethod,
   MfaPromptType as MfaMethodType,
-} from '@discord-react/core';
+} from '@discord/core';
 
 export const MFA_METHOD_NAMES: Record<MfaPromptType, PlainMessage> = {
   webauthn: t.MFA_V2_WEBAUTHN_NAME,

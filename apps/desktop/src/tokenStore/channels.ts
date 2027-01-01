@@ -1,4 +1,4 @@
-import type { TokenStore } from '@discord-react/core';
+import type { TokenStore } from '@discord/core';
 
 /** The messages between the page and the main process. */
 export const TOKEN_CHANNELS = {

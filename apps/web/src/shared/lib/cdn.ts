@@ -1,4 +1,4 @@
-import type { Channel, Guild } from '@discord-react/core';
+import type { Channel, Guild } from '@discord/core';
 import { setCDNEndpoints } from 'discord-mana';
 import { client } from './client';
 

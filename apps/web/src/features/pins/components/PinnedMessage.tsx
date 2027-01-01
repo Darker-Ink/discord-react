@@ -1,5 +1,5 @@
-import { Permissions, type Message } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { Permissions, type Message } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Button, IconButton, XSmallIcon } from 'discord-mana';
 import { StaticMessage, togglePin } from '@/features/messages';
 import { usePermissions } from '@/shared/hooks/usePermissions';

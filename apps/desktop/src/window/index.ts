@@ -1,4 +1,4 @@
-import type { DesktopBadge } from '@discord-react/core';
+import type { DesktopBadge } from '@discord/core';
 import { BrowserWindow } from 'electron';
 import { listen } from '@desktop/ipc';
 import { showBadge } from './badge';

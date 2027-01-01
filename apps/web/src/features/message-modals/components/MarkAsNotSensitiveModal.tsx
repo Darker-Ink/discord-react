@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CheckboxGroup, Modal, showToast, type APIAttachment, type ModalRenderProps } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import type { MessageReference } from '@discord-react/core';
+import type { MessageReference } from '@discord/core';
 import styles from './MarkAsNotSensitiveModal.module.css';
 
 type HiddenMedia = Pick<APIAttachment, 'id' | 'filename' | 'url' | 'description' | 'content_type'>;

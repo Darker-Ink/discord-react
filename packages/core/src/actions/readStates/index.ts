@@ -53,6 +53,7 @@ export const createReadStateActions = (context: ActionContext, threads: ThreadAc
 
       if (latestId && latestId !== lastReadId) {
         dispatcher.dispatch('GUILD_FEATURE_ACK', { resource_id: guildId, ack_type: type, entity_id: latestId });
+
         await rest
           .post(Routes.readStates.guildFeature(guildId, type, latestId), { waitsForRateLimits: true })
           .catch(() => undefined);

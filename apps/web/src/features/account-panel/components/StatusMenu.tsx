@@ -1,5 +1,5 @@
-import type { Status } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Status } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useStatusName, Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useStatusEnd } from '@/features/account-panel/hooks/useStatusEnd';
 import { STATUS_DURATIONS, TIMED_STATUSES } from '@/features/account-panel/lib/statusOptions';

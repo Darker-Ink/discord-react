@@ -1,4 +1,4 @@
-import type { VoiceParticipant } from '@discord-react/core';
+import type { VoiceParticipant } from '@discord/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 

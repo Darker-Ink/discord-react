@@ -1,5 +1,5 @@
-import type { SavedAccount } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { SavedAccount } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Avatar, Button, Text, getDefaultAvatarURL } from 'discord-mana';
 import { AccountMenuButton } from './AccountMenuButton';
 import styles from './AccountCard.module.css';

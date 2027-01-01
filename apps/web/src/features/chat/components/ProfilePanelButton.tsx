@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { HeaderBar, UserCircleStatusIcon } from 'discord-mana';
 import { toggleProfilePanel, useProfilePanelShown } from '@/features/user-profile';
 

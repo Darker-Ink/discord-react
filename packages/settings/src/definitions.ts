@@ -1,4 +1,4 @@
-import type { TextSource } from '@discord-react/intl';
+import type { TextSource } from '@discord/i18n';
 
 interface SettingOptions<Value> {
   label: TextSource;

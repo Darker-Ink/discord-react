@@ -10,7 +10,7 @@ import {
   Text,
   type ModalRenderProps,
 } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useSubmit } from '@/features/modals';
 import { disableRiskyPermissions } from '@/features/server-settings/lib/communitySetup';
 import { splitRiskyPermissions } from '@/features/server-settings/lib/riskyPermissions';

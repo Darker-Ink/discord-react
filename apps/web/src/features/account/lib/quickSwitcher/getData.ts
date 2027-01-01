@@ -15,8 +15,8 @@ import {
   type Channel,
   type Guild,
   type User,
-} from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+} from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { SettingsIcon, type StatusType } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import { getChannel, getGuild } from '@/shared/lib/guildData';

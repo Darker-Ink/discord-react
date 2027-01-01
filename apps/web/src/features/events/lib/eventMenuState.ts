@@ -1,4 +1,4 @@
-import { findEventException, getEventSchedule, isEventActive } from '@discord-react/core';
+import { findEventException, getEventSchedule, isEventActive } from '@discord/core';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import type { EventDetails } from './types';
 

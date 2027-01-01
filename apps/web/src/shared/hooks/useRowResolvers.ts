@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import type { APIMessage, MessageResolvers } from 'discord-mana';
 import { useMemo } from 'react';
 import { createRowResolvers } from '@/shared/lib/createRowResolvers';

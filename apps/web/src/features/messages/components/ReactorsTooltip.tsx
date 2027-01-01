@@ -1,5 +1,5 @@
-import type { Message } from '@discord-react/core';
-import { isBlockedOrIgnored } from '@discord-react/core';
+import type { Message } from '@discord/core';
+import { isBlockedOrIgnored } from '@discord/core';
 import { Emoji, getUnicodeEmojiBySurrogates, ReactionType, Text, type MessageReaction } from 'discord-mana';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useReactors } from '@/features/messages/hooks/useReactors';

@@ -1,4 +1,4 @@
-import type { Viewer } from '@discord-react/core';
+import type { Viewer } from '@discord/core';
 import { createContext, useContext } from 'react';
 import type { ChannelAbilities } from '@/features/messages/lib/getAbilities';
 

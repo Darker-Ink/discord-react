@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Text } from 'discord-mana';
 import { openOtherRequests } from '@/features/dms';
 import type { PeopleTab } from '@/features/friends/hooks/usePeople';

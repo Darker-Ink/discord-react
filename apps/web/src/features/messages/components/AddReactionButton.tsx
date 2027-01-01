@@ -1,5 +1,5 @@
-import type { Message } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Message } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Clickable, Popout, ReactionIcon, Tooltip } from 'discord-mana';
 import { useRef } from 'react';

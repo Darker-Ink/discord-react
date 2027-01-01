@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 
 /** Commands for people aren't loaded yet, so it always says that there are none. */

@@ -1,6 +1,6 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { ChannelType, PermissionFlagsBits, type APIRole } from 'discord-api-types/v10';
-import type { NewGuildChannel } from '@discord-react/core';
+import type { NewGuildChannel } from '@discord/core';
 import createIcon from '@/features/guilds/assets/templates/create.svg';
 import creatorsIcon from '@/features/guilds/assets/templates/creators.svg';
 import friendsIcon from '@/features/guilds/assets/templates/friends.svg';

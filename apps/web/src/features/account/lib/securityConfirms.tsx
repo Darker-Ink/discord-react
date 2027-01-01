@@ -1,7 +1,7 @@
 import { Text } from 'discord-mana';
 import { defineConfirm } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import type { SecurityKey } from '@discord-react/core';
+import type { SecurityKey } from '@discord/core';
 
 const SUPPORT_SCAM_WARNING =
   'someone reached out to you instead, back out and report them. Discord support will never contact you first in a direct message.';

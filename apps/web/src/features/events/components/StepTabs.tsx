@@ -1,4 +1,4 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import clsx from 'clsx';
 import { Clickable, Text } from 'discord-mana';
 import styles from './StepTabs.module.css';

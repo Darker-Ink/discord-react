@@ -1,4 +1,4 @@
-import { getSnowflakeTime } from '@discord-react/core';
+import { getSnowflakeTime } from '@discord/core';
 import { getPrivateChannelName, type Person } from '@/shared/lib/names';
 
 /** The most people a group can have, with the current user. */

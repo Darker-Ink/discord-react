@@ -1,4 +1,4 @@
-import { canMoveTo, type GuildListPlace } from '@discord-react/core';
+import { canMoveTo, type GuildListPlace } from '@discord/core';
 import type { DragEvent } from 'react';
 import { endDrag, getDrag, setDropTarget, startDrag } from '@/features/guild-list/lib/dragStore';
 import { client } from '@/shared/lib/client';

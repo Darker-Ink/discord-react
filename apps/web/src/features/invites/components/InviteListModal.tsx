@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import type { ManagedInvite } from '@discord-react/core';
+import { intl, t } from '@discord/i18n';
+import type { ManagedInvite } from '@discord/core';
 import {
   Avatar,
   Heading,

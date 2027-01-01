@@ -1,4 +1,4 @@
-import type { ReactionEmoji, UseKind } from '@discord-react/core';
+import type { ReactionEmoji, UseKind } from '@discord/core';
 import { getUnicodeEmojiBySurrogates, type EmojiPickerEmojiReference } from 'discord-mana';
 import { client } from './client';
 

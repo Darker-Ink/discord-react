@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import { APIError } from '@discord-react/core';
+import { intl, t } from '@discord/i18n';
+import { APIError } from '@discord/core';
 
 const getRetryAfter = ({ body }: APIError) => {
   return 'retry_after' in body && typeof body.retry_after === 'number' ? body.retry_after : 0;

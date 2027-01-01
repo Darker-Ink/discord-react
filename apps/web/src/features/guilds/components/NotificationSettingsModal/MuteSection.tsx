@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Divider, Select, Stack, Switch } from 'discord-mana';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
 import { MUTE_DURATIONS, createMuteConfig, getMuteDuration } from '@/features/guilds/lib/muteDurations';

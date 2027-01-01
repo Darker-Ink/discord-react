@@ -1,4 +1,4 @@
-import { Permissions, type Channel, type ForumTag } from '@discord-react/core';
+import { Permissions, type Channel, type ForumTag } from '@discord/core';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 
 const NO_TAGS: ForumTag[] = [];

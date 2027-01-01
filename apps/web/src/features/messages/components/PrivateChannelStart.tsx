@@ -1,5 +1,5 @@
-import { ChannelType, type Channel, type User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, type Channel, type User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import {
   AvatarSizes,
   ChannelWelcomeContainer,

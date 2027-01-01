@@ -1,5 +1,5 @@
 {
-  "name": "@discord-react/desktop",
+  "name": "@discord/desktop",
   "version": "0.0.0",
   "private": true,
   "description": "The Electron shell around the client.",
@@ -12,7 +12,7 @@
     "package": "electron-builder --config electron-builder.config.ts"
   },
   "devDependencies": {
-    "@discord-react/core": "workspace:*",
+    "@discord/core": "workspace:*",
     "@types/node": "catalog:",
     "electron": "^45.8.3",
     "electron-builder": "^26.18.0",

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Divider, Stack } from 'discord-mana';
 import { Fragment, useState } from 'react';
 import { Expandable } from '@/features/settings/components/common/Expandable';

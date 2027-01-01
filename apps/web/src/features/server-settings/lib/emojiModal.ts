@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { defineConfirm, defineModal } from '@/features/modals';
 
 export const EMOJI_MODAL_KEY = 'emoji-studio';

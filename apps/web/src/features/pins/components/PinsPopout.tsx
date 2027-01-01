@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { AdvancedScrollerThin, Button, Dialog, MessageActionsContext, PinIcon, Spinner, Text } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';

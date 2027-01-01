@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
-import { intl, t } from '@discord-react/intl';
-import { APIError } from '@discord-react/core';
+import { intl, t } from '@discord/i18n';
+import { APIError } from '@discord/core';
 import { Card, Text, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useSubmit } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';

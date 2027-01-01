@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { useUsernameCheck } from '@/features/account/hooks/useUsernameCheck';

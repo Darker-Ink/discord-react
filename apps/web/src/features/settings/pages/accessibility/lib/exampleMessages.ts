@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { APIMessage } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 

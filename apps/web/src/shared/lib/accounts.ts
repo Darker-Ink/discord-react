@@ -1,4 +1,4 @@
-import { createAccounts } from '@discord-react/core';
+import { createAccounts } from '@discord/core';
 import { client } from './client';
 import { tokenStorage } from './tokenStorage';
 

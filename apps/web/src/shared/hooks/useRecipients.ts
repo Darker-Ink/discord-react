@@ -1,4 +1,4 @@
-import type { Channel, User } from '@discord-react/core';
+import type { Channel, User } from '@discord/core';
 import { useClientStore } from './useClientStore';
 
 const NOBODY: string[] = [];

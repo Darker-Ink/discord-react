@@ -1,4 +1,4 @@
-import type { Channel, Message } from '@discord-react/core';
+import type { Channel, Message } from '@discord/core';
 import { EmojiIntention, EmojiPicker } from 'discord-mana';
 import { react } from '@/features/messages/lib/messageActions';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';

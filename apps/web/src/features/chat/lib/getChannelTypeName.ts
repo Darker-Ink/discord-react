@@ -1,5 +1,5 @@
-import { ChannelType } from '@discord-react/core';
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { ChannelType } from '@discord/core';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 
 const NAMES: Partial<Record<ChannelType, PlainMessage>> = {
   [ChannelType.GuildAnnouncement]: t.NEWS_CHANNEL,

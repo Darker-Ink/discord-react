@@ -1,5 +1,5 @@
 {
-  "name": "@discord-react/intl",
+  "name": "@discord/i18n",
   "version": "0.0.0",
   "private": true,
   "description": "The text of the client, in every language.",

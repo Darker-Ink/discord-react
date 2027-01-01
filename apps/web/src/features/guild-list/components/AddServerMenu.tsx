@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuItem } from 'discord-mana';
 import { openCreateServer } from '@/features/guilds';
 

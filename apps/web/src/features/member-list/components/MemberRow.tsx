@@ -6,8 +6,8 @@ import { useIsUserTyping } from '@/shared/hooks/useIsTyping';
 import { usePresence } from '@/shared/hooks/usePresence';
 import { useVisibleUser, useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
 import { getVisibleMember } from '@/shared/lib/visibleUser';
-import type { User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useHasLostAccess } from '@/features/member-list/hooks/useHasLostAccess';
 import { UserMenu } from '@/features/user-menu';
 

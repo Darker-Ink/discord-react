@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { ListThin, Spinner, type ListScrollerHandle } from 'discord-mana';
 import { useRef } from 'react';
 import { useActiveThreads } from '@/features/threads/hooks/useActiveThreads';

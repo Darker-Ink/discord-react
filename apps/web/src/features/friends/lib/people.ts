@@ -1,4 +1,4 @@
-import { RelationshipType, type Relationship, type User } from '@discord-react/core';
+import { RelationshipType, type Relationship, type User } from '@discord/core';
 
 /** Someone in the lists of the friends page. */
 export interface Person {

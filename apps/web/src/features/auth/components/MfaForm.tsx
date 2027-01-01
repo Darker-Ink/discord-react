@@ -1,4 +1,4 @@
-import type { MfaAnswer, MfaChallenge } from '@discord-react/core';
+import type { MfaAnswer, MfaChallenge } from '@discord/core';
 import { MfaCheck } from '@/features/account';
 import { AuthBox } from './AuthBox';
 import styles from './MfaForm.module.css';

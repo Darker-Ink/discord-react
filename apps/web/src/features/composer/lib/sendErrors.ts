@@ -1,5 +1,5 @@
-import { ErrorCode, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ErrorCode, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { sayAsClyde } from '@/shared/lib/clyde';

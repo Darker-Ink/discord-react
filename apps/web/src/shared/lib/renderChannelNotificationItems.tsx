@@ -1,5 +1,5 @@
-import { NotificationLevel, type Channel, type ChannelOverride } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { NotificationLevel, type Channel, type ChannelOverride } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { client } from './client';
 import { renderMuteItem } from './renderMuteItem';
 import { renderNotificationItem } from './renderNotificationItem';

@@ -1,5 +1,5 @@
-import type { Message, OutgoingFile } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Message, OutgoingFile } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { AttachmentFileIcon, Clickable, formatFileSize, ProgressBar, Text, XSmallIcon } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import styles from './UploadProgress.module.css';

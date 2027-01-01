@@ -6,8 +6,8 @@ import {
   type Channel,
   type Guild,
   type GuildSettings,
-} from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+} from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { openEvents } from '@/features/events';
 import {
   CalendarIcon,

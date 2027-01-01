@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ListNavigatorProvider, ScrollerNone } from 'discord-mana';
 import { useRef } from 'react';
 import { useListKeys } from '@/features/guild-list/hooks/useListKeys';

@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { Clickable, Heading } from 'discord-mana';
 import { ThreadMenu } from '@/features/channel-list';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';

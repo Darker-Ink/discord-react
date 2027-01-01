@@ -1,4 +1,4 @@
-import { ErrorCode, getFileLimit, omit, type OutgoingFile } from '@discord-react/core';
+import { ErrorCode, getFileLimit, omit, type OutgoingFile } from '@discord/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { createCommandOptionUpload, type CommandOptionUpload } from 'discord-mana';
 import { createStore } from 'zustand/vanilla';

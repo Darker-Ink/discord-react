@@ -1,4 +1,4 @@
-import { isLocalMessage, isNewer, isThread, type Channel, type History } from '@discord-react/core';
+import { isLocalMessage, isNewer, isThread, type Channel, type History } from '@discord/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import styles from './AnnouncementNote.module.css';

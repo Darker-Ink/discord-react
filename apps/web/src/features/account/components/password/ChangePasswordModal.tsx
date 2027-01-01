@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Stack, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, FormError } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';

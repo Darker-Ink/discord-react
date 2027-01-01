@@ -1,4 +1,4 @@
-import { isThread } from '@discord-react/core';
+import { isThread } from '@discord/core';
 import { ChannelMenu, ThreadMenu } from '@/features/channel-list';
 import { PrivateChannelMenu, UserMenu } from '@/features/user-menu';
 import { GuildMenu } from '@/shared/components/GuildMenu';

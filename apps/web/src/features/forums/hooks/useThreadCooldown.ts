@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { useIsSlowModeImmune } from '@/features/composer/hooks/useSlowMode';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useNow } from '@/shared/hooks/useNow';

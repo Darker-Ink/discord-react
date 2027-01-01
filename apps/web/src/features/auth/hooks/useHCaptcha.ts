@@ -1,4 +1,4 @@
-import type { CaptchaChallenge } from '@discord-react/core';
+import type { CaptchaChallenge } from '@discord/core';
 import { useEffect, useRef, useState } from 'react';
 import { loadHCaptcha, type HCaptcha } from '@/features/auth/lib/hCaptcha';
 

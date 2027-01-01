@@ -1,4 +1,4 @@
-import { t } from '@discord-react/intl';
+import { t } from '@discord/i18n';
 
 /** Ideas for a custom status. */
 const PROMPTS = [

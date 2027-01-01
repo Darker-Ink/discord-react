@@ -1,4 +1,4 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { Heading, Tooltip } from 'discord-mana';
 import type { NotificationLevel } from '@/features/guilds/lib/notificationSettings';

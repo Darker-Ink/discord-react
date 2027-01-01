@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { profiles } from '@discord-react/settings';
+import { profiles } from '@discord/settings';
 import {
   MessageMarkdownRendererContext,
   UserProfileActionsContext,

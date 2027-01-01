@@ -1,5 +1,5 @@
 import type { ComponentType, Context, ReactNode } from 'react';
-import { createTextHook } from '@discord-react/intl';
+import { createTextHook } from '@discord/i18n';
 import {
   AutocompleteI18nContext,
   ChatInputI18nContext,

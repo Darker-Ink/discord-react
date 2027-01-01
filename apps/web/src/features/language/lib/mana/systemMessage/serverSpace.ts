@@ -1,5 +1,5 @@
 import type { SystemMessageI18n } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 /** The leaderboard, music and whiteboard of a server. */
 export const createServerSpaceText = () =>

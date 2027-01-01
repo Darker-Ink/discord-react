@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Anchor, Card, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit, useSubmit } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import type { BackupCode } from '@discord-react/core';
+import type { BackupCode } from '@discord/core';
 import styles from './BackupCodesKeyModal.module.css';
 
 export interface BackupCodesKeyModalProps extends ModalRenderProps {

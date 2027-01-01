@@ -1,5 +1,5 @@
-import { ChannelType, isBlocked, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, isBlocked, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import { useEmphasis } from '@/shared/hooks/useEmphasis';
 import { useClientStore } from '@/shared/hooks/useClientStore';

@@ -1,4 +1,4 @@
-import type { Channel, Message } from '@discord-react/core';
+import type { Channel, Message } from '@discord/core';
 import {
   ForumLayout,
   ForumPost,

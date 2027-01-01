@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { ExpressiveModal, InlineNotice, StageIcon, type ModalRenderProps } from 'discord-mana';
 import { useCloseGuard, useSubmit } from '@/features/modals';

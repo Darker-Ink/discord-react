@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { Clickable, Field, PlayIcon, Spinner, StopIcon, Text } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useSoundPlayer } from '@/features/server-settings/hooks/useSoundPlayer';
 import { MAX_SOUND_LENGTH, type SoundSelection } from '@/features/server-settings/lib/audio';
 import styles from './SoundPreview.module.css';

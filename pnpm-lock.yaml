@@ -71,7 +71,7 @@ importers:
 
   apps/desktop:
     devDependencies:
-      '@discord-react/core':
+      '@discord/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@types/node':
@@ -89,13 +89,13 @@ importers:
 
   apps/web:
     dependencies:
-      '@discord-react/core':
+      '@discord/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@discord-react/intl':
+      '@discord/i18n':
         specifier: workspace:*
         version: link:../../packages/intl
-      '@discord-react/settings':
+      '@discord/settings':
         specifier: workspace:*
         version: link:../../packages/settings
       '@react-spring/web':
@@ -774,16 +774,16 @@ importers:
 
   packages/plugin-api:
     dependencies:
-      '@discord-react/core':
+      '@discord/core':
         specifier: workspace:*
         version: link:../core
-      '@discord-react/settings':
+      '@discord/settings':
         specifier: workspace:*
         version: link:../settings
 
   packages/settings:
     dependencies:
-      '@discord-react/intl':
+      '@discord/i18n':
         specifier: workspace:*
         version: link:../intl
       react:

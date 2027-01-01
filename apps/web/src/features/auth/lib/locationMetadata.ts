@@ -1,4 +1,4 @@
-import type { LocationMetadata } from '@discord-react/core';
+import type { LocationMetadata } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
 import { client } from '@/shared/lib/client';
 import { selectCountry } from './country';

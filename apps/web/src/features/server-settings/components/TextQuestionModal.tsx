@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FormModalFrame, useSubmit } from '@/features/modals';
 import type { TextField } from '@/features/guilds/lib/verificationForm';
 import { MAX_QUESTION_LENGTH, readQuestion, toSingleLine } from '@/features/server-settings/lib/formQuestions';

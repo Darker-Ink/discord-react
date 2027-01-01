@@ -1,4 +1,4 @@
-import { createRecurrenceRule, getOccurrenceId, getOccurrences } from '@discord-react/core';
+import { createRecurrenceRule, getOccurrenceId, getOccurrences } from '@discord/core';
 import {
   GuildScheduledEventEntityType,
   GuildScheduledEventPrivacyLevel,

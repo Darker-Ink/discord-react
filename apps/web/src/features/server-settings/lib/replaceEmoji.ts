@@ -1,5 +1,5 @@
-import { APIError } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { defineAlert } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 

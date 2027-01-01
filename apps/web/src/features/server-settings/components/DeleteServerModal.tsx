@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FormModal, UserError } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 

@@ -1,8 +1,8 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { useState } from 'react';
 import { CheckboxGroup, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
-import type { RaidOutcome } from '@discord-react/core';
+import type { RaidOutcome } from '@discord/core';
 import { client } from '@/shared/lib/client';
 
 /** Discord takes one answer. The first one here that's checked is sent. */

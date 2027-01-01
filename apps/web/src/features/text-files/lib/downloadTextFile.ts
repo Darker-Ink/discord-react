@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { saveFile } from '@/shared/lib/saveFile';
 

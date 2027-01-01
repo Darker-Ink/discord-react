@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { IconButton, Menu, MenuItem, MoreHorizontalIcon } from 'discord-mana';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 

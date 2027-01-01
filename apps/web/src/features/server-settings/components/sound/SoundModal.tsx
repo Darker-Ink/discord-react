@@ -8,7 +8,7 @@ import {
   type EmojiPickerGuild,
   type ModalRenderProps,
 } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { getSoundURL } from '@/shared/lib/cdn';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
 import { FileDropField } from '@/shared/components/FileDropField';

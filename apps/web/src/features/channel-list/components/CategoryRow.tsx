@@ -1,5 +1,5 @@
-import { Permissions } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { Permissions } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { ChevronSmallDownIcon, Clickable, PlusMediumIcon, Text, Tooltip } from 'discord-mana';
 import { memo } from 'react';

@@ -1,5 +1,5 @@
-import type { User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup } from 'discord-mana';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Modal, TextButton, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import { ImageCropper, useImageCrop, type CropShapeName } from '@/shared/components/ImageCropper';

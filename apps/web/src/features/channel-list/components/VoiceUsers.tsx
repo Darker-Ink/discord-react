@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { HeadphonesIcon, Text } from 'discord-mana';
 import type { VoiceUsersItem } from '@/features/channel-list/lib/listItems';
 import { VoiceUser } from './VoiceUser';

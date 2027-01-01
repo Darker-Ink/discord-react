@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import type { SavedCustomTheme } from '@discord-react/settings';
+import { intl, t } from '@discord/i18n';
+import type { SavedCustomTheme } from '@discord/settings';
 import { Button, CloseButton, DiceIcon, ScrollerThin, Stack, Text, createRandomTheme } from 'discord-mana';
 import { getEditableTheme } from '@/features/themes/lib/clientTheme';
 import { applyDraft, closeThemeEditor, editTheme } from '@/features/themes/lib/themeEditor';

@@ -1,5 +1,5 @@
-import { APIError } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Stack, type APIAttachment, type APIMessage } from 'discord-mana';
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
 import { MessagePreview } from '@/shared/components/MessagePreview';

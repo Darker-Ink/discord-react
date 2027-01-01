@@ -1,4 +1,4 @@
-import { omit, type Channel, type Message } from '@discord-react/core';
+import { omit, type Channel, type Message } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
 import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 import { client } from '@/shared/lib/client';

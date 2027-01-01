@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { defineAlert } from '@/features/modals';
 import { readDataUri } from '@/shared/lib/readDataUri';
 

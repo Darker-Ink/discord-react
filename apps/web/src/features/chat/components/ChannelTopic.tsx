@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { HeaderBar, Text } from 'discord-mana';
 import type { MouseEvent } from 'react';
 import { openChannelTopic } from '@/features/chat/lib/openChannelTopic';

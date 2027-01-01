@@ -2,7 +2,7 @@ import { ImagePlusIcon, Modal, Text, type ModalRenderProps } from 'discord-mana'
 import type { CropShapeName } from '@/shared/components/ImageCropper';
 import { readImage } from '@/shared/components/ImageUpload/readImage';
 import { cropImage, fileTooBig } from '@/features/account/lib/imageModals';
-import type { RecentAvatar } from '@discord-react/core';
+import type { RecentAvatar } from '@discord/core';
 import { GifTile } from './GifTile';
 import { ImageSourceTile } from './ImageSourceTile';
 import { RecentAvatars } from './RecentAvatars';

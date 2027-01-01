@@ -1,4 +1,4 @@
-import { t } from '@discord-react/intl';
+import { t } from '@discord/i18n';
 import { AccessibilityIcon } from 'discord-mana';
 import { page } from '@/features/settings/lib/nodes/define';
 import { AccessibilityPreview } from './components/AccessibilityPreview';

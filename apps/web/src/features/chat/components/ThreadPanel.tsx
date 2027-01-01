@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { HeaderBar, XSmallIcon } from 'discord-mana';
 import { closeThread, openThread, ThreadMoreButton } from '@/features/threads';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';

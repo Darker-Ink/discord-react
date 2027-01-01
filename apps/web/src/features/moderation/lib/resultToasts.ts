@@ -1,5 +1,5 @@
-import type { BulkResult } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { BulkResult } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { pluralize } from '@/shared/lib/pluralize';
 

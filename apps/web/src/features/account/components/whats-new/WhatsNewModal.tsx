@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Heading, Markdown, Modal, type ModalRenderProps } from 'discord-mana';
 import { parseChangelog, type Changelog } from '@/features/account/lib/changelog';
 import { SocialLinks } from './SocialLinks';

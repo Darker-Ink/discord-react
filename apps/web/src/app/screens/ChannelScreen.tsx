@@ -1,4 +1,4 @@
-import { isTextBased, isVocal } from '@discord-react/core';
+import { isTextBased, isVocal } from '@discord/core';
 import { useEffect } from 'react';
 import { Redirect } from 'wouter';
 import { ChatView } from '@/features/chat';

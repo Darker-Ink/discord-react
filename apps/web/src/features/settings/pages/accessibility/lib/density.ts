@@ -1,6 +1,6 @@
-import { UIDensity } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
-import { accessibility, MESSAGE_GROUP_SPACINGS, ZOOM_LEVELS, type MessageGroupSpacing } from '@discord-react/settings';
+import { UIDensity } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import { accessibility, MESSAGE_GROUP_SPACINGS, ZOOM_LEVELS, type MessageGroupSpacing } from '@discord/settings';
 import { category, radio, slider } from '@/features/settings/lib/nodes/define';
 import { accountSetting, deviceSetting } from '@/features/settings/lib/values';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';

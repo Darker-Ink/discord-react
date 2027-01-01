@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { NewThread, ThreadPanelFrame, useThreadPanel } from '@/features/threads';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { ThreadPanel } from './ThreadPanel';

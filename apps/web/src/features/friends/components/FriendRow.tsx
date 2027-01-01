@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ChatIcon, getPresenceStatus, MoreVerticalIcon } from 'discord-mana';
 import { openConversation } from '@/features/dms';
 import type { Person } from '@/features/friends/lib/people';

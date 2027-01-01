@@ -1,6 +1,6 @@
-import { getUserSetting, HourCycle } from '@discord-react/core';
-import { getDeviceLocale, setHourCycle, setLocale } from '@discord-react/intl';
-import { appearance } from '@discord-react/settings';
+import { getUserSetting, HourCycle } from '@discord/core';
+import { getDeviceLocale, setHourCycle, setLocale } from '@discord/i18n';
+import { appearance } from '@discord/settings';
 import { client } from '@/shared/lib/client';
 
 const followAccount = (locale: string) => {

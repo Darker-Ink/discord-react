@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Clickable, Heading, Text } from 'discord-mana';
 import arrow from '@/features/guilds/assets/arrow-right.svg';
 import discover from '@/features/guilds/assets/discover.svg';

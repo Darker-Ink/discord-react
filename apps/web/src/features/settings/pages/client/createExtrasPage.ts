@@ -1,5 +1,5 @@
-import { t } from '@discord-react/intl';
-import { getSettingsGroups } from '@discord-react/settings';
+import { t } from '@discord/i18n';
+import { getSettingsGroups } from '@discord/settings';
 import { MagicWandIcon } from 'discord-mana';
 import { page } from '@/features/settings/lib/nodes/define';
 import { createGroupCategory } from './createGroupCategory';

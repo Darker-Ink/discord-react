@@ -1,4 +1,4 @@
-import type { FriendRequestOptions } from '@discord-react/core';
+import type { FriendRequestOptions } from '@discord/core';
 import { userModals } from '@/features/users/modals';
 import { getUserTag, type Person } from '@/shared/lib/names';
 import { client } from '@/shared/lib/client';

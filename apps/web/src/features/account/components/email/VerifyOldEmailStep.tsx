@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { showToast, Text, type ModalRenderProps } from 'discord-mana';
 import { errorMessage, FormModalFrame, useSubmit } from '@/features/modals';
 import { EMAIL_PICTURE } from '@/features/account/lib/artwork';

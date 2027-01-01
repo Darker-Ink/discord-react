@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Heading, ScrollerThin, Text } from 'discord-mana';
 import { useId } from 'react';
 import styles from './ActiveNow.module.css';

@@ -1,4 +1,4 @@
-import type { TokenStore } from '@discord-react/core';
+import type { TokenStore } from '@discord/core';
 import { canEncrypt } from './encryption';
 import { readTokenFile, removeTokenFile, writeTokenFile } from './tokenFile';
 

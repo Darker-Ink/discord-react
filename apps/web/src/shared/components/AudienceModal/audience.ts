@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { OverwriteType, PermissionFlagsBits, type APIRole } from 'discord-api-types/v10';
 import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
 

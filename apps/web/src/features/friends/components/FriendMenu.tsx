@@ -1,5 +1,5 @@
-import type { User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuItem } from 'discord-mana';
 import { userModals } from '@/features/users';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';

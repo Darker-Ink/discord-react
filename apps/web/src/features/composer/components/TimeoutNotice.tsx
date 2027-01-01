@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ClockWarningIcon, Text } from 'discord-mana';
 import { formatCountdown } from '@/features/composer/lib/formatDuration';
 import { TIMEOUT_ARTICLE } from '@/features/moderation/lib/timeoutDurations';

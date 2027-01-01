@@ -1,5 +1,5 @@
-import { getNextOccurrenceId } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getNextOccurrenceId } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Tabs, type ModalRenderProps } from 'discord-mana';
 import { useEventActions } from '@/features/events/hooks/useEventActions';

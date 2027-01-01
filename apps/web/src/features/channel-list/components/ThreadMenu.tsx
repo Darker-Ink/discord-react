@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
 import { useThreadItems } from '@/features/channel-list/hooks/useThreadItems';
 import { useUnreadIdsInside } from '@/features/channel-list/hooks/useUnreadIdsInside';

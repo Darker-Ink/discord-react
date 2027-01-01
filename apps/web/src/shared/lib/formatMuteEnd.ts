@@ -1,5 +1,5 @@
-import type { Mutable } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Mutable } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 
 /** Undefined when it's muted until it's turned back on. */
 export const formatMuteEnd = (settings: Mutable | undefined) => {

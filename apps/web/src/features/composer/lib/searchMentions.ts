@@ -1,4 +1,4 @@
-import { canViewChannel, type Channel, type Guild, type Role, type User } from '@discord-react/core';
+import { canViewChannel, type Channel, type Guild, type Role, type User } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { getMatchScore, isGoodMatch } from '@/shared/lib/matchScore';
 

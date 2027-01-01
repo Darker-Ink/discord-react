@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CirclePlusIcon, Clickable, Divider, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FormModalFrame, UserError, useSubmit } from '@/features/modals';
 import type { ChoiceField } from '@/features/guilds/lib/verificationForm';
 import {

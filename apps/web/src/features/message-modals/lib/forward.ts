@@ -1,6 +1,6 @@
 import { ArrowAngleRightUpIcon, showToast, tokens, type APIMessage } from 'discord-mana';
 import { client } from '@/shared/lib/client';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { hasSlowmode, type Destination } from './destinations';
 import { forwardModals } from './forwardModals';
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, ButtonGroup, CloseButton, Heading, Text, type ButtonProps } from 'discord-mana';
 import styles from './MfaStep.module.css';
 import type { MfaStepProps } from './types';

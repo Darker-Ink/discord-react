@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { MaximizeIcon, ScrollerThin, Spinner, type TextFileRenderProps } from 'discord-mana';
 import { useState } from 'react';

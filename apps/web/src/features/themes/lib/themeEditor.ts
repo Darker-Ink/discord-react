@@ -1,4 +1,4 @@
-import type { SavedCustomTheme } from '@discord-react/settings';
+import type { SavedCustomTheme } from '@discord/settings';
 import { createStore } from 'zustand/vanilla';
 import { applyCustomTheme, getEditableTheme } from './clientTheme';
 

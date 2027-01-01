@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ModalRoot, type ModalRenderProps } from 'discord-mana';
 import { ClaimForm } from './ClaimForm';
 import { ConfirmationSent } from './ConfirmationSent';

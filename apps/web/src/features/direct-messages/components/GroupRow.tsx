@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import { getGroupLabel } from '@/features/direct-messages/lib/rowLabels';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';

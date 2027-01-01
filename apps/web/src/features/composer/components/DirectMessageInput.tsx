@@ -1,5 +1,5 @@
-import { ChannelType, getMessageLimit, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, getMessageLimit, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { ChannelTextArea, type UserPopoutMessageInputProps } from 'discord-mana';
 import { useMemo, useState } from 'react';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';

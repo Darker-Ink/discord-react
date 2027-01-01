@@ -1,4 +1,4 @@
-import { isForum, isThread, type Channel } from '@discord-react/core';
+import { isForum, isThread, type Channel } from '@discord/core';
 import { PinsButton } from '@/features/pins';
 import { ThreadMoreButton, ThreadsButton } from '@/features/threads';
 import { MembersButton } from './MembersButton';

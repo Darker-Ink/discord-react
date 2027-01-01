@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Anchor, Field, Stack, Switch, Text } from 'discord-mana';
 import { CopyField } from '@/shared/components/CopyField';
 import { describeExpiry, type InviteSettings } from '@/features/invites/lib/inviteSettings';

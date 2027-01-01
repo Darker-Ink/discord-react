@@ -1,4 +1,4 @@
-import { ChannelType, type Channel, type User } from '@discord-react/core';
+import { ChannelType, type Channel, type User } from '@discord/core';
 import { BlobMask, getDefaultAvatarURL, NavItem } from 'discord-mana';
 import { Link } from 'wouter';
 import { useHover } from '@/features/guild-list/hooks/useHover';

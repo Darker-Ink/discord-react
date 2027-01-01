@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { FocusRing, Heading, textVariantClassNames } from 'discord-mana';
 import { useEffect, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';

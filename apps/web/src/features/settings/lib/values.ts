@@ -1,5 +1,5 @@
-import { getUserSetting, type UserSettingName, type UserSettingValue } from '@discord-react/core';
-import type { SettingsGroup } from '@discord-react/settings';
+import { getUserSetting, type UserSettingName, type UserSettingValue } from '@discord/core';
+import type { SettingsGroup } from '@discord/settings';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 

@@ -1,4 +1,4 @@
-import type { RecentAvatar } from '@discord-react/core';
+import type { RecentAvatar } from '@discord/core';
 import { getImageURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
 

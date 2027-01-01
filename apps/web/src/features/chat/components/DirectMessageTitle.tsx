@@ -1,5 +1,5 @@
-import type { Channel, User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel, User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { AvatarSizes, HeaderBar, HiddenVisually, Tooltip } from 'discord-mana';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';

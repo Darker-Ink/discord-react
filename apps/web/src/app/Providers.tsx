@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
-import { useIntlRevision } from '@discord-react/intl';
-import { accessibility, appearance } from '@discord-react/settings';
+import { useIntlRevision } from '@discord/i18n';
+import { accessibility, appearance } from '@discord/settings';
 import { AppRoot, DisplayNameStylesContext, EmojiProvider, MediaContextProvider } from 'discord-mana';
 import { useLocation } from 'wouter';
 import { ManaLanguage, useManaLanguage } from '@/features/language';

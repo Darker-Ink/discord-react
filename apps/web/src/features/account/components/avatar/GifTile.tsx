@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { GifIcon } from 'discord-mana';
 import styles from './GifTile.module.css';
 import { ImageSourceTile } from './ImageSourceTile';

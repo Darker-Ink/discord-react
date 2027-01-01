@@ -1,5 +1,5 @@
-import { APIError, ErrorCode, getMessageLimit, MessageFlags, type Channel, type Message } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError, ErrorCode, getMessageLimit, MessageFlags, type Channel, type Message } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer, ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useEditorResolvers } from '@/features/composer/hooks/useEditorResolvers';

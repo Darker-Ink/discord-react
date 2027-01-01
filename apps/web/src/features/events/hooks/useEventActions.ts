@@ -1,5 +1,5 @@
-import { findEventException, isEventActive } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { findEventException, isEventActive } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import { BellIcon, CheckmarkLargeIcon, LinkIcon, type ButtonProps } from 'discord-mana';
 import { canStart } from '@/features/events/lib/eventTime';

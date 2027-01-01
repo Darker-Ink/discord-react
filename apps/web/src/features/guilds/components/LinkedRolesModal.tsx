@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { APIRole } from 'discord-api-types/v10';
 import { Modal, Stack, isThemeLight, useThemeContext, type ModalRenderProps } from 'discord-mana';
 import { helpArticle } from '@/shared/lib/helpArticle';

@@ -1,6 +1,6 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState, type ReactNode } from 'react';
-import type { AcceptedInvite } from '@discord-react/core';
+import type { AcceptedInvite } from '@discord/core';
 import { Button, Clickable, Text, TextButton, TextInput } from 'discord-mana';
 import { useFocusWhenReady } from '@/features/guilds/hooks/useFocusWhenReady';
 import { joinServer } from '@/features/guilds/lib/createServer';

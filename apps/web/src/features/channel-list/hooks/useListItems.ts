@@ -1,4 +1,4 @@
-import { getOverride, isMuted, isThread, type Channel } from '@discord-react/core';
+import { getOverride, isMuted, isThread, type Channel } from '@discord/core';
 import { useMemo } from 'react';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useClientStore } from '@/shared/hooks/useClientStore';

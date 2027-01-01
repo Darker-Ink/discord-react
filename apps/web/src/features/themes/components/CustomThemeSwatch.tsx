@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import { appearance } from '@discord-react/settings';
+import { intl, t } from '@discord/i18n';
+import { appearance } from '@discord/settings';
 import { PaintPaletteIcon, getCustomThemeGradient, isThemeLight, useThemeContext } from 'discord-mana';
 import { openThemeEditor } from '@/features/themes/lib/themeEditor';
 import { ThemeSwatch } from './ThemeSwatch';

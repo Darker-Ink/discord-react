@@ -1,5 +1,5 @@
-import { GuildFeature, Permissions, type Guild } from '@discord-react/core';
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { GuildFeature, Permissions, type Guild } from '@discord/core';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { MenuItem, WindowLaunchIcon } from 'discord-mana';
 
 const {

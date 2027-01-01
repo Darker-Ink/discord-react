@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { KeyCombo } from 'discord-mana';
 import type { ReactNode } from 'react';
 import styles from './LoadingScreen.module.css';

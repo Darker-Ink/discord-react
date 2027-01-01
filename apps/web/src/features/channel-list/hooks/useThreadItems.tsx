@@ -5,8 +5,8 @@ import {
   Permissions,
   ThreadMemberFlags,
   type Channel,
-} from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+} from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuCheckboxItem, MenuItem, MenuRadioItem } from 'discord-mana';
 import { channelModals } from '@/features/channels/modals';
 import { joinThread, reopenThread } from '@/features/threads/lib/threadActions';

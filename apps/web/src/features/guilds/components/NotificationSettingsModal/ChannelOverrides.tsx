@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { SearchableSelect, Stack, Text } from 'discord-mana';

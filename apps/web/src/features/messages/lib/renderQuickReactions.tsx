@@ -1,5 +1,5 @@
-import type { Message } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Message } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Emoji, MenuGroup, MenuItem, type HoverBarEmoji } from 'discord-mana';
 import styles from '@/features/messages/components/MessageMenu.module.css';

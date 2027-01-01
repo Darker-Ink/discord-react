@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { RadioGroup, Select, Stack, TextButton, type ModalRenderProps } from 'discord-mana';
@@ -7,7 +7,7 @@ import { formatChannelName, type ChannelSummary } from '@/shared/lib/channels';
 import { canCreateType, createTypeOptions, type CreatableChannelType } from '@/features/channels/lib/channelTypes';
 import { createPrivateOverwrites, type GuildInfo, type OwnMember } from '@/features/channels/lib/permissions';
 import { client } from '@/shared/lib/client';
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { ChannelNameField } from './ChannelNameField';
 
 const TYPES: CreatableChannelType[] = [

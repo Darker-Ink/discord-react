@@ -1,5 +1,5 @@
-import { Permissions, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { Permissions, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { getContentWarning, type ContentWarning } from '@/features/composer/lib/contentWarnings';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { clearUploads, explainUploadProblem, toOutgoingFile, uploadStore } from '@/features/composer/lib/uploads';

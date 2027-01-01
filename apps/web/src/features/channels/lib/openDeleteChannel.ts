@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { channelModals } from '@/features/channels/modals';
 import { client } from '@/shared/lib/client';
 import { getGuild } from '@/shared/lib/guildData';

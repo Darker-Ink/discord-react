@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup } from 'discord-mana';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { useChannel, useUser } from '@/shared/hooks/useEntities';

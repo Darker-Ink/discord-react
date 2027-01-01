@@ -1,4 +1,4 @@
-import { accessibility } from '@discord-react/settings';
+import { accessibility } from '@discord/settings';
 
 // What the browser allows.
 const MIN_RATE = 0.1;

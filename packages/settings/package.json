@@ -1,5 +1,5 @@
 {
-  "name": "@discord-react/settings",
+  "name": "@discord/settings",
   "version": "0.0.0",
   "private": true,
   "description": "Every setting and toggle, declared once.",
@@ -12,7 +12,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@discord-react/intl": "workspace:*",
+    "@discord/i18n": "workspace:*",
     "react": "catalog:",
     "zustand": "catalog:"
   },

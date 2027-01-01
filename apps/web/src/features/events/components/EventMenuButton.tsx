@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useRef } from 'react';
 import { IconButton, MoreHorizontalIcon, Popout, type IconButtonProps } from 'discord-mana';
 import { EventMenu, type EventMenuProps } from './EventMenu';

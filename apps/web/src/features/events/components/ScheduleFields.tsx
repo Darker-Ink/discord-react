@@ -1,5 +1,5 @@
-import type { EventSchedule, Repeat } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { EventSchedule, Repeat } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Select, type ListboxOption } from 'discord-mana';
 import { addHours } from '@/features/events/lib/dates';

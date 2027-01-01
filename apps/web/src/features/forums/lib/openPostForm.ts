@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { changePostForm } from './postForm';
 import { hasSeenGuidelines } from './seenGuidelines';
 

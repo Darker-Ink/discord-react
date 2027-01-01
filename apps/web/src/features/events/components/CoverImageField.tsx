@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useRef } from 'react';
 import { Button, Clickable, Field, PencilIcon, Stack, Text, tokens } from 'discord-mana';
 import { cropImage } from '@/features/account/lib/imageModals';

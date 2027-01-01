@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import { accessibility } from '@discord-react/settings';
+import { intl, t } from '@discord/i18n';
+import { accessibility } from '@discord/settings';
 import { Button, PauseIcon, PlayIcon, Slider, Stack, type SliderMark } from 'discord-mana';
 import { useEffect, useState } from 'react';
 import { speak, stopSpeaking } from '@/shared/lib/speak';

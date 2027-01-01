@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { UserError } from '@/features/modals';
 import type { ChoiceField, TextField } from '@/features/guilds/lib/verificationForm';
 

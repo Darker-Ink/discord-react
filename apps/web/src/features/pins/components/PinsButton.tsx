@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { HeaderBar, PinIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { useHasUnreadPins } from '@/features/pins/hooks/useHasUnreadPins';

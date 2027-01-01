@@ -1,4 +1,4 @@
-import { appearance, type ClientThemeSettings, type SavedCustomTheme } from '@discord-react/settings';
+import { appearance, type ClientThemeSettings, type SavedCustomTheme } from '@discord/settings';
 import { getColorTheme, isThemeLight, type ClientTheme, type ColorTheme, type Theme } from 'discord-mana';
 import { saveTheme } from './syncTheme';
 

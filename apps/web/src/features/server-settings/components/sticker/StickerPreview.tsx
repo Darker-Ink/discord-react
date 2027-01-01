@@ -1,5 +1,5 @@
 import { Field, ImagePlusIcon, LottieAnimation } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import styles from './StickerPreview.module.css';
 
 interface StickerPreviewProps {

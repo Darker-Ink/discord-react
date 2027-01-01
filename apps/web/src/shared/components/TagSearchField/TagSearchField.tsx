@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useRef, type InputHTMLAttributes, type Ref } from 'react';
 import clsx from 'clsx';
 import { Anchor, Avatar, FocusRing, ScrollerThin, XSmallIcon, useMergeRefs } from 'discord-mana';

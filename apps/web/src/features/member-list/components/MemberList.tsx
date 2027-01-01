@@ -1,5 +1,5 @@
-import { ChannelType, isThread, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, isThread, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MessageActionsContext, type MessageActions } from 'discord-mana';
 import { ProfilePopout } from '@/features/user-profile';
 import { ResolversProvider } from '@/shared/components/ResolversProvider';

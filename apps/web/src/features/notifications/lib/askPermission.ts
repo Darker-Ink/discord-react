@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import { notifications } from '@discord-react/settings';
+import { intl, t } from '@discord/i18n';
+import { notifications } from '@discord/settings';
 import icon from '@/features/notifications/assets/discord.png';
 import { playMessageSound } from './playSound';
 import { showNotification } from './showNotification';

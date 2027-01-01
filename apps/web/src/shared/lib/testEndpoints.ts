@@ -1,4 +1,4 @@
-import type { Endpoints } from '@discord-react/core';
+import type { Endpoints } from '@discord/core';
 
 const env = import.meta.env;
 

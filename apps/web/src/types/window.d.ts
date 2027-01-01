@@ -1,4 +1,4 @@
-import type { DesktopBridge } from '@discord-react/core';
+import type { DesktopBridge } from '@discord/core';
 
 declare global {
   interface Window {

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { ConfirmModal, type ModalRenderProps } from 'discord-mana';
 import { addReminder } from '@/features/message-modals/lib/reminders';
 import { DateTimeFields } from '@/shared/components/DateTimeFields';
-import type { MessageReference } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { MessageReference } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 
 interface CustomReminderModalProps extends ModalRenderProps {
   message: MessageReference;

@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import { isSystemMessage, MessageFlags, MessageType, UndocumentedMessageType } from 'discord-mana';
 
 /** What the user can do in the channel. */

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { EmojiPickerI18n } from 'discord-mana';
 
 export const createEmojiPickerText = (): EmojiPickerI18n => ({

@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 

@@ -1,4 +1,4 @@
-import { RelationshipType, type Relationship } from '@discord-react/core';
+import { RelationshipType, type Relationship } from '@discord/core';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 import { client } from '@/shared/lib/client';

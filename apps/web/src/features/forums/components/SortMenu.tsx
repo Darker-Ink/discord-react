@@ -1,5 +1,5 @@
-import { ChannelType, ForumSortOrder, ForumTagMatch, type Channel } from '@discord-react/core';
-import { getText, intl, t, type TextSource } from '@discord-react/intl';
+import { ChannelType, ForumSortOrder, ForumTagMatch, type Channel } from '@discord/core';
+import { getText, intl, t, type TextSource } from '@discord/i18n';
 import { ForumLayout, Menu, MenuGroup, MenuItem, MenuRadioItem } from 'discord-mana';
 import { useForumOptions } from '@/features/forums/hooks/useForumOptions';
 import { changeForumOptions, resetForumOptions } from '@/features/forums/lib/forumFilters';

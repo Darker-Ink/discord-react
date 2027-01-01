@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import { accessibility } from '@discord-react/settings';
+import { intl, t } from '@discord/i18n';
+import { accessibility } from '@discord/settings';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { category, link, related, select, slider, toggle } from '@/features/settings/lib/nodes/define';
 import { deviceSetting } from '@/features/settings/lib/values';

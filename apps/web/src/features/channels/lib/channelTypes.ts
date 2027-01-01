@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ChannelType, GuildFeature, PermissionFlagsBits } from 'discord-api-types/v10';
 import type { RadioGroupOption } from 'discord-mana';
 import { getChannelTypeIcon } from '@/shared/components/ChannelIcon';

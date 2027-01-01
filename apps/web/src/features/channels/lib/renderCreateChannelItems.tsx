@@ -1,4 +1,4 @@
-import { ChannelType, Permissions } from '@discord-react/core';
+import { ChannelType, Permissions } from '@discord/core';
 import { CirclePlusIcon, FolderPlusIcon, MenuItem } from 'discord-mana';
 import { openCreateChannel } from './openCreateChannel';
 

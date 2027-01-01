@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useRef, useState } from 'react';
 import { Stack, TextButton, TextInput, type ModalRenderProps } from 'discord-mana';
 import { getGroupIconURL } from '@/shared/lib/cdn';

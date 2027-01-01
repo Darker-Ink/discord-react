@@ -1,4 +1,4 @@
-import type { EventRsvp, ScheduledEvent } from '@discord-react/core';
+import type { EventRsvp, ScheduledEvent } from '@discord/core';
 import type { APIGuild } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
 import type { Person } from '@/shared/lib/names';

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, showToast, Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { errorMessage, FormModalFrame, getFieldErrors, useFormSubmit } from '@/features/modals';
 import { PasswordField } from '@/features/account/components/PasswordField';

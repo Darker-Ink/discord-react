@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, TextButton, type ModalRenderProps } from 'discord-mana';
 import { CredentialsFields, QrLogin, useLogin, usePasskeyLogin } from '@/features/auth';
 import styles from './AddAccountModal.module.css';

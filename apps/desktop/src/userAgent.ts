@@ -1,4 +1,4 @@
-import { DESKTOP_PLATFORMS, type DesktopBridge } from '@discord-react/core';
+import { DESKTOP_PLATFORMS, type DesktopBridge } from '@discord/core';
 import { app } from 'electron';
 import properties from 'virtual:client-properties';
 

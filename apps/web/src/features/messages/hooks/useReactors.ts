@@ -1,4 +1,4 @@
-import type { Message, User } from '@discord-react/core';
+import type { Message, User } from '@discord/core';
 import { ReactionType, type MessageReaction } from 'discord-mana';
 import { useEffect, useState } from 'react';
 import { client } from '@/shared/lib/client';

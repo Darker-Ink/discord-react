@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import styles from './MfaBackupWarning.module.css';
 import { MfaStep } from './MfaStep';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import { renderCreateChannelItems } from '@/features/channels';
 import { openInvite } from '@/features/invites';

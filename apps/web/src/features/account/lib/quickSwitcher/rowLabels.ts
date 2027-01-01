@@ -1,4 +1,4 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { ChannelType } from 'discord-api-types/v10';
 import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import type { LinkEntry, QuickSwitcherResult } from './types';

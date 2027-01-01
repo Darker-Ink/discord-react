@@ -1,4 +1,4 @@
-import type { MessagePin } from '@discord-react/core';
+import type { MessagePin } from '@discord/core';
 import { useCallback, useEffect, useState } from 'react';
 import { client } from '@/shared/lib/client';
 

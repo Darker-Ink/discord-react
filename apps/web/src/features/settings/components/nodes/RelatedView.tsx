@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Heading, Stack } from 'discord-mana';
 import type { RelatedNode, RenderNode } from '@/features/settings/lib/nodes/types';
 import styles from './RelatedView.module.css';

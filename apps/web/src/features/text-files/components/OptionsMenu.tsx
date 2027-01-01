@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { DownloadIcon, Menu, MenuCheckboxItem, MenuGroup, MenuItem, MoreHorizontalIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
 import { isMarkdown } from '@/features/text-files/lib/describe';

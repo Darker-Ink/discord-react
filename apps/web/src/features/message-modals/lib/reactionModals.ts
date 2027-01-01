@@ -1,5 +1,5 @@
 import { defineAlert, defineConfirm, defineModal } from '@/features/modals';
-import type { MessageReference } from '@discord-react/core';
+import type { MessageReference } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { runInBackground } from './runInBackground';
 

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FocusRing, Text } from 'discord-mana';
 import { MAX_NOTE_LENGTH } from '@/features/friends/hooks/useAddFriendForm';
 import styles from './RequestNoteField.module.css';

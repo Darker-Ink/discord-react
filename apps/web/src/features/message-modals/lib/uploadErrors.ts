@@ -1,4 +1,4 @@
-import { ErrorCode } from '@discord-react/core';
+import { ErrorCode } from '@discord/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { formatFileSize } from 'discord-mana';
 

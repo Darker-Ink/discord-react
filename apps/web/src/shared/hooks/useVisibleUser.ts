@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { profiles } from '@discord-react/settings';
+import { profiles } from '@discord/settings';
 import type { APIResolvedUser } from 'discord-mana';
 import { getVisibleUser, type VisibleUserParts } from '@/shared/lib/visibleUser';
 

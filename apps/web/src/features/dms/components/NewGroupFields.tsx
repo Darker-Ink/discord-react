@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useId } from 'react';
 import { Text, TextInput } from 'discord-mana';
 import { getDefaultGroupName } from '@/features/dms/lib/groups';

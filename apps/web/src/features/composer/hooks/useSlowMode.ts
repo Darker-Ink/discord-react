@@ -1,4 +1,4 @@
-import { Permissions, type Channel } from '@discord-react/core';
+import { Permissions, type Channel } from '@discord/core';
 import { useStore } from 'zustand';
 import { getCooldownEnd, lastSentStore } from '@/features/composer/lib/lastSent';
 import { useNow } from '@/shared/hooks/useNow';

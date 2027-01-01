@@ -1,5 +1,5 @@
-import type { User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { canInsertInto, insertIntoEditor } from '@/features/composer';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';

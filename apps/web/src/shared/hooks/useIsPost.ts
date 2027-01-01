@@ -1,4 +1,4 @@
-import { isForum, type Channel } from '@discord-react/core';
+import { isForum, type Channel } from '@discord/core';
 import { useChannel } from './useEntities';
 
 /** Whether it's a post in a forum, as their texts say "post" and not "thread". */

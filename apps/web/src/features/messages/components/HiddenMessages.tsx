@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Clickable, DenyIcon, EyeSlashIcon, SystemMessage } from 'discord-mana';
 import clsx from 'clsx';
 import { memo, useState } from 'react';

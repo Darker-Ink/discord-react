@@ -1,4 +1,4 @@
-import { createTextHook, intl } from '@discord-react/intl';
+import { createTextHook, intl } from '@discord/i18n';
 import type { DatePart } from '@/features/auth/lib/dateOfBirth';
 
 const YEARS = 101;

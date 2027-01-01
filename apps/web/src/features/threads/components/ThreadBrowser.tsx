@@ -1,5 +1,5 @@
-import { Permissions, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { Permissions, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Button, Dialog, Heading, SearchBar, ThreadIcon } from 'discord-mana';
 import { useState } from 'react';
 import { useCanCreateThreads } from '@/features/threads/hooks/useThreadPrivacy';

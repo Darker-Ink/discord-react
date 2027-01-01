@@ -1,4 +1,4 @@
-import type { History } from '@discord-react/core';
+import type { History } from '@discord/core';
 import { formatDate } from 'discord-mana';
 import { useMemo } from 'react';
 import { buildStream } from '@/features/messages/lib/buildStream';

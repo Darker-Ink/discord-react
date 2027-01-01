@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import clsx from 'clsx';
 import { Clickable, Heading, Text, Tooltip, type ModalRenderProps } from 'discord-mana';

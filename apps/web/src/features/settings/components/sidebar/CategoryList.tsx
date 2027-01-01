@@ -6,7 +6,7 @@ import { useCategoryThumb } from '@/features/settings/hooks/useCategoryThumb';
 import { useWindowState } from '@/features/settings/hooks/useWindowState';
 import { navigate } from '@/features/settings/lib/navigation/navigate';
 import type { CategoryNode } from '@/features/settings/lib/nodes/types';
-import { getText } from '@discord-react/intl';
+import { getText } from '@discord/i18n';
 import styles from './PageCategories.module.css';
 
 interface CategoryItemProps {

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { HeaderBar, Popout, ThreadIcon } from 'discord-mana';
 import { useRef } from 'react';
 import { useChannel } from '@/shared/hooks/useEntities';

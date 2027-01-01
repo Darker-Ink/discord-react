@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { TextInput, getDefaultAvatarURL } from 'discord-mana';
 import type { RecipientPicker } from '@/features/dms/hooks/useRecipientPicker';

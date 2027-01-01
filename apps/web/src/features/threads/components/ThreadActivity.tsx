@@ -1,5 +1,5 @@
-import { getSnowflakeTime, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getSnowflakeTime, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { formatTimeAgo, Text, ThreadIcon, useMessageI18n } from 'discord-mana';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useUser } from '@/shared/hooks/useEntities';
@@ -23,6 +23,7 @@ export const ThreadActivity = ({ thread }: { thread: Channel }) => {
         ) : (
           intl.string(t.THREAD_BROWSER_NO_RECENT_MESSAGES)
         )}
+
         &nbsp; • &nbsp;{time}
       </Text>
     );

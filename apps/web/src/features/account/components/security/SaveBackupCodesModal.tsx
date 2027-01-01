@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Divider, Heading, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { downloadBackupCodes } from '@/features/account/lib/backupCodes';
 import { continueWithoutBackup } from '@/features/account/lib/securityConfirms';
 import { TWO_FACTOR_ARTICLE } from '@/features/account/lib/helpArticles';
 import type { AccountUser } from '@/features/account/lib/types';
-import type { BackupCode } from '@discord-react/core';
+import type { BackupCode } from '@discord/core';
 import styles from './SaveBackupCodesModal.module.css';
 
 export type NewMfaMethod = 'totp' | 'securityKey';

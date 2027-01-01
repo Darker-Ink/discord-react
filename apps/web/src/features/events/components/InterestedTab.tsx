@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import { GroupIcon, Heading, Spinner, Text } from 'discord-mana';
 import { useInterestedUsers } from '@/features/events/hooks/useInterestedUsers';

@@ -1,4 +1,4 @@
-import { getOccurrenceId } from '@discord-react/core';
+import { getOccurrenceId } from '@discord/core';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { movieNight, movieStart, picnic, standup, talk } from './lib/sampleEvents';
 import type { EventDetails } from './lib/types';

@@ -1,4 +1,4 @@
-import type { Presence } from '@discord-react/core';
+import type { Presence } from '@discord/core';
 import { ActivityTypes } from 'discord-mana';
 
 export const HEADER_HEIGHT = 42;

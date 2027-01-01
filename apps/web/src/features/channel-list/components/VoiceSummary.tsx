@@ -1,4 +1,4 @@
-import type { User } from '@discord-react/core';
+import type { User } from '@discord/core';
 import { Mask, Text, VoiceNormalIcon } from 'discord-mana';
 import { useUser } from '@/shared/hooks/useEntities';
 import type { VoiceSummaryItem } from '@/features/channel-list/lib/listItems';

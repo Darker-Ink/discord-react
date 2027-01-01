@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { LoadingDots } from 'discord-mana';
 import { useTypingNames } from '@/features/composer/hooks/useTypingNames';
 import { SlowModeStatus } from './SlowModeStatus';

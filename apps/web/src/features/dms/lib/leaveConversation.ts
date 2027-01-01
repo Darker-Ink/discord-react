@@ -1,4 +1,4 @@
-import { ChannelType, type Channel } from '@discord-react/core';
+import { ChannelType, type Channel } from '@discord/core';
 import { closeConversation } from './closeConversation';
 import { openLeaveGroup } from './openGroupModals';
 

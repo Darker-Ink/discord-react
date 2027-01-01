@@ -1,4 +1,4 @@
-import type { User } from '@discord-react/core';
+import type { User } from '@discord/core';
 import clsx from 'clsx';
 import {
   BotTag,

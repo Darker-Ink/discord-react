@@ -1,5 +1,5 @@
 import { GuildIcon, Select } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { ServerOption } from '@/features/server-settings/components/ServerSelect';
 
 interface EmojiServerSelectProps {

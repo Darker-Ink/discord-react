@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import type { TextFileView } from '@/features/text-files/lib/types';

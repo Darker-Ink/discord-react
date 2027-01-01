@@ -1,4 +1,4 @@
-import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord-react/core';
+import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord/core';
 import { useMemo } from 'react';
 import { useThreadPrivacy } from '@/features/threads/hooks/useThreadPrivacy';
 import { useCanSend } from '@/shared/hooks/useCanSend';

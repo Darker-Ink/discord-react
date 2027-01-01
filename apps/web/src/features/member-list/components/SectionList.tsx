@@ -1,5 +1,5 @@
-import { getShownOwnerId, type Guild, type MemberList } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getShownOwnerId, type Guild, type MemberList } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { ListThin, MembersGroup, type ListScrollerHandle, type ListScrollerProps } from 'discord-mana';
 import type { Ref } from 'react';
 import { HEADER_HEIGHT } from '@/features/member-list/lib/rowHeights';

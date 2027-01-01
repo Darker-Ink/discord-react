@@ -1,4 +1,4 @@
-import { ChannelType, type Channel, type Guild } from '@discord-react/core';
+import { ChannelType, type Channel, type Guild } from '@discord/core';
 import { ListNavigatorProvider, MembersGroup, MembersGroupIds, type ListScrollerHandle } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useMemberNavigator } from '@/features/member-list/hooks/useMemberNavigator';

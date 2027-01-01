@@ -1,5 +1,5 @@
-import { type RecurrenceRule, createRecurrenceRule, getRepeat } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { type RecurrenceRule, createRecurrenceRule, getRepeat } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import {
   GuildScheduledEventEntityType,
   GuildScheduledEventPrivacyLevel,

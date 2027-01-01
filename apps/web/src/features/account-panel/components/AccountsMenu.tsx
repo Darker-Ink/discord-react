@@ -1,5 +1,5 @@
-import type { SavedAccount } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { SavedAccount } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { CircleCheckIcon, Menu, MenuGroup, MenuItem, Text } from 'discord-mana';
 import { useStore } from 'zustand';
 import { accountModals, openAccountSwitcher, switchAccount } from '@/features/account';

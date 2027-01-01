@@ -1,4 +1,4 @@
-import { ChannelType, Permissions, type Channel } from '@discord-react/core';
+import { ChannelType, Permissions, type Channel } from '@discord/core';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 
 const HAS_THREADS = new Set<ChannelType>([ChannelType.GuildText, ChannelType.GuildAnnouncement]);

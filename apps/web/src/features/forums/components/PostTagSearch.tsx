@@ -1,5 +1,5 @@
-import type { ForumTag } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { ForumTag } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Combobox, ComboboxInput, ComboboxListbox, Emoji, TagIcon } from 'discord-mana';
 import { useMemo } from 'react';
 import styles from './PostTagSearch.module.css';

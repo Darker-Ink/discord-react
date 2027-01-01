@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ChevronSmallDownIcon, ChevronSmallUpIcon, IconButton, Tooltip } from 'discord-mana';
 import styles from './ExpandButton.module.css';
 

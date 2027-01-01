@@ -1,4 +1,4 @@
-import { createLaunchProperties, DESKTOP_PLATFORMS, type ClientProperties } from '@discord-react/core';
+import { createLaunchProperties, DESKTOP_PLATFORMS, type ClientProperties } from '@discord/core';
 import propertiesByPlatform from 'virtual:client-properties';
 import { getBrowserProperties } from './browserProperties';
 

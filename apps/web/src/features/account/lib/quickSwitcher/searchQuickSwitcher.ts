@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { isVocal } from '@/shared/lib/channels';
 import { createHeader, getSuggestions } from './getSuggestions';
 import { scoreChannel, scoreResult } from './scoreResult';

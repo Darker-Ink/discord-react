@@ -1,4 +1,4 @@
-import { Permissions, type Channel } from '@discord-react/core';
+import { Permissions, type Channel } from '@discord/core';
 import { useCurrentUser, useMember } from '@/shared/hooks/useEntities';
 import { useNow } from '@/shared/hooks/useNow';
 import { usePermissions } from '@/shared/hooks/usePermissions';

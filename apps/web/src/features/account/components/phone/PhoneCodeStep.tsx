@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Field, Modal, type ModalRenderProps } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 import { CodeField } from '@/shared/components/CodeField';

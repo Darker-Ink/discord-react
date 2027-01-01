@@ -1,4 +1,4 @@
-import { createTextHook, intl } from '@discord-react/intl';
+import { createTextHook, intl } from '@discord/i18n';
 import { COUNTRY_NAMES } from '@/shared/lib/countryNames';
 import { dialCodes } from '@/shared/lib/dialCodes';
 

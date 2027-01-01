@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { APIError } from '@discord-react/core';
+import { APIError } from '@discord/core';
 import { submitReport } from '@/features/users/lib/report/reportActions';
 import { getInitialAnswers, type ReportAnswers, type ReportStep } from '@/features/users/lib/report/reportAnswers';
 import { findElement, type ReportMenu } from '@/features/users/lib/report/reportMenu';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Modal, openModal, type ModalProps, type ModalRenderProps, type OpenModalOptions } from 'discord-mana';
 import type { ModalOpener, OpenArgs } from './types';
 

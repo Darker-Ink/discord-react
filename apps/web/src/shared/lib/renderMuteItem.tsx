@@ -1,5 +1,5 @@
-import { isMuted, type Mutable } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { isMuted, type Mutable } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { formatMuteEnd } from './formatMuteEnd';
 

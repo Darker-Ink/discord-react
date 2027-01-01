@@ -1,5 +1,5 @@
-import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';

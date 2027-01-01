@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import type { APIMessage } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 

@@ -1,4 +1,4 @@
-import { type Channel, getUserSetting } from '@discord-react/core';
+import { type Channel, getUserSetting } from '@discord/core';
 import { useMemo } from 'react';
 import { client } from '@/shared/lib/client';
 import { DEFAULT_CHAT_EMOJIS, DEFAULT_REACTIONS, toEmojiReference } from '@/shared/lib/emojiUsage';

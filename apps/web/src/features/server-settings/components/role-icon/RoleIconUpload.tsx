@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button, ImagePlusIcon, Text } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { readDataUri } from '@/shared/lib/readDataUri';
 import sparkles from '@/features/server-settings/assets/role-icon-sparkles.svg';
 import styles from './RoleIconUpload.module.css';

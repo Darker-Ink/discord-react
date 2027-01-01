@@ -1,4 +1,4 @@
-import { createTextHook, intl } from '@discord-react/intl';
+import { createTextHook, intl } from '@discord/i18n';
 import { createManaText } from '@/features/language/lib/mana/mana';
 
 /** The part that discord-mana's AppRoot takes itself. */

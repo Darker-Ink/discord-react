@@ -1,4 +1,4 @@
-import type { User } from '@discord-react/core';
+import type { User } from '@discord/core';
 import { ActivityStatus, getPresenceStatus, StatusTypes, useStatusName, type APIResolvedChannel } from 'discord-mana';
 import { useVoiceChannel } from '@/features/friends/hooks/useVoiceChannel';
 import { usePresence } from '@/shared/hooks/usePresence';

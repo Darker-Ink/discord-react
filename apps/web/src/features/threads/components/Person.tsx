@@ -1,5 +1,5 @@
-import type { User } from '@discord-react/core';
-import { intl, type t } from '@discord-react/intl';
+import type { User } from '@discord/core';
+import { intl, type t } from '@discord/i18n';
 import { AvatarSizes, createResolver, getMessageAuthor, NameWithRole } from 'discord-mana';
 import { useEffect } from 'react';
 import { UserAvatar } from '@/shared/components/UserAvatar';

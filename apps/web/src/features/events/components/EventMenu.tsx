@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { useEventRsvp } from '@/features/events/hooks/useEventRsvp';
 import { getEventMenuState } from '@/features/events/lib/eventMenuState';

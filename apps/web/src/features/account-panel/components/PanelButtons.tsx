@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { toggleDeafen, toggleMute, useIsDeafened, useIsMuted } from '@/features/account-panel/lib/audioState';
 import { HEADPHONES, MICROPHONE } from '@/features/account-panel/lib/audioAnimations';
 import { AudioControl } from './AudioControl';

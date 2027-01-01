@@ -1,5 +1,5 @@
-import { APIError, isUnsolvedCaptcha } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError, isUnsolvedCaptcha } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from 'zustand';
 import { getFieldErrors, useFormSubmit, UserError, type FieldErrors } from '@/features/modals';

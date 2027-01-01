@@ -1,5 +1,5 @@
 import { CloseButton, Heading, ModalRoot, Text, showToast, type ModalRenderProps } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { useEmojiSource } from '@/features/server-settings/hooks/useEmojiSource';
 import { replaceEmoji } from '@/features/server-settings/lib/replaceEmoji';

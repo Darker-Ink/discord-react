@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import { OverwriteType, type APIRole } from 'discord-api-types/v10';
 import { Text, type ModalRenderProps } from 'discord-mana';

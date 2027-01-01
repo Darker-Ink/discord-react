@@ -1,4 +1,4 @@
-import type { BaseProperties, ClientPlatform } from '@discord-react/core';
+import type { BaseProperties, ClientPlatform } from '@discord/core';
 import { parseProperties } from './parseProperties.ts';
 
 const PLATFORMS: ClientPlatform[] = ['web', 'windows', 'mac', 'linux'];

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ModalRoot, Slide, Slides, type ModalRenderProps } from 'discord-mana';
-import type { AcceptedInvite } from '@discord-react/core';
+import type { AcceptedInvite } from '@discord/core';
 import type { APIGuild } from 'discord-api-types/v10';
 import type { ServerTemplate } from '@/features/guilds/lib/serverTemplates';
 import { openServer } from '@/shared/lib/openServer';

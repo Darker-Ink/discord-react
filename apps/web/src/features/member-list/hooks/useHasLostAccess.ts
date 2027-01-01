@@ -1,4 +1,4 @@
-import { canViewChannel, isThread } from '@discord-react/core';
+import { canViewChannel, isThread } from '@discord/core';
 import { useChannel, useGuild, useMember } from '@/shared/hooks/useEntities';
 
 /** People stay in a thread when they can't see its channel anymore. */

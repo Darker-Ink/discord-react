@@ -1,5 +1,5 @@
-import { ChannelType, isBlocked, type User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, isBlocked, type User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { useNote, openFullProfile } from '@/features/user-profile';
 import { openConversation } from '@/features/dms';

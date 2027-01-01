@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { CircleXIcon, DragIcon, IconButton } from 'discord-mana';

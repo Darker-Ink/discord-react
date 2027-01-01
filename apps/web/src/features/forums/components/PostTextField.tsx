@@ -1,5 +1,5 @@
-import { getMessageLimit, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getMessageLimit, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import type { ClipboardEvent, KeyboardEvent, Ref } from 'react';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';

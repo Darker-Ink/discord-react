@@ -1,4 +1,4 @@
-import { t, type PlainMessage } from '@discord-react/intl';
+import { t, type PlainMessage } from '@discord/i18n';
 
 /** By their two letters. */
 export const COUNTRY_NAMES: Record<string, PlainMessage> = {

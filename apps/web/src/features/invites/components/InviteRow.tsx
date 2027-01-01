@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useId, useState } from 'react';
 import clsx from 'clsx';
 import { Avatar, Button, Text, getDefaultAvatarURL } from 'discord-mana';

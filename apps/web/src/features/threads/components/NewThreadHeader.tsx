@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { HeaderBar, ThreadIcon, XSmallIcon } from 'discord-mana';
 import { getThreadUploadsId, useUploads } from '@/features/composer';
 import { discardConfirm, discardNewThread } from '@/features/threads/lib/newThreadConfirm';

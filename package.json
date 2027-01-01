@@ -1,5 +1,5 @@
 {
-  "name": "discord-react",
+  "name": "inkcord",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,11 +8,11 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @discord-react/web dev",
-    "desktop": "pnpm --filter @discord-react/desktop dev",
-    "build": "pnpm --filter @discord-react/web build",
-    "build:desktop": "pnpm build && pnpm --filter @discord-react/desktop build",
-    "package:desktop": "pnpm build:desktop && pnpm --filter @discord-react/desktop package",
+    "dev": "pnpm --filter @discord/web dev",
+    "desktop": "pnpm --filter @discord/desktop dev",
+    "build": "pnpm --filter @discord/web build",
+    "build:desktop": "pnpm build && pnpm --filter @discord/desktop build",
+    "package:desktop": "pnpm build:desktop && pnpm --filter @discord/desktop package",
     "messages": "node --experimental-strip-types --disable-warning=ExperimentalWarning packages/intl/build/cli.ts",
     "prepare": "pnpm --silent messages types",
     "check:styles": "node --experimental-strip-types --disable-warning=ExperimentalWarning apps/web/build/checkStyles.ts",

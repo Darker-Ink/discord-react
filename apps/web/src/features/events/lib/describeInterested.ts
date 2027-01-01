@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 export const describeInterested = (count: number) =>
   intl.formatToPlainString(t.GUILD_EVENT_INTERESTED_COUNT, { count });

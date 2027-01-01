@@ -1,5 +1,5 @@
-import { ChannelType, DIRECT_MESSAGES, isChannelMuted, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, DIRECT_MESSAGES, isChannelMuted, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Clickable, textVariantClassNames, XSmallIcon } from 'discord-mana';
 import type { ReactNode, Ref } from 'react';

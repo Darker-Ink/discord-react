@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { confirmations } from '@discord-react/settings';
+import { confirmations } from '@discord/settings';
 import { Checkbox, Modal, Switch, type ModalRenderProps } from 'discord-mana';
 
 interface NotSpamModalProps extends ModalRenderProps {

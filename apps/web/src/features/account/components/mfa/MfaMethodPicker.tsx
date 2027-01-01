@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ChevronSmallRightIcon, Clickable, Text } from 'discord-mana';
 import { MFA_METHOD_NAMES } from '@/features/account/lib/mfa';
 import styles from './MfaMethodPicker.module.css';

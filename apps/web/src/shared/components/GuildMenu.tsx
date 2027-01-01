@@ -1,5 +1,5 @@
-import { GuildFeature, isMuted, isOptInEnabled, NotificationLevel, Permissions } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { GuildFeature, isMuted, isOptInEnabled, NotificationLevel, Permissions } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { renderCreateChannelItems } from '@/features/channels';

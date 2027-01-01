@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 
 /** The DMs with unread messages, newest first. */

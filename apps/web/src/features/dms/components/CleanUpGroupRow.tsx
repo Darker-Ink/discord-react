@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Checkbox, Clickable, FocusRing, Text, useListItem } from 'discord-mana';
 import { getGroupName, type GroupSummary } from '@/features/dms/lib/groups';

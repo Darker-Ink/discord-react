@@ -1,5 +1,5 @@
-import { createRecurrenceRule, getRepeat } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { createRecurrenceRule, getRepeat } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import type { Ref } from 'react';
 import { Stack, Text, TextArea, TextInput } from 'discord-mana';
 import { changeStart, type DraftChange, type EventDraft } from '@/features/events/lib/eventDraft';

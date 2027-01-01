@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { navigate } from 'wouter/use-browser-location';
 import { accounts } from '@/shared/lib/accounts';

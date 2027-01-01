@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ChatPlusIcon, FriendsIcon, HeaderBar } from 'discord-mana';
 import { openNewMessage } from '@/features/dms';
 import { useFriendsTabs } from '@/features/friends/hooks/useFriendsTabs';

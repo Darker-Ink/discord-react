@@ -1,5 +1,5 @@
-import { RelationshipType, type User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { RelationshipType, type User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { useState } from 'react';
 import { addFriend, unblockUser, unignoreUser, userModals } from '@/features/users';

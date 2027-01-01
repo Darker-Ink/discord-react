@@ -1,4 +1,4 @@
-import { t } from '@discord-react/intl';
+import { t } from '@discord/i18n';
 
 export const EXAMPLE_RULES = [
   { name: t.MEMBER_VERIFICATION_RULE_BE_RESPECTFUL, text: t.MEMBER_VERIFICATION_RULE_BE_RESPECTFUL_FULL },

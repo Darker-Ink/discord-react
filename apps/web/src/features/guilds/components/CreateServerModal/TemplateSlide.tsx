@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Heading, Text } from 'discord-mana';
 import { EMPTY_SERVER, SERVER_TEMPLATES, type ServerTemplate } from '@/features/guilds/lib/serverTemplates';
 import { OptionRow } from './OptionRow';

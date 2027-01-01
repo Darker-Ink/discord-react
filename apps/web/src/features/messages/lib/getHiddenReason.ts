@@ -1,4 +1,4 @@
-import { isBlocked, isBlockedOrIgnored, type Message, type RelationshipsState } from '@discord-react/core';
+import { isBlocked, isBlockedOrIgnored, type Message, type RelationshipsState } from '@discord/core';
 import { MessageType } from 'discord-mana';
 import type { HiddenReason } from './buildStream';
 

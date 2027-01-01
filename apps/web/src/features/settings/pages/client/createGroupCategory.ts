@@ -1,5 +1,5 @@
-import { getText } from '@discord-react/intl';
-import type { Setting, SettingsGroup } from '@discord-react/settings';
+import { getText } from '@discord/i18n';
+import type { Setting, SettingsGroup } from '@discord/settings';
 import { category, select, slider, toggle } from '@/features/settings/lib/nodes/define';
 import type { SettingsNode } from '@/features/settings/lib/nodes/types';
 

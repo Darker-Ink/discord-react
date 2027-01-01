@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer } from 'discord-mana';
 import { useEffect, useRef } from 'react';
 import type { FriendsTab } from '@/features/friends/lib/friendsTab';

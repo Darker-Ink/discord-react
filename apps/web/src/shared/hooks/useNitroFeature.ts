@@ -1,4 +1,4 @@
-import { hasNitroFeature, type NitroFeature } from '@discord-react/core';
+import { hasNitroFeature, type NitroFeature } from '@discord/core';
 import { useClientStore } from './useClientStore';
 
 /** Every Nitro lock goes through this. Hide or disable the thing, never advertise Nitro. */

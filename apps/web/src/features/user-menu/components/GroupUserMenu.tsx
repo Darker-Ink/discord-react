@@ -1,5 +1,5 @@
-import type { Channel, User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel, User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { inviteModals } from '@/features/invites/modals';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';

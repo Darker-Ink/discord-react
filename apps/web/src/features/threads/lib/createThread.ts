@@ -1,5 +1,5 @@
-import { APIError, ErrorCode, type Channel, type Message, type NewThread } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError, ErrorCode, type Channel, type Message, type NewThread } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer } from 'discord-mana';
 import type { StarterMessage } from '@/features/composer';
 import { client } from '@/shared/lib/client';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { Login } from '@/features/auth/hooks/useLogin';
 import { PhoneCodeForm } from './PhoneCodeForm';
 

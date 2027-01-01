@@ -1,5 +1,5 @@
-import { getUserSetting } from '@discord-react/core';
-import { appearance } from '@discord-react/settings';
+import { getUserSetting } from '@discord/core';
+import { appearance } from '@discord/settings';
 import { ThemeTypes } from 'discord-mana';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useClientTheme } from './useClientTheme';

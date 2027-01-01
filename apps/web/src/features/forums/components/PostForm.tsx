@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { type ChannelTextAreaHandle, Text } from 'discord-mana';
 import { useEffect, useRef, type FormEvent } from 'react';
 import { useStore } from 'zustand';

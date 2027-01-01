@@ -1,4 +1,4 @@
-import { getUserSetting, UIDensity } from '@discord-react/core';
+import { getUserSetting, UIDensity } from '@discord/core';
 import { useClientStore } from './useClientStore';
 
 /** How much space there is between rows, like channels and people. */

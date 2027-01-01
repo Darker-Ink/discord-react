@@ -1,4 +1,4 @@
-import type { TokenStore } from '@discord-react/core';
+import type { TokenStore } from '@discord/core';
 
 const KEY = 'discord-react:token';
 

@@ -1,5 +1,5 @@
-import { getEventSchedule, getEventStatus } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getEventSchedule, getEventStatus } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { GuildScheduledEventEntityType, GuildScheduledEventStatus } from 'discord-api-types/v10';
 import { HOUR, MINUTE, formatEventDate, formatTime, isSameDay } from './dates';
 import type { ScheduledEvent } from './types';

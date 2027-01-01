@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { formatRoundedSize } from '@/shared/lib/formatRoundedSize';
 
 export const getExtension = (fileName: string) => fileName.split('.').at(-1) ?? '';

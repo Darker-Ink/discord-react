@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { MultiStepModal, Stack, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { UserError, useSubmit, ModalForm } from '@/features/modals';
 import { createSecurityKey } from '@/shared/lib/webauthn';
 import securityKeyPicture from '@/features/account/assets/security-key.png';
 import { client } from '@/shared/lib/client';
-import type { BackupCode, SecurityKeySetup } from '@discord-react/core';
+import type { BackupCode, SecurityKeySetup } from '@discord/core';
 import styles from './AddSecurityKeyModal.module.css';
 
 type Step = 'register' | 'name';

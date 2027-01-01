@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ClipboardEvent, type KeyboardEvent, type ReactNode } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { BaseModal, FocusRing, ListAuto, type ModalRenderProps } from 'discord-mana';
 import { useContextMenu, type ContextMenuProps } from '@/shared/hooks/useContextMenu';
 import { ExternalLink } from '@/shared/components/ExternalLink';

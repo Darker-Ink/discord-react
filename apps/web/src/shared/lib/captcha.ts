@@ -1,4 +1,4 @@
-import type { CaptchaChallenge, CaptchaHandler } from '@discord-react/core';
+import type { CaptchaChallenge, CaptchaHandler } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
 
 export interface CaptchaRequest {

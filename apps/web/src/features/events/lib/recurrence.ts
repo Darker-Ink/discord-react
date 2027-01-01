@@ -1,5 +1,5 @@
-import { getWeekOfMonth, getRepeat, type RecurrenceRule, type Repeat } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getWeekOfMonth, getRepeat, type RecurrenceRule, type Repeat } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { formatDate } from 'discord-mana';
 import { formatMonthDay, formatWeekday } from './dates';
 

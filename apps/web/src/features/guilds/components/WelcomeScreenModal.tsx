@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { type APIGuild, type APIGuildWelcomeScreen, type APIGuildWelcomeScreenChannel } from 'discord-api-types/v10';
 import { GuildIcon, Heading, Mask, Modal, Text, type ModalRenderProps } from 'discord-mana';
 import type { ChannelSummary } from '@/shared/lib/channels';

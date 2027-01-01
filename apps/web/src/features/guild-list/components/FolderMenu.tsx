@@ -1,5 +1,5 @@
-import type { GuildFolder } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { GuildFolder } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { closeAllFolders, useHasOpenFolders } from '@/features/guild-list/lib/openFolders';
 import { renderMoveItem } from '@/features/guild-list/lib/renderMoveItem';

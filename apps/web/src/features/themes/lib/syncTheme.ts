@@ -1,5 +1,5 @@
-import { getAccountTheme, hasNitroFeature } from '@discord-react/core';
-import { appearance, themes } from '@discord-react/settings';
+import { getAccountTheme, hasNitroFeature } from '@discord/core';
+import { appearance, themes } from '@discord/settings';
 import { client } from '@/shared/lib/client';
 
 const canSaveColorThemes = () => hasNitroFeature(client.stores.currentUser.getState().user, 'colorThemes');

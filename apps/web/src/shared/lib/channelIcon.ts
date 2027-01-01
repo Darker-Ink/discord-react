@@ -1,5 +1,5 @@
-import { ChannelType, isRestricted, type Channel, type Guild } from '@discord-react/core';
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { ChannelType, isRestricted, type Channel, type Guild } from '@discord/core';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import {
   AnnouncementsIcon,
   AnnouncementsLockIcon,

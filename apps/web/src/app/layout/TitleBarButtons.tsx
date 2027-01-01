@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { CircleQuestionIcon, InboxIcon } from 'discord-mana';
 import { TitleBarButton } from './TitleBarButton';
 import styles from './TitleBar.module.css';

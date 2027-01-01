@@ -1,6 +1,6 @@
 import { ChannelType } from 'discord-api-types/v10';
 import { SearchableSelect, Stack } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import {
   CREATE_CHANNEL,
   type CommunityChannels,

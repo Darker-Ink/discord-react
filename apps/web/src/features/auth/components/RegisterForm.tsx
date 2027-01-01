@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Text, TextInput, Tooltip } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';

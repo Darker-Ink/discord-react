@@ -1,5 +1,5 @@
 import { CircleErrorIcon, Text } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import styles from './RiskyRoleNotice.module.css';
 
 /** Warns that an answer gives out a role that can do a lot. */

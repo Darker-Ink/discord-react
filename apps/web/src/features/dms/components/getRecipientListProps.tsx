@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ChevronSmallDownIcon, ChevronSmallRightIcon, Clickable, Heading, Text, type ModalProps } from 'discord-mana';
 import type { RecipientPicker } from '@/features/dms/hooks/useRecipientPicker';
 import { RecipientRow } from './RecipientRow';

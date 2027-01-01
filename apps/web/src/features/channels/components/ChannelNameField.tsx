@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { EmojiIntention, TextInput } from 'discord-mana';

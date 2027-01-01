@@ -1,4 +1,4 @@
-import type { DesktopBadge } from '@discord-react/core';
+import type { DesktopBadge } from '@discord/core';
 import { app, nativeImage, type BrowserWindow } from 'electron';
 
 /** Shows what's unread on the app's icon, in the way that each system has for it. */

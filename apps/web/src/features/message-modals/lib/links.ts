@@ -1,5 +1,5 @@
-import { t } from '@discord-react/intl';
-import { data, defineSettings, toggle } from '@discord-react/settings';
+import { t } from '@discord/i18n';
+import { data, defineSettings, toggle } from '@discord/settings';
 
 const isStringList = (value: unknown): value is string[] => {
   return Array.isArray(value) && value.every((entry) => typeof entry === 'string');

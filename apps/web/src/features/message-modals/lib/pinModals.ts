@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import type { ChannelSummary } from '@/shared/lib/channels';

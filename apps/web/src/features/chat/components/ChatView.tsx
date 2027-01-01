@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { isForum, type Channel } from '@discord-react/core';
+import { isForum, type Channel } from '@discord/core';
 import { ForumView } from '@/features/forums';
 import { useThreadPanel } from '@/features/threads';
 import { useChannelName, useFormattedChannelName } from '@/shared/hooks/useChannelName';

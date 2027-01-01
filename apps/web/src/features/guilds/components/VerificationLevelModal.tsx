@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { GuildVerificationLevel, type APIGuild } from 'discord-api-types/v10';
 import { RadioGroup, type ModalRenderProps } from 'discord-mana';

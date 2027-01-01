@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { UserError } from '@/features/modals';
 
 export const SOUND_EXTENSIONS = ['mp3', 'wav', 'ogg', 'opus', 'mp4'];

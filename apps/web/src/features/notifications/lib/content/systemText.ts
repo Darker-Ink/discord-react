@@ -1,5 +1,5 @@
-import { isForum, isThread, MessageType, type Channel, type Message } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { isForum, isThread, MessageType, type Channel, type Message } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { UndocumentedMessageType, type APIMessage } from 'discord-mana';
 import { getChannelName } from '@/shared/lib/channelNames';
 import { client } from '@/shared/lib/client';

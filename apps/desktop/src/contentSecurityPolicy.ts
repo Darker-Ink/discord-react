@@ -1,4 +1,4 @@
-import { DISCORD_ENDPOINTS } from '@discord-react/core';
+import { DISCORD_ENDPOINTS } from '@discord/core';
 
 const { api, cdn, mediaProxy } = DISCORD_ENDPOINTS;
 

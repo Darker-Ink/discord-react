@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { CircleXIcon, Clickable, Emoji, EmojiButton, EmojiIntention, type EmojiPickerGuild } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import type { OnboardingAnswer } from '@/features/server-settings/lib/onboarding';
 import styles from './AnswerEmojiButton.module.css';

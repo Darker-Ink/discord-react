@@ -1,5 +1,5 @@
-import { isForum, isThread, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { isForum, isThread, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { HeaderBar } from 'discord-mana';
 import { ChannelTitle } from './ChannelTitle';
 import { ChannelToolbar } from './ChannelToolbar';

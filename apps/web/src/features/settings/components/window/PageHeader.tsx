@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { clsx } from 'clsx';
 import { ArrowSmallLeftIcon, IconButton, Stack, ThemeProvider, XLargeIcon } from 'discord-mana';
 import { useSidebarTheme } from '@/features/themes';

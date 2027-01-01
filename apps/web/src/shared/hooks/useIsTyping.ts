@@ -1,4 +1,4 @@
-import { TYPING_DURATION } from '@discord-react/core';
+import { TYPING_DURATION } from '@discord/core';
 import { useClientStore } from './useClientStore';
 import { useCurrentUser } from './useEntities';
 import { useNow } from './useNow';

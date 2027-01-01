@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { Avatar, ClickableContainer, GroupIcon, Heading, Text, Tooltip, getDefaultAvatarURL } from 'discord-mana';

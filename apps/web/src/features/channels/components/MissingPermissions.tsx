@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ChannelType } from 'discord-api-types/v10';
 import { isVocal } from '@/shared/lib/channels';
 

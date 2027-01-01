@@ -1,4 +1,4 @@
-import { getText, type TextSource } from '@discord-react/intl';
+import { getText, type TextSource } from '@discord/i18n';
 import type {
   AccordionInput,
   AccordionNode,

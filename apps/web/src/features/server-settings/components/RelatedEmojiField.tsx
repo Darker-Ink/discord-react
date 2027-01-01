@@ -12,7 +12,7 @@ import {
   type EmojiPickerGuild,
   type PopoutTriggerProps,
 } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { EmojiPopout } from '@/shared/components/EmojiButton';
 import type { RelatedEmoji } from '@/features/server-settings/lib/relatedEmoji';
 import styles from './RelatedEmojiField.module.css';

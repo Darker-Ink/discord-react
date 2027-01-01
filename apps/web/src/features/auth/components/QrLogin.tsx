@@ -1,5 +1,5 @@
-import type { RemoteAuthState } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { RemoteAuthState } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import qrCodeLogoUrl from '@/features/auth/assets/qr-code-logo.png?url';
 import { AvatarSizes, Heading, HeadingLevel, Spinner, StatusTypes, Text } from 'discord-mana';
 import type { ReactNode } from 'react';

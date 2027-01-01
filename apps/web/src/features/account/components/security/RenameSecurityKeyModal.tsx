@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useFormSubmit } from '@/features/modals';
-import type { SecurityKey } from '@discord-react/core';
+import type { SecurityKey } from '@discord/core';
 import { client } from '@/shared/lib/client';
 
 export interface RenameSecurityKeyModalProps extends ModalRenderProps {

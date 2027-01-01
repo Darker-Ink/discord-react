@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { defineConfirm } from '@/features/modals';
 import styles from './settingsConfirms.module.css';
 

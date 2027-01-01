@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { formatNameOf, nameChannel } from '@/shared/lib/channelNames';
 import { useClientStore } from './useClientStore';
 import { useRecipients } from './useRecipients';

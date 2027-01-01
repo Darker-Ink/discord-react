@@ -1,5 +1,5 @@
-import type { User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { NewUserIcon, Tooltip } from 'discord-mana';
 import { isNewMember } from '@/features/messages/lib/isNewMember';
 import { useMember } from '@/shared/hooks/useEntities';

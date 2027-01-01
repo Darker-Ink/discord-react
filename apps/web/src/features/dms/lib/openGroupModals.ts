@@ -1,4 +1,4 @@
-import { ChannelType, isListedPrivateChannel, RelationshipType, type Channel, type User } from '@discord-react/core';
+import { ChannelType, isListedPrivateChannel, RelationshipType, type Channel, type User } from '@discord/core';
 import { navigate } from 'wouter/use-browser-location';
 import { inviteModals } from '@/features/invites/modals';
 import { client } from '@/shared/lib/client';

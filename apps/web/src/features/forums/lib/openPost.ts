@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { openThread } from '@/features/threads';
 import { client } from '@/shared/lib/client';
 

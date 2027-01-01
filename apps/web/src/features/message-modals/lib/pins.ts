@@ -1,6 +1,6 @@
-import { APIError } from '@discord-react/core';
+import { APIError } from '@discord/core';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import type { MessageReference } from '@discord-react/core';
+import type { MessageReference } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { pinModals } from './pinModals';
 

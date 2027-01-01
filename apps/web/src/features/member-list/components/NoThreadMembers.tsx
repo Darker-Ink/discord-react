@@ -1,5 +1,5 @@
-import { isForum, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { isForum, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { GroupIcon, Heading, Text } from 'discord-mana';
 import stars from '@/features/member-list/assets/stars.svg';
 import { useChannel } from '@/shared/hooks/useEntities';

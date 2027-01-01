@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, type ModalRenderProps } from 'discord-mana';
 import captchaUrl from '@/features/auth/assets/captcha.svg?url';
 import type { CaptchaRequest } from '@/shared/lib/captcha';

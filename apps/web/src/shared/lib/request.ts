@@ -1,4 +1,4 @@
-import type { RequestOptions } from '@discord-react/core';
+import type { RequestOptions } from '@discord/core';
 import { client } from './client';
 
 type RequestMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';

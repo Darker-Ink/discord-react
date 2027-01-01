@@ -1,5 +1,5 @@
-import { isEventActive } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { isEventActive } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useRef, useState, type FormEvent, type RefObject } from 'react';
 import {
   Button,

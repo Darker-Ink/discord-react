@@ -1,4 +1,4 @@
-import { isVocal, type Channel } from '@discord-react/core';
+import { isVocal, type Channel } from '@discord/core';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 
 /** Whether it's the first channel of its server, which is where the server is said to start. */

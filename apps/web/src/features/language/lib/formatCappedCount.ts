@@ -1,4 +1,4 @@
-import { intl } from '@discord-react/intl';
+import { intl } from '@discord/i18n';
 
 /**
  * Text for a count that can be capped, like "50+" or "100k+". A message needs a number to pick the plural, so the cap

@@ -1,5 +1,5 @@
-import { getUserSetting } from '@discord-react/core';
-import { accessibility } from '@discord-react/settings';
+import { getUserSetting } from '@discord/core';
+import { accessibility } from '@discord/settings';
 import { useClientStore } from './useClientStore';
 
 /** The pixels between messages of different people. */

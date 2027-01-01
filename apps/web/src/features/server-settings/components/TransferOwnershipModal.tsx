@@ -11,7 +11,7 @@ import {
   getGuildIconURL,
   type ModalRenderProps,
 } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { accountModals } from '@/features/account/modals';
 import { FormModal } from '@/features/modals';
 import { getUserTag, type Person } from '@/shared/lib/names';

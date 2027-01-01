@@ -1,4 +1,4 @@
-import type { User } from '@discord-react/core';
+import type { User } from '@discord/core';
 import { useProfileAssets } from 'discord-mana';
 
 /** In pixels. */

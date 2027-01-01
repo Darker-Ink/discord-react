@@ -1,4 +1,4 @@
-import { ChannelType, type Channel, type ForumFilter } from '@discord-react/core';
+import { ChannelType, type Channel, type ForumFilter } from '@discord/core';
 import { ForumLayout } from 'discord-mana';
 import { createStore } from 'zustand/vanilla';
 import { clearOnLogout } from '@/shared/lib/clearOnLogout';

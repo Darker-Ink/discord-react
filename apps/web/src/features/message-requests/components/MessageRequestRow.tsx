@@ -1,4 +1,4 @@
-import type { Channel, User } from '@discord-react/core';
+import type { Channel, User } from '@discord/core';
 import clsx from 'clsx';
 import { Clickable, useListItem } from 'discord-mana';
 import { useState } from 'react';

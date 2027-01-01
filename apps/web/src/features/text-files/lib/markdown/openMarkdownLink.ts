@@ -1,4 +1,4 @@
-import { ChannelType, isFriend } from '@discord-react/core';
+import { ChannelType, isFriend } from '@discord/core';
 import type { MouseEvent } from 'react';
 import { messageModals } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';

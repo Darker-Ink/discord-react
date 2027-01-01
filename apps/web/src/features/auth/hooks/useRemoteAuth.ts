@@ -1,4 +1,4 @@
-import type { RemoteAuth, RemoteAuthState } from '@discord-react/core';
+import type { RemoteAuth, RemoteAuthState } from '@discord/core';
 import { useEffect, useRef, useState } from 'react';
 import { client } from '@/shared/lib/client';
 import { usePageVisible } from './usePageVisible';

@@ -1,4 +1,4 @@
-import type { Member } from '@discord-react/core';
+import type { Member } from '@discord/core';
 import { getUnicodeEmojiBySurrogates, type MessageResolvers } from 'discord-mana';
 import { getAvatarURL } from '@/shared/lib/avatars';
 import { CLYDE_AVATAR, CLYDE_ID } from '@/shared/lib/clyde';

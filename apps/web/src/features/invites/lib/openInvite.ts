@@ -1,4 +1,4 @@
-import { isCategory, isThread, Permissions, type Guild } from '@discord-react/core';
+import { isCategory, isThread, Permissions, type Guild } from '@discord/core';
 import { inviteModals } from '@/features/invites/modals';
 import { canInGuild, describeOwnMember, getChannel, getGuild, getGuildChannels } from '@/shared/lib/guildData';
 import { getOpenChannelId } from '@/shared/lib/routes';

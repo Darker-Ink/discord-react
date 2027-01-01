@@ -1,5 +1,5 @@
 declare module 'virtual:client-properties' {
-  import type { BaseProperties, ClientPlatform } from '@discord-react/core';
+  import type { BaseProperties, ClientPlatform } from '@discord/core';
 
   const properties: Record<ClientPlatform, BaseProperties>;
 

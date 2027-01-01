@@ -1,5 +1,5 @@
 import { UserFlags } from 'discord-api-types/v10';
-import { createSnowflake, MessageFlags, MessageType, type Message, type User } from '@discord-react/core';
+import { createSnowflake, MessageFlags, MessageType, type Message, type User } from '@discord/core';
 import { client } from '@/shared/lib/client';
 
 export { default as CLYDE_AVATAR } from '@/shared/assets/clyde.png';

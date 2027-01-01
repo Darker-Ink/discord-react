@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { RadioGroup, type RadioGroupOption } from 'discord-mana';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
 import {

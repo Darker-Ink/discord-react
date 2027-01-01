@@ -1,4 +1,4 @@
-import type { Channel, History } from '@discord-react/core';
+import type { Channel, History } from '@discord/core';
 import clsx from 'clsx';
 import { AdvancedScrollerAuto } from 'discord-mana';
 import type { ReactNode } from 'react';

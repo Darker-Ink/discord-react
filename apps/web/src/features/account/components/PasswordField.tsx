@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { TextInput, type TextInputProps } from 'discord-mana';
 
 export type PasswordFieldProps = Omit<TextInputProps, 'type' | 'revealable'>;

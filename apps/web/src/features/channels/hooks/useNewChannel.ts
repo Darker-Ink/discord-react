@@ -1,6 +1,6 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { APIError, type Channel } from '@discord-react/core';
+import { APIError, type Channel } from '@discord/core';
 import { ChannelType, type APIOverwrite } from 'discord-api-types/v10';
 import type { MemberOrRole } from '@/shared/components/AudienceModal';
 import { formatChannelName, type ChannelSummary } from '@/shared/lib/channels';

@@ -1,4 +1,4 @@
-import type { PowerState } from '@discord-react/core';
+import type { PowerState } from '@discord/core';
 import { BrowserWindow, powerMonitor } from 'electron';
 import { handle } from '@desktop/ipc';
 import { POWER_CHANNELS } from './channels';

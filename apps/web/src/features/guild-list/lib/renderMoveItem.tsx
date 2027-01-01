@@ -1,5 +1,5 @@
-import type { GuildFolder } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { GuildFolder } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuGroup, MenuItem } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import { getFolderName } from './folderNames';

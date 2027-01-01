@@ -1,4 +1,4 @@
-import { Permissions } from '@discord-react/core';
+import { Permissions } from '@discord/core';
 import { userModals } from '@/features/users/modals';
 import { client } from '@/shared/lib/client';
 import { canInGuild, getGuild, getPerson } from '@/shared/lib/guildData';

@@ -1,4 +1,4 @@
-import { intl } from '@discord-react/intl';
+import { intl } from '@discord/i18n';
 import { formatCalendarTime, formatDate } from 'discord-mana';
 
 export const MINUTE = 60_000;

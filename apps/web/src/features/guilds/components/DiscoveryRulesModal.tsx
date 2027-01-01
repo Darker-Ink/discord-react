@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, Stack, type ModalRenderProps } from 'discord-mana';
 import { helpArticle } from '@/shared/lib/helpArticle';

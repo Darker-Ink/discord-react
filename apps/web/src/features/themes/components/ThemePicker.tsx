@@ -1,5 +1,5 @@
-import { getText, intl, t } from '@discord-react/intl';
-import { appearance } from '@discord-react/settings';
+import { getText, intl, t } from '@discord/i18n';
+import { appearance } from '@discord/settings';
 import { COLOR_THEMES, EASTER_EGG_THEME, RAW_COLORS, Stack } from 'discord-mana';
 import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
 import { useEasterEgg } from '@/features/themes/hooks/useEasterEgg';

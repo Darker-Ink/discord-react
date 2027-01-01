@@ -1,5 +1,5 @@
-import type { Client } from '@discord-react/core';
-import type { defineSettings } from '@discord-react/settings';
+import type { Client } from '@discord/core';
+import type { defineSettings } from '@discord/settings';
 
 export interface PluginManifest {
   /** Don't change it between versions, saved settings use it. */

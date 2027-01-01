@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Text } from 'discord-mana';
 import { showAnswer, useSubmit } from '@/features/modals';
 import { CodeField } from '@/shared/components/CodeField';

@@ -3,11 +3,11 @@ import { APP_ID } from './src/identity.ts';
 
 const config: Configuration = {
   appId: APP_ID,
-  productName: 'discord-react',
+  productName: 'Inkcord',
 
   extraMetadata: {
     // Otherwise the executable and data folder get the scoped package name.
-    name: 'discord-react',
+    name: 'inkcord',
     desktopName: `${APP_ID}.desktop`,
   },
 

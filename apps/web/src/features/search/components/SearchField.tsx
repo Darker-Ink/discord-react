@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { XSmallIcon, Clickable, MagnifyingGlassIcon } from 'discord-mana';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchPlace } from '@/features/search/hooks/useSearchPlace';

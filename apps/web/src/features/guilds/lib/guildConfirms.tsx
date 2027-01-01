@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import { defineAlert, defineConfirm } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';

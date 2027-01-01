@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Modal, Text, TextButton, type ModalAction, type ModalRenderProps } from 'discord-mana';
 
 /** Discord only accepts all of them when there are few enough. */

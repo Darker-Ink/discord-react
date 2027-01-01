@@ -1,4 +1,4 @@
-import type { Channel, Guild, Member, User } from '@discord-react/core';
+import type { Channel, Guild, Member, User } from '@discord/core';
 import { useClientStore } from './useClientStore';
 
 type Id = string | null | undefined;

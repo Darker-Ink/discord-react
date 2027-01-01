@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { ManaI18n } from 'discord-mana';
 
 export const createManaText = (): ManaI18n => ({

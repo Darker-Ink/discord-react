@@ -1,4 +1,4 @@
-import type { ReactionEmoji } from '@discord-react/core';
+import type { ReactionEmoji } from '@discord/core';
 import { getUnicodeEmojiBySurrogates } from 'discord-mana';
 import { recordEmojis } from '@/shared/lib/emojiUsage';
 

@@ -1,5 +1,5 @@
-import { Permissions, type Guild } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { Permissions, type Guild } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { ListThin, type ListScrollerHandle } from 'discord-mana';
 import { useCallback, useEffect, useRef } from 'react';
 import { useDensity } from '@/shared/hooks/useDensity';

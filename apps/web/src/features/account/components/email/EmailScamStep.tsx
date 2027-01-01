@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, Text, type ModalRenderProps } from 'discord-mana';
 import { WARNING_ARTWORK } from '@/shared/lib/artwork';
 import { SCAMS_URL } from '@/features/account/lib/emailChange';

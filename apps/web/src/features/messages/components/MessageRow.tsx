@@ -1,4 +1,4 @@
-import { isMentioned, type Message } from '@discord-react/core';
+import { isMentioned, type Message } from '@discord/core';
 import {
   isSystemMessage,
   Message as MessageView,

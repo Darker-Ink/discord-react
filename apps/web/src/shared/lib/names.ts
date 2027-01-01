@@ -1,5 +1,5 @@
-import { getDisplayName, type Channel, type NamedUser } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getDisplayName, type Channel, type NamedUser } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import type { APIResolvedUser } from 'discord-mana';
 import { client } from './client';
 

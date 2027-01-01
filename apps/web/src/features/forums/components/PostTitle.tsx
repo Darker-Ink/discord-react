@@ -1,4 +1,4 @@
-import { escapeRegExp } from '@discord-react/core';
+import { escapeRegExp } from '@discord/core';
 import { Fragment, useMemo } from 'react';
 import styles from './PostTitle.module.css';
 

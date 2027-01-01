@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useMemo } from 'react';
 import { ChannelType } from 'discord-api-types/v10';
 import { Text, type ModalRenderProps } from 'discord-mana';

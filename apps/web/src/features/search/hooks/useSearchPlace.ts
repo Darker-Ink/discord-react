@@ -1,7 +1,7 @@
-import { ChannelType } from '@discord-react/core';
+import { ChannelType } from '@discord/core';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useGuild, useUser } from '@/shared/hooks/useEntities';
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 
 /** What a search from this channel goes through: its whole server, or the DM. */
 export const useSearchPlace = (channel: Channel) => {

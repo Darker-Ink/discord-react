@@ -1,4 +1,4 @@
-import type { GuildListPlace, GuildListTarget } from '@discord-react/core';
+import type { GuildListPlace, GuildListTarget } from '@discord/core';
 import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 

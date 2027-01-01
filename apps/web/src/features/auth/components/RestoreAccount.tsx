@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Stack } from 'discord-mana';
 import { RESTORABLE_TEXTS, type RestorableIssue } from '@/features/auth/lib/restorableIssues';
 import { AuthBox } from './AuthBox';

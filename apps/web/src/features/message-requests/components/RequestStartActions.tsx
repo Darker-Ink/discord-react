@@ -1,5 +1,5 @@
-import type { Channel, User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel, User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Button } from 'discord-mana';
 import { useRequestAnswer } from '@/features/message-requests/hooks/useRequestAnswer';
 import { ReportSpamButton } from './ReportSpamButton';

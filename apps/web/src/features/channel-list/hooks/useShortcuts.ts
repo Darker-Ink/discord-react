@@ -1,4 +1,4 @@
-import { getGuildPermissions, type ChannelGroup } from '@discord-react/core';
+import { getGuildPermissions, type ChannelGroup } from '@discord/core';
 import { useMemo } from 'react';
 import { getShortcuts } from '@/features/channel-list/lib/shortcuts';
 import { useClientStore } from '@/shared/hooks/useClientStore';

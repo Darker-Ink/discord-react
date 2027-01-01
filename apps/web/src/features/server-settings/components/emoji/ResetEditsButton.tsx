@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { IconButton, Menu, MenuItem, Popout, UnsendIcon } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 /** Asks once more with a menu, since it can't be undone. */
 export const ResetEditsButton = ({ onReset }: { onReset: () => void }) => {

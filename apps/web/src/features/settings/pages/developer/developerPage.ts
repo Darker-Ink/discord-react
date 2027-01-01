@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { AngleBracketsIcon } from 'discord-mana';
 import { category, page, toggle } from '@/features/settings/lib/nodes/define';
 import { accountSetting } from '@/features/settings/lib/values';

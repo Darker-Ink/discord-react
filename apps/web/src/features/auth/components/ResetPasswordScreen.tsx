@@ -1,4 +1,4 @@
-import type { MfaAnswer, MfaChallenge } from '@discord-react/core';
+import type { MfaAnswer, MfaChallenge } from '@discord/core';
 import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { getLinkToken } from '@/features/auth/lib/linkToken';

@@ -1,4 +1,4 @@
-import type { Guild } from '@discord-react/core';
+import type { Guild } from '@discord/core';
 import {
   DEFAULT_QUICK_REACTIONS,
   getUnicodeEmojiByName,

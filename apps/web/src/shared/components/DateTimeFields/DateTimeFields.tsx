@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useMemo } from 'react';
 import { DateInput, TimeInput, toMoment } from 'discord-mana';
 import styles from './DateTimeFields.module.css';

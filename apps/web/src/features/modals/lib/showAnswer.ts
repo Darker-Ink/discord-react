@@ -1,4 +1,4 @@
-import { APIError, isUnsolvedCaptcha } from '@discord-react/core';
+import { APIError, isUnsolvedCaptcha } from '@discord/core';
 import { UserError } from './errorMessage';
 
 const getAnswer = (error: APIError) => Object.values(error.fields)[0] ?? error.body.message;

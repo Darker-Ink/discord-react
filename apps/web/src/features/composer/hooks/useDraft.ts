@@ -1,4 +1,4 @@
-import type { DraftKind } from '@discord-react/core';
+import type { DraftKind } from '@discord/core';
 import { useCallback } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';

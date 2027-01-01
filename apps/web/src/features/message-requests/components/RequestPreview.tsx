@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { renderMessageMarkdown, Text } from 'discord-mana';
 import clsx from 'clsx';
 import type { RequestPreview as Preview } from '@/features/message-requests/hooks/useRequestPreview';

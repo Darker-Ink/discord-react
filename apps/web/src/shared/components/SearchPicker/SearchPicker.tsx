@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { ListThin, Text, TextInput, type TagGraphic } from 'discord-mana';
 import { PickerRow } from './PickerRow';

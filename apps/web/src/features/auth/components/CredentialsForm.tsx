@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Stack } from 'discord-mana';
 import { useLocation } from 'wouter';
 import type { Login } from '@/features/auth/hooks/useLogin';

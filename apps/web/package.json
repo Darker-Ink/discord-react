@@ -1,5 +1,5 @@
 {
-  "name": "@discord-react/web",
+  "name": "@discord/web",
   "version": "0.0.0",
   "private": true,
   "description": "The client.",
@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@discord-react/core": "workspace:*",
-    "@discord-react/intl": "workspace:*",
-    "@discord-react/settings": "workspace:*",
+    "@discord/core": "workspace:*",
+    "@discord/i18n": "workspace:*",
+    "@discord/settings": "workspace:*",
     "@react-spring/web": "catalog:",
     "clsx": "catalog:",
     "discord-api-types": "^0.38.65",

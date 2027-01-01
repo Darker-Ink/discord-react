@@ -1,4 +1,4 @@
-import type { Stores } from '@discord-react/core';
+import type { Stores } from '@discord/core';
 import { useStore, type StoreApi } from 'zustand';
 import { useShallow } from 'zustand/react/shallow';
 import { client } from '@/shared/lib/client';

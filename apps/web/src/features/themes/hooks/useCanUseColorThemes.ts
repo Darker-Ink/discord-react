@@ -1,4 +1,4 @@
-import { themes } from '@discord-react/settings';
+import { themes } from '@discord/settings';
 import { useNitroFeature } from '@/shared/hooks/useNitroFeature';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 

@@ -1,4 +1,4 @@
-import { APIError } from '@discord-react/core';
+import { APIError } from '@discord/core';
 import { UserError } from './errorMessage';
 
 /** What's wrong with each field, by the name the request gives it. */

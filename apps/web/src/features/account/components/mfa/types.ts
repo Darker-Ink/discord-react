@@ -1,5 +1,5 @@
 import type { MfaChallenge, MfaMethodType } from '@/features/account/lib/mfa';
-import type { MfaAnswer } from '@discord-react/core';
+import type { MfaAnswer } from '@discord/core';
 
 /** `backup` warns first, `backupCode` asks for the code. */
 export type MfaStepId = MfaMethodType | 'list' | 'backupCode';

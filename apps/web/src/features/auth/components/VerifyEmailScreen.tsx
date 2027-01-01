@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useLocation } from 'wouter';
 import emailVerifiedUrl from '@/features/auth/assets/email-verified.svg?url';
 import { useLinkRequest } from '@/features/auth/hooks/useLinkRequest';

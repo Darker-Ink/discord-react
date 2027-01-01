@@ -1,5 +1,5 @@
-import { createClient } from '@discord-react/core';
-import { intl } from '@discord-react/intl';
+import { createClient } from '@discord/core';
+import { intl } from '@discord/i18n';
 import { requestCaptcha } from './captcha';
 import { getClientProperties } from './clientProperties';
 import { testEndpoints } from './testEndpoints';

@@ -1,5 +1,5 @@
-import type { Message } from '@discord-react/core';
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import type { Message } from '@discord/core';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import {
   ArrowAngleLeftUpIcon,
   ArrowAngleRightUpIcon,

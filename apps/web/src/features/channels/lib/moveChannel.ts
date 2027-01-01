@@ -1,4 +1,4 @@
-import { Permissions, type Channel, type ChannelMove } from '@discord-react/core';
+import { Permissions, type Channel, type ChannelMove } from '@discord/core';
 import { showToast } from 'discord-mana';
 import type { APIOverwrite } from 'discord-api-types/v10';
 import { channelModals } from '@/features/channels/modals';

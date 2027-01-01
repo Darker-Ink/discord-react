@@ -1,4 +1,4 @@
-import { confirmations } from '@discord-react/settings';
+import { confirmations } from '@discord/settings';
 import { openModal, type ConfirmModalProps, type ModalRenderProps, type OpenModalOptions } from 'discord-mana';
 import { ConfirmDialog } from '@/features/modals/components/ConfirmDialog';
 import type { ModalOpener, OpenArgs } from './types';

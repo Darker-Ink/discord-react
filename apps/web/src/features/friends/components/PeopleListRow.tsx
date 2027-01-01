@@ -1,4 +1,4 @@
-import type { User } from '@discord-react/core';
+import type { User } from '@discord/core';
 import clsx from 'clsx';
 import { Clickable, useListItem } from 'discord-mana';
 import { useState, type ReactNode } from 'react';

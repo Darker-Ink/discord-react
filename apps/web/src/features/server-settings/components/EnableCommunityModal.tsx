@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Checkbox, Field, MultiStepModal, type ModalRenderProps, type MultiStepModalStep } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { COMMUNITY_ARTWORK } from '@/shared/lib/artwork';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import {

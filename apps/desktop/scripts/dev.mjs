@@ -27,7 +27,7 @@ const startElectron = () => {
   // Extra arguments go to Electron, e.g. `pnpm dev --remote-debugging-port=9222`.
   electronProcess = spawn(electron, [...process.argv.slice(2), desktopRoot], {
     stdio: 'inherit',
-    env: { ...process.env, DISCORD_REACT_DEV_URL: server.resolvedUrls.local[0] },
+    env: { ...process.env, INKCORD_DEV_URL: server.resolvedUrls.local[0] },
   });
 
   electronProcess.once('exit', () => {

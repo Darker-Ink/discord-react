@@ -1,4 +1,4 @@
-import { getArchivedListKey, type Channel, type ForumFilter } from '@discord-react/core';
+import { getArchivedListKey, type Channel, type ForumFilter } from '@discord/core';
 import { useEffect, useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';

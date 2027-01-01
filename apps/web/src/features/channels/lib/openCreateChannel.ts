@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import type { ChannelToDuplicate, NewChannelOptions } from '@/features/channels/hooks/useNewChannel';
 import { channelModals } from '@/features/channels/modals';
 import { describeOwnMember, getChannel, getGuild } from '@/shared/lib/guildData';

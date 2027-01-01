@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Heading, TextButton } from 'discord-mana';
 import { clearRequests } from '@/features/friends/lib/clearRequests';
 import type { PeopleSection } from '@/features/friends/lib/sections';

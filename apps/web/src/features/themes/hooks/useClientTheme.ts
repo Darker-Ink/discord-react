@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { appearance } from '@discord-react/settings';
+import { appearance } from '@discord/settings';
 import { useStore } from 'zustand';
 import { useCanUseColorThemes } from '@/features/themes/hooks/useCanUseColorThemes';
 import { resolveClientTheme } from '@/features/themes/lib/clientTheme';

@@ -1,4 +1,4 @@
-import { groupChannels, isCategory, type Channel, type ChannelGroup } from '@discord-react/core';
+import { groupChannels, isCategory, type Channel, type ChannelGroup } from '@discord/core';
 import { useMemo } from 'react';
 import { client } from '@/shared/lib/client';
 import { useAccess } from './useAccess';

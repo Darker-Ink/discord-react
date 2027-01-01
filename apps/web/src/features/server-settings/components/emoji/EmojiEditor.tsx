@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button, CloseButton, Heading, Stack, Text, TextInput } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useCloseGuard, useSubmit } from '@/features/modals';
 import type { ServerOption } from '@/features/server-settings/components/ServerSelect';
 import {

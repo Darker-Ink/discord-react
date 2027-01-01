@@ -1,4 +1,4 @@
-import { ChannelType, type Channel } from '@discord-react/core';
+import { ChannelType, type Channel } from '@discord/core';
 import { memo } from 'react';
 import { useUser } from '@/shared/hooks/useEntities';
 import { DirectMessageRow } from './DirectMessageRow';

@@ -1,5 +1,5 @@
-import type { User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { GuildIconSizes, StackedGuildIcons, Text, useUserProfileData } from 'discord-mana';
 import { useProfileData } from '@/features/user-profile';
 import styles from './RequestMutualServers.module.css';

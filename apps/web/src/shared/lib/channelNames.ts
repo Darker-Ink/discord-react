@@ -1,4 +1,4 @@
-import { ChannelType, isPrivateChannel, isThread, type Channel, type User } from '@discord-react/core';
+import { ChannelType, isPrivateChannel, isThread, type Channel, type User } from '@discord/core';
 import { client } from './client';
 import { getPrivateChannelName } from './names';
 

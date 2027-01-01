@@ -1,5 +1,5 @@
-import type { Channel, History } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel, History } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Clickable, Text, WELCOME_STICKERS, WelcomeSticker } from 'discord-mana';
 import { useCanWave } from '@/features/messages/hooks/useCanWave';
 import { useChannelName } from '@/shared/hooks/useChannelName';

@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import {
   Button,

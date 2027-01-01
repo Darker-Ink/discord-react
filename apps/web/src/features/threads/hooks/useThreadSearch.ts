@@ -1,4 +1,4 @@
-import type { ThreadSearch } from '@discord-react/core';
+import type { ThreadSearch } from '@discord/core';
 import { useCallback, useEffect, useState } from 'react';
 import { client } from '@/shared/lib/client';
 

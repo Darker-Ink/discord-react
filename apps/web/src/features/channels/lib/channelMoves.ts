@@ -1,4 +1,4 @@
-import { isCategory, isVocal, type Channel, type ChannelGroup, type ChannelMove } from '@discord-react/core';
+import { isCategory, isVocal, type Channel, type ChannelGroup, type ChannelMove } from '@discord/core';
 
 export type MovePlace = 'first' | 'last';
 

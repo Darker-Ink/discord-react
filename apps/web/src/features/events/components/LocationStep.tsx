@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { Ref } from 'react';
 import { ChannelType, GuildScheduledEventEntityType } from 'discord-api-types/v10';
 import {

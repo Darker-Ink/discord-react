@@ -1,4 +1,4 @@
-import type { Guild } from '@discord-react/core';
+import type { Guild } from '@discord/core';
 import type { ModalRenderProps } from 'discord-mana';
 import { useMemo } from 'react';
 import type { NewChannelOptions } from '@/features/channels/hooks/useNewChannel';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Avatar, AvatarSizes, Button, getDefaultAvatarURL, Heading, HeadingLevel, ScrollerThin } from 'discord-mana';
 import { useMemo } from 'react';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';

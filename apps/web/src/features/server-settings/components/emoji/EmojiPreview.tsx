@@ -1,5 +1,5 @@
 import { Field } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { ImageCrop } from '@/shared/components/ImageCropper';
 import styles from './EmojiPreview.module.css';
 

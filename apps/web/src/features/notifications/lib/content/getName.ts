@@ -1,4 +1,4 @@
-import { getDisplayName, type Channel, type User } from '@discord-react/core';
+import { getDisplayName, type Channel, type User } from '@discord/core';
 import { client } from '@/shared/lib/client';
 
 const { members, relationships } = client.stores;

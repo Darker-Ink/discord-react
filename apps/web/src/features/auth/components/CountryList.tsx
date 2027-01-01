@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { AdvancedScrollerAuto, Clickable, Dialog, Divider, SearchBar } from 'discord-mana';
 import { useState } from 'react';
 import { useCountries } from '@/shared/hooks/useCountries';

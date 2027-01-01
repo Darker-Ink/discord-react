@@ -1,5 +1,5 @@
-import { getSortedRoles, Permissions, type Guild, type Member, type Role } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getSortedRoles, Permissions, type Guild, type Member, type Role } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuCheckboxItem, MenuItem } from 'discord-mana';
 import { updateMember } from '@/features/moderation';
 import { client } from '@/shared/lib/client';

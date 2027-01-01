@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { BANNER_HEIGHT, useBannerScroll } from '@/features/channel-list/hooks/useBannerScroll';
 import styles from './ChannelList.module.css';

@@ -1,5 +1,5 @@
-import { Permissions, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { Permissions, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import {
   AppsIcon,
   AttachButton,

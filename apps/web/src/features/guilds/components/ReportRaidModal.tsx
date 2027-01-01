@@ -1,4 +1,4 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { useState } from 'react';
 import { AccessibilityAnnouncer, CheckboxGroup, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';

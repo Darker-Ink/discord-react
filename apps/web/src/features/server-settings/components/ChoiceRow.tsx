@@ -1,7 +1,7 @@
 import { useState, type DragEvent, type KeyboardEvent } from 'react';
 import clsx from 'clsx';
 import { CircleXIcon, Clickable, DragIcon, IconButton, TextInput } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { MAX_CHOICE_LENGTH, toSingleLine } from '@/features/server-settings/lib/formQuestions';
 import styles from './ChoiceRow.module.css';
 

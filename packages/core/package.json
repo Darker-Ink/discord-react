@@ -1,5 +1,5 @@
 {
-  "name": "@discord-react/core",
+  "name": "@discord/core",
   "version": "0.0.0",
   "private": true,
   "description": "Events, stores and instances. No UI.",

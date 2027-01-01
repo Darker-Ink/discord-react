@@ -1,4 +1,4 @@
-import type { TextSource } from '@discord-react/intl';
+import type { TextSource } from '@discord/i18n';
 import type {
   BadgeType,
   ButtonVariant,

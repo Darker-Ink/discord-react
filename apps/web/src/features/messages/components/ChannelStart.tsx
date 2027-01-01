@@ -1,4 +1,4 @@
-import { isPrivateChannel, isRestricted, isThread, Permissions, type Channel } from '@discord-react/core';
+import { isPrivateChannel, isRestricted, isThread, Permissions, type Channel } from '@discord/core';
 import { ChannelWelcome, Markdown, ThreadWelcome } from 'discord-mana';
 import { useIsDefaultChannel } from '@/features/messages/hooks/useIsDefaultChannel';
 import { useGuild, useUser } from '@/shared/hooks/useEntities';

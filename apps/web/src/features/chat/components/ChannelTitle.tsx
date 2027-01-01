@@ -1,4 +1,4 @@
-import { ChannelType, isThread, type Channel } from '@discord-react/core';
+import { ChannelType, isThread, type Channel } from '@discord/core';
 import { DirectMessageTitle } from './DirectMessageTitle';
 import { GroupTitle } from './GroupTitle';
 import { GuildChannelTitle } from './GuildChannelTitle';

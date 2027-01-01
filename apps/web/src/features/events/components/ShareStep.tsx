@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { CalendarIcon, CloseButton, CopyInput, Heading, Text } from 'discord-mana';
 import { EVENT_INVITE_DAYS } from '@/features/events/lib/actions';
 import styles from './ShareStep.module.css';

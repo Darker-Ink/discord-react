@@ -1,4 +1,4 @@
-import type { GuildFolder } from '@discord-react/core';
+import type { GuildFolder } from '@discord/core';
 import clsx from 'clsx';
 import { BlobMask, FocusRing } from 'discord-mana';
 import type { KeyboardEvent, Ref } from 'react';

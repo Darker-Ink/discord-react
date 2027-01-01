@@ -1,6 +1,6 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { ReactNode } from 'react';
-import { APIError } from '@discord-react/core';
+import { APIError } from '@discord/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { UserError } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';

@@ -17,7 +17,7 @@ interface PageTitleState {
 }
 
 // The window of the desktop app has its name somewhere else, and its icon has the badge.
-const APP_NAME = window.desktop ? undefined : 'Discord';
+const APP_NAME = window.desktop ? undefined : 'Inkcord';
 
 const pageTitleStore = createStore<PageTitleState>(() => ({ titles: [], badge: 0 }));
 

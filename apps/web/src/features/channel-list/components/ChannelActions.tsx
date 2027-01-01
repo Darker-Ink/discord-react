@@ -1,5 +1,5 @@
-import { ChannelType, isVocal, Permissions, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, isVocal, Permissions, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { ChatIcon, SettingsIcon, UserPlusIcon } from 'discord-mana';
 import type { ReactNode } from 'react';

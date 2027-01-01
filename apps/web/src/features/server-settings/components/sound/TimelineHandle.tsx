@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import clsx from 'clsx';
 import { ChevronSmallLeftIcon, ChevronSmallRightIcon, FocusRing } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { SoundSelection } from '@/features/server-settings/lib/audio';
 import styles from './TimelineHandle.module.css';
 

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, ConfirmModal, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { closeConversation } from '@/features/dms/lib/closeConversation';

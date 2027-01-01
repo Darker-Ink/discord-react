@@ -1,4 +1,4 @@
-import { hasOccurrenceRsvp, isInterestedInEvent, NO_RSVP } from '@discord-react/core';
+import { hasOccurrenceRsvp, isInterestedInEvent, NO_RSVP } from '@discord/core';
 import { showToast } from 'discord-mana';
 import type { EventDetails } from '@/features/events/lib/types';
 import { eventModals } from '@/features/events/modals';

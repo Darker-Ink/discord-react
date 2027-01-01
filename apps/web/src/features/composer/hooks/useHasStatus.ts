@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { useTypingNames } from '@/features/composer/hooks/useTypingNames';
 
 /** Whether there's something above the input: who's typing, or the slow mode. */

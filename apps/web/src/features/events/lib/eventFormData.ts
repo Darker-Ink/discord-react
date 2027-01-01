@@ -1,4 +1,4 @@
-import { isCategory, isVocal, Permissions, type Channel, type Guild } from '@discord-react/core';
+import { isCategory, isVocal, Permissions, type Channel, type Guild } from '@discord/core';
 import { canInGuild, getGuildChannels } from '@/shared/lib/guildData';
 import type { EventFormData, ScheduledEvent } from './types';
 

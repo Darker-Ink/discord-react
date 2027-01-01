@@ -1,5 +1,5 @@
-import { APIError, type MessageReference } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError, type MessageReference } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { createReminder } from './actions';

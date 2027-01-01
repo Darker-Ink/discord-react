@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Checkbox, Markdown, Text } from 'discord-mana';
 import type { TermsField } from '@/features/guilds/lib/verificationForm';
 import styles from './RulesField.module.css';

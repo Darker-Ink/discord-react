@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text, TextArea, TextInput, type ModalRenderProps } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FormModal } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';

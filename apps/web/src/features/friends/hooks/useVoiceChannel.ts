@@ -1,4 +1,4 @@
-import { ME, Permissions, type Channel } from '@discord-react/core';
+import { ME, Permissions, type Channel } from '@discord/core';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 

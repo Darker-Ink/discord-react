@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { ConfirmModal, Spinner, Stack, Text, type ModalRenderProps } from 'discord-mana';
 import { messageConfirms } from '@/features/message-modals/lib/messageConfirms';
-import type { MessageReference } from '@discord-react/core';
+import type { MessageReference } from '@discord/core';
 import { client } from '@/shared/lib/client';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import styles from './PublishMessageModal.module.css';
 
 interface PublishMessageModalProps extends ModalRenderProps {

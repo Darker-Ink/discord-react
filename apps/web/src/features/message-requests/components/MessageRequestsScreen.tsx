@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { EnvelopeIcon, HeaderBar } from 'discord-mana';
 import { useCallback, useId, useState } from 'react';

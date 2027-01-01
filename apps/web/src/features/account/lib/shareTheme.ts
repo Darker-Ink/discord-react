@@ -1,4 +1,4 @@
-import type { SavedCustomTheme } from '@discord-react/settings';
+import type { SavedCustomTheme } from '@discord/settings';
 import { showToast } from 'discord-mana';
 import type { Destination } from '@/features/message-modals/lib/destinations';
 import { getDestinationChannelId } from '@/features/message-modals/lib/forward';

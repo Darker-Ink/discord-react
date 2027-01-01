@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { GuildIconGuild, StatusType } from 'discord-mana';
 import { getDisplayName, getUserTag, type Person } from '@/shared/lib/names';
 

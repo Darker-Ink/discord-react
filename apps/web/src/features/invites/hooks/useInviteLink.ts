@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ManagedInvite } from '@discord-react/core';
+import type { ManagedInvite } from '@discord/core';
 import { createInvite } from '@/features/invites/lib/actions';
 import { DEFAULT_MAX_AGE, NEVER_EXPIRES, type InviteSettings } from '@/features/invites/lib/inviteSettings';
 import type { InviteTarget } from '@/features/invites/lib/inviteText';

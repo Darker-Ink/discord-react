@@ -1,4 +1,4 @@
-import { findProfile, isApplicationWidget, isGamesWidget, readWidgets } from '@discord-react/core';
+import { findProfile, isApplicationWidget, isGamesWidget, readWidgets } from '@discord/core';
 import type { ProfileWidgetDataProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';

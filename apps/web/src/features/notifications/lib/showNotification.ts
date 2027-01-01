@@ -1,4 +1,4 @@
-import { notifications } from '@discord-react/settings';
+import { notifications } from '@discord/settings';
 import { roundImage } from './roundImage';
 import type { NotificationContent } from './types';
 

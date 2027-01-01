@@ -1,5 +1,5 @@
-import type { Guild } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Guild } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Heading, Text } from 'discord-mana';
 import styles from './ServerStart.module.css';
 

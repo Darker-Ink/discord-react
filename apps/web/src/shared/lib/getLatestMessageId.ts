@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { compareSnowflakes } from '@discord-react/core';
+import type { Channel } from '@discord/core';
+import { compareSnowflakes } from '@discord/core';
 import { client } from './client';
 
 /** The newest message, or the channel's own id when there's none. */

@@ -1,4 +1,4 @@
-import { rankUses, type UseKind } from '@discord-react/core';
+import { rankUses, type UseKind } from '@discord/core';
 import { useEffect, useMemo } from 'react';
 import { client } from '@/shared/lib/client';
 import { useClientStore } from './useClientStore';

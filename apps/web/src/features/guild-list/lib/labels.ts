@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 /** For screen readers, since the badge and the pill are only drawn. */
 export const getGuildLabel = (

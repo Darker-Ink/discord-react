@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 /** By the number of names. `more` is for when other people reacted too. */
 const TEXTS = [

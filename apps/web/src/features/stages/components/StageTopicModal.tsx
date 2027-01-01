@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Checkbox, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModalFrame, useSubmit } from '@/features/modals';

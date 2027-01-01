@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { APIRole } from 'discord-api-types/v10';
 import { Divider, Field, Stack, Text, TextInput, type EmojiPickerGuild, type ModalRenderProps } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FormError, FormModalFrame, useFormSubmit } from '@/features/modals';
 import { ChannelPicker } from '@/shared/components/ChannelPicker';
 import type { ChannelSummary } from '@/shared/lib/channels';

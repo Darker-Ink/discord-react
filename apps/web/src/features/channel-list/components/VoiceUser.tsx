@@ -1,4 +1,4 @@
-import type { User, VoiceState } from '@discord-react/core';
+import type { User, VoiceState } from '@discord/core';
 import { Clickable, Popout, Text, UserGuildTag } from 'discord-mana';
 import { useRef } from 'react';
 import { UserMenu } from '@/features/user-menu';

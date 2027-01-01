@@ -6,8 +6,8 @@ import {
   Permissions,
   type Channel,
   type Guild,
-} from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+} from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
 import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
 import { openInvite } from '@/features/invites';

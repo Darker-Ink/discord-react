@@ -2,7 +2,7 @@ import { hashMessageKey } from '@discord/intl-loader-core';
 import { parseSync, Visitor } from 'vite';
 
 /** The package itself uses a path. */
-const MODULES = ['@discord-react/intl', './messages'];
+const MODULES = ['@discord/i18n', './messages'];
 
 /** `t` can also be something else in a file, and what that has isn't written like this. */
 const NAME = /^[A-Z\d_]+$/;

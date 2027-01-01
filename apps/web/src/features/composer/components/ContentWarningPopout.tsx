@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, CircleInformationIcon, Dialog, Text } from 'discord-mana';
 import type { SubmitEvent } from 'react';
 import type { ContentWarning } from '@/features/composer/lib/contentWarnings';

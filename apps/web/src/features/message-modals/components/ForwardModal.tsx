@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { getMessageLimit } from '@discord-react/core';
+import { getMessageLimit } from '@discord/core';
 import {
   ChannelTextArea,
   HiddenVisually,

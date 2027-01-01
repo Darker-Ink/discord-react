@@ -1,5 +1,5 @@
-import type { SavedAccount } from '@discord-react/core';
-import type { SavedCustomTheme } from '@discord-react/settings';
+import type { SavedAccount } from '@discord/core';
+import type { SavedCustomTheme } from '@discord/settings';
 import { AppsIcon, SettingsIcon } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import { sampleDestinations } from '@/features/message-modals/sampleMessages';

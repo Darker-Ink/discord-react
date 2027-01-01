@@ -1,5 +1,5 @@
-import { HighlightLevel, type GuildSettings } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { HighlightLevel, type GuildSettings } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuCheckboxItem, MenuGroup } from 'discord-mana';
 import { client } from './client';
 

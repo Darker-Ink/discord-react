@@ -1,4 +1,4 @@
-import type { Channel, ForumFilter } from '@discord-react/core';
+import type { Channel, ForumFilter } from '@discord/core';
 import { useEffect, useState } from 'react';
 import { client } from '@/shared/lib/client';
 

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { RefObject } from 'react';
 import { useHiddenMentions } from '@/features/guild-list/hooks/useHiddenMentions';
 import { UnreadBar } from '@/shared/components/UnreadBar';

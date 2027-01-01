@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { PermissionsI18n } from 'discord-mana';
 
 /** What the permissions of a role do. */

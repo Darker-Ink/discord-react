@@ -1,4 +1,4 @@
-import { groupChannels, type Channel, type Guild } from '@discord-react/core';
+import { groupChannels, type Channel, type Guild } from '@discord/core';
 import { client } from './client';
 import type { Person } from './names';
 

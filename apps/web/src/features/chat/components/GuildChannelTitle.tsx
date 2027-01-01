@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { HeaderBar } from 'discord-mana';
 import { ChannelTypeIcon } from './ChannelTypeIcon';
 

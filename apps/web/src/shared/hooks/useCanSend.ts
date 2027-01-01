@@ -1,4 +1,4 @@
-import { isThread, Permissions, type Channel } from '@discord-react/core';
+import { isThread, Permissions, type Channel } from '@discord/core';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 
 /** Whether the user can write in a server's channel. Everyone can in direct messages. */

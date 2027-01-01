@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { navigate } from 'wouter/use-browser-location';
 import { client } from '@/shared/lib/client';
 import { getChannelPath, getThreadPath } from '@/shared/lib/routes';

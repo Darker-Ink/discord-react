@@ -1,4 +1,4 @@
-import type { Member } from '@discord-react/core';
+import type { Member } from '@discord/core';
 
 /** The time stays in the member after it's over. */
 export const isTimedOut = ({ communication_disabled_until: until }: Member) => {

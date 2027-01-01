@@ -1,5 +1,5 @@
-import { getIgnoredMentions, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getIgnoredMentions, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MediaViewerProvider, MessageActionsContext, MessagesWrapper, NewMessagesBar } from 'discord-mana';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'wouter';

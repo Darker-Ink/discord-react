@@ -1,5 +1,5 @@
-import type { LocationMetadata } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { LocationMetadata } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Checkbox, Stack, Text } from 'discord-mana';
 
 const LINKS = { termsURL: 'https://discord.com/terms', privacyURL: 'https://discord.com/privacy' };

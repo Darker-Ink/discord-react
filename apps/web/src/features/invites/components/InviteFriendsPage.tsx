@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useMemo, useState, type ReactNode } from 'react';
 import { CircleErrorIcon, Heading, Modal, SearchBar, Text, type ModalProps, type ModalRenderProps } from 'discord-mana';
 import { isVocal, type ChannelSummary } from '@/shared/lib/channels';

@@ -1,4 +1,4 @@
-import type { GuildUnreadsState } from '@discord-react/core';
+import type { GuildUnreadsState } from '@discord/core';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 
 const sumUp = ({ unreads }: GuildUnreadsState, guildIds: string[]) => {

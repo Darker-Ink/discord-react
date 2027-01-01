@@ -1,4 +1,4 @@
-import { intl } from '@discord-react/intl';
+import { intl } from '@discord/i18n';
 import clsx from 'clsx';
 import { NumberBadge, Text, type IconProps } from 'discord-mana';
 import type { ComponentType } from 'react';

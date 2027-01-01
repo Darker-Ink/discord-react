@@ -1,4 +1,4 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { TextInput, type TextColor } from 'discord-mana';
 import { useState } from 'react';
 import { useUsernameStatus } from '@/features/auth/hooks/useUsernameStatus';

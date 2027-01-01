@@ -1,4 +1,4 @@
-import { isBlocked, isBlockedOrIgnored, type Message } from '@discord-react/core';
+import { isBlocked, isBlockedOrIgnored, type Message } from '@discord/core';
 import { useEffect, useState } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';

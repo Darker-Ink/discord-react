@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Heading, LinkExternalSmallIcon, Text } from 'discord-mana';
 import { useEffect } from 'react';
 import { useStore } from 'zustand';

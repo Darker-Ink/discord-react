@@ -1,11 +1,11 @@
-import type { RelationshipOptions } from '@discord-react/core';
+import type { RelationshipOptions } from '@discord/core';
 import type { APIInvite } from 'discord-api-types/v10';
 import { AccessibilityAnnouncer, showToast } from 'discord-mana';
 import { sendInviteToUser } from '@/features/invites/lib/actions';
 import { client } from '@/shared/lib/client';
 import { getDisplayName, type Person } from '@/shared/lib/names';
 import { request } from '@/shared/lib/request';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 const showSuccess = (text: string) => showToast({ text, variant: 'success' });
 

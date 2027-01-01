@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { EmbedI18n } from 'discord-mana';
 
 export const createEmbedText = (): EmbedI18n => ({

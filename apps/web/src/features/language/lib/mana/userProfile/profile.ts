@@ -1,5 +1,5 @@
 import type { UserProfileI18n } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 /** The profile itself: who it is, what they share with the user, and its buttons. */
 export const createProfileText = () =>

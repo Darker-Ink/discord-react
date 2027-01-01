@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { messageModals } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
 import { getCooldownEnd } from './lastSent';

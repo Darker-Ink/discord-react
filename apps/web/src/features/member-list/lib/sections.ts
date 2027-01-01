@@ -4,8 +4,8 @@ import {
   type Guild,
   type MemberListGroup,
   type MemberListSection,
-} from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+} from '@discord/core';
+import { intl, t } from '@discord/i18n';
 
 export interface MemberSection extends MemberListSection {
   title: string;

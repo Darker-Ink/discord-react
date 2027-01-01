@@ -1,5 +1,5 @@
-import type { Status, User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Status, User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useStatusName, IdIcon, PencilIcon, RibbonIcon, Status as StatusDot, UserCircleIcon } from 'discord-mana';
 import { useStatusEnd } from '@/features/account-panel/hooks/useStatusEnd';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';

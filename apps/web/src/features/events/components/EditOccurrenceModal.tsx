@@ -1,5 +1,5 @@
-import { getEventSchedule } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getEventSchedule } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import type { ModalRenderProps } from 'discord-mana';
 import { addHours } from '@/features/events/lib/dates';

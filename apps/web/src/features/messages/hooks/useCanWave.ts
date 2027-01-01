@@ -1,4 +1,4 @@
-import { ChannelType, isBlocked, type Channel, type History } from '@discord-react/core';
+import { ChannelType, isBlocked, type Channel, type History } from '@discord/core';
 import { isSystemMessage } from 'discord-mana';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser, useUser } from '@/shared/hooks/useEntities';

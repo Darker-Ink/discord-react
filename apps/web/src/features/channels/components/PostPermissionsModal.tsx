@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import {
   DEFAULT_ROLE_COLOR_STRING,

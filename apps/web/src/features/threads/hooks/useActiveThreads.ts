@@ -1,4 +1,4 @@
-import { compareSnowflakes, isActiveThread } from '@discord-react/core';
+import { compareSnowflakes, isActiveThread } from '@discord/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useChannel } from '@/shared/hooks/useEntities';

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { TextInput, type TextInputProps } from 'discord-mana';
 import { showAnswer, useSubmit, ModalForm } from '@/features/modals';
 import { useFocusWhen } from '@/features/account/hooks/useFocusWhen';

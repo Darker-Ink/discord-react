@@ -1,4 +1,4 @@
-import { ME, type Member } from '@discord-react/core';
+import { ME, type Member } from '@discord/core';
 import { isNonUserBot, type APIProfileUser, type APIUserProfile, type UserProfileDataProps } from 'discord-mana';
 import { useEffect, useMemo } from 'react';
 import { useNote } from '@/features/user-profile/hooks/useNote';

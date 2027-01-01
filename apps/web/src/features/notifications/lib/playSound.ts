@@ -1,4 +1,4 @@
-import { sounds } from '@discord-react/settings';
+import { sounds } from '@discord/settings';
 import messageInViewSound from '@/features/notifications/assets/message-in-view.mp3';
 import messageSound from '@/features/notifications/assets/message.mp3';
 

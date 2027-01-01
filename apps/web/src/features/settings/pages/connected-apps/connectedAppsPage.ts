@@ -1,4 +1,4 @@
-import { t } from '@discord-react/intl';
+import { t } from '@discord/i18n';
 import { LinkIcon } from 'discord-mana';
 import { page } from '@/features/settings/lib/nodes/define';
 

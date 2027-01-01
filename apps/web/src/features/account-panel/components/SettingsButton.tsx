@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { loadSettingsAnimation, LottieIcon, type LottieIconHandle } from 'discord-mana';
 import { useRef } from 'react';
 

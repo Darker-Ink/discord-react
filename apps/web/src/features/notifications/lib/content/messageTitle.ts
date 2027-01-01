@@ -1,4 +1,4 @@
-import { ChannelType, MessageType, type Channel, type Message } from '@discord-react/core';
+import { ChannelType, MessageType, type Channel, type Message } from '@discord/core';
 import { getChannelName, getFormattedChannelName } from '@/shared/lib/channelNames';
 import { getChannel } from '@/shared/lib/guildData';
 import { getName } from './getName';

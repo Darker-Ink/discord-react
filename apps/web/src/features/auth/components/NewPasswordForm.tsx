@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, ButtonGroup, TextInput } from 'discord-mana';
 import { useLocation } from 'wouter';
 import errorUrl from '@/features/auth/assets/reset-password-error.svg?url';

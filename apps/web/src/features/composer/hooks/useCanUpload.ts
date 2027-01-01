@@ -1,4 +1,4 @@
-import { Permissions, type Channel } from '@discord-react/core';
+import { Permissions, type Channel } from '@discord/core';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 

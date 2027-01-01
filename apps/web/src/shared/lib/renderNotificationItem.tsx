@@ -1,5 +1,5 @@
-import { NotificationLevel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { NotificationLevel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuGroup, MenuItem, MenuRadioItem } from 'discord-mana';
 import type { ReactNode } from 'react';
 

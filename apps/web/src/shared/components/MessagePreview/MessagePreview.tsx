@@ -1,4 +1,4 @@
-import type { Message as ClientMessage } from '@discord-react/core';
+import type { Message as ClientMessage } from '@discord/core';
 import clsx from 'clsx';
 import { Message, renderEmbedMarkdown, renderMessageMarkdown, type APIMessage } from 'discord-mana';
 import { useMemo } from 'react';

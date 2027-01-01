@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import type { SavedCustomTheme } from '@discord-react/settings';
+import { intl, t } from '@discord/i18n';
+import type { SavedCustomTheme } from '@discord/settings';
 import clsx from 'clsx';
 import { Clickable, ThemeDarkIcon, ThemeLightIcon, Tooltip } from 'discord-mana';
 import styles from './BaseThemeToggle.module.css';

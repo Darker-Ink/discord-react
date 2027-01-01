@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 
 const MENTION = /<(@!?|#)(\d+)>/g;
 

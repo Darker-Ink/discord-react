@@ -1,5 +1,5 @@
-import type { Message, ReactionEmoji } from '@discord-react/core';
-import { canEditMessage } from '@discord-react/core';
+import type { Message, ReactionEmoji } from '@discord/core';
+import { canEditMessage } from '@discord/core';
 import { getUnicodeEmojiByName } from 'discord-mana';
 import { react } from '@/features/messages';
 import { client } from '@/shared/lib/client';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Clickable, CopyIcon, Tooltip } from 'discord-mana';
 import { useState } from 'react';
 import styles from './CopyUsernameButton.module.css';

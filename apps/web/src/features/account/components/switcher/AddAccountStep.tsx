@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, Text, type ModalRenderProps } from 'discord-mana';
 import { MfaCheck } from '@/features/account/components/mfa/MfaCheck';
 import { PhoneCodeStep, RESTORABLE_TEXTS, type Login } from '@/features/auth';

@@ -1,4 +1,4 @@
-import { getSnowflakeTime, type Member } from '@discord-react/core';
+import { getSnowflakeTime, type Member } from '@discord/core';
 
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 

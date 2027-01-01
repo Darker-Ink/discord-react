@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, ListThin, type ListScrollerHandle } from 'discord-mana';
 import { Fragment, useEffect, useRef } from 'react';
 import { useRoute } from 'wouter';

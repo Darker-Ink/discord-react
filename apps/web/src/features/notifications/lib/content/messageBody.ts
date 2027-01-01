@@ -1,5 +1,5 @@
-import { ChannelType, MessageFlags, MessageType, type Channel, type Message } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, MessageFlags, MessageType, type Channel, type Message } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MessageActivityType, MessageReferenceType } from 'discord-api-types/v10';
 import { isSystemMessage, parseTimestamp, type TimestampFormat } from 'discord-mana';
 import { toPlainText } from '@/shared/lib/toPlainText';

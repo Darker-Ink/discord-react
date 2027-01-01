@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import clsx from 'clsx';
 import { useHasStatus } from '@/features/composer';
 import styles from './BottomFade.module.css';

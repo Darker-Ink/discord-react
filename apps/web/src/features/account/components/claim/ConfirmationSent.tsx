@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, FlexDirection, LegacyModalCloseButton, LegacyModalFooter, ModalContent, Text } from 'discord-mana';
 import { openCurrentDownload } from '@/features/account/lib/downloads';
 import artwork from '@/features/account/assets/email-sent.svg';

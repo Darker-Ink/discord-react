@@ -1,11 +1,11 @@
 import { useState, type MouseEvent } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { AccessibilityAnnouncer, CircleErrorIcon, Heading, HiddenVisually, Text } from 'discord-mana';
 import { errorMessage } from '@/features/modals';
 import { avatarNotRemoved, removeAvatar } from '@/features/account/lib/imageModals';
 import { MAX_RECENT_AVATARS, downloadRecentAvatar } from '@/features/account/lib/recentAvatars';
 import { client } from '@/shared/lib/client';
-import type { RecentAvatar } from '@discord-react/core';
+import type { RecentAvatar } from '@discord/core';
 import { RecentAvatarButton } from './RecentAvatarButton';
 import styles from './RecentAvatars.module.css';
 

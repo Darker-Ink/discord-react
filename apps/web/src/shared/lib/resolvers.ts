@@ -1,4 +1,4 @@
-import { canViewChannel, getPresence, isThread, type Channel } from '@discord-react/core';
+import { canViewChannel, getPresence, isThread, type Channel } from '@discord/core';
 import type { APIResolvedChannel, MessageResolvers } from 'discord-mana';
 import { client } from './client';
 

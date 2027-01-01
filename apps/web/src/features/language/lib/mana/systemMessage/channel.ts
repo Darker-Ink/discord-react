@@ -1,5 +1,5 @@
 import type { SystemMessageI18n } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 /** Pins, threads, stages, streams and other things that happen in a channel. */
 export const createChannelText = () =>

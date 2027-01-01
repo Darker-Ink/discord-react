@@ -8,7 +8,7 @@ import {
   type EmojiPickerSelectedEmoji,
   type ModalRenderProps,
 } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { errorMessage } from '@/features/modals';
 import { readDataUri } from '@/shared/lib/readDataUri';

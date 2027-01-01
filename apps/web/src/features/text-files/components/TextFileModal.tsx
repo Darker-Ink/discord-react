@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { BaseModal, ScrollerThin, type ModalRenderProps } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { describeBytesLeft } from '@/features/text-files/lib/describe';

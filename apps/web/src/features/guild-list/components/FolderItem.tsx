@@ -1,4 +1,4 @@
-import type { GuildFolder } from '@discord-react/core';
+import type { GuildFolder } from '@discord/core';
 import clsx from 'clsx';
 import { int2hex } from 'discord-mana';
 import { memo, useCallback, useId, useRef, type CSSProperties } from 'react';

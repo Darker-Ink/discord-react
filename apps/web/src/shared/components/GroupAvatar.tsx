@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { Avatar, AvatarSizes, StatusTypes, type APIResolvedUser } from 'discord-mana';
 import { useRecipients } from '@/shared/hooks/useRecipients';
 import { getGroupPictureURL } from '@/shared/lib/groupIcons';

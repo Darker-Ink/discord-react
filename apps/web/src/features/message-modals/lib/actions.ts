@@ -1,4 +1,4 @@
-import { Routes, type MessageReference } from '@discord-react/core';
+import { Routes, type MessageReference } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { request } from '@/shared/lib/request';
 import type { PollRequest } from './pollDraft';

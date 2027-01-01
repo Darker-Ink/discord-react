@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useMemo, useState } from 'react';
 import { StageIcon, Text, type ModalRenderProps } from 'discord-mana';
 import { STAGE_MODERATOR } from '@/features/channels/lib/permissions';

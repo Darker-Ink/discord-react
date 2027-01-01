@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Field, Select } from 'discord-mana';
 import { useState } from 'react';
 import { useDateParts } from '@/features/auth/hooks/useDateParts';

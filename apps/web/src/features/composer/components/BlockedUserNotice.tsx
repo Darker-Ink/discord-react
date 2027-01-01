@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button } from 'discord-mana';
 import { useState } from 'react';
 import { errorMessage } from '@/features/modals';

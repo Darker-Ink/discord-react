@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { EnvelopeIcon } from 'discord-mana';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';

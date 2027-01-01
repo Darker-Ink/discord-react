@@ -1,4 +1,4 @@
-import { ChannelType, isThread, type Channel } from '@discord-react/core';
+import { ChannelType, isThread, type Channel } from '@discord/core';
 import { HeaderBar, HiddenVisually, ThreadIcon, ThreadLockIcon, type HeaderBarIconProps } from 'discord-mana';
 import { getChannelIcon } from '@/shared/lib/channelIcon';
 import { getChannelTypeName } from '@/features/chat/lib/getChannelTypeName';

@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import { startsGroup } from './startsGroup';
 
 export type HiddenReason = 'blocked' | 'ignored';

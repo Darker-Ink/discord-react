@@ -1,5 +1,5 @@
 import { Stack } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { MissingSettings } from '@/features/server-settings/lib/communitySetup';
 import { splitRiskyPermissions } from '@/features/server-settings/lib/riskyPermissions';
 import { ChangeList } from './ChangeList';

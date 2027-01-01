@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { APIPartialEmoji } from 'discord-api-types/v10';
 
 export interface OnboardingAnswer {

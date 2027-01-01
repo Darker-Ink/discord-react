@@ -1,4 +1,4 @@
-import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord-react/core';
+import { isPrivateChannel, isThread, Permissions, type Channel } from '@discord/core';
 import type { EditorCustomEmoji, EditorResolvers, EmojiPickerGuild } from 'discord-mana';
 import { useMemo } from 'react';
 import { getMentionableUsers, searchChannels, searchRoles, searchUsers } from '@/features/composer/lib/searchMentions';

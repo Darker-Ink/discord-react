@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Heading, Text } from 'discord-mana';
 import styles from './NoEvents.module.css';
 

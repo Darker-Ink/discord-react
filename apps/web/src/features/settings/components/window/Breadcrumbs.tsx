@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Clickable, Stack, Text } from 'discord-mana';
 import { NodeTitle } from '@/features/settings/components/common/NodeTitle';
 import { navigate } from '@/features/settings/lib/navigation/navigate';

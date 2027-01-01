@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState, type ReactNode } from 'react';
 import { Checkbox, Clickable, Modal, SettingsIcon, Text, Tooltip, type ModalRenderProps } from 'discord-mana';
 import type { ChannelSummary } from '@/shared/lib/channels';

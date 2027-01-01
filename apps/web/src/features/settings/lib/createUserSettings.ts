@@ -1,4 +1,4 @@
-import { t } from '@discord-react/intl';
+import { t } from '@discord/i18n';
 import { root, section } from '@/features/settings/lib/nodes/define';
 import { accessibilityPage } from '@/features/settings/pages/accessibility/accessibilityPage';
 import { appearancePage } from '@/features/settings/pages/appearance/appearancePage';

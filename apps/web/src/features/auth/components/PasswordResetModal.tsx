@@ -1,5 +1,5 @@
-import type { PasswordResetMethod } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { PasswordResetMethod } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Modal, openModal, Text } from 'discord-mana';
 
 export const openPasswordResetModal = (method: PasswordResetMethod, email: string) => {

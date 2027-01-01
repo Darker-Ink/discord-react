@@ -1,4 +1,4 @@
-import { ChannelType, type Channel, type Guild, type VoiceState } from '@discord-react/core';
+import { ChannelType, type Channel, type Guild, type VoiceState } from '@discord/core';
 
 /** How many people fit in a voice channel, or null when it has no limit. Videos have their own. */
 export const getUserLimit = (channel: Channel, guild: Guild, states: VoiceState[]) => {

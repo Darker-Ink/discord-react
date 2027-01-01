@@ -1,4 +1,4 @@
-import type { PowerState } from '@discord-react/core';
+import type { PowerState } from '@discord/core';
 import { client } from '@/shared/lib/client';
 
 const CHECK_INTERVAL = 10_000;

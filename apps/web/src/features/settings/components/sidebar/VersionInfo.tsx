@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Clickable, HiddenVisually, Text } from 'discord-mana';
 import { useId } from 'react';
 import { CopyTooltip } from '@/shared/components/CopyTooltip';

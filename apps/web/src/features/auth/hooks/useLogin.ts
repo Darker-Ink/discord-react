@@ -1,10 +1,4 @@
-import {
-  getLoginIssue,
-  isUnsolvedCaptcha,
-  type LoginIssue,
-  type MfaAnswer,
-  type MfaChallenge,
-} from '@discord-react/core';
+import { getLoginIssue, isUnsolvedCaptcha, type LoginIssue, type MfaAnswer, type MfaChallenge } from '@discord/core';
 import { useState } from 'react';
 import { useLocation } from 'wouter';
 import { useStore } from 'zustand';

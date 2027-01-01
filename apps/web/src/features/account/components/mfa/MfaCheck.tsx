@@ -1,8 +1,8 @@
 import { useState, type ReactElement } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Slide, Slides, TextButton } from 'discord-mana';
 import type { MfaChallenge } from '@/features/account/lib/mfa';
-import type { MfaAnswer } from '@discord-react/core';
+import type { MfaAnswer } from '@discord/core';
 import styles from './MfaCheck.module.css';
 import { MfaBackupWarning } from './MfaBackupWarning';
 import { MfaCodeForm } from './MfaCodeForm';

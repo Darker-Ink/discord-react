@@ -1,6 +1,6 @@
-import type { Message } from '@discord-react/core';
-import { isThread } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Message } from '@discord/core';
+import { isThread } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { EyeIcon, ShieldIcon, Text } from 'discord-mana';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';

@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import { RESTJSONErrorCodes } from 'discord-api-types/v10';
 import { ComponentType, getDefaultAvatarURL, ReactionType, type APIMessage } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleMessage, sampleUsers, type ModalSamples } from '@/features/modal-gallery';

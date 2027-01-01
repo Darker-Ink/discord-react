@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ListNavigatorContainer, ListNavigatorProvider, ListThin, useListNavigator } from 'discord-mana';
 import { useRef } from 'react';
 import type { ListScrollerHandle } from 'discord-mana';

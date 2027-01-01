@@ -1,6 +1,6 @@
 import { defineModal, type ModalOpener } from '@/features/modals';
 import { client } from '@/shared/lib/client';
-import type { BackupCode } from '@discord-react/core';
+import type { BackupCode } from '@discord/core';
 
 export const confirmPassword = defineModal(() =>
   import('@/features/account/components/password/ConfirmPasswordModal').then((module) => module.ConfirmPasswordModal),

@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import { isSystemMessage, MessageFlags, MessageType } from 'discord-mana';
 
 /** Messages by one author that are further apart don't share a header. */

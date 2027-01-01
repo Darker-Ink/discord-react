@@ -1,5 +1,5 @@
-import { ChannelType, type Channel, type ChannelUnread } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, type Channel, type ChannelUnread } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 
 const TEXT_LABELS = {
   normal: t.GUILD_SIDEBAR_DEFAULT_CHANNEL_A11Y_LABEL,

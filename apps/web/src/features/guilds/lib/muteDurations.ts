@@ -1,4 +1,4 @@
-import { t, type PlainMessage } from '@discord-react/intl';
+import { t, type PlainMessage } from '@discord/i18n';
 import type { MuteConfig } from './notificationSettings';
 
 /** Until it's turned back on. */

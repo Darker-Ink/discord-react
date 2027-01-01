@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Tooltip } from 'discord-mana';
 import { useEffect, useState, type ReactNode } from 'react';
 

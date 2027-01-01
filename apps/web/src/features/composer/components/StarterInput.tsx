@@ -1,5 +1,5 @@
-import { getMessageLimit, Permissions, type Channel, type OutgoingFile } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getMessageLimit, Permissions, type Channel, type OutgoingFile } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { ChannelTextArea, type ChannelTextAreaHandle } from 'discord-mana';
 import { useEffect, type Ref } from 'react';

@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import { accessibility, FONT_SIZES } from '@discord-react/settings';
+import { intl, t } from '@discord/i18n';
+import { accessibility, FONT_SIZES } from '@discord/settings';
 import { category, slider, toggle } from '@/features/settings/lib/nodes/define';
 import { deviceSetting } from '@/features/settings/lib/values';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';

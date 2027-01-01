@@ -1,5 +1,5 @@
-import { intl, t } from '@discord-react/intl';
-import { createInviteKey } from '@discord-react/core';
+import { intl, t } from '@discord/i18n';
+import { createInviteKey } from '@discord/core';
 import { UserError } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import { parseInvite } from './inviteCode';

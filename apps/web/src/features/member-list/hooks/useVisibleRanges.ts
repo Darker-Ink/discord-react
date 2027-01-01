@@ -1,4 +1,4 @@
-import { getMemberListRanges } from '@discord-react/core';
+import { getMemberListRanges } from '@discord/core';
 import type { ListScrollerHandle } from 'discord-mana';
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import type { MemberSection } from '@/features/member-list/lib/sections';

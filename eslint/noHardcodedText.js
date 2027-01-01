@@ -41,7 +41,7 @@ const isSentence = (text) => hasWords(text) && (/^\p{Lu}/u.test(text.trim()) || 
 
 const getName = ({ type, name, value }) => (type === 'Literal' ? value : typeof name === 'string' ? name : null);
 
-/** No text in the code: it has to come from `@discord-react/intl`. */
+/** No text in the code: it has to come from `@discord/i18n`. */
 export const noHardcodedText = {
   meta: {
     type: 'problem',

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { APIRole } from 'discord-api-types/v10';
 import clsx from 'clsx';
 import { CheckmarkSmallIcon, Clickable, LinkedRoleIcon, Menu, MenuGroup, MenuItem, Text, int2hex } from 'discord-mana';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { RadioGroup, Text, TextArea, TextInput } from 'discord-mana';
 import type { VerificationField } from '@/features/guilds/lib/verificationForm';
 import styles from './FormField.module.css';

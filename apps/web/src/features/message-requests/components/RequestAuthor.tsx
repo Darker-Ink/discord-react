@@ -1,5 +1,5 @@
-import type { Channel, User } from '@discord-react/core';
-import { getSnowflakeTime } from '@discord-react/core';
+import type { Channel, User } from '@discord/core';
+import { getSnowflakeTime } from '@discord/core';
 import {
   AvatarSizes,
   BotTag,

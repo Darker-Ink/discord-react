@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { MissingSettings } from '@/features/server-settings/lib/communitySetup';
 import { ChangeList } from './ChangeList';
 

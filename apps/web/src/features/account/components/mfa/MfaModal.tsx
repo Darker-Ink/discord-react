@@ -1,8 +1,8 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { BaseModal, type ModalRenderProps } from 'discord-mana';
 import type { MfaChallenge } from '@/features/account/lib/mfa';
 import { client } from '@/shared/lib/client';
-import type { MfaAnswer } from '@discord-react/core';
+import type { MfaAnswer } from '@discord/core';
 import { MfaCheck } from './MfaCheck';
 
 export interface MfaModalProps extends ModalRenderProps {

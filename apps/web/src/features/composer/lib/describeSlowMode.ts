@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { splitDuration } from './formatDuration';
 
 /** How often people can write, for an interval in seconds. */

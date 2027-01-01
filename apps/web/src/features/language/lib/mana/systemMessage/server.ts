@@ -1,5 +1,5 @@
 import type { SystemMessageI18n } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 /** Boosts, purchases, discovery and moderation of a server. */
 export const createServerText = () =>

@@ -1,4 +1,4 @@
-import type { GuildFolder } from '@discord-react/core';
+import type { GuildFolder } from '@discord/core';
 import { animated, useTransition } from 'discord-mana';
 import styles from './FolderServers.module.css';
 import { GuildItem } from './GuildItem';

@@ -1,4 +1,4 @@
-import { ChannelType, type Channel } from '@discord-react/core';
+import { ChannelType, type Channel } from '@discord/core';
 import { MemberList, useMemberListShown } from '@/features/member-list';
 import { ProfilePanel, useProfilePanelShown } from '@/features/user-profile';
 

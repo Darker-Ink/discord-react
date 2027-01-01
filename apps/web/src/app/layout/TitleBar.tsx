@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ClydeIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
 import { useRoute } from 'wouter';
 import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';

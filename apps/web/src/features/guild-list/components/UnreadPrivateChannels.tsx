@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useUnreadPrivateChannels } from '@/features/guild-list/hooks/useUnreadPrivateChannels';
 import { PrivateChannelItem } from './PrivateChannelItem';
 import styles from './GuildList.module.css';

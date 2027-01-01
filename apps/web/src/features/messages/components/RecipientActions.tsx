@@ -1,5 +1,5 @@
-import { type Channel, isBlocked, RelationshipType, type User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { type Channel, isBlocked, RelationshipType, type User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Button, Clickable, GuildIconSizes, StackedGuildIcons, Text, useUserProfileData } from 'discord-mana';
 import { ReportSpamButton } from '@/features/message-requests/components/ReportSpamButton';
 import { RequestStartActions } from '@/features/message-requests/components/RequestStartActions';

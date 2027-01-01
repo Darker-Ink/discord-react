@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useEffect, useState } from 'react';
 import { ButtonColors, CopyInput, type CopyInputProps } from 'discord-mana';
 

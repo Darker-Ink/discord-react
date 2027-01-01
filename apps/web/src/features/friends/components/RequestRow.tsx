@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { CheckmarkLargeIcon, getPresenceStatus, StatusTypes, Text, XSmallIcon } from 'discord-mana';
 import { useState } from 'react';
 import { isIncoming, type Person } from '@/features/friends/lib/people';

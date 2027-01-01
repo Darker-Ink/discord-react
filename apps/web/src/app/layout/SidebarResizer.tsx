@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import styles from './SidebarResizer.module.css';
 import {

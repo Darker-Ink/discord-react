@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { QuickSwitcherData, QuickSwitcherHeader, QuickSwitcherResult, QuickSwitcherRow } from './types';
 
 const MAX_RECENT = 7;

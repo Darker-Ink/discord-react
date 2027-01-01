@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { Composer, useFileDrop } from '@/features/composer';
 import { MessageList } from '@/features/messages';
 import styles from './Conversation.module.css';

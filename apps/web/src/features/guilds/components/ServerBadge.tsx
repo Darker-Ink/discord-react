@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { GuildFeature } from 'discord-api-types/v10';
 import { CheckmarkSmallIcon, FlowerStarContainer, PartnerIcon, Tooltip, tokens } from 'discord-mana';
 

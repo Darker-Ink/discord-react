@@ -1,4 +1,4 @@
-# discord-react
+# Inkcord
 
 Everyone was slopping up rust client HERE rust client THERE rust client EVERYWHERE, even the Discord themselves decided to slop up a rust client, so fuck that, I am slopping up a react client using my discord-mana library. I'll probably get bored of this within a few days.
 

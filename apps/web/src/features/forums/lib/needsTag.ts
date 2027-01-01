@@ -1,4 +1,4 @@
-import { ChannelFlags, type Channel } from '@discord-react/core';
+import { ChannelFlags, type Channel } from '@discord/core';
 import type { PostForm } from './postForm';
 
 /** Some forums only take posts with a tag. It's only said once the rest is there. */

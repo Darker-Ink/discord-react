@@ -1,4 +1,4 @@
-import { getSnowflakeTime } from '@discord-react/core';
+import { getSnowflakeTime } from '@discord/core';
 import { ForumIcon, Text, TextIcon, tokens } from 'discord-mana';
 import { ChannelType } from 'discord-api-types/v10';
 import {

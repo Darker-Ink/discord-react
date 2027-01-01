@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useEffect, useId } from 'react';
 import { setFriendsTab, useFriendsTab } from '@/features/friends/lib/friendsTab';
 import { useClientStore } from '@/shared/hooks/useClientStore';

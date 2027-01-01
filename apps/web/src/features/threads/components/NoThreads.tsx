@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Heading, Text } from 'discord-mana';
 import picture from '@/features/threads/assets/no-threads.svg';
 import styles from './NoThreads.module.css';

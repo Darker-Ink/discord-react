@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 
 const MINUTE = 60;
 const HOUR = 60 * MINUTE;

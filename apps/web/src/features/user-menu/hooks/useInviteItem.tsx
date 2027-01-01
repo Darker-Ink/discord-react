@@ -1,5 +1,5 @@
-import { isBlockedOrIgnored, Permissions, type Guild, type User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { isBlockedOrIgnored, Permissions, type Guild, type User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { useState } from 'react';
 import { useOrderedGuilds } from '@/features/guild-list';

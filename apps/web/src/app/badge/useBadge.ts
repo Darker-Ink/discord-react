@@ -1,4 +1,4 @@
-import { notifications } from '@discord-react/settings';
+import { notifications } from '@discord/settings';
 import { useEffect } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { setTitleBadge } from '@/shared/lib/pageTitle';

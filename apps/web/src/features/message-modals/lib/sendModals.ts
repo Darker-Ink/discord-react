@@ -1,4 +1,4 @@
-import { confirmations } from '@discord-react/settings';
+import { confirmations } from '@discord/settings';
 import { defineAlert, defineConfirm, defineModal, type ModalOpener } from '@/features/modals';
 
 interface MessageTooLongProps {

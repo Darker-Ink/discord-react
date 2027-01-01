@@ -1,4 +1,4 @@
-import { getEntryGuildIds, type Guild } from '@discord-react/core';
+import { getEntryGuildIds, type Guild } from '@discord/core';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 
 /** All servers in the order of the server list, the ones in folders too. */

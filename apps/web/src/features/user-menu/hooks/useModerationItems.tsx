@@ -1,5 +1,5 @@
-import { getGuildPermissions, MemberFlags, Permissions, type User } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getGuildPermissions, MemberFlags, Permissions, type User } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { MenuItem } from 'discord-mana';
 import { moderationModals, updateMember } from '@/features/moderation';
 import { userModals } from '@/features/users';

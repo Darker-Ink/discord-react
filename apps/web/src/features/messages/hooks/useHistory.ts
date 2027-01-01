@@ -1,4 +1,4 @@
-import { EMPTY_HISTORY, type History, type HistoryPosition } from '@discord-react/core';
+import { EMPTY_HISTORY, type History, type HistoryPosition } from '@discord/core';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';

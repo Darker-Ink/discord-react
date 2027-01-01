@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Divider, Heading, Modal, Text, TextInput, type ModalRenderProps } from 'discord-mana';
 import { ExternalLink } from '@/shared/components/ExternalLink';
 import { useSubmit, ModalForm } from '@/features/modals';
@@ -9,7 +9,7 @@ import type { AccountUser } from '@/features/account/lib/types';
 import authenticatorApp from '@/features/account/assets/authenticator-app.png';
 import verificationCode from '@/features/account/assets/verification-code.svg';
 import { client } from '@/shared/lib/client';
-import type { BackupCode } from '@discord-react/core';
+import type { BackupCode } from '@discord/core';
 import styles from './EnableTotpModal.module.css';
 import { SetupStep } from './SetupStep';
 

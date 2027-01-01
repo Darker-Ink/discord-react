@@ -8,7 +8,7 @@ import {
   type ModalAction,
   type ModalProps,
 } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { FormSubmit } from '@/features/modals/hooks/useFormSubmit';
 import styles from './FormModalFrame.module.css';
 import { ModalForm } from './ModalForm';

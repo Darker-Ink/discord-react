@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import type { DragEvent } from 'react';
 import { addUploads, sendFiles } from '@/features/composer/lib/uploads';
 import { useCanUpload } from './useCanUpload';

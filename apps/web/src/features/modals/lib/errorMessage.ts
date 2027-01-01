@@ -1,5 +1,5 @@
-import { getErrorMessage } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getErrorMessage } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { STATUS_URL } from '@/shared/lib/statusPage';
 
 /** An error whose message is written for people. */

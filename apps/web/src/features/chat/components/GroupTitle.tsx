@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Clickable, HiddenVisually, PencilIcon, Text, Tooltip } from 'discord-mana';
 import { openEditGroup } from '@/features/dms';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';

@@ -1,4 +1,4 @@
-import { isNewer, type History, type Message } from '@discord-react/core';
+import { isNewer, type History, type Message } from '@discord/core';
 import { AccessibilityPreferencesContext } from 'discord-mana';
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createScrollElements } from '@/features/messages/lib/createScrollElements';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { MessageI18n } from 'discord-mana';
 import { formatCappedCount } from '@/features/language/lib/formatCappedCount';
 import { slot } from '@/features/language/lib/slot';

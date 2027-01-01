@@ -1,5 +1,5 @@
-import { isMuted, type Guild } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { isMuted, type Guild } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
 import { formatMuteEnd } from '@/shared/lib/formatMuteEnd';

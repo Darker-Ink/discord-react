@@ -1,6 +1,6 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
-import { confirmations } from '@discord-react/settings';
+import { confirmations } from '@discord/settings';
 import { ConfirmModal, type ModalRenderProps } from 'discord-mana';
 import type { ConfirmContent } from '@/features/modals/lib/defineConfirm';
 

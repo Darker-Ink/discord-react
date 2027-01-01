@@ -1,4 +1,4 @@
-import type { MessageReference } from '@discord-react/core';
+import type { MessageReference } from '@discord/core';
 import { ReactionType, type APIUser } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import type { ReactionReference } from './reactions';

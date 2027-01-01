@@ -1,4 +1,4 @@
-import type { User } from '@discord-react/core';
+import type { User } from '@discord/core';
 import { createResolver, getMessageAuthor, NameWithRole, UserPopoutContainer } from 'discord-mana';
 import { useRef } from 'react';
 import { ProfilePopout } from '@/features/user-profile';

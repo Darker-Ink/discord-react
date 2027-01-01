@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { isThemeLight, Text, useThemeContext } from 'discord-mana';
 import darkPicture from '@/features/message-requests/assets/no-requests-dark.svg';
 import lightPicture from '@/features/message-requests/assets/no-requests-light.svg';

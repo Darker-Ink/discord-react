@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { GuildProfileI18n } from 'discord-mana';
 
 export const createGuildProfileText = (): GuildProfileI18n => ({

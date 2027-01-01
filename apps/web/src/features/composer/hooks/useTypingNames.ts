@@ -1,4 +1,4 @@
-import { isBlockedOrIgnored, TYPING_DURATION, type Channel } from '@discord-react/core';
+import { isBlockedOrIgnored, TYPING_DURATION, type Channel } from '@discord/core';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useNow } from '@/shared/hooks/useNow';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { SavedCustomTheme } from '@discord-react/settings';
-import { intl, t } from '@discord-react/intl';
+import type { SavedCustomTheme } from '@discord/settings';
+import { intl, t } from '@discord/i18n';
 import { ChannelTextArea, ListNavigatorProvider, Modal, SearchBar, type ModalRenderProps } from 'discord-mana';
 import { DestinationRow } from '@/features/message-modals/components/DestinationRow';
 import { useDestinationList } from '@/features/message-modals/hooks/useDestinationList';

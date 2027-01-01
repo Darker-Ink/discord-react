@@ -1,4 +1,4 @@
-import type { Guild, GuildSettings } from '@discord-react/core';
+import type { Guild, GuildSettings } from '@discord/core';
 
 /** Discord's MessageNotificationLevel. `Inherit` only exists for channels. */
 const MessageNotifications = { All: 0, OnlyMentions: 1, Nothing: 2, Inherit: 3 } as const;

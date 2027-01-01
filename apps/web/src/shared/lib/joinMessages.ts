@@ -1,5 +1,5 @@
-import { getSnowflakeTime } from '@discord-react/core';
-import { t } from '@discord-react/intl';
+import { getSnowflakeTime } from '@discord/core';
+import { t } from '@discord/i18n';
 
 /** What Discord says when someone joins a server. */
 export const JOIN_MESSAGES = [

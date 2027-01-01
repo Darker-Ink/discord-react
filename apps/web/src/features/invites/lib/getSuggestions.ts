@@ -1,4 +1,4 @@
-import { ChannelType, isListedPrivateChannel, RelationshipType, type Channel } from '@discord-react/core';
+import { ChannelType, isListedPrivateChannel, RelationshipType, type Channel } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { compareLatestMessages } from '@/shared/lib/getLatestMessageId';
 import { getPerson } from '@/shared/lib/guildData';

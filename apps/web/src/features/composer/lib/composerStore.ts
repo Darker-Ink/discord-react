@@ -1,4 +1,4 @@
-import { omit } from '@discord-react/core';
+import { omit } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
 import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 

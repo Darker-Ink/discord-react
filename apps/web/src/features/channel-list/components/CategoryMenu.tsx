@@ -4,8 +4,8 @@ import {
   NotificationLevel,
   Permissions,
   type Channel,
-} from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+} from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import { moveChannel, openDeleteChannel } from '@/features/channels';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';

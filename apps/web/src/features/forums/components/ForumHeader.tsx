@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import clsx from 'clsx';
 import { useState } from 'react';
 import { useStore } from 'zustand';

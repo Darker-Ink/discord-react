@@ -1,5 +1,5 @@
-import type { AppNotification } from '@discord-react/core';
-import { notifications } from '@discord-react/settings';
+import type { AppNotification } from '@discord/core';
+import { notifications } from '@discord/settings';
 import { client } from '@/shared/lib/client';
 import { startPermissionRequests } from './askPermission';
 import { getContent } from './content/getContent';

@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Clickable, CompassIcon, Heading, Text, tokens } from 'discord-mana';
 import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { ArrowIcon } from './ArrowIcon';

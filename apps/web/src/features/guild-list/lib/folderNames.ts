@@ -1,6 +1,6 @@
-import type { Guild } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
-import type { GuildFolder } from '@discord-react/core';
+import type { Guild } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import type { GuildFolder } from '@discord/core';
 
 const MAX_LENGTH = 64;
 

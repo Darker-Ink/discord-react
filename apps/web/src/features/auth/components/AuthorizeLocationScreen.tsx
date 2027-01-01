@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, Spinner } from 'discord-mana';
 import { useLocation } from 'wouter';
 import expiredUrl from '@/features/auth/assets/location-expired.svg?url';

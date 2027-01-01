@@ -1,4 +1,4 @@
-import type { History } from '@discord-react/core';
+import type { History } from '@discord/core';
 import { JumpToPresentBar, JumpToPresentBarTypes, MessagesErrorBar } from 'discord-mana';
 
 interface HistoryBarProps {

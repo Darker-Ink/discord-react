@@ -1,5 +1,6 @@
 import { app, BrowserWindow } from 'electron';
 import { APP_ID } from './identity';
+import { moveOldData } from './moveOldData';
 import { limitPermissions } from './permissions';
 import { servePower } from './power';
 import { registerAppScheme, serveApp } from './protocol';
@@ -38,6 +39,8 @@ const start = async () => {
     }
   });
 };
+
+moveOldData();
 
 if (app.requestSingleInstanceLock()) {
   void start();

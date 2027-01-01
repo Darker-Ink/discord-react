@@ -1,4 +1,4 @@
-import { canEditMessage } from '@discord-react/core';
+import { canEditMessage } from '@discord/core';
 import { client } from '@/shared/lib/client';
 import { startEditing } from './composerStore';
 

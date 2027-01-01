@@ -6,7 +6,7 @@ import {
   type ChannelGroup,
   type GuildSettings,
   type VoiceState,
-} from '@discord-react/core';
+} from '@discord/core';
 import type { Shortcut } from './shortcuts';
 import { isInAudience } from './voiceUsers';
 

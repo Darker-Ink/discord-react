@@ -1,5 +1,5 @@
-import { ChannelType, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { ArrowsUpDownIcon, ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, Popout, Text } from 'discord-mana';
 import { useRef } from 'react';
 import styles from './SortButton.module.css';

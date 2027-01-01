@@ -1,5 +1,5 @@
-import { getEventSchedule } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { getEventSchedule } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { Badge, CalendarIcon, ClockIcon, Text, Tooltip } from 'discord-mana';

@@ -1,5 +1,5 @@
 {
-  "name": "@discord-react/plugin-api",
+  "name": "@discord/plugin-api",
   "version": "0.0.0",
   "private": true,
   "description": "What a plugin imports.",
@@ -9,7 +9,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@discord-react/core": "workspace:*",
-    "@discord-react/settings": "workspace:*"
+    "@discord/core": "workspace:*",
+    "@discord/settings": "workspace:*"
   }
 }

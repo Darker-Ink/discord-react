@@ -4,7 +4,7 @@ import { useWindowState } from '@/features/settings/hooks/useWindowState';
 import { Expandable } from '@/features/settings/components/common/Expandable';
 import { navigate, reportAccordionOpen } from '@/features/settings/lib/navigation/navigate';
 import type { AccordionNode, RenderNode } from '@/features/settings/lib/nodes/types';
-import { getText } from '@discord-react/intl';
+import { getText } from '@discord/i18n';
 
 type Opener = 'user' | 'window';
 

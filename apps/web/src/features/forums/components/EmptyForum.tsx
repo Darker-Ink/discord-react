@@ -1,5 +1,5 @@
-import type { Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import type { Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { Button, Heading, Text } from 'discord-mana';
 import { useForumOptions } from '@/features/forums/hooks/useForumOptions';
 import { openPostForm } from '@/features/forums/lib/openPostForm';

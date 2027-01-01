@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { ExpressiveModal, Text, type ModalRenderProps } from 'discord-mana';
 import { EMAIL_PICTURE } from '@/features/account/lib/artwork';
 import styles from './EmailText.module.css';

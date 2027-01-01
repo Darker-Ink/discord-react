@@ -1,4 +1,4 @@
-import { t } from '@discord-react/intl';
+import { t } from '@discord/i18n';
 import { PaintPaletteIcon } from 'discord-mana';
 import { ThemePicker } from '@/features/themes';
 import { category, custom, page } from '@/features/settings/lib/nodes/define';

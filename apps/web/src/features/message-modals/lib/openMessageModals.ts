@@ -1,4 +1,4 @@
-import { Permissions, type Message } from '@discord-react/core';
+import { Permissions, type Message } from '@discord/core';
 import type { APIMessage, APIPoll, MessageReaction } from 'discord-mana';
 import { messageModals } from '@/features/message-modals/modals';
 import { openReport } from '@/features/users/lib/report/openReport';

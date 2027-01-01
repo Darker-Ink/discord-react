@@ -1,6 +1,6 @@
-import { getText } from '@discord-react/intl';
+import { getText } from '@discord/i18n';
 import { useEffect, useLayoutEffect } from 'react';
-import { appearance } from '@discord-react/settings';
+import { appearance } from '@discord/settings';
 import { Button, Heading, ScrollerAuto, Select, Text } from 'discord-mana';
 import { useFakeRequests } from '@/features/modal-gallery/hooks/useFakeRequests';
 import { useSampleGroups } from '@/features/modal-gallery/hooks/useSampleGroups';

@@ -1,4 +1,4 @@
-import { isVocal, type Channel } from '@discord-react/core';
+import { isVocal, type Channel } from '@discord/core';
 import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 
 /** Where a channel is, to tell where it can move. */

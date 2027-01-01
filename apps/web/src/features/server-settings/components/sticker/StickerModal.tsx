@@ -9,7 +9,7 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { StickerFormatType, type APIGuild, type APISticker } from 'discord-api-types/v10';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { FormModalFrame, useSubmit } from '@/features/modals';
 import { FileDropField, formatMaxSize } from '@/shared/components/FileDropField';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';

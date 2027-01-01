@@ -6,8 +6,8 @@ import type {
   SavedMessage,
   ScheduledEvent,
   StageInstance,
-} from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+} from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { getGuildIconURL } from 'discord-mana';
 import { navigate } from 'wouter/use-browser-location';
 import { openEvents } from '@/features/events';

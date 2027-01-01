@@ -1,4 +1,4 @@
-import { isPrivateChannel, type Channel } from '@discord-react/core';
+import { isPrivateChannel, type Channel } from '@discord/core';
 import { SearchField } from '@/features/search';
 import { PrivateToolbar } from './PrivateToolbar';
 import { ServerToolbar } from './ServerToolbar';

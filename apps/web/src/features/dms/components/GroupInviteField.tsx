@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { ButtonColors, CopyInput, Field, showToast } from 'discord-mana';
 import { createGroupInvite } from '@/features/dms/lib/actions';

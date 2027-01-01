@@ -1,5 +1,5 @@
-import { ChannelType, isThread, type Channel } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { ChannelType, isThread, type Channel } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 
 const SYMBOLS: Partial<Record<ChannelType, string>> = {
   [ChannelType.DM]: '@',

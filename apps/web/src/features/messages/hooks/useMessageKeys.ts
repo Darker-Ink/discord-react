@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import type { KeyboardEvent } from 'react';
 import { startEditing } from '@/features/composer';
 import { openDeleteMessage, openForward } from '@/features/message-modals';

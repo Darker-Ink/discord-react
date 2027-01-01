@@ -1,4 +1,4 @@
-import type { Message } from '@discord-react/core';
+import type { Message } from '@discord/core';
 import { useEffect } from 'react';
 import { client } from '@/shared/lib/client';
 

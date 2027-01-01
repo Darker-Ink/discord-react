@@ -1,4 +1,4 @@
-import type { Channel } from '@discord-react/core';
+import type { Channel } from '@discord/core';
 import { ForumLayout, getForumGridColumns } from 'discord-mana';
 import type { Ref } from 'react';
 import { useForumOptions } from '@/features/forums/hooks/useForumOptions';

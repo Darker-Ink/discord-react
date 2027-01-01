@@ -1,5 +1,5 @@
-import { type RecurrenceRule, getEventSchedule } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { type RecurrenceRule, getEventSchedule } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { GuildScheduledEventRecurrenceRuleFrequency as Frequency } from 'discord-api-types/v10';
 import { saveFile } from '@/shared/lib/saveFile';
 import type { EventDetails } from './types';
@@ -90,7 +90,7 @@ const createCalendarFile = (id: string, { title, description, location, start, e
   [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//discord-react//events//EN',
+    'PRODID:-//Inkcord//events//EN',
     'BEGIN:VEVENT',
     `UID:${id}@discord.com`,
     `DTSTAMP:${toCompactDate(new Date())}`,

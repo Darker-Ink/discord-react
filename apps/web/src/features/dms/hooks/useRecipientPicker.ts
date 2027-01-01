@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { AccessibilityAnnouncer, type ListScrollerHandle } from 'discord-mana';
 import { getRecipientSections, type Recipient } from '@/features/dms/lib/recipients';

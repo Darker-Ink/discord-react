@@ -1,4 +1,4 @@
-import { groupChannels, isThread, Permissions, type Guild } from '@discord-react/core';
+import { groupChannels, isThread, Permissions, type Guild } from '@discord/core';
 import { showToast } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import { sendInviteToUser } from './actions';

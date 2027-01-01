@@ -1,4 +1,4 @@
-import { accessibility } from '@discord-react/settings';
+import { accessibility } from '@discord/settings';
 import type { AppRootProps } from 'discord-mana';
 
 /** What the accessibility settings change in the whole app. */

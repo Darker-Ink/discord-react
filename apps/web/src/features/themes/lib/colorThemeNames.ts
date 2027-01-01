@@ -1,4 +1,4 @@
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import type { ColorTheme } from 'discord-mana';
 
 /** By the theme's id. */

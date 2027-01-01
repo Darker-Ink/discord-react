@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { closeAllModals } from 'discord-mana';
 import { defineConfirm, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';

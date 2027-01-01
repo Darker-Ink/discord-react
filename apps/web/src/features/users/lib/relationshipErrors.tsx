@@ -1,5 +1,5 @@
-import { APIError, ErrorCode, getLimitedTarget } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError, ErrorCode, getLimitedTarget } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import type { ReactNode } from 'react';
 import type { AlertContent } from '@/features/modals';
 

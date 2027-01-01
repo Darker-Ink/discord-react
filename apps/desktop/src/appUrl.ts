@@ -1,7 +1,7 @@
 import { app } from 'electron';
 import { APP_URL } from './protocol';
 
-const devUrl = app.isPackaged ? undefined : process.env.DISCORD_REACT_DEV_URL;
+const devUrl = app.isPackaged ? undefined : process.env.INKCORD_DEV_URL;
 
 /** The app's own files, or Vite's server during development. */
 export const START_URL = new URL(devUrl ?? APP_URL);

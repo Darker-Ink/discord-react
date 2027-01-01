@@ -1,5 +1,5 @@
-import { MAX_ACCOUNTS, type SavedAccount } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { MAX_ACCOUNTS, type SavedAccount } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { InlineNotice, Modal, type InlineNoticeProps, type ModalRenderProps } from 'discord-mana';
 import { errorMessage } from '@/features/modals';

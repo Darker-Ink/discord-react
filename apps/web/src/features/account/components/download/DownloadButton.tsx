@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Button, ChevronLargeDownIcon, ChevronLargeUpIcon, Menu, MenuItem, Popout } from 'discord-mana';
 import type { Platform } from '@/features/account/lib/downloads';
 

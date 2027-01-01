@@ -1,4 +1,4 @@
-import { APIError, ErrorCode, type Message, type ReactionEmoji } from '@discord-react/core';
+import { APIError, ErrorCode, type Message, type ReactionEmoji } from '@discord/core';
 import type { HoverBarEmoji } from 'discord-mana';
 import { startReply } from '@/features/composer';
 import {

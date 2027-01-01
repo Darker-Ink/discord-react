@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useId, useState } from 'react';
 import { Button, Modal, showToast, type ModalAction, type ModalRenderProps } from 'discord-mana';
 import { useRecipientPicker } from '@/features/dms/hooks/useRecipientPicker';

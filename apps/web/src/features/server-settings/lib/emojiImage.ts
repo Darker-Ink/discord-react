@@ -1,5 +1,5 @@
-import { APIError } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import { getEmojiFileURL } from '@/shared/lib/cdn';
 import { UserError } from '@/features/modals';
 import { isAnimated } from '@/shared/components/ImageCropper/gif/cropAnimation';

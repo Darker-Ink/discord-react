@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Heading, HiddenVisually, Text } from 'discord-mana';
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import styles from './SettingsSection.module.css';
 
 interface SettingsSectionProps {

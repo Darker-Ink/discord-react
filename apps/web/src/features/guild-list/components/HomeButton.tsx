@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { BlobMask, ClydeIcon, NavItem } from 'discord-mana';
 import { Link } from 'wouter';
 import { useHover } from '@/features/guild-list/hooks/useHover';

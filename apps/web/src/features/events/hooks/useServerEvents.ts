@@ -1,5 +1,5 @@
-import type { Guild } from '@discord-react/core';
-import { Permissions } from '@discord-react/core';
+import type { Guild } from '@discord/core';
+import { Permissions } from '@discord/core';
 import { useEffect, useMemo } from 'react';
 import { canManageEvent } from '@/features/events/lib/eventFormData';
 import type { EventDetails, EventFormData, ScheduledEvent } from '@/features/events/lib/types';

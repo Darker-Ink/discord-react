@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
-import { intl, t, type PlainMessage } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord/i18n';
 import { Tooltip } from 'discord-mana';
 import { ProTip } from '@/shared/components/ProTip';
 import { QUICK_SWITCHER_ARTICLE } from '@/features/account/lib/helpArticles';

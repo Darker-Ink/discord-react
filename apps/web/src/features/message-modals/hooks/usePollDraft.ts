@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { omit } from '@discord-react/core';
+import { omit } from '@discord/core';
 import {
   createAnswer,
   createPollDraft,

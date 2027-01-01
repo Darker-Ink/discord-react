@@ -1,6 +1,6 @@
-import { StickerAnimation } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
-import { accessibility, TOAST_DURATION } from '@discord-react/settings';
+import { StickerAnimation } from '@discord/core';
+import { intl, t } from '@discord/i18n';
+import { accessibility, TOAST_DURATION } from '@discord/settings';
 import { AccessibilityPreferencesContext } from 'discord-mana';
 import { useContext } from 'react';
 import { helpArticle } from '@/shared/lib/helpArticle';

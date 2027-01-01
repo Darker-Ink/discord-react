@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { ClickableContainer, Text } from 'discord-mana';
 import { useNow } from '@/features/events/hooks/useNow';

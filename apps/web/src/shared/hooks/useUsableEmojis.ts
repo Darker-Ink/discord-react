@@ -1,4 +1,4 @@
-import { canUseEmoji, isPrivateChannel, Permissions, type Channel, type Guild } from '@discord-react/core';
+import { canUseEmoji, isPrivateChannel, Permissions, type Channel, type Guild } from '@discord/core';
 import type { EmojiPickerGuild } from 'discord-mana';
 import { useMemo } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';

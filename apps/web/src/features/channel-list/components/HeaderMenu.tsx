@@ -1,5 +1,5 @@
-import { GuildFeature, Permissions, type Guild } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { GuildFeature, Permissions, type Guild } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import {
   AnalyticsIcon,
   AppsIcon,

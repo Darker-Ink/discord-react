@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Divider, Modal, RadioGroup, Stack, type ModalRenderProps, type RadioGroupOption } from 'discord-mana';
 import { useSubmit } from '@/features/modals';

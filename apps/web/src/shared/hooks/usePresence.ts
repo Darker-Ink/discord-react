@@ -1,4 +1,4 @@
-import { getPresence } from '@discord-react/core';
+import { getPresence } from '@discord/core';
 import type { APIPresence } from 'discord-mana';
 import { useClientStore } from './useClientStore';
 import { useCurrentUser } from './useEntities';

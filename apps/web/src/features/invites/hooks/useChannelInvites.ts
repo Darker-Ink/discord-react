@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ManagedInvite } from '@discord-react/core';
+import type { ManagedInvite } from '@discord/core';
 import { errorMessage } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 

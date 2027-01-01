@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import { Divider, Modal, type ModalRenderProps } from 'discord-mana';
 import { useNotificationSettings } from '@/features/guilds/hooks/useNotificationSettings';

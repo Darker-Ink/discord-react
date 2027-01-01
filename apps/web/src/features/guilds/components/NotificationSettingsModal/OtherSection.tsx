@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import { Divider, Stack, Switch, Text } from 'discord-mana';
 import { HelpLink } from '@/shared/components/ExternalLink';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';

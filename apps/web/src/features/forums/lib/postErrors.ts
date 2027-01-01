@@ -1,5 +1,5 @@
-import { APIError, ErrorCode } from '@discord-react/core';
-import { intl, t } from '@discord-react/intl';
+import { APIError, ErrorCode } from '@discord/core';
+import { intl, t } from '@discord/i18n';
 import type { PostForm } from './postForm';
 
 type FormErrors = Partial<Pick<PostForm, 'nameError' | 'messageError'>>;

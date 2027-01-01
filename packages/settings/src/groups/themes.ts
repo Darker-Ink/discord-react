@@ -1,4 +1,4 @@
-import { t } from '@discord-react/intl';
+import { t } from '@discord/i18n';
 import { defineSettings } from '@settings/defineSettings';
 import { toggle } from '@settings/definitions';
 

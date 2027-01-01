@@ -1,4 +1,4 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t } from '@discord/i18n';
 import type { PasskeyLogin } from '@/features/auth/hooks/usePasskeyLogin';
 import { AuthLink } from './AuthLink';
 
