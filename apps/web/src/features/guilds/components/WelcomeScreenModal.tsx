@@ -50,8 +50,8 @@ export const WelcomeScreenModal = ({
   return (
     <Modal
       {...modalProps}
-      title="Explore the Server"
-      actions={[{ text: "I'll just look around for now", variant: 'secondary', onClick: onClose }]}
+      title={intl.string(t.MEMBER_ACTION_COMPLETE_EMPTY_STATE_CTA)}
+      actions={[{ text: intl.string(t.WELCOME_SCREEN_SKIP), variant: 'secondary', onClick: onClose }]}
     >
       <div className={styles.content}>
         <Mask className={styles.icon} mask="svg-mask-squircle" width={64} height={64}>

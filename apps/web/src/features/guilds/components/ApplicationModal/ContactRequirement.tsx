@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Button, EnvelopeIcon, MobilePhoneIcon, Text, Tooltip } from 'discord-mana';
 import { useState } from 'react';
 import { useSubmit } from '@/features/modals';
@@ -31,24 +32,26 @@ export const ContactRequirement = ({ method, isPreview, onVerifyPhone }: Contact
         <Icon size="refresh_sm" color="var(--interactive-text-default)" />
 
         <Text className={styles.text} variant="body-md/normal">
-          {isEmail ? 'Verify your email.' : 'Verify your phone number.'}
+          {isEmail
+            ? intl.string(t.MEMBER_VERIFICATION_FORM_ITEM_EMAIL_VERIFICATION_LABEL)
+            : intl.string(t.MEMBER_VERIFICATION_FORM_ITEM_PHONE_VERIFICATION_LABEL)}
         </Text>
 
         {isSent && (
           <Text variant="body-sm/normal" color="text-feedback-positive">
-            Email sent!
+            {intl.string(t.MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT)}
           </Text>
         )}
 
         <Tooltip
-          text={isPreview ? 'New members will also be required to pass your verification level requirements.' : null}
+          text={isPreview ? intl.string(t.MEMBER_VERIFICATION_VERIFICATION_FIELD_SETTINGS_TOOLTIP) : null}
           asContainer
           tag="div"
         >
           <Button
             variant="primary"
             size="sm"
-            text={isSent ? 'Resend Email' : 'Verify'}
+            text={isSent ? intl.string(t.RESEND_EMAIL_SHORT) : intl.string(t.VERIFY)}
             disabled={isPreview}
             loading={isPending}
             onClick={() => (isEmail ? void sendEmail() : onVerifyPhone?.())}
@@ -57,7 +60,7 @@ export const ContactRequirement = ({ method, isPreview, onVerifyPhone }: Contact
       </div>
 
       <Text variant="body-xs/normal" color={error ? 'text-feedback-critical' : 'text-default'}>
-        {error ?? 'Your email and phone number will not be shared with the community staff.'}
+        {error ?? intl.string(t.MEMBER_VERIFICATION_MODAL_PRIVACY_DESCRIPTION)}
       </Text>
     </div>
   );

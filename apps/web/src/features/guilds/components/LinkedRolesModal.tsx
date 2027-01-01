@@ -1,6 +1,7 @@
+import { intl, t } from '@discord-react/intl';
 import type { APIRole } from 'discord-api-types/v10';
 import { Modal, Stack, isThemeLight, useThemeContext, type ModalRenderProps } from 'discord-mana';
-import { HelpLink } from '@/shared/components/ExternalLink';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import { client } from '@/shared/lib/client';
 import { getRequirementIcons, type LinkedRoleRequirements } from '@/features/guilds/lib/linkedRoles';
 import { LinkedRoleRow } from './LinkedRoleRow';
@@ -35,13 +36,10 @@ export const LinkedRolesModal = ({
   return (
     <Modal
       {...modalProps}
-      title="Linked Roles"
-      subtitle={
-        <>
-          Connect your accounts or apps to get Linked Roles in this server.{' '}
-          <HelpLink article="8063233404823">Learn more</HelpLink>.
-        </>
-      }
+      title={intl.string(t.CONNECTIONS_ROLES_CHANNEL_NAME)}
+      subtitle={intl.format(t.CONNECTIONS_ROLES_CHANNEL_CALL_TO_ACTION_LEARN_MORE, {
+        helpdeskArticleUrl: helpArticle('8063233404823'),
+      })}
     >
       <Stack gap={16} padding={{ top: 8 }}>
         {linkedRoles.map((role) => (

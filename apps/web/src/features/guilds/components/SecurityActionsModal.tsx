@@ -1,17 +1,20 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { Select, Stack, Switch, Tooltip, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 import styles from './SecurityActionsModal.module.css';
 
-const HOURS = [1, 2, 4, 6, 12, 24];
 const DEFAULT_HOURS = 2;
 
-const DURATIONS = HOURS.map((hours) => ({
-  id: String(hours),
-  value: hours,
-  label: hours === 1 ? '1 hour' : `${hours} hours`,
-}));
+const DURATIONS = [
+  { hours: 1, label: t.GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR },
+  { hours: 2, label: t.GUILD_SERVER_LOCKDOWN_DURATION_2_HOURS },
+  { hours: 4, label: t.GUILD_SERVER_LOCKDOWN_DURATION_4_HOURS },
+  { hours: 6, label: t.GUILD_SERVER_LOCKDOWN_DURATION_6_HOURS },
+  { hours: 12, label: t.GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS },
+  { hours: 24, label: t.GUILD_SERVER_LOCKDOWN_DURATION_24_HOURS },
+];
 
 /** From the server's `incidents_data`. */
 export interface GuildIncidents {
@@ -52,8 +55,8 @@ export const SecurityActionsModal = ({
 
   const invitesSwitch = (
     <Switch
-      label="Pause Invites"
-      description="Temporarily stop new members from joining this server via invite or vanity links."
+      label={intl.string(t.DISABLE_INVITES)}
+      description={intl.string(t.GUILD_INVITE_DISABLE_ACTION_SHEET_DESCRIPTION)}
       checked={current.pausesInvites}
       disabled={areInvitesDisabled}
       onChange={(pausesInvites) => setCurrent({ ...current, pausesInvites })}
@@ -63,26 +66,30 @@ export const SecurityActionsModal = ({
   return (
     <FormModal
       {...modalProps}
-      title="Security Actions"
-      submitText="Save"
+      title={intl.string(t.GUILD_SERVER_LOCKDOWN_TITLE)}
+      submitText={intl.string(t.GUILD_SERVER_LOCKDOWN_MODAL_CTA)}
       canSubmit={hasChanges}
       onSubmit={() => client.incidents.setPaused(guildId, current)}
     >
       <Stack gap={16}>
         <Select
-          label="Select a time"
+          label={intl.string(t.GUILD_SERVER_LOCKDOWN_DURATION_PLACEHOLDER)}
           hideLabel
           fullWidth
-          placeholder="Select a time"
+          placeholder={intl.string(t.GUILD_SERVER_LOCKDOWN_DURATION_PLACEHOLDER)}
           selectionMode="single"
-          options={DURATIONS}
+          options={DURATIONS.map(({ hours, label }) => ({
+            id: String(hours),
+            value: hours,
+            label: intl.string(label),
+          }))}
           value={current.hours}
           onSelectionChange={(hours) => setCurrent({ ...current, hours: Number(hours) })}
         />
 
         <div className={styles.action}>
           {areInvitesDisabled ? (
-            <Tooltip text="Invites to this server are currently permanently disabled." asContainer tag="div">
+            <Tooltip text={intl.string(t.INVITES_PERMANENTLY_DISABLED_TIP)} asContainer tag="div">
               {invitesSwitch}
             </Tooltip>
           ) : (
@@ -92,8 +99,8 @@ export const SecurityActionsModal = ({
 
         <div className={styles.action}>
           <Switch
-            label="Pause DMs"
-            description="Temporarily stop new direct messages from being sent between members in your server. Friends can still DM each other, moderators can still DM members, and your Apps can still DM members."
+            label={intl.string(t.DISABLE_DMS)}
+            description={intl.string(t.GUILD_DMS_DISABLE_ACTION_SHEET_DESCRIPTION)}
             checked={current.pausesDms}
             onChange={(pausesDms) => setCurrent({ ...current, pausesDms })}
           />

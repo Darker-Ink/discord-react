@@ -1,5 +1,5 @@
+import { intl, t } from '@discord-react/intl';
 import { Modal, Text, TextButton, type ModalAction, type ModalRenderProps } from 'discord-mana';
-import { pluralize } from '@/shared/lib/pluralize';
 
 /** Discord only accepts all of them when there are few enough. */
 const ACCEPT_LIMIT = 200;
@@ -26,7 +26,7 @@ export const PendingApplicationsModal = ({
   };
 
   const acceptAction: ModalAction = {
-    text: 'Accept All',
+    text: intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_BULK_ACCEPT_ACTION),
     variant: 'primary',
     onClick: closeAnd(() => onAnswerAll('APPROVED')),
   };
@@ -34,15 +34,19 @@ export const PendingApplicationsModal = ({
   return (
     <Modal
       {...modalProps}
-      title={`You have ${pluralize(count, 'application')} pending review!`}
+      title={intl.formatToPlainString(t.GUILD_SETTINGS_MEMBER_VERIFICATION_EDIT_WARNING_TITLE, { count })}
       subtitle={
         canAcceptAll
-          ? 'Before you can disable Member Requirements, you have to either approve or reject all applications.'
-          : 'Turning off manual applications will automatically reject all pending applications.'
+          ? intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_REVIEW_WARNING_DESCRIPTION)
+          : intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_BULK_REJECT_PENDING_JOIN_REQUESTS)
       }
       actions={[
-        { text: 'Cancel', variant: 'secondary', onClick: onClose },
-        { text: 'Reject All', variant: 'critical-primary', onClick: closeAnd(() => onAnswerAll('REJECTED')) },
+        { text: intl.string(t.CANCEL), variant: 'secondary', onClick: onClose },
+        {
+          text: intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_BULK_REJECT_ACTION),
+          variant: 'critical-primary',
+          onClick: closeAnd(() => onAnswerAll('REJECTED')),
+        },
         ...(canAcceptAll ? [acceptAction] : []),
       ]}
     >
@@ -51,7 +55,7 @@ export const PendingApplicationsModal = ({
         textVariant="body-md/normal"
         text={
           <Text variant="body-md/normal" color="text-link">
-            Review Applications
+            {intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_APPLICATIONS_TITLE)}
           </Text>
         }
         onClick={closeAnd(onReview)}

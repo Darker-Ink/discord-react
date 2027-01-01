@@ -1,3 +1,5 @@
+import { intl, t } from '@discord-react/intl';
+
 export interface TermsField {
   field_type: 'TERMS';
   label: string;
@@ -47,7 +49,7 @@ export const hasQuestions = ({ form_fields }: VerificationForm) => {
 
 export const createRulesField = (rules: string[]): TermsField => ({
   field_type: 'TERMS',
-  label: 'Read and agree to the server rules',
+  label: intl.string(t.MEMBER_VERIFICATION_FORM_RULES_LABEL),
   values: rules,
   required: true,
 });

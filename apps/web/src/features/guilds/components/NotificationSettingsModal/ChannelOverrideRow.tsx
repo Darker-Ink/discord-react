@@ -26,11 +26,11 @@ const TYPES_WITH_UNREADS: ChannelType[] = [
 
 const HIGHLIGHT_TIME = 1000;
 
-const LEVEL_LABELS: Record<NotificationLevel, string> = {
-  all: 'All messages',
-  mentionsAndUnreads: '@mentions + Unreads',
-  mentions: 'Only @mentions',
-  nothing: 'Nothing',
+const LEVEL_LABELS = {
+  all: t.CHANNEL_NOTIFICATION_OVERRIDE_ALL_LABEL,
+  mentionsAndUnreads: t.CHANNEL_NOTIFICATION_OVERRIDE_HYBRID_LABEL,
+  mentions: t.CHANNEL_NOTIFICATION_OVERRIDE_MENTIONS_LABEL,
+  nothing: t.CHANNEL_NOTIFICATION_OVERRIDE_NOTHING_LABEL,
 };
 
 interface ChannelOverrideRowProps extends NotificationSettingsState {
@@ -62,6 +62,7 @@ export const ChannelOverrideRow = ({
   const [isHighlighted, setIsHighlighted] = useState(isNew);
   const override = getChannelOverride(settings, channel.id);
   const isGuildMuted = isMuted(settings);
+  const channelName = channel.name ?? '';
   const channelLevel = getChannelLevel(settings, channel.id, hasUnreadSettings);
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export const ChannelOverrideRow = ({
           <div key={level} role="cell" className={clsx(styles.option, isGuildMuted && styles.disabled)}>
             {(level !== 'mentionsAndUnreads' || TYPES_WITH_UNREADS.includes(channel.type)) && (
               <LabeledCheckbox
-                label={`${LEVEL_LABELS[level]} for ${channel.name}`}
+                label={intl.formatToPlainString(LEVEL_LABELS[level], { channelName })}
                 checked={!isGuildMuted && channelLevel === level}
                 disabled={isGuildMuted}
                 onChange={() => updateChannel(channel.id, createChannelLevelChange(level, override, hasUnreadSettings))}
@@ -108,9 +109,7 @@ export const ChannelOverrideRow = ({
 
         <div role="cell" className={styles.mute}>
           <LabeledCheckbox
-            label={intl.formatToPlainString(t.CHANNEL_NOTIFICATION_OVERRIDE_MUTE_LABEL, {
-              channelName: channel.name ?? '',
-            })}
+            label={intl.formatToPlainString(t.CHANNEL_NOTIFICATION_OVERRIDE_MUTE_LABEL, { channelName })}
             checked={isMuted(override)}
             onChange={(muted) =>
               updateChannel(channel.id, { muted, message_notifications: override.message_notifications })
@@ -122,7 +121,9 @@ export const ChannelOverrideRow = ({
       <div role="cell">
         <Clickable
           className={styles.remove}
-          aria-label={`Remove notification override for ${channel.name}`}
+          aria-label={intl.formatToPlainString(t.NOTIFICATION_SETTINGS_REMOVE_CHANNEL_OVERRIDE_ARIA_LABEL, {
+            name: channelName,
+          })}
           onClick={onRemove}
         >
           <CircleXIcon size="xs" color="currentColor" />

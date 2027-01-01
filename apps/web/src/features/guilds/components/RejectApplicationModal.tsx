@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { TextArea, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -10,16 +11,17 @@ interface RejectApplicationModalProps extends ModalRenderProps {
 
 export const RejectApplicationModal = ({ guildId, requestId, ...modalProps }: RejectApplicationModalProps) => {
   const [reason, setReason] = useState('');
+  const title = intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_MODAL_TITLE);
 
   return (
     <FormModal
       {...modalProps}
-      title="Provide a denial reason to the user (OPTIONAL)"
-      submitText="Reject"
+      title={title}
+      submitText={intl.string(t.GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_APPLICATION)}
       submitVariant="critical-primary"
       onSubmit={() => client.community.answerJoinRequest(guildId, requestId, 'REJECTED', reason.trim() || undefined)}
     >
-      <TextArea aria-label="Reason" maxLength={160} value={reason} onChange={setReason} autoFocus />
+      <TextArea aria-label={title} maxLength={160} value={reason} onChange={setReason} autoFocus />
     </FormModal>
   );
 };

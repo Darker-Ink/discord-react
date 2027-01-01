@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import clsx from 'clsx';
 import { GuildTagChip, Text } from 'discord-mana';
 import hongoAvatar from '@/features/guilds/assets/people/hongo.png';
@@ -13,11 +14,11 @@ const lily = { name: 'Lily', color: 'var(--orange-300)', avatar: lilyAvatar };
 const sharon = { name: 'sharon', color: 'var(--brand-400)', avatar: sharonAvatar };
 
 const MESSAGES = [
-  { author: roka, content: 'anyone down for aram' },
-  { author: hongo, content: 'count me in' },
-  { author: lily, content: 'check out my tag!', showsTag: true },
-  { author: sharon, content: 'woah how did you get that' },
-  { author: lily, content: 'anyone here can get it!' },
+  { author: roka, content: t.GUILD_SETTINGS_TAGS_PREVIEW_MESSAGE_1 },
+  { author: hongo, content: t.GUILD_SETTINGS_TAGS_PREVIEW_MESSAGE_2 },
+  { author: lily, content: t.GUILD_SETTINGS_TAGS_PREVIEW_MESSAGE_3, showsTag: true },
+  { author: sharon, content: t.GUILD_SETTINGS_TAGS_PREVIEW_MESSAGE_4 },
+  { author: lily, content: t.GUILD_SETTINGS_TAGS_PREVIEW_MESSAGE_5 },
 ];
 
 interface TagPreviewProps {
@@ -28,8 +29,8 @@ interface TagPreviewProps {
 /** A conversation where someone shows off the tag. */
 export const TagPreview = ({ guildId, tag }: TagPreviewProps) => (
   <div className={styles.chat} aria-hidden>
-    {MESSAGES.map(({ author, content, showsTag }) => (
-      <div key={content} className={clsx(styles.message, { [styles.highlighted]: showsTag })}>
+    {MESSAGES.map(({ author, content, showsTag }, index) => (
+      <div key={index} className={clsx(styles.message, { [styles.highlighted]: showsTag })}>
         <img className={styles.avatar} src={author.avatar} alt="" />
 
         <div>
@@ -41,7 +42,7 @@ export const TagPreview = ({ guildId, tag }: TagPreviewProps) => (
             {showsTag && <GuildTagChip guildId={guildId} guildTag={tag.tag} guildBadge={tag.badge} />}
           </div>
 
-          <Text variant="body-md/medium">{content}</Text>
+          <Text variant="body-md/medium">{intl.string(content)}</Text>
         </div>
       </div>
     ))}

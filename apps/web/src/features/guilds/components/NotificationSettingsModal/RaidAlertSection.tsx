@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { Field, Stack, Switch } from 'discord-mana';
 
@@ -23,20 +24,20 @@ export const RaidAlertSection = ({ settings, onChange }: RaidAlertSectionProps) 
 
   return (
     <Field
-      label="Community Activity Alerts"
-      description="Receive notifications for DM or join activity that exceeds usual numbers for your server."
+      label={intl.string(t.GUILD_COMMUNITY_ALERTS_HEADER)}
+      description={intl.string(t.GUILD_COMMUNITY_ALERTS_DESCRIPTION)}
     >
       <Stack gap={4}>
         <Switch
-          label="In-app alerts"
-          description="A global bar that appears across the top of Discord when you are using it, regardless of what channel or server you're in at the time."
+          label={intl.string(t.GUILD_COMMUNITY_ALERTS_NAG_HEADER)}
+          description={intl.string(t.GUILD_COMMUNITY_ALERTS_NAG_DESCRIPTION)}
           checked={current.inApp}
           onChange={(inApp) => update({ inApp })}
         />
 
         <Switch
-          label="Push notifications"
-          description="Sends to mobile or desktop devices when you are not using Discord."
+          label={intl.string(t.GUILD_COMMUNITY_ALERTS_PUSH_HEADER)}
+          description={intl.string(t.GUILD_COMMUNITY_ALERTS_PUSH_DESCRIPTION)}
           checked={current.push}
           onChange={(push) => update({ push })}
         />

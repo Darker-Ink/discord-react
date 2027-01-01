@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Divider, Stack, Switch, Text } from 'discord-mana';
 import { HelpLink } from '@/shared/components/ExternalLink';
 import type { NotificationSettingsState } from '@/features/guilds/hooks/useNotificationSettings';
@@ -9,11 +10,7 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
   return (
     <Stack gap={16}>
       <Switch
-        label={
-          <>
-            Suppress <strong>@everyone</strong> and <strong>@here</strong>
-          </>
-        }
+        label={intl.format(t.FORM_LABEL_SUPPRESS_EVERYONE, {})}
         checked={settings.suppress_everyone}
         onChange={(checked) => update({ suppress_everyone: checked })}
       />
@@ -21,7 +18,7 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
       <Divider />
 
       <Switch
-        label="Suppress All Role @mentions"
+        label={intl.string(t.FORM_LABEL_SUPPRESS_ROLES)}
         checked={settings.suppress_roles}
         onChange={(checked) => update({ suppress_roles: checked })}
       />
@@ -30,8 +27,8 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
 
       <Stack gap={4}>
         <Switch
-          label="Suppress Highlights"
-          description="Highlights provide occasional updates when your friends are chatting in busy servers, and more."
+          label={intl.string(t.FORM_LABEL_SUPPRESS_HIGHLIGHTS)}
+          description={intl.string(t.HIGHLIGHTS_NOTE_SUBTEXT)}
           checked={muted || settings.notify_highlights === HIGHLIGHTS_OFF}
           disabled={muted}
           onChange={(checked) => update({ notify_highlights: checked ? HIGHLIGHTS_OFF : HIGHLIGHTS_ON })}
@@ -39,7 +36,7 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
 
         <HelpLink article="5304469213079">
           <Text variant="body-sm/normal" color="text-link">
-            Learn more about Highlights
+            {intl.string(t.HIGHLIGHTS_LEARN_MORE)}
           </Text>
         </HelpLink>
       </Stack>
@@ -47,7 +44,7 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
       <Divider />
 
       <Switch
-        label="Mute New Events"
+        label={intl.string(t.FORM_LABEL_MUTE_SCHEDULED_EVENTS)}
         checked={settings.mute_scheduled_events}
         onChange={(checked) => update({ mute_scheduled_events: checked })}
       />
@@ -55,7 +52,7 @@ export const OtherSection = ({ settings, update }: NotificationSettingsState) =>
       <Divider />
 
       <Switch
-        label="Mobile Push Notifications"
+        label={intl.string(t.FORM_LABEL_MOBILE_PUSH_NOTIFICATIONS)}
         checked={!muted && settings.mobile_push}
         disabled={muted}
         onChange={(checked) => update({ mobile_push: checked })}

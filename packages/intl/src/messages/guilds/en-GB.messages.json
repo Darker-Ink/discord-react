@@ -1,6 +1,26 @@
 {
   "DISCOVERY_UPSELL_HEADER": "Don’t have an invite?",
+  "GUILD_COMMUNITY_ALERTS_NAG_DESCRIPTION": "A global bar that appears across the top of Discord when you are using it, regardless of what channel or server you’re in at the time.",
+  "GUILD_DMS_DISABLE_ACTION_SHEET_DESCRIPTION": "Temporarily stop new direct messages from being sent between members in your server. Friends can still DM each other, moderators can still DM members and your Apps can still DM members.",
+  "GUILD_FOLDER_COLOR": "Folder Colour",
+  "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION": "{guildName} has temporarily lost access to some Discord features because it broke Discord’s rules for servers. Please see the [Help Centre]({helpdeskArticle}) for more information.",
+  "GUILD_LIMITED_ACCESS_INFO_MODAL_DESCRIPTION_FALLBACK": "This server has temporarily lost access to some Discord features because it broke Discord’s rules for servers. Please see the [Help Centre]({helpdeskArticle}) for more information.",
+  "GUILD_SETTINGS_MEMBER_VERIFICATION_DENY_MODAL_TITLE": "Give the user a reason for the denial (OPTIONAL)",
+  "GUILD_SETTINGS_TAGS_ADOPT_ALREADY_ADOPTED": "You’ve already adopted this server’s tag",
+  "GUILD_SETTINGS_TAGS_ADOPT_MODAL_DESCRIPTION": "Represent your favourite server, everywhere you go on Discord.",
+  "GUILD_SETTINGS_TAGS_ADOPT_MODAL_HEADER": "Adopt this server’s tag",
+  "GUILD_SETTINGS_TAGS_PREVIEW_MESSAGE_4": "whoa how did you get that",
+  "HIGHLIGHTS_NOTE_SUBTEXT": "Highlights provide occasional updates when your friends are chatting in busy servers and more.",
   "INVITE_ACCEPT_UNDER_MINIMUM_AGE_DESCRIPTION": "You can’t join this server because of your age group.",
+  "JOIN_RULES_DISCOVERABLE_RULES_BODY_WITH_LINKS": "Before you can list your server on Discovery, you must agree to the rules to help keep Server Discovery safe for everyone. See Discord’s [Community Guidelines](onCommunityGuidelinesClick) and [Discovery Guidelines](onDiscoveryGuidelinesClick) for more information.",
+  "LEAVE_SERVER_BODY": "Are you sure you want to leave **{name}**? You won’t be able to re-join this server unless you are re-invited.",
   "MEMBER_VERIFICATION_MODAL_SUBTITLE": "You'll need to complete the required steps below.",
-  "NUF_DESKTOP_TEMPLATES_SUBTITLE": "Your server is where you and your friends hang out.\n Make yours and start talking."
+  "MEMBER_VERIFICATION_RULE_BE_RESPECTFUL_FULL": "Treat everyone with respect. Absolutely no harassment, witch hunting, sexism, racism or hate speech will be tolerated.",
+  "MEMBER_VERIFICATION_RULE_NO_NSFW_FULL": "No age-restricted or obscene content. This includes text, images or links featuring nudity, sex, hard violence or other disturbing graphic content.",
+  "MEMBER_VERIFICATION_RULE_NO_SPAM_FULL": "No spam or self-promotion (server invites, advertisements etc) without permission from a staff member. This includes DMing fellow members.",
+  "NUF_CREATE_SERVER_CUSTOMIZE_HEADER": "Customise Your Server",
+  "NUF_DESKTOP_TEMPLATES_SUBTITLE": "Your server is where you and your friends hang out.\n Make yours and start talking.",
+  "NUF_HAVE_AN_INVITE_ALREADY": "Already have an invite?",
+  "SERVER_DISCOVERY_RULES_COMPLY_GUIDELINES_2": "Comply with Discord’s Community Guidelines and Discovery Guidelines",
+  "SERVER_DISCOVERY_RULES_HEALTHY_ENV_DESCRIPTION": "Create a welcoming space where harassment, toxicity and illegal activity are not promoted or tolerated."
 }

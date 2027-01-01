@@ -20,7 +20,7 @@ export const createServer = ({ name, icon, template }: NewServer) => {
   return client.guilds.create({
     name,
     icon,
-    channels: template.channels,
+    channels: template.createChannels(),
     roles: template.roles,
     system_channel_id: template.systemChannelId,
     guild_template_code: template.code,

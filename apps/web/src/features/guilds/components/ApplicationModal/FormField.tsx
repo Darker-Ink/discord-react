@@ -1,9 +1,8 @@
+import { intl, t } from '@discord-react/intl';
 import { RadioGroup, Text, TextArea, TextInput } from 'discord-mana';
 import type { VerificationField } from '@/features/guilds/lib/verificationForm';
 import styles from './FormField.module.css';
 import { RulesField } from './RulesField';
-
-const PLACEHOLDER = 'Enter your answer';
 
 interface FormFieldProps {
   field: VerificationField;
@@ -20,7 +19,7 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
       return (
         <TextInput
           aria-label={field.label}
-          placeholder={PLACEHOLDER}
+          placeholder={intl.string(t.MEMBER_VERIFICATION_ANSWER_PLACEHOLDER)}
           maxLength={150}
           value={field.response ?? ''}
           onChange={(response) => onChange({ ...field, response })}
@@ -32,7 +31,7 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
       return (
         <TextArea
           aria-label={field.label}
-          placeholder={PLACEHOLDER}
+          placeholder={intl.string(t.MEMBER_VERIFICATION_ANSWER_PLACEHOLDER)}
           maxLength={1000}
           autosize
           showCharacterCount
@@ -60,7 +59,7 @@ const FieldControl = ({ field, onChange, autoFocus }: FormFieldProps) => {
 export const FormField = (props: FormFieldProps) => (
   <div className={styles.field}>
     <Text className={styles.label} variant="body-md/normal" color="text-strong">
-      {props.field.field_type === 'TERMS' ? 'Agree to rules' : props.field.label}
+      {props.field.field_type === 'TERMS' ? intl.string(t.SERVER_DISCOVERY_AGREE_TO_RULES) : props.field.label}
     </Text>
 
     <FieldControl {...props} />

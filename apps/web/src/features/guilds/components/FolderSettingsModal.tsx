@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { Stack, TextInput, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -24,22 +25,27 @@ export const FolderSettingsModal = ({ folder, onSave, ...modalProps }: FolderSet
   return (
     <FormModal
       {...modalProps}
-      title="Folder Settings"
-      submitText="Done"
+      title={intl.string(t.SERVER_FOLDER_SETTINGS)}
+      submitText={intl.string(t.DONE)}
       cancelText={null}
       onSubmit={() => onSave({ name, color })}
     >
       <Stack gap={16}>
         <TextInput
-          label="Folder Name"
-          placeholder="Server Folder"
+          label={intl.string(t.GUILD_FOLDER_NAME)}
+          placeholder={intl.string(t.SERVER_FOLDER_PLACEHOLDER)}
           maxLength={32}
           value={name}
           onChange={setName}
           autoFocus
         />
 
-        <ColorField label="Folder Color" value={color} onChange={setColor} defaultColor={DEFAULT_FOLDER_COLOR} />
+        <ColorField
+          label={intl.string(t.GUILD_FOLDER_COLOR)}
+          value={color}
+          onChange={setColor}
+          defaultColor={DEFAULT_FOLDER_COLOR}
+        />
       </Stack>
     </FormModal>
   );

@@ -41,8 +41,8 @@ export const JoinSlide = ({ isReady, onJoined, onDiscover, onBack, onClose }: Jo
 
   return (
     <SlideLayout
-      title="Join a Server"
-      subtitle="Enter an invite below to join an existing server"
+      title={intl.string(t.JOIN_SERVER_TITLE)}
+      subtitle={intl.string(t.JOIN_SERVER_DESCRIPTION_NUF)}
       subtitleVariant="body-sm/normal"
       onClose={onClose}
       onSubmit={() => void submit()}
@@ -56,7 +56,7 @@ export const JoinSlide = ({ isReady, onJoined, onDiscover, onBack, onClose }: Jo
             onClick={() => void submit()}
           />
 
-          <TextButton variant="primary" textVariant="body-sm/medium" text="Back" onClick={onBack} />
+          <TextButton variant="primary" textVariant="body-sm/medium" text={intl.string(t.BACK)} onClick={onBack} />
         </>
       }
     >

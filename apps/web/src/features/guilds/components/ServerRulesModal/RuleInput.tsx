@@ -82,7 +82,13 @@ export const RuleInput = ({
       />
 
       <div className={styles.clear}>
-        <IconButton size="sm" variant="icon-only" icon={CircleXIcon} aria-label="Clear" onClick={onClear} />
+        <IconButton
+          size="sm"
+          variant="icon-only"
+          icon={CircleXIcon}
+          aria-label={intl.string(t.CLEAR)}
+          onClick={onClear}
+        />
       </div>
     </div>
   );

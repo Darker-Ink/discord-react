@@ -11,13 +11,9 @@ import {
 } from '@/features/guilds/lib/notificationSettings';
 import { getChannelIcon } from '@/shared/components/ChannelIcon';
 import type { ChannelSummary } from '@/shared/lib/channels';
-import { pluralize } from '@/shared/lib/pluralize';
 import { ChannelOverrideRow } from './ChannelOverrideRow';
 import styles from './ChannelOverrides.module.css';
 import { OverrideTableHeader } from './OverrideTableHeader';
-
-const HINT = 'Add a channel to override its default notification settings';
-const PLACEHOLDER = 'Select a channel or category…';
 
 const LEVELS: NotificationLevel[] = ['all', 'mentions', 'nothing'];
 const LEVELS_WITH_UNREADS: NotificationLevel[] = ['all', 'mentionsAndUnreads', 'mentions'];
@@ -34,12 +30,16 @@ export const ChannelOverrides = ({ channels, hasUnreadSettings, ...state }: Chan
 
   const getDetails = (channel: ChannelSummary) => {
     if (channel.type === ChannelType.GuildCategory) {
-      return pluralize(channels.filter(({ parent_id }) => parent_id === channel.id).length, 'channel');
+      return intl.formatToPlainString(t.NUM_CHANNELS, {
+        num: channels.filter(({ parent_id }) => parent_id === channel.id).length,
+      });
     }
 
     const category = channels.find(({ id }) => id === channel.parent_id);
 
-    return category ? `in ${category.name}` : 'No Category';
+    return category
+      ? intl.formatToPlainString(t.IN_CATEGORY, { categoryName: category.name ?? '' })
+      : intl.string(t.NO_CATEGORY);
   };
 
   const options = useMemo(() => {
@@ -68,9 +68,9 @@ export const ChannelOverrides = ({ channels, hasUnreadSettings, ...state }: Chan
   return (
     <Stack gap={30}>
       <SearchableSelect
-        label={PLACEHOLDER}
-        description={HINT}
-        placeholder={PLACEHOLDER}
+        label={intl.string(t.SELECT_CHANNEL_OR_CATEGORY)}
+        description={intl.string(t.ADD_CHANNEL_TO_OVERRIDE)}
+        placeholder={intl.string(t.SELECT_CHANNEL_OR_CATEGORY)}
         selectionMode="single"
         options={options}
         value={null}
@@ -96,7 +96,7 @@ export const ChannelOverrides = ({ channels, hasUnreadSettings, ...state }: Chan
         {overridden.length === 0 && (
           <div className={styles.empty} role="row">
             <Text className={styles.hint} role="cell" variant="body-sm/semibold">
-              {HINT}
+              {intl.string(t.ADD_CHANNEL_TO_OVERRIDE)}
             </Text>
           </div>
         )}

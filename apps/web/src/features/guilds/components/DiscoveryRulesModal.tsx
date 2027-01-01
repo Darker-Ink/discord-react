@@ -1,25 +1,26 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { Checkbox, Stack, type ModalRenderProps } from 'discord-mana';
-import { HelpLink } from '@/shared/components/ExternalLink';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import { FormModal } from '@/features/modals';
 import styles from './DiscoveryRulesModal.module.css';
 
 const RULES = [
   {
-    title: 'Foster a healthy and positive environment',
-    description:
-      'Create a welcoming space where harassment, toxicity, and illegal activity is not promoted or tolerated.',
+    title: t.SERVER_DISCOVERY_RULES_HEALTHY_ENV_HEADING,
+    description: t.SERVER_DISCOVERY_RULES_HEALTHY_ENV_DESCRIPTION,
   },
   {
-    title: 'Do not host graphic or sexual content',
-    description: 'All server content must be appropriate for ages 13+.',
+    title: t.SERVER_DISCOVERY_RULES_SEXUAL_CONTENT_HEADING,
+    description: t.SERVER_DISCOVERY_RULES_SEXUAL_CONTENT_DESCRIPTION,
   },
   {
-    title: "Comply with Discord's Community Guidelines and Discovery Guidelines",
-    description:
-      'Violating our policies may result in penalties against your server, including removal from Discovery.',
+    title: t.SERVER_DISCOVERY_RULES_COMPLY_GUIDELINES_2,
+    description: t.SERVER_DISCOVERY_RULES_COMPLY_GUIDELINES_DESCRIPTION,
   },
 ];
+
+const openArticle = (id: string) => () => void window.open(helpArticle(id), '_blank', 'noopener');
 
 interface DiscoveryRulesModalProps extends ModalRenderProps {
   onConfirm: () => unknown;
@@ -32,25 +33,22 @@ export const DiscoveryRulesModal = ({ onConfirm, ...modalProps }: DiscoveryRules
   return (
     <FormModal
       {...modalProps}
-      title="Agree to rules"
-      subtitle={
-        <>
-          Before you can list your server on Discovery, you must agree to rules to help keep Server Discovery safe for
-          everyone. See Discord's <HelpLink article="360035969312">Community Guidelines</HelpLink> and{' '}
-          <HelpLink article="4409308485271">Discovery Guidelines</HelpLink> for more information.
-        </>
-      }
-      submitText="List on Discovery"
+      title={intl.string(t.SERVER_DISCOVERY_AGREE_TO_RULES)}
+      subtitle={intl.format(t.JOIN_RULES_DISCOVERABLE_RULES_BODY_WITH_LINKS, {
+        onCommunityGuidelinesClick: openArticle('360035969312'),
+        onDiscoveryGuidelinesClick: openArticle('4409308485271'),
+      })}
+      submitText={intl.string(t.JOIN_RULES_NOTICE_DISCOVERY_LIST)}
       cancelText={null}
       canSubmit={accepted.every(Boolean)}
       onSubmit={onConfirm}
     >
       <Stack gap={8}>
         {RULES.map(({ title, description }, index) => (
-          <div key={title} className={styles.rule}>
+          <div key={index} className={styles.rule}>
             <Checkbox
-              label={title}
-              description={description}
+              label={intl.string(title)}
+              description={intl.string(description)}
               checked={accepted[index]}
               onChange={(checked) => setAccepted(accepted.with(index, checked))}
             />

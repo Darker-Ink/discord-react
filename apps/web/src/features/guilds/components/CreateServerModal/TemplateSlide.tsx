@@ -16,7 +16,7 @@ export const TemplateSlide = ({ onChoose, onJoin, onClose }: TemplateSlideProps)
     <OptionRow
       key={template.code}
       icon={template.icon}
-      label={template.label}
+      label={intl.string(template.label)}
       onClick={() => onChoose(template)}
       autoFocus={template === EMPTY_SERVER}
     />
@@ -24,7 +24,7 @@ export const TemplateSlide = ({ onChoose, onJoin, onClose }: TemplateSlideProps)
 
   return (
     <SlideLayout
-      title="Create Your Server"
+      title={intl.string(t.GUILD_CREATE_TITLE)}
       subtitle={intl.string(t.NUF_DESKTOP_TEMPLATES_SUBTITLE)}
       className={styles.slide}
       contentClassName={styles.templates}
@@ -32,8 +32,8 @@ export const TemplateSlide = ({ onChoose, onJoin, onClose }: TemplateSlideProps)
       onClose={onClose}
       footer={
         <div className={styles.footer}>
-          <Heading variant="heading-lg/semibold">Have an invite already?</Heading>
-          <Button variant="secondary" fullWidth text="Join a Server" onClick={onJoin} />
+          <Heading variant="heading-lg/semibold">{intl.string(t.NUF_HAVE_AN_INVITE_ALREADY)}</Heading>
+          <Button variant="secondary" fullWidth text={intl.string(t.JOIN_SERVER_TITLE)} onClick={onJoin} />
         </div>
       }
     >

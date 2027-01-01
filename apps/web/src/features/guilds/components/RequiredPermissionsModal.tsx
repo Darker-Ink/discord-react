@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import {
   CheckmarkLargeIcon,
   Modal,
@@ -21,8 +22,9 @@ export const RequiredPermissionsModal = ({ permissions, ...modalProps }: Require
   return (
     <Modal
       {...modalProps}
-      title="Required Permissions"
-      actions={[{ text: 'Done', variant: 'primary', onClick: modalProps.onClose }]}
+      aria-label={intl.string(t.INTEGRATIONS_APPLICATION_COMMAND_DEFAULT_MEMBER_PERMISSIONS_MODAL_ARIA_LABEL)}
+      title={intl.string(t.INTEGRATIONS_APPLICATION_COMMAND_DEFAULT_MEMBER_PERMISSIONS_MODAL_HEADER)}
+      actions={[{ text: intl.string(t.DONE), variant: 'primary', onClick: modalProps.onClose }]}
     >
       <ul className={styles.permissions}>
         {required.map(({ id, title }) => (

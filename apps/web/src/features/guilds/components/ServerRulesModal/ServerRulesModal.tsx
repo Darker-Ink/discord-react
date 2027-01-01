@@ -35,6 +35,8 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
   const [newId, setNewId] = useState<string>();
   const isFull = rules.length >= RULE_LIMIT;
 
+  const limitText = isFull ? intl.formatToPlainString(t.MEMBER_VERIFICATION_RULE_LIMIT, { number: RULE_LIMIT }) : null;
+
   const addRule = (text?: string) => {
     const last = rules.at(-1);
 
@@ -67,7 +69,7 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
     const texts = rules.map(({ text }) => text.trim()).filter(Boolean);
 
     if (texts.length === 0) {
-      throw new UserError('You need to add one or more rules.');
+      throw new UserError(intl.string(t.MEMBER_VERIFICATION_RULES_REQUIRED_ERROR));
     }
 
     return onSave(createRulesField(texts));
@@ -106,14 +108,14 @@ export const ServerRulesModal = ({ field, onSave, ...modalProps }: ServerRulesMo
       </Heading>
 
       <div className={styles.examples}>
-        {EXAMPLE_RULES.map(({ name, text }) => (
-          <Tooltip key={name} text={isFull ? `You can only add up to ${RULE_LIMIT} rules` : null}>
+        {EXAMPLE_RULES.map(({ name, text }, index) => (
+          <Tooltip key={index} text={limitText}>
             <Clickable
               className={clsx(styles.example, isFull && styles.disabled)}
-              onClick={isFull ? undefined : () => addRule(text)}
+              onClick={isFull ? undefined : () => addRule(intl.string(text))}
             >
               <Text tag="span" variant="body-sm/medium" color="interactive-text-default">
-                {name}
+                {intl.string(name)}
               </Text>
             </Clickable>
           </Tooltip>

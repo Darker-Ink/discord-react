@@ -2,7 +2,7 @@ import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import type { APIGuild } from 'discord-api-types/v10';
 import { Modal, Stack, Switch, Text, type ModalRenderProps } from 'discord-mana';
-import { ExternalLink, HelpLink } from '@/shared/components/ExternalLink';
+import { helpArticle } from '@/shared/lib/helpArticle';
 
 const POLICIES_URL = 'https://discord.com/safety/360043709612-our-policies';
 
@@ -41,47 +41,41 @@ export const PrivacySettingsModal = ({ guild, privacy, onChange, ...modalProps }
       {...modalProps}
       size="sm"
       title={`${intl.string(t.PRIVACY_SETTINGS)}—${guild.name}`}
-      actions={[{ text: 'Done', variant: 'primary', onClick: modalProps.onClose }]}
+      actions={[{ text: intl.string(t.DONE), variant: 'primary', onClick: modalProps.onClose }]}
     >
       <Stack gap={16}>
         <Switch
           {...createToggle('directMessages')}
-          label="Direct Messages"
-          description="Allow DMs from other members in this server"
+          label={intl.string(t.PRIVACY_AND_SAFETY_SOCIAL_PERMISSIONS_DM_SETTING_TITLE)}
+          description={intl.string(t.PRIVACY_SETTINGS_DIRECT_MESSAGES_DESC_V2)}
         />
 
         <Switch
           {...createToggle('messageRequests')}
           checked={current.directMessages && current.messageRequests}
           disabled={!current.directMessages}
-          label="Message requests"
-          description={
-            <>
-              Filter messages from server members you may not know.{' '}
-              <HelpLink article="7924992471191">Learn more</HelpLink>
-            </>
-          }
+          label={intl.string(t.PRIVACY_AND_SAFETY_SOCIAL_PERMISSIONS_MESSAGE_REQUESTS_SETTING_TITLE)}
+          description={intl.format(t.PRIVACY_SETTINGS_MESSAGE_REQUESTS_DESC_V2, {
+            helpdeskArticle: helpArticle('7924992471191'),
+          })}
         />
 
         <Switch
           {...createToggle('shareActivity')}
-          label="Share my activity"
-          description="Share activity information from games and connected apps I use, including when and how I engage."
+          label={intl.string(t.ACTIVITY_SHARING_SHARE_MY_ACTIVITY)}
+          description={intl.string(t.ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE)}
         />
 
         <Switch
           {...createToggle('activityJoining')}
-          label="Activity joining"
-          description={
-            <>
-              Allow users to join your activity in this server. <HelpLink article="7931156448919">Learn more</HelpLink>
-            </>
-          }
+          label={intl.string(t.USER_SETTINGS_ACTIVITY_JOINING_TITLE)}
+          description={intl.format(t.PRIVACY_SETTINGS_ACTIVITY_JOINING_DESC_V2, {
+            helpdeskArticle: helpArticle('7931156448919'),
+          })}
         />
 
         <Text variant="body-sm/normal" color="text-default">
-          Learn about enhanced safety measures in Community Servers{' '}
-          <ExternalLink href={POLICIES_URL}>here</ExternalLink>.
+          {intl.format(t.PRIVACY_SETTINGS_COMMUNITY_GUILDS_DISCLAIMER, { policyLink: POLICIES_URL })}
         </Text>
       </Stack>
     </Modal>

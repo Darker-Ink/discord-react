@@ -1,18 +1,15 @@
-import { intl, t } from '@discord-react/intl';
+import { intl, t, type PlainMessage } from '@discord-react/intl';
 import type { ReactNode } from 'react';
 import { Heading, Tooltip } from 'discord-mana';
 import type { NotificationLevel } from '@/features/guilds/lib/notificationSettings';
 import styles from './OverrideTableHeader.module.css';
 
-const LEVEL_NAMES: Record<NotificationLevel, string> = {
-  all: 'All',
-  mentionsAndUnreads: 'Mentions + Unreads',
-  mentions: 'Mentions',
-  nothing: 'Nothing',
+const LEVEL_NAMES: Record<NotificationLevel, PlainMessage> = {
+  all: t.FORM_LABEL_ALL,
+  mentionsAndUnreads: t.FORM_LABEL_MENTIONS_AND_UNREADS,
+  mentions: t.FORM_LABEL_MENTIONS,
+  nothing: t.FORM_LABEL_NOTHING,
 };
-
-const MUTE_HINT =
-  'Muting a server prevents unread indicators and notifications from appearing unless you are mentioned.';
 
 const ColumnTitle = ({ children }: { children: ReactNode }) => (
   <Heading className={styles.title} variant="body-sm/medium" color="text-default">
@@ -28,14 +25,14 @@ export const OverrideTableHeader = ({ levels }: { levels: NotificationLevel[] })
 
     {levels.map((level) => (
       <div key={level} className={styles.option} role="columnheader">
-        <ColumnTitle>{LEVEL_NAMES[level]}</ColumnTitle>
+        <ColumnTitle>{intl.string(LEVEL_NAMES[level])}</ColumnTitle>
       </div>
     ))}
 
     <div className={styles.option} role="columnheader">
       <ColumnTitle>
-        <Tooltip text={MUTE_HINT} position="bottom">
-          <span>Mute</span>
+        <Tooltip text={intl.string(t.FORM_LABEL_MUTE_SERVER_DESCRIPTION)} position="bottom">
+          <span>{intl.string(t.SOUND_MUTE)}</span>
         </Tooltip>
       </ColumnTitle>
     </div>

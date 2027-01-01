@@ -1,3 +1,4 @@
+import { intl, t, type PlainMessage } from '@discord-react/intl';
 import { useState } from 'react';
 import { CheckboxGroup, showToast, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
@@ -5,11 +6,11 @@ import type { RaidOutcome } from '@discord-react/core';
 import { client } from '@/shared/lib/client';
 
 /** Discord takes one answer. The first one here that's checked is sent. */
-const OUTCOMES: { label: string; value: RaidOutcome }[] = [
-  { label: 'Increased activity from normal members. No action needed.', value: 'LEGITIMATE_ACTIVITY' },
-  { label: 'DM spam. Spammers were removed.', value: 'DM_SPAM' },
-  { label: 'Join raid. Raiders were removed.', value: 'JOIN_RAID' },
-  { label: 'Other', value: 'OTHER' },
+const OUTCOMES: { label: PlainMessage; value: RaidOutcome }[] = [
+  { label: t.GUILD_ANTIRAID_RESOLVE_REASON_LEGITIMATE_ACTIVITY, value: 'LEGITIMATE_ACTIVITY' },
+  { label: t.GUILD_ANTIRAID_RESOLVE_REASON_DM_SPAM, value: 'DM_SPAM' },
+  { label: t.GUILD_ANTIRAID_RESOLVE_REASON_JOIN_RAID, value: 'JOIN_RAID' },
+  { label: t.GUILD_AUTOMOD_REPORT_RAID_FEEDBACK_OTHER, value: 'OTHER' },
 ];
 
 interface ResolveRaidModalProps extends ModalRenderProps {
@@ -21,23 +22,29 @@ interface ResolveRaidModalProps extends ModalRenderProps {
 
 export const ResolveRaidModal = ({ guildId, messageId, ...modalProps }: ResolveRaidModalProps) => {
   const [selected, setSelected] = useState<string[]>([]);
+  const title = intl.string(t.GUILD_ANTIRAID_RESOLVE_TITLE);
 
   const resolve = async () => {
     const outcome = OUTCOMES.find(({ value }) => selected.includes(value))?.value ?? 'OTHER';
 
     await client.incidents.resolveRaid(guildId, messageId, outcome);
-    showToast({ text: 'Thanks for letting us know!', variant: 'success' });
+    showToast({ text: intl.string(t.SAFETY_FEEDBACK_SUCCESS), variant: 'success' });
   };
 
   return (
     <FormModal
       {...modalProps}
-      title="What happened?"
-      subtitle="Let your mods know how this alert was resolved. Discord will use your response to improve our alerts and tools."
-      submitText="Mark as resolved"
+      title={title}
+      subtitle={intl.string(t.GUILD_ANTIRAID_RESOLVE_DESCRIPTION)}
+      submitText={intl.string(t.GUILD_AUTOMOD_NOTIFICATION_MARK_AS_RESOLVED)}
       onSubmit={resolve}
     >
-      <CheckboxGroup aria-label="What happened?" options={OUTCOMES} selectedValues={selected} onChange={setSelected} />
+      <CheckboxGroup
+        aria-label={title}
+        options={OUTCOMES.map(({ label, value }) => ({ label: intl.string(label), value }))}
+        selectedValues={selected}
+        onChange={setSelected}
+      />
     </FormModal>
   );
 };

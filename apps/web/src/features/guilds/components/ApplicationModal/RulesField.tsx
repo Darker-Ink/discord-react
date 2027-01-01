@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import { Checkbox, Markdown, Text } from 'discord-mana';
 import type { TermsField } from '@/features/guilds/lib/verificationForm';
 import styles from './RulesField.module.css';
@@ -24,7 +25,7 @@ export const RulesField = ({ field, onChange }: RulesFieldProps) => (
     </ol>
 
     <Checkbox
-      label="I have read and agree to the rules"
+      label={intl.string(t.MEMBER_VERIFICATION_READ_RULES)}
       checked={field.response ?? false}
       onChange={(response) => onChange({ ...field, response })}
     />

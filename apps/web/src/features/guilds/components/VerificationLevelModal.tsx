@@ -1,32 +1,37 @@
+import { intl, t } from '@discord-react/intl';
 import { useState } from 'react';
 import { GuildVerificationLevel, type APIGuild } from 'discord-api-types/v10';
 import { RadioGroup, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
-const LEVELS = [
-  { name: 'None', value: GuildVerificationLevel.None, desc: 'Unrestricted' },
+const createLevels = () => [
   {
-    name: 'Low',
-    value: GuildVerificationLevel.Low,
-    desc: 'Must have a verified email on their Discord account.',
+    name: intl.string(t.VERIFICATION_LEVEL_NONE),
+    value: String(GuildVerificationLevel.None),
+    desc: intl.string(t.VERIFICATION_LEVEL_NONE_CRITERIA),
   },
   {
-    name: 'Medium',
-    value: GuildVerificationLevel.Medium,
-    desc: 'Must also be registered on Discord for longer than 5 minutes.',
+    name: intl.string(t.VERIFICATION_LEVEL_LOW),
+    value: String(GuildVerificationLevel.Low),
+    desc: intl.string(t.VERIFICATION_LEVEL_LOW_CRITERIA),
   },
   {
-    name: 'High',
-    value: GuildVerificationLevel.High,
-    desc: 'Must also be a member of this server for longer than 10 minutes.',
+    name: intl.string(t.VERIFICATION_LEVEL_MEDIUM),
+    value: String(GuildVerificationLevel.Medium),
+    desc: intl.formatToPlainString(t.VERIFICATION_LEVEL_MEDIUM_CRITERIA, { min: 5 }),
   },
   {
-    name: 'Highest',
-    value: GuildVerificationLevel.VeryHigh,
-    desc: 'Must have a verified phone on their Discord account.',
+    name: intl.string(t.VERIFICATION_LEVEL_HIGH),
+    value: String(GuildVerificationLevel.High),
+    desc: intl.formatToPlainString(t.VERIFICATION_LEVEL_HIGH_CRITERIA, { min: 10 }),
   },
-].map((level) => ({ ...level, value: String(level.value) }));
+  {
+    name: intl.string(t.VERIFICATION_LEVEL_VERY_HIGH),
+    value: String(GuildVerificationLevel.VeryHigh),
+    desc: intl.string(t.VERIFICATION_LEVEL_VERY_HIGH_CRITERIA),
+  },
+];
 
 interface VerificationLevelModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'verification_level'>;
@@ -37,27 +42,22 @@ interface VerificationLevelModalProps extends ModalRenderProps {
 
 export const VerificationLevelModal = ({ guild, isCommunity, ...modalProps }: VerificationLevelModalProps) => {
   const [level, setLevel] = useState(String(guild.verification_level));
+  const levels = createLevels();
 
   return (
     <FormModal
       {...modalProps}
-      title="Verification Level"
-      subtitle={
-        <>
-          Members of the server must meet the following criteria before they can send messages in text channels or
-          initiate a direct message conversation. If a member has an assigned role and server onboarding is not enabled,
-          this does not apply. <strong>We recommend setting a verification level for a Community Server.</strong>
-        </>
-      }
-      submitText="Save"
+      title={intl.string(t.FORM_LABEL_VERIFICATION_LEVEL)}
+      subtitle={intl.format(t.FORM_HELP_VERIFICATION_LEVEL, {})}
+      submitText={intl.string(t.SAVE)}
       showsErrorAsText
       focusesSubmit
       onSubmit={() => client.guilds.update(guild.id, { verification_level: Number(level) })}
     >
       <RadioGroup
-        label="Verification Level"
+        label={intl.string(t.FORM_LABEL_VERIFICATION_LEVEL)}
         hideLabel
-        options={isCommunity ? LEVELS.slice(1) : LEVELS}
+        options={isCommunity ? levels.slice(1) : levels}
         value={level}
         onChange={setLevel}
       />

@@ -1,3 +1,4 @@
+import { intl, t } from '@discord-react/intl';
 import type { APIGuild } from 'discord-api-types/v10';
 import {
   Button,
@@ -45,12 +46,16 @@ export const AdoptTagModal = ({
   };
 
   return (
-    <ModalRoot transitionState={transitionState} aria-label="Adopt this server's tag" size="dynamic">
+    <ModalRoot
+      transitionState={transitionState}
+      aria-label={intl.string(t.GUILD_SETTINGS_TAGS_ADOPT_MODAL_HEADER)}
+      size="dynamic"
+    >
       <div className={styles.columns}>
         <div className={styles.details}>
           <div>
-            <Heading variant="heading-lg/semibold">Adopt this server's tag</Heading>
-            <Text variant="body-md/normal">Represent your favorite server, everywhere you go on Discord.</Text>
+            <Heading variant="heading-lg/semibold">{intl.string(t.GUILD_SETTINGS_TAGS_ADOPT_MODAL_HEADER)}</Heading>
+            <Text variant="body-md/normal">{intl.string(t.GUILD_SETTINGS_TAGS_ADOPT_MODAL_DESCRIPTION)}</Text>
           </div>
 
           <div className={styles.guild}>
@@ -77,18 +82,22 @@ export const AdoptTagModal = ({
           )}
 
           <div className={styles.buttons}>
-            <Tooltip text={isAdopted ? "You've already adopted this server's tag" : null} asContainer tag="div">
+            <Tooltip
+              text={isAdopted ? intl.string(t.GUILD_SETTINGS_TAGS_ADOPT_ALREADY_ADOPTED) : null}
+              asContainer
+              tag="div"
+            >
               <Button
                 variant="primary"
                 fullWidth
-                text="Adopt Tag"
+                text={intl.string(t.GUILD_TAG_AVAILABLE_COACHMARK_ADOPT_TAG)}
                 disabled={isAdopted}
                 loading={isPending}
                 onClick={() => void submit()}
               />
             </Tooltip>
 
-            <Button variant="secondary" fullWidth text="Edit Profile" onClick={editProfile} />
+            <Button variant="secondary" fullWidth text={intl.string(t.EDIT_PROFILE)} onClick={editProfile} />
           </div>
         </div>
 

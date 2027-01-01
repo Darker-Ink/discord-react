@@ -13,16 +13,15 @@ const LARGE_SERVER_SIZE = 2500;
 
 const createOptions = (memberCount: number, hasUnreadSettings: boolean): RadioGroupOption<NotificationLevel>[] => [
   {
-    name: 'All Messages',
+    name: intl.string(t.FORM_LABEL_ALL_MESSAGES),
     value: 'all',
-    desc:
-      memberCount >= LARGE_SERVER_SIZE
-        ? "Due to this server's size, you won't get mobile push notifications for non-@mention messages."
-        : undefined,
+    desc: memberCount >= LARGE_SERVER_SIZE ? intl.string(t.LARGE_GUILD_NOTIFY_ALL_MESSAGES_DESCRIPTION) : undefined,
   },
-  ...(hasUnreadSettings ? [{ name: '@mentions + Unreads', value: 'mentionsAndUnreads' } as const] : []),
+  ...(hasUnreadSettings
+    ? [{ name: intl.string(t.NOTIFICATION_PRESET_HYBRID), value: 'mentionsAndUnreads' } as const]
+    : []),
   { name: intl.format(t.FORM_LABEL_ONLY_MENTIONS, {}), value: 'mentions' },
-  { name: 'Nothing', value: 'nothing' },
+  { name: intl.string(t.FORM_LABEL_NOTHING), value: 'nothing' },
 ];
 
 interface LevelSectionProps extends NotificationSettingsState {
@@ -32,7 +31,7 @@ interface LevelSectionProps extends NotificationSettingsState {
 
 export const LevelSection = ({ settings, update, memberCount, hasUnreadSettings }: LevelSectionProps) => (
   <RadioGroup
-    label="Server Notification Settings"
+    label={intl.string(t.FORM_LABEL_SERVER_NOTIFICATION_SETTINGS)}
     disabled={isMuted(settings)}
     options={createOptions(memberCount, hasUnreadSettings)}
     value={getGuildLevel(settings, hasUnreadSettings)}

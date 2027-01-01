@@ -23,7 +23,10 @@ interface CustomizeSlideProps {
 }
 
 export const CustomizeSlide = ({ template, username, isReady, onCreated, onBack, onClose }: CustomizeSlideProps) => {
-  const [name, setName] = useState(`${username}'s server`);
+  const [name, setName] = useState(() =>
+    intl.formatToPlainString(t.CREATE_SERVER_DEFAULT_SERVER_NAME_FORMAT, { username }),
+  );
+
   const [icon, setIcon] = useState<string | null>(null);
   const nameRef = useFocusWhenReady<HTMLInputElement>(isReady);
   const canSubmit = name !== '';
@@ -40,16 +43,23 @@ export const CustomizeSlide = ({ template, username, isReady, onCreated, onBack,
 
   return (
     <SlideLayout
-      title="Customize Your Server"
-      subtitle="Give your new server a personality with a name and an icon. You can always change it later."
+      title={intl.string(t.NUF_CREATE_SERVER_CUSTOMIZE_HEADER)}
+      subtitle={intl.string(t.NUF_CREATE_SERVER_CUSTOMIZE_SUBHEADER)}
       className={styles.slide}
       contentClassName={styles.content}
       onClose={onClose}
       onSubmit={() => canSubmit && void submit()}
       footer={
         <Stack direction="horizontal" align="center" justify="space-between" fullWidth>
-          <TextButton variant="secondary" text="Back" onClick={onBack} />
-          <Button variant="primary" type="submit" text="Create" disabled={!canSubmit} loading={isPending} />
+          <TextButton variant="secondary" text={intl.string(t.BACK)} onClick={onBack} />
+
+          <Button
+            variant="primary"
+            type="submit"
+            text={intl.string(t.CREATE)}
+            disabled={!canSubmit}
+            loading={isPending}
+          />
         </Stack>
       }
     >

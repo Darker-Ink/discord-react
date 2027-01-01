@@ -84,8 +84,8 @@ export const ApplicationModal = ({
   const glow = guild.brand_color_primary ?? 'var(--background-base-lowest)';
 
   const missingText = agreesToRules
-    ? 'All required fields must be filled.'
-    : 'All required fields must be filled, including agreeing to the rules.';
+    ? intl.string(t.MEMBER_VERIFICATION_MISSING_ANSWER)
+    : intl.string(t.MEMBER_VERIFICATION_MISSING_ANSWER_WITH_TERMS);
 
   return (
     <BaseModal transitionState={transitionState} onClose={handleClose} size="xxl" aria-labelledby={headerId}>
@@ -147,11 +147,11 @@ export const ApplicationModal = ({
               {!error && isApplication && (
                 <>
                   <Text variant="body-xs/normal" color="text-default">
-                    Make sure you have not entered your password or any other sensitive information.
+                    {intl.string(t.MEMBER_VERIFICATION_WARNING)}
                   </Text>
 
                   <Text variant="body-xs/normal" color="text-default">
-                    By applying, you give the server admins permission to message you regarding your application.
+                    {intl.string(t.GUILD_APPLICATION_GDM_CONSENT)}
                   </Text>
                 </>
               )}
@@ -160,7 +160,7 @@ export const ApplicationModal = ({
             <Tooltip text={isApplication && !isComplete ? missingText : null} asContainer tag="div">
               <Button
                 variant="active"
-                text="Submit"
+                text={intl.string(t.SUBMIT)}
                 disabled={isPreview || !isComplete || contact !== undefined}
                 loading={isPending}
                 onClick={() => void submit()}
