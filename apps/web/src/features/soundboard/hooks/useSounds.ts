@@ -26,9 +26,11 @@ export const useSounds = ({ id, guild_id: guildId }: Channel) => {
   return useMemo(() => {
     const own = guilds.filter((guild) => guild.id === guildId);
     const others = canUseExternal ? guilds.filter((guild) => guild.id !== guildId) : [];
+
     const known = [...[...own, ...others].map((guild) => guild.id), DEFAULT_SOUNDS].flatMap(
       (other) => sounds[other] ?? NONE,
     );
+
     const favoriteIds = getFavorites(frecency, 'sound');
 
     return {

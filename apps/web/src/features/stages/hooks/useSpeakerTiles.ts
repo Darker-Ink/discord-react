@@ -11,6 +11,7 @@ export const useSpeakerTiles = (channel: Channel): TileParticipant[] => {
   return useMemo(() => {
     const tiles = participants.filter((participant) => participant.kind !== 'activity');
     const ids = speakers.map(({ state }) => state.user_id);
+
     const onStage = (kind: TileParticipant['kind']) => {
       return ids.flatMap((userId) => tiles.find((tile) => tile.kind === kind && tile.userId === userId) ?? []);
     };
