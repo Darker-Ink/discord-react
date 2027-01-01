@@ -6,6 +6,9 @@ export interface AlertContent extends Omit<ModalProps, keyof ModalRenderProps | 
   /** "Okay" when it's left out. */
   buttonText?: string;
 
+  /** Discord gives the focus to the close button in some of them. */
+  isButtonFocused?: boolean;
+
   /** Runs when the button is pressed, and not when it's closed another way. */
   onConfirm?: () => void;
 }
@@ -16,7 +19,12 @@ export const defineAlert = <Props extends object = object>(
   defaultOptions?: OpenModalOptions,
 ): ModalOpener<Props> => ({
   open: async (...[props, options]: OpenArgs<Props>) => {
-    const { buttonText = intl.string(t.OKAY), onConfirm, ...content } = getContent((props ?? {}) as Props);
+    const {
+      buttonText = intl.string(t.OKAY),
+      isButtonFocused = true,
+      onConfirm,
+      ...content
+    } = getContent((props ?? {}) as Props);
 
     return openModal(
       ({ transitionState, onClose }) => (
@@ -29,6 +37,7 @@ export const defineAlert = <Props extends object = object>(
             {
               text: buttonText,
               variant: 'primary',
+              autoFocus: isButtonFocused,
 
               onClick: () => {
                 onConfirm?.();

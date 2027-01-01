@@ -1,0 +1,28 @@
+.roles {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-16);
+}
+
+.heading {
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+}
+
+.item {
+  border-radius: var(--radius-sm);
+}
+
+.item .role {
+  background: var(--background-base-lowest);
+  border: 0;
+  gap: var(--space-4);
+  height: 24px;
+  padding-inline: var(--space-8) 6px;
+}

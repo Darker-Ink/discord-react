@@ -1,0 +1,23 @@
+.counts {
+  display: flex;
+  gap: var(--space-16);
+  justify-content: center;
+}
+
+.count {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.dot {
+  background-color: var(--text-default);
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+}
+
+.onlineDot {
+  composes: dot;
+  background-color: var(--icon-feedback-positive);
+}

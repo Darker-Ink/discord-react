@@ -1,7 +1,11 @@
+import type { Invite } from '@discord/core';
 import { InviteType, OverwriteType, PermissionFlagsBits, type APIExtendedInvite } from 'discord-api-types/v10';
 import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import type { InviteSuggestion } from './lib/suggestions';
+import * as invites from './lib/inviteSamples';
 import { inviteModals } from './modals';
+
+const accept = (invite: Invite) => inviteModals.acceptInvite.open({ inviteKey: invite.code, invite });
 
 const { general, voice } = sampleChannels;
 const { cap, graggle, locke, me, nelly, phibi } = sampleUsers;
@@ -78,6 +82,18 @@ export const samples: ModalSamples = {
       return inviteModals.invitePeople.open({ ...options, suggestions: [], invite: undefined });
     },
 
+    'Accept invite': () => accept(invites.server),
+    'Accept invite, nickname': () => accept(invites.withNickname),
+    'Accept invite, roles': () => accept(invites.withRoles),
+    'Accept invite, long name': () => accept(invites.longName),
+    'Accept invite, splash': () => accept(invites.withSplash),
+    'Accept guest invite': () => accept(invites.guest),
+    'Accept stream invite': () => accept(invites.stream),
+    'Accept activity invite': () => accept(invites.activity),
+    'Accept group invite': () => accept(invites.group),
+    'Accept unnamed group invite': () => accept(invites.unnamedGroup),
+    'Invalid invite': () => inviteModals.invalidInvite.open({ isTemporary: false }),
+    'Invite failed to load': () => inviteModals.invalidInvite.open({ isTemporary: true }),
     'Invite permission required': () => inviteModals.permissionRequired.open(),
 
     'Group invites': () => {

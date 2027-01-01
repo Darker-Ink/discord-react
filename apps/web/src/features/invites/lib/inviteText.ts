@@ -1,3 +1,4 @@
+import { CodedLinkTypes, getCodedLinks } from 'discord-mana';
 import { intl, t } from '@discord/i18n';
 import { ChannelType, GuildFeature, type APIGuild } from 'discord-api-types/v10';
 import type { ChannelSummary } from '@/shared/lib/channels';
@@ -85,4 +86,9 @@ export const getInviteText = ({ guild, channel, target, isOwner }: InviteTextOpt
 
 export const getInviteUrl = (code: string, target?: InviteTarget) => {
   return `https://discord.gg/${code}${target?.type === 'event' ? `?event=${target.eventId}` : ''}`;
+};
+
+/** What comes after the last slash of an invite link, with the event or channel it leads to. */
+export const getInviteKey = (url: string) => {
+  return getCodedLinks(url).find(({ type }) => type === CodedLinkTypes.INVITE)?.code;
 };

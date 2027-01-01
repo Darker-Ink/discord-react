@@ -1,7 +1,10 @@
+import type { Invite } from '@discord/core';
 import type { MessageActions } from 'discord-mana';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { openEditGroup } from '@/features/dms';
+import { goToInvite, joinFromMessage, openInviteLink } from '@/features/invites';
+import { getInviteKey } from '@/features/invites/lib/inviteText';
 import { ProfilePopout } from '@/features/user-profile';
 import { openThread } from '@/features/threads/lib/openThread';
 import { client } from '@/shared/lib/client';
@@ -44,6 +47,8 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
       openLink,
       onJumpToMessage: (reference) => open(reference.channel_id, reference.message_id),
       onOpenGuild: (guildId) => navigate(getChannelPath(guildId)),
+      onAcceptInvite: joinFromMessage,
+      onTransitionToInviteChannel: (invite) => goToInvite(invite as Invite),
       onOpenPins: () => openHeaderPopout('pins'),
       onViewThreads: () => openHeaderPopout('threads'),
 
@@ -70,6 +75,9 @@ export const useNavigation = (channelId: string, jumpTo: (messageId: string) => 
       onMarkdownInteraction: (interaction) => {
         if (interaction.type === 'channel') {
           open(interaction.channelId, interaction.messageId);
+        } else if (interaction.type === 'link' && getInviteKey(interaction.href)) {
+          interaction.event.preventDefault();
+          void openInviteLink(interaction.href);
         } else if (interaction.type === 'link' && !(interaction.event.currentTarget instanceof HTMLAnchorElement)) {
           void openAttachment(interaction.href);
         }

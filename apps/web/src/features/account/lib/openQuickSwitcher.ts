@@ -2,9 +2,9 @@ import { closeModal, isModalOpen } from 'discord-mana';
 import { navigate } from 'wouter/use-browser-location';
 import { renderQuickSwitcherMenu } from '@/features/account/components/quick-switcher/QuickSwitcherMenu';
 import { openConversation } from '@/features/dms';
+import { openInviteLink } from '@/features/invites';
 import { openSettings } from '@/features/settings';
 import { client } from '@/shared/lib/client';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { getChannelPath, getOpenGuildId } from '@/shared/lib/routes';
 import { getData } from './quickSwitcher/getData';
 import { parseSearch, searchQuickSwitcher } from './quickSwitcher/searchQuickSwitcher';
@@ -45,7 +45,7 @@ const goTo = (result: QuickSwitcherResult) => {
       return openSettings();
 
     case 'link':
-      return result.kind === 'invite' ? notBuiltYet() : navigate(result.url);
+      return result.kind === 'invite' ? openInviteLink(result.url, { isFresh: true }) : navigate(result.url);
 
     default:
       return navigate(getChannelPath(result.channel.guild_id, result.id));

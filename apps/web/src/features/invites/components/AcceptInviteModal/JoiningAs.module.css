@@ -1,0 +1,14 @@
+.user {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-20);
+}
+
+.avatar {
+  margin-inline-start: 14px;
+}
+
+.name {
+  margin-inline-start: 5px;
+}

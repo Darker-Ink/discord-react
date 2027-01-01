@@ -1,0 +1,14 @@
+.app {
+  border-radius: var(--radius-sm);
+  color: var(--text-strong);
+  height: 100px;
+  width: 100px;
+}
+
+@media (max-height: 720px) {
+  .app,
+  .inviter {
+    height: 64px;
+    width: 64px;
+  }
+}

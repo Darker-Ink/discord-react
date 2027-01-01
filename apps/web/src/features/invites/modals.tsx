@@ -13,6 +13,19 @@ interface GroupTransfer {
 export const inviteModals = {
   invitePeople: defineModal(() => import('./components/InvitePeopleModal').then((module) => module.InvitePeopleModal)),
 
+  acceptInvite: defineModal(() => {
+    return import('./components/AcceptInviteModal/AcceptInviteModal').then((module) => module.AcceptInviteModal);
+  }),
+
+  /** `isTemporary` is for when Discord couldn't be asked. */
+  invalidInvite: defineAlert(({ isTemporary }: { isTemporary: boolean }) => ({
+    role: 'dialog',
+    isButtonFocused: false,
+    title: intl.string(isTemporary ? t.INVITE_MODAL_ERROR_TITLE : t.INVITE_MODAL_ERROR_INVALID_TITLE),
+    subtitle: intl.string(isTemporary ? t.ERROR_OCCURRED_TRY_AGAIN : t.INVITE_MODAL_ERROR_INVALID_BODY),
+    buttonText: intl.string(t.INVITE_MODAL_ERROR_BUTTON_TEXT),
+  })),
+
   inviteList: defineModal(() => import('./components/InviteListModal').then((module) => module.InviteListModal)),
 
   permissionRequired: defineAlert(() => ({

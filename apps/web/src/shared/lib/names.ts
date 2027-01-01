@@ -17,6 +17,13 @@ export const getUserTag = ({ username, discriminator }: Pick<Person, 'username' 
   return Number(discriminator) > 0 ? `${username}#${discriminator}` : username;
 };
 
+/** The display name with the unique name behind it, like `Alice (alice42)`. */
+export const getFullName = (user: NamedUser | undefined) => {
+  const name = getDisplayName(user);
+
+  return user && name !== user.username ? `${name} (${user.username})` : name;
+};
+
 /** When everyone else has left a group, it's the only name it has. */
 const getLonelyGroupName = () => {
   return intl.formatToPlainString(t.GROUP_DM_ALONE, {

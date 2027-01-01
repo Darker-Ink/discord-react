@@ -1,0 +1,29 @@
+.title {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.badge {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  height: 25px;
+  margin-inline-end: 6px;
+  width: 25px;
+}
+
+.groupIcon {
+  margin-inline-end: var(--space-8);
+}
+
+.in {
+  margin: var(--space-4) 0;
+}
+
+.server {
+  align-items: center;
+  display: flex;
+  gap: var(--space-8);
+  justify-content: center;
+}

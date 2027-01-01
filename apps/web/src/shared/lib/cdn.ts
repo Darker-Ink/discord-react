@@ -12,13 +12,18 @@ interface ImageOptions {
 
   /** Animated images stay still without it. */
   isAnimated?: boolean;
+
+  /** Discord cuts images to a square without it. */
+  keepsAspectRatio?: boolean;
 }
 
 /** An image that Discord hosts. discord-mana has the URLs for people and servers. */
-export const getImageURL = (path: string, hash: string, { size, isAnimated = false }: ImageOptions) => {
+export const getImageURL = (path: string, hash: string, options: ImageOptions) => {
+  const { size, isAnimated = false, keepsAspectRatio = false } = options;
   const animated = isAnimated && hash.startsWith('a_') ? '&animated=true' : '';
+  const ratio = keepsAspectRatio ? '&keep_aspect_ratio=true' : '';
 
-  return `${cdn}/${path}/${hash}.webp?size=${size}${animated}`;
+  return `${cdn}/${path}/${hash}.webp?size=${size}${animated}${ratio}`;
 };
 
 /** One of Discord's own illustrations. */
@@ -48,4 +53,9 @@ export const getAppIconURL = ({ id, icon }: { id: string; icon: string | null },
 
 export const getGuildBannerURL = ({ id, banner }: Guild, size: number, isAnimated = false) => {
   return banner ? getImageURL(`banners/${id}`, banner, { size, isAnimated }) : null;
+};
+
+/** The picture next to an invite, for servers with enough boosts. */
+export const getGuildSplashURL = ({ id, splash }: Pick<Guild, 'id' | 'splash'>, size: number) => {
+  return splash ? `${cdn}/splashes/${id}/${splash}.jpg?size=${size}` : null;
 };

@@ -1,7 +1,10 @@
 {
+  "ADVANCED_SERVER_JOIN_LABEL": "You can customise these at any time",
   "BYPASS_JOIN_APPLICATIONS_EXPLAINER": "New members joining via this link will join immediately without going through join applications.",
+  "GUILD_CAP_INVITE_MODAL_BUTTON": "You are at the 100-server limit",
   "GUILD_EVENT_INVITE_MODAL_FOOTER": "Or send an event invite link to a friend",
   "HUB_INVITE_HEADER": "Invite friends to the Student Hub for your school or university",
+  "INIVTE_MODAL_NO_THANKS": "No, Thanks",
   "INVITE_EXPIRES_DAYS_OR_USES": "Your invite link expires in {numDays, plural, one {# day} other {# days}} or after {numUses, plural, one {# use} other {# uses}}.",
   "INVITE_EXPIRES_HOURS_OR_USES": "Your invite link expires in {numHours, plural, one {# hour} other {# hours}} or after {numUses, plural, one {# use} other {# uses}}.",
   "INVITE_EXPIRES_MINUTES_OR_USES": "Your invite link expires in 30 minutes or after {numUses, plural, one {# use} other {# uses}}.",

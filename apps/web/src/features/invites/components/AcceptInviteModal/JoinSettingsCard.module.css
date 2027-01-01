@@ -1,0 +1,83 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+.header {
+  align-items: center;
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-12);
+  padding: var(--space-12);
+}
+
+.open .header {
+  border-end-end-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.icon {
+  align-items: center;
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-xs);
+  display: flex;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.caret {
+  color: var(--interactive-text-default);
+  margin-inline-start: auto;
+}
+
+.open .caret {
+  transform: rotate(90deg);
+}
+
+.content {
+  background-color: var(--background-mod-muted);
+  border-end-end-radius: var(--radius-sm);
+  border-end-start-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  max-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.open .content {
+  max-height: 130px;
+  padding: var(--space-12);
+  visibility: visible;
+}
+
+.open .withNickname {
+  max-height: 220px;
+}
+
+.separator {
+  background-color: var(--border-subtle);
+  height: 1px;
+}
+
+:global(.full-motion) .caret {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:global(.full-motion) .content {
+  transition:
+    max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    padding-top 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.1s;
+}
