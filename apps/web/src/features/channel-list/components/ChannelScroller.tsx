@@ -11,8 +11,10 @@ import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/row
 import styles from './ChannelScroller.module.css';
 import { VoiceBar } from './VoiceBar';
 
-/** Keeps the next row in view too when the list scrolls to one. */
-const SCROLL_PADDING = 40;
+const SCROLL_PADDING = 8;
+
+/** Nearly the whole next row stays in view. */
+const MENTION_SCROLL_PADDING = 32;
 
 interface ChannelScrollerProps {
   items: ListItem[];
@@ -51,8 +53,8 @@ export const ChannelScroller = ({
     return items.flatMap((item) => (item.type === 'channel' && item.isUnpickedVoice ? item.states : []));
   }, [items]);
 
-  const scrollToRow = (row: number, animate: boolean) => {
-    listRef.current?.scrollToIndex({ section: 0, row, animate, padding: SCROLL_PADDING });
+  const scrollToRow = (row: number, animate: boolean, padding = SCROLL_PADDING) => {
+    listRef.current?.scrollToIndex({ section: 0, row, animate, padding });
   };
 
   const focusRow = (focusedId: string) => {
@@ -68,7 +70,7 @@ export const ChannelScroller = ({
 
   const showUnread = () => {
     if (hiddenUnread) {
-      scrollToRow(hiddenUnread.row, true);
+      scrollToRow(hiddenUnread.row, true, hiddenUnread.mentionCount > 0 ? MENTION_SCROLL_PADDING : SCROLL_PADDING);
     }
   };
 
