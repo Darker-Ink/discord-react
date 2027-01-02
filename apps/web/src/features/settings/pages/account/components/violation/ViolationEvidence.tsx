@@ -1,5 +1,6 @@
 import type { Classification, FlaggedMessage, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { clsx } from 'clsx';
 import { Spinner, Text, type APIMessage } from 'discord-mana';
 import { useMemo } from 'react';
 import { MessagePreview } from '@/shared/components/MessagePreview';
@@ -22,7 +23,14 @@ const EvidenceCard = ({ message, user }: EvidenceCardProps) => {
 
   return (
     <div className={styles.card}>
-      {shown ? <MessagePreview className={styles.message} message={shown} /> : <Spinner />}
+      {shown ? (
+        <MessagePreview
+          className={clsx(styles.message, message.attachments.length > 0 && styles.media)}
+          message={shown}
+        />
+      ) : (
+        <Spinner />
+      )}
     </div>
   );
 };

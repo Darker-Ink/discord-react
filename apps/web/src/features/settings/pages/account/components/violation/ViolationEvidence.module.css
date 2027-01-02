@@ -21,3 +21,9 @@
   background: none;
   box-shadow: none;
 }
+
+/* What's under the text. */
+.media > [role='article'] > :last-child {
+  max-width: 356px;
+  padding-block: 0;
+}
