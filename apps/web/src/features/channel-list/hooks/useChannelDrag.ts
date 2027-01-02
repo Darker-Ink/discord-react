@@ -1,6 +1,6 @@
 import type { Channel } from '@discord/core';
 import type { DragEvent, KeyboardEvent } from 'react';
-import { canMoveIn, moveChannel } from '@/features/channels';
+import { canMoveIn, moveChannel, type MovePlace } from '@/features/channels';
 import { canPickUp, canTakeDrop, getMovableChannels } from '@/features/channel-list/lib/channelRows';
 import {
   endChannelDrag,
@@ -16,14 +16,33 @@ const findRowId = ({ target }: DragEvent | KeyboardEvent) => {
   return (target as Element).closest<HTMLElement>('[data-channel-row]')?.dataset.channelRow;
 };
 
+/** What the rows of a list can do. */
+export interface ChannelMover {
+  canPickUp: (channel: Channel) => boolean;
+  canTakeDrop: (channel: Channel) => boolean;
+  canMoveIn: (channel: Channel, parentId: string | null) => boolean;
+  move: (channel: Channel, place: MovePlace, parentId: string | null) => void;
+}
+
+const SERVER_MOVER: ChannelMover = {
+  canPickUp,
+  canTakeDrop,
+  canMoveIn: ({ guild_id: guildId = '' }, parentId) => canMoveIn(guildId, parentId),
+  move: moveChannel,
+};
+
 /** Lets the user move channels and categories, with the mouse or with Ctrl+D. The props are for what's around the rows. */
-export const useChannelDrag = (items: ListItem[], focusRow: (channelId: string) => void) => {
+export const useChannelDrag = (
+  items: ListItem[],
+  focusRow: (channelId: string) => void,
+  mover: ChannelMover = SERVER_MOVER,
+) => {
   const findTarget = (dragged: Channel, targetId: string | undefined) => {
     const rows = getMovableChannels(items);
     const target = rows.find(({ id }) => id === targetId);
-    const place = target && canTakeDrop(target) ? findDropPlace(rows, dragged, target.id) : null;
+    const place = target && mover.canTakeDrop(target) ? findDropPlace(rows, dragged, target.id) : null;
 
-    if (!target || !place || !canMoveIn(dragged.guild_id ?? '', place.parentId)) {
+    if (!target || !place || !mover.canMoveIn(dragged, place.parentId)) {
       return null;
     }
 
@@ -36,7 +55,7 @@ export const useChannelDrag = (items: ListItem[], focusRow: (channelId: string) 
     const { dragged, target } = getChannelDrag();
 
     if (dragged && target) {
-      moveChannel(dragged, target.place, target.parentId);
+      mover.move(dragged, target.place, target.parentId);
     }
   };
 
@@ -81,7 +100,7 @@ export const useChannelDrag = (items: ListItem[], focusRow: (channelId: string) 
         return;
       }
 
-      if (!canPickUp(dragged)) {
+      if (!mover.canPickUp(dragged)) {
         event.preventDefault();
 
         return;
@@ -132,7 +151,7 @@ export const useChannelDrag = (items: ListItem[], focusRow: (channelId: string) 
       if (dragged) {
         event.preventDefault();
 
-        if (canPickUp(dragged)) {
+        if (mover.canPickUp(dragged)) {
           pickUp(dragged);
         }
       }

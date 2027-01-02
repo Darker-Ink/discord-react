@@ -1,6 +1,7 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { useFavoriteItems } from '@/features/favorites/hooks/useFavoriteItems';
 import { useThreadItems } from '@/features/channel-list';
 import { jumpToTop } from '@/features/messages/lib/jumpRequests';
 import { openThread } from '@/features/threads/lib/openThread';
@@ -13,6 +14,7 @@ interface ThreadHeaderMenuProps {
 
 /** For a thread that's open in place of its channel. Its notifications have a button of their own. */
 export const ThreadHeaderMenu = ({ thread, onClose }: ThreadHeaderMenuProps) => {
+  const favorite = useFavoriteItems(thread);
   const items = useThreadItems(thread);
 
   return (
@@ -35,9 +37,7 @@ export const ThreadHeaderMenu = ({ thread, onClose }: ThreadHeaderMenuProps) => 
         )}
       </MenuGroup>
 
-      <MenuGroup>
-        <MenuItem id="favorite" label={intl.string(t.FAVORITES_GUILD_ADD_TO_FAVORITES)} iconLeft={StarIcon} />
-      </MenuGroup>
+      <MenuGroup>{favorite.add}</MenuGroup>
 
       <MenuGroup>
         {items.invitable}
@@ -46,7 +46,10 @@ export const ThreadHeaderMenu = ({ thread, onClose }: ThreadHeaderMenuProps) => 
         {items.remove}
       </MenuGroup>
 
-      <MenuGroup>{items.leave}</MenuGroup>
+      <MenuGroup>
+        {items.leave}
+        {favorite.remove}
+      </MenuGroup>
 
       <MenuGroup>
         {items.copyLink}
