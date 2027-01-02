@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode, type RefObject } from 'react';
 import { EmojiDetails } from '@/features/expression-sources';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useReactorNames } from '@/features/messages/hooks/useReactorNames';
+import { ReactToJoin } from '@/features/previews';
 import { useHoverDelay } from '@/shared/hooks/useHoverDelay';
 import { ReactorsPopout } from './ReactorsPopout';
 
@@ -70,7 +71,8 @@ const HoveredReaction = ({ message, reaction, targetRef, onHoverChange }: Hovere
 
 /** A reaction in the chat. When the mouse stays on it, it shows who reacted. */
 export const ReactionPill = ({ message, reaction, children }: ReactionPillProps) => {
-  const { canUseReactions } = useMessageContext().channelAbilities;
+  const { guildId, channelAbilities } = useMessageContext();
+  const { canUseReactions, isVisitor } = channelAbilities;
   const targetRef = useRef<HTMLDivElement>(null);
 
   const { isShown, handleHoverChange } = useHoverDelay({
@@ -85,7 +87,7 @@ export const ReactionPill = ({ message, reaction, children }: ReactionPillProps)
         onMouseEnter={() => canUseReactions && handleHoverChange(true)}
         onMouseLeave={() => handleHoverChange(false)}
       >
-        {children}
+        {isVisitor && guildId ? <ReactToJoin guildId={guildId}>{children}</ReactToJoin> : children}
       </div>
 
       {isShown && (

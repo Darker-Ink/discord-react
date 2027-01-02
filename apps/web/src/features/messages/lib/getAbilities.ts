@@ -21,6 +21,9 @@ export interface ChannelAbilities {
 
   /** Not for people who only look around in a server. */
   canJoinThreads: boolean;
+
+  /** They only look around in the server, where a click on a reaction or poll says how to join. */
+  isVisitor: boolean;
 }
 
 export interface MessageAbilities {

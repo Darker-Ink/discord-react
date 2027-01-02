@@ -43,6 +43,7 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
       canStartThreads,
       canReadHistory,
       canJoinThreads,
+      isVisitor,
     }),
     [
       canSend,
@@ -54,6 +55,7 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
       canStartThreads,
       canReadHistory,
       canJoinThreads,
+      isVisitor,
     ],
   );
 };

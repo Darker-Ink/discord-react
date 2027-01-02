@@ -2,6 +2,7 @@ export { JoinSteps } from './components/JoinSteps';
 export { JoinedPopout } from './components/JoinedPopout';
 export { PendingMemberBar } from './components/PendingMemberBar';
 export { PreviewBar } from './components/PreviewBar';
+export { ReactToJoin } from './components/ReactToJoin';
 export { WriteToJoin } from './components/WriteToJoin';
 export { useIsPreviewing } from './hooks/useIsPreviewing';
 export { useLeavingPreviews } from './hooks/useLeavingPreviews';
