@@ -5,7 +5,10 @@
 
 .page {
   box-sizing: border-box;
-  min-width: 460px;
-  max-width: 740px;
+  min-width: 541px;
+  max-width: 797px;
   padding: 60px 40px 80px;
+
+  /* Leaves room for the button that closes the settings. */
+  padding-inline-end: 97px;
 }

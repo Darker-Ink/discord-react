@@ -1,4 +1,5 @@
 import { intl, t } from '@discord/i18n';
+import { clsx } from 'clsx';
 import { Clickable, FocusRingScope, Text, XSmallIcon } from 'discord-mana';
 import { useRef } from 'react';
 import styles from './LayerCloseButton.module.css';
@@ -6,11 +7,16 @@ import styles from './LayerCloseButton.module.css';
 /** The same in every language. */
 const KEY = 'ESC';
 
-export const LayerCloseButton = ({ onClose }: { onClose: () => void }) => {
+interface LayerCloseButtonProps {
+  className?: string;
+  onClose: () => void;
+}
+
+export const LayerCloseButton = ({ className, onClose }: LayerCloseButtonProps) => {
   const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={ref} className={styles.container}>
+    <div ref={ref} className={clsx(styles.container, className)}>
       <FocusRingScope containerRef={ref}>
         <div className={styles.fixed}>
           <Clickable className={styles.button} aria-label={intl.string(t.CLOSE)} onClick={onClose}>

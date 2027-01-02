@@ -56,7 +56,14 @@
 }
 
 .narrow {
+  width: 740px;
   padding-inline: 40px;
+  inset-inline-end: auto;
+}
+
+/* These pages scroll on their own, and their scrollbar is beside the button. */
+.area > .ownScroller {
+  margin-inline-end: 35px;
 }
 
 @media (width <= 780px) {
@@ -69,5 +76,9 @@
     flex: 0 0 100%;
     min-width: unset;
     max-width: 100%;
+  }
+
+  .area > .ownScroller {
+    margin-inline-end: 0;
   }
 }

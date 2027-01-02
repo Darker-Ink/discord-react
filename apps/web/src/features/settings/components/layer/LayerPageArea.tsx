@@ -16,7 +16,10 @@ export const LayerPageArea = ({ page, onClose }: LayerPageAreaProps) => {
   const { key, Component, layout = 'column', unsavedChanges } = page;
   const ref = useRef<HTMLDivElement>(null);
   const ids = getTabIds(key);
-  const closeButton = <LayerCloseButton onClose={onClose} />;
+
+  const closeButton = (
+    <LayerCloseButton className={layout === 'custom' ? styles.ownScroller : undefined} onClose={onClose} />
+  );
 
   const content = (
     <div
