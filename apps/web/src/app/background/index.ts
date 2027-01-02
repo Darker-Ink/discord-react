@@ -5,7 +5,7 @@ import { startSpelling } from '@/features/page-menus';
 import { startOpeningOutsideLinks } from '@/features/links';
 import { startPrograms } from '@/features/programs';
 import { startPopoutWindows } from '@/features/popout-windows';
-import { startSoundboard } from '@/features/soundboard';
+import { startEntranceSounds, startSoundboard } from '@/features/soundboard';
 import { startFollowingTasks } from '@/features/server-guide/lib/followTasks';
 import { startStageMusic } from '@/features/stages';
 import { startUpdates } from '@/features/updates';
@@ -41,6 +41,7 @@ export const startBackground = () => {
   startPushToTalk();
   startCallSounds();
   startSoundboard();
+  startEntranceSounds();
   startStageMusic();
   startDesktopBranding();
   startTray();

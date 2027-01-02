@@ -5,4 +5,6 @@ export { SoundPreviewAction } from './components/SoundPreviewAction';
 export { SoundboardMenu } from './components/SoundboardMenu';
 export { SoundboardPopout } from './components/SoundboardPopout';
 export { useVoiceStatus } from './hooks/useVoiceStatus';
+export { startEntranceSounds } from './lib/entranceSounds';
+export { findEntranceSound } from './lib/findEntranceSound';
 export { startSoundboard } from './lib/soundPlayer';

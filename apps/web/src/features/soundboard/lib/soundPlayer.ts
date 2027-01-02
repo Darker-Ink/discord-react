@@ -72,16 +72,20 @@ export const previewSound = ({ sound_id: soundId, volume }: SoundboardSound) => 
   preview = play(soundId, volume).audio;
 };
 
-/** For everyone in the user's voice channel or call. The user doesn't wait for the server to hear it. */
-export const playSound = (channelId: string, sound: SoundboardSound) => {
+/** Something that the user plays for others. They don't wait for the server to hear it themselves. */
+export const playOwnSound = ({ sound_id: soundId, volume }: SoundboardSound) => {
   const { userId } = client.stores.ownVoice.getState();
 
+  if (userId) {
+    void playForUser(soundId, volume, userId);
+  }
+};
+
+/** For everyone in the user's voice channel or call. */
+export const playSound = (channelId: string, sound: SoundboardSound) => {
   stopPreview();
   client.settings.recordUse('sound', sound.sound_id);
-
-  if (userId) {
-    void playForUser(sound.sound_id, sound.volume, userId);
-  }
+  playOwnSound(sound);
 
   // Others don't hear it then. The user can press it again.
   client.expressions.playSound(channelId, sound).catch(() => undefined);

@@ -1,5 +1,5 @@
 import type { APIEmoji, APIGuild, APIUser } from 'discord-api-types/v10';
-import { DAY, DEFAULT_SOUNDS, HOUR, Opcode, Routes } from '@core/constants';
+import { DAY, DEFAULT_SOUNDS, ENTRANCE_ANIMATIONS, HOUR, Opcode, Routes, VoiceEffectAnimation } from '@core/constants';
 import type { SoundCatalog } from '@core/stores';
 import type { SoundboardSound, Sticker, StickerPack } from '@core/types';
 import type { ActionContext } from './context';
@@ -167,6 +167,16 @@ export const createExpressionActions = (context: ActionContext) => {
           emoji_id: sound.emoji_id,
           emoji_name: sound.emoji_name ?? stores.expressions.getState().emojis[sound.emoji_id ?? '']?.name,
           source_guild_id: sound.guild_id === DEFAULT_SOUNDS ? undefined : sound.guild_id,
+        },
+      });
+    },
+
+    /** Plays the user's entrance sound for the others in the voice channel. Discord knows which one it is. */
+    playEntranceSound: (channelId: string) => {
+      return rest.post(Routes.channels.playEntranceSound(channelId), {
+        body: {
+          animation_type: VoiceEffectAnimation.Premium,
+          animation_id: ENTRANCE_ANIMATIONS[Math.floor(Math.random() * ENTRANCE_ANIMATIONS.length)],
         },
       });
     },

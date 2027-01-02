@@ -384,6 +384,7 @@ export const Routes = {
     voiceEffects: (channelId: string) => route`/channels/${channelId}/voice-channel-effects`,
     voiceStatus: (channelId: string) => route`/channels/${channelId}/voice-status`,
     playSound: (channelId: string) => route`/channels/${channelId}/send-soundboard-sound`,
+    playEntranceSound: (channelId: string) => route`/channels/${channelId}/custom-call-sounds`,
     linkedLobby: (channelId: string) => route`/channels/${channelId}/linked-lobby`,
     applicationCommands: (channelId: string) => route`/channels/${channelId}/application-command-index`,
   },
@@ -1306,6 +1307,9 @@ export const VoiceEffectAnimation = {
   Premium: 0,
   Basic: 1,
 } as const;
+
+/** The premium ones that Discord picks from when someone joins with an entrance sound. */
+export const ENTRANCE_ANIMATIONS = [10, 11, 12, 13, 14, 15];
 
 // Messages
 
