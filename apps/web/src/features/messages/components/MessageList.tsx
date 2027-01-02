@@ -55,7 +55,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
 
   const { history, loader } = useHistory(channelId);
   const { jump, jumpTo } = useJump(messageId);
-  const { markerId, firstUnreadId, bar } = useUnread(channel, history, userId);
+  const { markerId, firstUnreadId, bar } = useUnread(channel, history);
 
   const { isAtEnd, goToEnd, onScroll, attach } = useMessageScroll({
     channelId,

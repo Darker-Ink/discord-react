@@ -107,7 +107,7 @@ export const createReadStatesStore = (
     if (channel && unreads.hasNewMessages(channel, get(channelId))) {
       const lastReadId = unreads.getLastReadId(channel, get(channelId));
 
-      update(channelId, { ...countUnread(getHistory(channelId), lastReadId, getViewerId()), markerId: lastReadId });
+      update(channelId, { ...countUnread(getHistory(channelId), lastReadId), markerId: lastReadId });
     }
   };
 

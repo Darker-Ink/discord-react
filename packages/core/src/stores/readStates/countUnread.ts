@@ -5,11 +5,7 @@ import type { ReadState } from '@core/types';
 type Counted = Pick<ReadState, 'unreadCount' | 'isEstimated'>;
 
 /** Counts the loaded messages after the last read one. Undefined when they're from another part of the channel. */
-export const countUnread = (
-  history: History | undefined,
-  lastReadId: string,
-  viewerId: string,
-): Counted | undefined => {
+export const countUnread = (history: History | undefined, lastReadId: string): Counted | undefined => {
   const loaded = history ? [...history.older, ...history.messages, ...history.newer] : [];
   const messages = loaded.filter((message) => !isLocalMessage(message));
 
@@ -25,7 +21,7 @@ export const countUnread = (
   }
 
   return {
-    unreadCount: unread.filter(({ author }) => author.id !== viewerId).length,
+    unreadCount: unread.length,
     isEstimated: !hasStart || !history.isEndLoaded,
   };
 };
