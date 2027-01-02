@@ -68,9 +68,7 @@ export interface EmbedMarkdownContext {
 
 export type RenderEmbedMarkdown = (text: string, context: EmbedMarkdownContext) => ReactNode;
 
-export interface MessageEmbedsProps extends Partial<
-  Pick<EmbedProps, 'renderGifFavoriteButton' | 'shouldAgeVerify' | 'allowFullScreen'>
-> {
+export interface MessageEmbedsProps extends Partial<Pick<EmbedProps, 'renderGifFavoriteButton' | 'allowFullScreen'>> {
   /** The message's embeds, as the API sends them. */
   embeds: readonly APIEmbed[];
   /** The message they belong to (used for very old video embeds and by the media viewer). */

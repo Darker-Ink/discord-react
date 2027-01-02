@@ -97,10 +97,15 @@ export default defineMessages({
   MESSAGE_TOO_LONG_HEADER: 'Your message is too long.',
   MODIFY_FOLLOWED_NEWS_HEADER: 'Are you sure?',
   NEVER_MIND: 'Never mind',
+  OBSCURED_CONTENT_LEARN_MORE_ADULTS_ONLY_HEADER: 'This media is only available for adults (18+)',
   OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_ADULT_V3:
     'We automatically detect and filter some media that may be sensitive. You can manage this filter in your Messaging Permissions > Content Filters settings or learn more about this [here](handleOnHelpCenterHook).',
   OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_TEEN_V2:
     'We automatically detect and filter media that may be sensitive to help protect people on Discord who are under 18. If we put you in the wrong age group, you can update your age or contact us.',
+  OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_TEEN_V3:
+    'We automatically detect and filter media that may be sensitive. Your account is in the [teen age group](handleOnTeenAgeGroupHook) (13-17). If this isn’t correct, you can confirm you’re an adult to view it.',
+  OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_UNCONFIRMED:
+    'We automatically detect and filter media that may be sensitive. Confirm you’re an adult to view it.',
   OBSCURED_CONTENT_LEARN_MORE_DISMISS: 'Dismiss',
   OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE: 'Did we make a mistake? [Let us know](handleFalsePositiveHook)',
   OBSCURED_CONTENT_LEARN_MORE_HEADER: 'Why we hide some media',
@@ -236,6 +241,7 @@ export default defineMessages({
   SUSPICIOUS_DOWNLOAD_WARNING_TITLE: 'Potential Dangerous Download',
   SYSTEM_DM_URGENT_MESSAGE_MODAL_BODY: "There's an official message from the Discord team that needs your attention.",
   SYSTEM_DM_URGENT_MESSAGE_MODAL_HEADER: 'Urgent Message',
+  TIGGER_PAWTECT_VERIFY_BUTTON_V2: 'Confirm Age',
   TIMESTAMP_EDITOR_FORMAT_LABEL: 'Format',
   TIMESTAMP_EDITOR_INSERT_TITLE: 'Insert timestamp',
   TIMESTAMP_EDITOR_TIMEZONE: '{zone} (UTC{offset}) · Everyone sees this in their own local time',

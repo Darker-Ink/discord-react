@@ -13,6 +13,8 @@
   "MASKED_LINK_ALERT_V2_CONFIRM_WEBSITE": "Visit site",
   "MESSAGE_RATE_LIMITED_HEADER": "WHOA THERE. WAY TOO SPICY!",
   "MESSAGE_TOO_LONG_BODY_TEXT": "Please make your message of {currentLength} characters shorter. We’ve set the limit at {maxLength} characters to be courteous to others.",
+  "OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_TEEN_V3": "We automatically detect and filter media that may be sensitive. Your account is in the [teen age group](handleOnTeenAgeGroupHook) (13–17). If this isn’t correct, you can confirm that you’re an adult to view it.",
+  "OBSCURED_CONTENT_LEARN_MORE_DESCRIPTION_UNCONFIRMED": "We automatically detect and filter media that may be sensitive. Confirm that you’re an adult to view it.",
   "OVERLAY_LINK_ALERT_TITLE": "Wait!",
   "PIN_MESSAGE_BODY": "Hey, just double-checking that you want to pin this message to #{channelName} for posterity and greatness?",
   "PIN_MESSAGE_BODY_PRIVATE_CHANNEL": "Hey, just double-checking that you want to pin this message to the current channel for posterity and greatness?",

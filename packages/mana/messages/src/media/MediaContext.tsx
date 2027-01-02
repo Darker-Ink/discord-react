@@ -71,6 +71,13 @@ export interface TextFileRenderProps {
   fallback: ReactNode;
 }
 
+export interface SensitiveMediaLock {
+  /** Known to be a teen, so there's no button to show it. */
+  isTeen: boolean;
+  /** They have to show their age first: what the button does instead. */
+  onAgeCheck?: () => void;
+}
+
 export interface MediaContextValue {
   i18n: MediaI18n;
   /** The "Show image descriptions" accessibility setting: renders the ALT badge / alt text under media. */
@@ -96,6 +103,8 @@ export interface MediaContextValue {
   renderSticker?: (sticker: APIStickerItem, size: number) => ReactNode;
   /** The star over GIFs in messages. Without it there's none. */
   renderGifFavoriteButton?: (gif: FavoritableGif) => ReactNode;
+  /** Set when the user can't show sensitive media that's blurred. */
+  sensitiveMediaLock?: SensitiveMediaLock;
 }
 
 export const DEFAULT_MEDIA_CONTEXT: MediaContextValue = {
@@ -110,6 +119,7 @@ export const DEFAULT_MEDIA_CONTEXT: MediaContextValue = {
   renderTextFile: undefined,
   renderSticker: undefined,
   renderGifFavoriteButton: undefined,
+  sensitiveMediaLock: undefined,
 };
 
 export const MediaContext = createContext<MediaContextValue>(DEFAULT_MEDIA_CONTEXT);
@@ -137,6 +147,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
     renderTextFile,
     renderSticker,
     renderGifFavoriteButton,
+    sensitiveMediaLock,
   } = overrides;
   const overridesViewer = 'openMediaViewer' in overrides;
   const value = useMemo<MediaContextValue>(
@@ -152,6 +163,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       renderTextFile: renderTextFile ?? parent.renderTextFile,
       renderSticker: renderSticker ?? parent.renderSticker,
       renderGifFavoriteButton: renderGifFavoriteButton ?? parent.renderGifFavoriteButton,
+      sensitiveMediaLock: sensitiveMediaLock ?? parent.sensitiveMediaLock,
     }),
     [
       parent,
@@ -167,6 +179,7 @@ export const MediaContextProvider = ({ children, i18n, ...overrides }: MediaCont
       renderTextFile,
       renderSticker,
       renderGifFavoriteButton,
+      sensitiveMediaLock,
     ],
   );
   return <MediaContext.Provider value={value}>{children}</MediaContext.Provider>;

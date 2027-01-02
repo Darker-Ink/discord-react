@@ -229,8 +229,8 @@ export const samples: ModalSamples = {
     'Scheduled message limit': () => messageModals.scheduledMessageLimit.open({ max: 25, onManage: log('manage') }),
     'Reminder limit': () => messageModals.reminderLimit.open({ max: 50, onManage: log('manage') }),
     'Bookmark limit': () => messageModals.bookmarkLimit.open({ max: 500, onManage: log('manage') }),
-    
-'Not spam': () => {
+
+    'Not spam': () => {
       confirmations.set('markAsNotSpam', true);
 
       return messageModals.notSpam.open({ onConfirm: log('not spam') });
@@ -299,7 +299,19 @@ export const samples: ModalSamples = {
     },
 
     'Why media is hidden from teens': () => {
-      return messageModals.whyMediaIsHidden.open({ isTeen: true, onOpenSettings: log('settings') });
+      return messageModals.whyMediaIsHidden.open({ access: 'teen', onOpenSettings: log('settings') });
+    },
+
+    'Why media is hidden, before an age check': () => {
+      return messageModals.whyMediaIsHidden.open({
+        access: 'ageCheck',
+        onOpenSettings: log('settings'),
+        onAgeCheck: log('age check'),
+      });
+    },
+
+    'Why media is hidden, teen after an age check': () => {
+      return messageModals.whyMediaIsHidden.open({ access: 'teenByAgeCheck', onOpenSettings: log('settings') });
     },
 
     'Mark as not sensitive': () => {

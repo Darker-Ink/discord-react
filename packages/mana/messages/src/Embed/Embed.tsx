@@ -99,8 +99,6 @@ export interface EmbedProps {
   embedIndex?: number;
   /** Why the embed is hidden (spoiler, explicit content…), as computed by the app. */
   obscureReason?: ObscureReason;
-  /** Age-gated content renders as gray placeholders. */
-  shouldAgeVerify?: boolean;
   autoPlayGif?: boolean;
   /** The "show embeds and preview website links" setting turned off: no images, videos or thumbnails. */
   hideMedia?: boolean;
@@ -127,7 +125,6 @@ export const Embed = (props: EmbedProps) => {
     message,
     embedIndex = 0,
     obscureReason,
-    shouldAgeVerify = false,
     autoPlayGif,
     hideMedia = false,
     allowFullScreen = true,
@@ -143,7 +140,7 @@ export const Embed = (props: EmbedProps) => {
     onImageHover,
   } = props;
   const i18n = useEmbedI18n();
-  const mediaI18n = useMediaContext().i18n;
+  const { i18n: mediaI18n, sensitiveMediaLock } = useMediaContext();
   const { disableAnimations } = useContext(MediaInteractionContext);
   const renderImageAccessory = useContext(GifFavoriteButtonContext);
   const [isVisible, setIsVisible] = useState(obscureReason == null);
@@ -157,7 +154,8 @@ export const Embed = (props: EmbedProps) => {
   const [{ maxMediaWidth, maxMediaHeight }] = useState(() => getMaxMediaSize(embed));
 
   const shouldObscure = obscureReason != null && SENSITIVE_OBSCURE_REASONS.has(obscureReason);
-  const shouldShowStaticPlaceholder = shouldObscure && shouldAgeVerify;
+  // Until the user shows their age there are only gray boxes.
+  const shouldShowStaticPlaceholder = shouldObscure && sensitiveMediaLock?.onAgeCheck != null;
 
   const contentPlaceholder = (width: number, height: number) => (
     <PlaceholderBlob className={styles.contentPlaceholder} width={width} height={height} opacity={0.3} />

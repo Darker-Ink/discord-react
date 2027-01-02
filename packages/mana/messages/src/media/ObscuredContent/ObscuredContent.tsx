@@ -15,7 +15,7 @@ import {
 import clsx from 'clsx';
 import { Clickable, IconButton, Text, tokens } from '@discord-mana/components';
 import { EyeIcon, EyeSlashIcon, ImageWarningIcon } from '@discord-mana/icons';
-import { ObscureReason, SENSITIVE_OBSCURE_REASONS } from '../constants';
+import { isKnownSensitive, ObscureReason, SENSITIVE_OBSCURE_REASONS } from '../constants';
 import { useBlockFocus } from '../FocusBlock/FocusBlock';
 import { useMediaContext } from '../MediaContext';
 import styles from './ObscuredContent.module.css';
@@ -53,10 +53,6 @@ export interface ObscuredContentProps {
   hovered?: boolean;
   onMouseEnter?: MouseEventHandler<HTMLElement>;
   onMouseLeave?: MouseEventHandler<HTMLElement>;
-  /** Discord asks unverified users to verify their age before revealing; there is no flow for that here. */
-  shouldAgeVerify?: boolean;
-  /** Verified teens can't reveal sensitive media, so the reveal toggle is hidden. */
-  isVerifiedTeen?: boolean;
 }
 
 const ObscuredTextInner = ({ hidden, children }: { hidden: boolean; children: ReactNode }) => {
@@ -182,10 +178,10 @@ export const ObscuredContent = ({
   hovered = false,
   onMouseEnter,
   onMouseLeave,
-  shouldAgeVerify = false,
-  isVerifiedTeen = false,
 }: ObscuredContentProps) => {
-  const { i18n } = useMediaContext();
+  const { i18n, sensitiveMediaLock } = useMediaContext();
+  const isTeen = sensitiveMediaLock?.isTeen ?? false;
+  const onAgeCheck = isKnownSensitive(reason) ? sensitiveMediaLock?.onAgeCheck : undefined;
   const forceRevealed = useContext(ObscuredContentRevealContext);
   const [visible, setVisible] = useState(false);
 
@@ -211,11 +207,14 @@ export const ObscuredContent = ({
     (event: MouseEvent<HTMLElement>) => {
       event.stopPropagation();
       event.nativeEvent.stopPropagation();
-      if (shouldAgeVerify) return;
+      if (onAgeCheck != null) {
+        onAgeCheck();
+        return;
+      }
       onToggleObscurity?.(event);
       setVisible((current) => !current);
     },
-    [shouldAgeVerify, onToggleObscurity],
+    [onAgeCheck, onToggleObscurity],
   );
 
   if (type === ObscuredContentTypes.ATTACHMENT) {
@@ -241,7 +240,7 @@ export const ObscuredContent = ({
           <div aria-hidden={!shown} inert={!shown} className={styles.spoilerInnerContainer}>
             {children(!shown)}
           </div>
-          {isVerifiedTeen ? null : (
+          {isTeen ? null : (
             <ObscureToggle
               reason={reason}
               isVisible={visible}
@@ -298,7 +297,7 @@ export const ObscuredContent = ({
           <div aria-hidden={!shown} inert={!shown} className={styles.spoilerInnerContainer}>
             {children(!shown)}
           </div>
-          {isVerifiedTeen ? null : (
+          {isTeen ? null : (
             <ObscureToggle
               reason={reason}
               isVisible={visible}

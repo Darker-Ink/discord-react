@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { Badge, Clickable, Heading, HeadingLevel, Text, useListItem } from '@discord-mana/components';
 import { FocusBlock } from '../media/FocusBlock/FocusBlock';
 import { MediaImage } from '../media/MediaRenderers/MediaRenderers';
+import { isKnownSensitive } from '../media/constants';
 import { useMediaContext } from '../media/MediaContext';
 import { isAnimatedImage } from '../media/mediaUrl';
 import { ObscuredTag } from './ObscuredTag';
@@ -128,28 +129,45 @@ export interface ForumPostMediaPreviewProps {
 
 /** The 72px thumbnail of the post's first image or video, blurred under its spoiler icon when it's a spoiler. */
 export const ForumPostMediaPreview = ({ media, className }: ForumPostMediaPreviewProps) => {
+  const i18n = useForumPostI18n();
   const canAnimate = useCanAnimateMedia();
-  const { gifAutoPlay } = useMediaContext();
+  const { gifAutoPlay, sensitiveMediaLock } = useMediaContext();
   const { reason: obscureReason, alt } = useMediaObscurity()(media);
   const obscured = obscureReason != null;
   const { src, width, height } = media;
+  // Until the user shows their age there's only a gray box.
+  const isLocked = isKnownSensitive(obscureReason) && sensitiveMediaLock?.onAgeCheck != null;
   return (
     <FocusBlock>
-      <div className={clsx(styles.bodyMedia, className)} onClick={(event) => event.stopPropagation()}>
-        <MediaImage
-          src={src}
-          width={width}
-          height={height}
-          minWidth={72}
-          minHeight={72}
-          alt={alt}
-          autoPlay={gifAutoPlay}
-          animated={isAnimatedImage({ src, srcIsAnimated: media.srcIsAnimated }) && !obscured && canAnimate}
-          srcIsAnimated={media.srcIsAnimated}
-          containerClassName={styles.thumbnailContainer}
-          imageClassName={clsx(styles.thumbnailOverride, { [styles.obscured]: obscured })}
-          analyticsSource="ForumPostMediaPreview"
-        />
+      <div
+        className={clsx(styles.bodyMedia, className)}
+        onClick={(event) => {
+          event.stopPropagation();
+          if (isLocked) sensitiveMediaLock?.onAgeCheck?.();
+        }}
+      >
+        {isLocked ? (
+          <div
+            aria-label={alt ?? i18n.OBSCURED_CONTENT}
+            className={clsx(styles.thumbnailContainer, styles.obscuredThumbnailPlaceholder)}
+            style={{ width, height, [height > width ? 'maxHeight' : 'maxWidth']: 72 }}
+          />
+        ) : (
+          <MediaImage
+            src={src}
+            width={width}
+            height={height}
+            minWidth={72}
+            minHeight={72}
+            alt={alt}
+            autoPlay={gifAutoPlay}
+            animated={isAnimatedImage({ src, srcIsAnimated: media.srcIsAnimated }) && !obscured && canAnimate}
+            srcIsAnimated={media.srcIsAnimated}
+            containerClassName={styles.thumbnailContainer}
+            imageClassName={clsx(styles.thumbnailOverride, { [styles.obscured]: obscured })}
+            analyticsSource="ForumPostMediaPreview"
+          />
+        )}
         {obscured && <ObscuredTag obscureReason={obscureReason} iconClassName={styles.obscuredTag} />}
       </div>
     </FocusBlock>
