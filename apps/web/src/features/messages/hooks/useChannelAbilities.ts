@@ -26,10 +26,30 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
   const canManageMessages = !isPrivate && !isLocked && can(Permissions.ManageMessages);
   const canPin = isPrivate || (!isLocked && can(Permissions.PinMessages));
 
+  const canReadHistory = isPrivate || can(Permissions.ReadMessageHistory);
+
   const { canBePublic: canStartThreads } = useThreadPrivacy(channel);
 
   return useMemo(
-    () => ({ canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads, canJoinThreads }),
-    [canSend, canAddReactions, canUseReactions, canManageMessages, canPin, canStartThreads, canJoinThreads],
+    () => ({
+      canSend,
+      canAddReactions,
+      canUseReactions,
+      canManageMessages,
+      canPin,
+      canStartThreads,
+      canReadHistory,
+      canJoinThreads,
+    }),
+    [
+      canSend,
+      canAddReactions,
+      canUseReactions,
+      canManageMessages,
+      canPin,
+      canStartThreads,
+      canReadHistory,
+      canJoinThreads,
+    ],
   );
 };

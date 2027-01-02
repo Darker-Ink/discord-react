@@ -3,7 +3,7 @@ import { getErrorMessage, sortSavedMessages } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import { useEffect, useState } from 'react';
-import { useCurrentMinute } from '@/features/inbox/hooks/useCurrentMinute';
+import { useCurrentMinute } from '@/shared/hooks/useCurrentMinute';
 import { useLoadNearEnd } from '@/features/inbox/hooks/useLoadNearEnd';
 import { useKeptOrder } from '@/features/inbox/hooks/useKeptOrder';
 import { useClientStore } from '@/shared/hooks/useClientStore';

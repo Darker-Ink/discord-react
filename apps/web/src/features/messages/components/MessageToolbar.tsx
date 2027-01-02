@@ -5,6 +5,8 @@ import {
   AccessibilityPreferencesContext,
   ArrowAngleLeftUpIcon,
   ArrowAngleRightUpIcon,
+  BookmarkIcon,
+  BookmarkOutlineIcon,
   ChatMarkUnreadIcon,
   HoverBarAddReactionButton,
   HoverBarButton,
@@ -26,10 +28,11 @@ import {
 import { useContext } from 'react';
 import { useStore } from 'zustand';
 import { startEditing } from '@/features/composer';
-import { openForward } from '@/features/message-modals';
+import { addBookmark, openForward, removeBookmark } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useMessageThread } from '@/features/messages/hooks/useMessageThread';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
+import { useSavedState } from '@/features/messages/hooks/useSavedState';
 import { useShiftKey } from '@/shared/hooks/useShiftKey';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import {
@@ -71,6 +74,20 @@ const CreateThreadButton = ({ message }: { message: Message }) => (
   />
 );
 
+const BookmarkButton = ({ message }: { message: Message }) => {
+  const { isBookmark, dueAt } = useSavedState(message);
+
+  return (
+    dueAt === null && (
+      <HoverBarButton
+        label={intl.string(isBookmark ? t.MESSAGE_BOOKMARKS_REMOVE : t.MESSAGE_BOOKMARKS_CREATE)}
+        icon={isBookmark ? BookmarkIcon : BookmarkOutlineIcon}
+        onClick={() => void (isBookmark ? removeBookmark(message) : addBookmark(message, 'message_toolbar'))}
+      />
+    )
+  );
+};
+
 /** What's only there while shift is held. */
 const ExtraButtons = ({ message }: { message: Message }) => {
   const { guildId, viewer, channelAbilities } = useMessageContext();
@@ -97,6 +114,8 @@ const ExtraButtons = ({ message }: { message: Message }) => {
         icon={ChatMarkUnreadIcon}
         onClick={() => void client.readStates.markUnread(message)}
       />
+
+      <BookmarkButton message={message} />
 
       {canPin && (
         <HoverBarButton

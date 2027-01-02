@@ -4,10 +4,8 @@ import {
   ApplicationCommandType,
   ArrowAngleLeftUpIcon,
   ArrowAngleRightUpIcon,
-  BookmarkOutlineIcon,
   ChatMarkUnreadIcon,
   ChatSpeakIcon,
-  ChevronSmallRightIcon,
   ClockXIcon,
   CopyIcon,
   FlagIcon,
@@ -30,11 +28,13 @@ import { startEditing } from '@/features/composer';
 import { messageModals, openEndPoll, openForward, openReactions, openReportMessage } from '@/features/message-modals';
 import { renderImageItems, renderLinkItems, renderSearchItem } from '@/features/page-menus';
 import { openNewThread } from '@/features/threads/lib/threadPanels';
+import { useExpressionItems } from '@/features/messages/hooks/useExpressionItems';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import type { MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { copy, copyLink, remove, reply, retry, togglePin } from '@/features/messages/lib/messageActions';
 import { useMenuReactions } from '@/features/messages/hooks/useMenuReactions';
+import { useSavedItems } from '@/features/messages/hooks/useSavedItems';
 import { openReactionPicker } from '@/features/messages/lib/reactionPickerStore';
 import { renderMoreReactions, renderQuickReactions } from '@/features/messages/lib/renderQuickReactions';
 import { speak } from '@/shared/lib/speak';
@@ -97,8 +97,11 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
   const reactions = useMenuReactions(channel);
   const apps = useCommandsItem({ type: ApplicationCommandType.MESSAGE, targetId: id, channel });
   const quickReactions = reactions.filter(({ name }) => !NOT_QUICK.includes(name)).slice(0, QUICK_REACTIONS);
+  const savedItems = useSavedItems(message, channelAbilities.canReadHistory);
+  const { favoriteItem, detailsItem } = useExpressionItems(message, target);
   const isDeveloper = useDeveloperMode();
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
+  const copyId = ({ shiftKey }: { shiftKey: boolean }) => copy(shiftKey ? `${channelId}-${id}` : id);
   const hasReactions = (message.reactions?.length ?? 0) > 0;
 
   return (
@@ -135,8 +138,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
         {abilities.canPin &&
           renderItem(pinned ? t.UNPIN_MESSAGE : t.PIN_MESSAGE, PinIcon, (event) => togglePin(message, event))}
 
-        {abilities.canForward && renderItem(t.FOR_LATER_SAVE, BookmarkOutlineIcon)}
-        {abilities.canForward && renderItem(t.MESSAGE_REMINDERS_CREATE, ChevronSmallRightIcon)}
+        {!sendState && savedItems}
         {apps}
 
         {sendState === 'failed' && (
@@ -171,9 +173,13 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
           renderItem(t.REPORT_MESSAGE_MENU_OPTION, FlagIcon, () => void openReportMessage(message), true)}
       </MenuGroup>
 
-      <MenuGroup>{isDeveloper && !sendState && renderItem(t.COPY_ID_MESSAGE, IdIcon, () => copy(id))}</MenuGroup>
+      <MenuGroup>
+        {detailsItem ?? (isDeveloper && !sendState && renderItem(t.COPY_ID_MESSAGE, IdIcon, copyId))}
+      </MenuGroup>
 
-      {target && (
+      <MenuGroup>{favoriteItem}</MenuGroup>
+
+      {target && !detailsItem && (
         <>
           <MenuGroup>{renderImageItems(target.image)}</MenuGroup>
           <MenuGroup>{renderLinkItems(target.link ?? target.image, { isDeveloper })}</MenuGroup>

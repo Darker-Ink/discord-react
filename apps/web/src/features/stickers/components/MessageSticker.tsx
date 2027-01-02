@@ -38,6 +38,8 @@ const MessageSticker = ({ sticker, size }: MessageStickerProps) => {
           <Clickable
             innerRef={targetRef}
             className={styles.sticker}
+            data-type="sticker"
+            data-id={sticker.id}
             onClick={onClick}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}

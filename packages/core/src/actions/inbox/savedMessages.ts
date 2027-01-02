@@ -117,7 +117,7 @@ export const createSavedMessageActions = ({ rest, dispatcher, stores }: ActionCo
       { dueAt, source }: SaveOptions = {},
     ) => {
       const saved = await rest.put<SavedMessage>(Routes.me.savedMessage(channelId, id), {
-        body: { due_at: dueAt?.toISOString() ?? null, source },
+        body: { due_at: dueAt?.toISOString(), source },
       });
 
       dispatcher.dispatch('SAVED_MESSAGE_CREATE', saved);

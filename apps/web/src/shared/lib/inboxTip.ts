@@ -4,7 +4,7 @@ import { createStore } from 'zustand/vanilla';
 
 const DURATION = 5000;
 
-interface InboxTip {
+export interface InboxTip {
   text: string;
   icon: 'clock' | 'bookmark';
 }

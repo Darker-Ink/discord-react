@@ -1,6 +1,6 @@
 import { isOverdue } from '@discord/core';
 import { useClientStore } from '@/shared/hooks/useClientStore';
-import { useCurrentMinute } from './useCurrentMinute';
+import { useCurrentMinute } from '@/shared/hooks/useCurrentMinute';
 
 /** The reminders that the user didn't deal with in time. */
 export const useOverdue = () => {

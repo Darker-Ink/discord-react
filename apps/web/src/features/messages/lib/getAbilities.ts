@@ -12,6 +12,7 @@ export interface ChannelAbilities {
   canManageMessages: boolean;
   canPin: boolean;
   canStartThreads: boolean;
+  canReadHistory: boolean;
 
   /** Not for people who only look around in a server. */
   canJoinThreads: boolean;

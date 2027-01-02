@@ -3,12 +3,16 @@ import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { client } from '@/shared/lib/client';
 import { openInbox } from '@/shared/lib/inbox';
-import { showInboxTip } from '@/shared/lib/inboxTip';
+import { showInboxTip, type InboxTip } from '@/shared/lib/inboxTip';
 import { sendModals } from './sendModals';
+
+const showError = (error: unknown) => {
+  showToast({ text: getErrorMessage(error) || intl.string(t.ERROR_GENERIC_TITLE), variant: 'critical' });
+};
 
 const explain = async (error: unknown, isReminder: boolean) => {
   if (!(error instanceof APIError && error.code === ErrorCode.TooManySavedMessages)) {
-    showToast({ text: getErrorMessage(error) || intl.string(t.ERROR_GENERIC_TITLE), variant: 'critical' });
+    showError(error);
 
     return;
   }
@@ -31,11 +35,31 @@ export const addReminder = async (message: MessageReference, dueAt: Date, { isQu
   }
 };
 
-export const addBookmark = async (message: MessageReference) => {
+export const addBookmark = async (
+  message: MessageReference,
+  source: 'context_menu' | 'message_toolbar' = 'context_menu',
+) => {
   try {
-    await client.inbox.save(message, { source: 'context_menu' });
+    await client.inbox.save(message, { source });
     showInboxTip({ text: intl.string(t.MESSAGE_BOOKMARKS_CREATE_SUCCESS_LONG), icon: 'bookmark' });
   } catch (error) {
     await explain(error, false);
   }
+};
+
+const removeSaved = async (message: MessageReference, tip: InboxTip) => {
+  try {
+    await client.inbox.unsave(message);
+    showInboxTip(tip);
+  } catch (error) {
+    showError(error);
+  }
+};
+
+export const removeBookmark = (message: MessageReference) => {
+  return removeSaved(message, { text: intl.string(t.MESSAGE_BOOKMARKS_DELETE_SUCCESS), icon: 'bookmark' });
+};
+
+export const removeReminder = (message: MessageReference) => {
+  return removeSaved(message, { text: intl.string(t.MESSAGE_REMINDERS_DELETE_SUCCESS), icon: 'clock' });
 };
