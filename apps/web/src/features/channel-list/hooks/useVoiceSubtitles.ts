@@ -16,6 +16,8 @@ export const useVoiceSubtitles = (guildId: string, channels: Channel[]) => {
   const info = useClientStore('voiceChannels', (state) => state.info[guildId] ?? NO_INFO);
   const stages = useClientStore('stageInstances', ({ stageInstances }) => stageInstances);
 
+  const events = useClientStore('scheduledEvents', ({ scheduledEvents }) => scheduledEvents);
+
   // Who may set a status comes from here.
   const access = useAccess(guildId);
 
@@ -34,6 +36,7 @@ export const useVoiceSubtitles = (guildId: string, channels: Channel[]) => {
           info: info[id],
           stage: stages[id],
           isConnected: id === connectedId,
+          events,
         });
 
         return subtitle ? [[id, subtitle] as const] : [];
@@ -41,5 +44,5 @@ export const useVoiceSubtitles = (guildId: string, channels: Channel[]) => {
     );
 
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `access` is only a reason to look everything up again.
-  }, [areShown, channels, info, stages, connectedId, access]);
+  }, [areShown, channels, info, stages, events, connectedId, access]);
 };

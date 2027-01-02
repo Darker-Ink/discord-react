@@ -113,6 +113,7 @@ const useVoice = (channels: Channel[]) => {
   });
 
   const stages = useClientStore('stageInstances', ({ stageInstances }) => channels.map(({ id }) => stageInstances[id]));
+  const events = useClientStore('scheduledEvents', ({ scheduledEvents }) => scheduledEvents);
   const connectedId = useClientStore('ownVoice', ({ channelId }) => channelId);
 
   return useMemo(() => {
@@ -128,6 +129,7 @@ const useVoice = (channels: Channel[]) => {
           info: info[index],
           stage: stages[index],
           isConnected: channel.id === connectedId,
+          events,
         });
 
       if (subtitle) {
@@ -136,7 +138,7 @@ const useVoice = (channels: Channel[]) => {
     });
 
     return { voiceStates, subtitles, connectedId };
-  }, [channels, participants, info, stages, connectedId]);
+  }, [channels, participants, info, stages, events, connectedId]);
 };
 
 /** Unlike in servers, there's a line above every category. */

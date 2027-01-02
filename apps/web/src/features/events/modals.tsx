@@ -71,7 +71,7 @@ export const eventModals = {
     },
   })),
 
-  /** Asked when the last one who can manage the event leaves its channel. */
+  /** Asked when someone who can manage the event leaves its channel, and nobody else is in it. */
   endOnLeave: defineConfirm(({ event, onLeave }: { event: ScheduledEvent; onLeave: () => void }) => ({
     title: intl.string(t.GUILD_EVENT_END_PROMPT_TITLE),
     subtitle: intl.string(t.GUILD_EVENT_END_PROMPT_BODY),

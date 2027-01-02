@@ -8,6 +8,7 @@ import { useUserDrop } from '@/features/channel-list/hooks/useUserDrop';
 import type { ChannelItem } from '@/features/channel-list/lib/listItems';
 import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
 import { renderVoiceInfo } from '@/features/channel-list/lib/voiceInfo';
+import { findActiveEvent } from '@/features/events/lib/findActiveEvent';
 import { clickVoiceChannel, VerificationPopout } from '@/features/voice';
 import { ListRow } from '@/shared/components/ListRow';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -39,6 +40,7 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
 
   const rowRef = useRef<HTMLLIElement>(null);
   const [isPopoutOpen, setPopoutOpen] = useState(false);
+  const [isHovered, setHovered] = useState(false);
   const gate = useVerificationGate(guild.id);
   const { can } = usePermissions(id);
   const { isOver, dropProps } = useUserDrop(channel);
@@ -46,7 +48,14 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
 
   const isConnected = useClientStore('ownVoice', ({ channelId }) => channelId === id);
   const startedAt = useClientStore('voiceChannels', ({ info }) => info[guild.id]?.[id]?.startedAt ?? null);
-  const isLive = useClientStore('stageInstances', ({ stageInstances }) => id in stageInstances) || startedAt !== null;
+  const hasStage = useClientStore('stageInstances', ({ stageInstances }) => id in stageInstances);
+
+  const hasEvent = useClientStore(
+    'scheduledEvents',
+    (state) => findActiveEvent(state.scheduledEvents, id) !== undefined,
+  );
+
+  const isLive = hasStage || hasEvent || startedAt !== null;
 
   const isLocked = !can(Permissions.Connect);
   const isFull = !isConnected && isVoiceChannelFull(client.stores, client.permissions, channel);
@@ -94,7 +103,17 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
             isUnread={isUnread && isConnected}
             isMuted={isMuted && !isConnected}
             onContextMenu={openContextMenu}
-            subtitle={subtitle && <VoiceSubtitleLine channel={channel} subtitle={subtitle} isConnected={isConnected} />}
+            onHoverChange={setHovered}
+            subtitle={
+              subtitle && (
+                <VoiceSubtitleLine
+                  channel={channel}
+                  subtitle={subtitle}
+                  isConnected={isConnected}
+                  isHovered={isHovered}
+                />
+              )
+            }
             leading={isOver && <DropHighlight part={states.length > 0 ? 'name' : 'all'} />}
             trailing={
               <ChannelActions

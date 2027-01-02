@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { ChevronSmallDownIcon, Clickable, Popout, Tooltip } from 'discord-mana';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode, type Ref } from 'react';
 import { intl, t } from '@discord/i18n';
 import { HeldPopout } from './HeldPopout';
 import styles from './LargeButton.module.css';
@@ -37,10 +37,12 @@ export const LargeButton = ({
   onMouseLeave,
 }: LargeButtonProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLDivElement>(null);
 
   const renderButton = (className: string, openMenu?: () => void) => (
     <Tooltip text={label} ariaHidden>
       <Clickable
+        innerRef={buttonRef as Ref<HTMLElement>}
         className={clsx(className, isDisabled && styles.disabled)}
         aria-label={label}
         aria-disabled={isDisabled || undefined}
@@ -60,7 +62,7 @@ export const LargeButton = ({
 
   return (
     <Popout
-      targetElementRef={ref}
+      targetElementRef={menu.isOverButton ? buttonRef : ref}
       position="top"
       align={menu.align ?? 'center'}
       animation={Popout.Animation.FADE}

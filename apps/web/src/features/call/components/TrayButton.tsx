@@ -14,6 +14,9 @@ export interface TrayMenu {
   /** Between it and the button, in pixels. */
   spacing?: number;
 
+  /** Opens over the button itself instead of over it and its arrow. Only `LargeButton` has it. */
+  isOverButton?: boolean;
+
   render: (props: { onClose: () => void }) => ReactNode;
 }
 

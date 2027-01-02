@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { getChannelIcon } from '@/shared/lib/channelIcon';
+import { CallEvent } from './CallEvent';
 import { ChannelStatus } from './ChannelStatus';
 import styles from './CallHeader.module.css';
 import { FocusedStreamer } from './FocusedStreamer';
@@ -51,7 +52,7 @@ export const CallHeader = ({ channel, isInCall, stream, toolbar }: CallHeaderPro
         {name}
       </HeaderBar.Title>
 
-      {stream && <FocusedStreamer stream={stream} channel={channel} />}
+      {stream ? <FocusedStreamer stream={stream} channel={channel} /> : <CallEvent channelId={channel.id} />}
     </HeaderBar>
   );
 };

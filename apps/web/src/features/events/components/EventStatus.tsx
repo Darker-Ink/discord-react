@@ -2,7 +2,7 @@ import { getEventSchedule } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
-import { Badge, CalendarIcon, ClockIcon, Text, Tooltip } from 'discord-mana';
+import { Badge, CalendarIcon, ClockIcon, Text, Tooltip, type TextProps } from 'discord-mana';
 import { useNow } from '@/features/events/hooks/useNow';
 import { getEventTime, type EventTime } from '@/features/events/lib/eventTime';
 import { describeRepeat } from '@/features/events/lib/recurrence';
@@ -21,21 +21,32 @@ interface EventStatusProps {
   /** Shows a badge in place of the icon. */
   isNew?: boolean;
 
+  /** In place of "Live Now". */
+  liveText?: string;
+
+  textVariant?: TextProps['variant'];
+
   className?: string;
 }
 
 const isSoon = ({ phase }: EventTime) => phase === 'soon' || phase === 'late';
 
-const LiveText = ({ children }: { children: ReactNode }) => (
-  <Text className={styles.liveText} variant="body-sm/semibold" color="text-feedback-positive">
+const LiveText = ({
+  children,
+  variant = 'body-sm/semibold',
+}: {
+  children: ReactNode;
+  variant?: TextProps['variant'];
+}) => (
+  <Text className={styles.liveText} variant={variant} color="text-feedback-positive">
     {children}
   </Text>
 );
 
-const EventTimeText = ({ time }: { time: EventTime }) => {
+const EventTimeText = ({ time, variant }: { time: EventTime; variant: TextProps['variant'] }) => {
   if (time.phase === 'live') {
     return (
-      <Text variant="body-sm/semibold">
+      <Text variant={variant}>
         {time.endText ? (
           intl.format(t.START_DATE_TO_END_DATE_WITH_COLOR, {
             start: time.liveText,
@@ -43,21 +54,30 @@ const EventTimeText = ({ time }: { time: EventTime }) => {
             end: time.endText,
           })
         ) : (
-          <LiveText>{time.liveText}</LiveText>
+          <LiveText variant={variant}>{time.liveText}</LiveText>
         )}
       </Text>
     );
   }
 
   return (
-    <Text variant="body-sm/semibold" color={isSoon(time) ? 'text-brand' : 'text-default'}>
+    <Text variant={variant} color={isSoon(time) ? 'text-brand' : 'text-default'}>
       {time.text}
     </Text>
   );
 };
 
 /** When it is, or how it's going. */
-export const EventStatus = ({ event, occurrenceId, showsEnd, showRepeat, isNew, className }: EventStatusProps) => {
+export const EventStatus = ({
+  event,
+  occurrenceId,
+  showsEnd,
+  showRepeat,
+  isNew,
+  liveText,
+  textVariant = 'body-sm/semibold',
+  className,
+}: EventStatusProps) => {
   const time = getEventTime(event, occurrenceId, useNow(), { withEnd: showsEnd });
   const Icon = time.phase === 'over' ? ClockIcon : CalendarIcon;
 
@@ -85,7 +105,7 @@ export const EventStatus = ({ event, occurrenceId, showsEnd, showRepeat, isNew, 
           )}
 
           <div>
-            <EventTimeText time={time} />
+            <EventTimeText time={liveText ? { ...time, liveText } : time} variant={textVariant} />
             {repeat && <Text variant="body-xs/normal">{repeat}</Text>}
           </div>
         </div>

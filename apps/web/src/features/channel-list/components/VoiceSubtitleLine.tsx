@@ -10,6 +10,9 @@ interface VoiceSubtitleLineProps {
   channel: Channel;
   subtitle: VoiceSubtitle;
   isConnected: boolean;
+
+  /** The mouse is on the channel. */
+  isHovered: boolean;
 }
 
 interface LineProps {
@@ -26,12 +29,18 @@ const Line = ({ tooltip, children }: LineProps) => (
 );
 
 /** What a voice channel or stage is about, under its name. Who's in there may change it with a click. */
-export const VoiceSubtitleLine = ({ channel, subtitle, isConnected }: VoiceSubtitleLineProps) => {
+export const VoiceSubtitleLine = ({ channel, subtitle, isConnected, isHovered }: VoiceSubtitleLineProps) => {
   if (subtitle.type === 'topic') {
     return <Line tooltip={subtitle.text}>{subtitle.text}</Line>;
   }
 
   const status = subtitle.type === 'status' ? subtitle.text : undefined;
+
+  const canChange = isConnected && canSetStatus(channel.id);
+
+  if (subtitle.type === 'event' && !(canChange && isHovered)) {
+    return <Line tooltip={subtitle.text}>{subtitle.text}</Line>;
+  }
 
   const content = status ? (
     <Markdown content={status} preset="voiceChannelStatus" context={{ channelId: channel.id }} inline />
@@ -39,7 +48,7 @@ export const VoiceSubtitleLine = ({ channel, subtitle, isConnected }: VoiceSubti
     intl.string(t.VOICE_CHANNEL_SET_STATUS)
   );
 
-  if (!isConnected || !canSetStatus(channel.id)) {
+  if (!canChange) {
     return <Line tooltip={content}>{content}</Line>;
   }
 

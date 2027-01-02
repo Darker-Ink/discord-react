@@ -5,3 +5,4 @@ export { eventModals } from './modals';
 export { EventListItem } from './components/EventListItem';
 export { useServerEvents } from './hooks/useServerEvents';
 export { getEventFormData } from './lib/eventFormData';
+export { EventStatus } from './components/EventStatus';

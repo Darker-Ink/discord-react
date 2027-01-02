@@ -1,0 +1,23 @@
+.event {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.divider {
+  margin-inline-end: var(--space-16);
+}
+
+.status {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.name {
+  max-width: 100%;
+  margin: auto var(--space-8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
