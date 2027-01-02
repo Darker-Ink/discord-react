@@ -41,9 +41,10 @@
   width: 280px;
 }
 
+/* As wide as its content, so the button is at the end of it. */
 .main {
   display: flex;
-  flex: 1;
+  flex: 0 1 auto;
   flex-direction: column;
   box-sizing: border-box;
   max-width: 720px;
