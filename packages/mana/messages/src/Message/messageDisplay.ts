@@ -12,3 +12,8 @@ export const useMessageDisplayCompact = (compact?: boolean) => {
   const listCompact = useContext(MessageDisplayCompactContext);
   return compact ?? listCompact;
 };
+
+/** Shows small avatars and role icons in the compact display, which leaves them out by default. */
+export const CompactAvatarsContext = createContext(false);
+
+CompactAvatarsContext.displayName = 'CompactAvatarsContext';

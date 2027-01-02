@@ -34,5 +34,5 @@ export { getReadableColor, getSuperReactionColors, type SuperReactionColors } fr
 export { BotTag, BotTagTypes, type BotTagProps, type BotTagType } from './BotTag';
 export { DEFAULT_MESSAGE_I18N, MessageI18nContext, useMessageI18n, type MessageI18n } from './messageI18n';
 export { MessageTimestampContext, type MessageTimestampDisplay } from './timestampDisplay';
-export { MessageDisplayCompactContext, useMessageDisplayCompact } from './messageDisplay';
+export { CompactAvatarsContext, MessageDisplayCompactContext, useMessageDisplayCompact } from './messageDisplay';
 export { MessageMarkdownRendererContext, type MessageMarkdownContext, type RenderMessageMarkdown } from './markdown';

@@ -46,6 +46,7 @@ import { useMessageI18n } from './messageI18n';
 import { MessageUserPopout, useHasUserPopout } from './MessageUserPopout';
 import { MessageTimestamp } from './MessageTimestamp';
 import { MessageFlags, USER_MESSAGE_TYPES, type APIMessage } from './types';
+import { CompactAvatarsContext } from './messageDisplay';
 import styles from './Message.module.css';
 import silentStyles from './SilentMessage.module.css';
 
@@ -228,7 +229,7 @@ export interface MessageHeaderProps {
   onClickAvatar?: MouseEventHandler<HTMLImageElement>;
   onContextMenu?: MouseEventHandler<HTMLElement>;
   className?: string;
-  /** The compact message display: the time first, then the name and a colon, without the avatar. */
+  /** The compact message display: the time first, then the name and a colon. `CompactAvatarsContext` adds a small avatar. */
   compact?: boolean;
   /** Shows the compact time only on hover (follow-up messages of a group). */
   showTimestampOnHover?: boolean;
@@ -258,6 +259,7 @@ const useMessageRoleIcon = (roleIds: readonly string[] | undefined, guildId: str
 };
 
 const AVATAR_SIZE = 80;
+const COMPACT_AVATAR_SIZE = 32;
 const DECORATION_TO_AVATAR_RATIO = 1.2;
 
 /** The cozy header: avatar, username with its tags and badges, and the timestamp. */
@@ -280,9 +282,11 @@ export const MessageHeader = memo(
     const resolver = createResolver(resolvers, message.resolved);
     const user = resolver.user(message.author.id) ?? message.author;
     const animateAvatar = useContext(MessageAnimationContext)?.animate === true;
+    const hasAvatar = useContext(CompactAvatarsContext) || !compact;
+    const avatarSize = compact ? COMPACT_AVATAR_SIZE : AVATAR_SIZE;
     const avatarSrc = useMemo(
-      () => resolver.avatarURL(user, AVATAR_SIZE, animateAvatar),
-      [resolver, user, animateAvatar],
+      () => resolver.avatarURL(user, avatarSize, animateAvatar),
+      [resolver, user, avatarSize, animateAvatar],
     );
     const assets = useProfileAssets();
     const [avatarHovered, setAvatarHovered] = useState(false);
@@ -292,7 +296,7 @@ export const MessageHeader = memo(
       message.member ?? resolver.member(message.author.id),
     );
     const decorationSrc =
-      decoration != null
+      decoration != null && !compact
         ? assets.avatarDecorationURL({
             decoration,
             canAnimate: canAnimateDecoration,
@@ -317,7 +321,8 @@ export const MessageHeader = memo(
     // The client knows a message's server from its channel.
     const channel = resolver.channel(message.channel_id);
     const guildId = message.guild_id ?? channel?.guild_id ?? null;
-    const roleIcon = useMessageRoleIcon((message.member ?? resolver.member(message.author.id))?.roles, guildId);
+    const highestRoleIcon = useMessageRoleIcon((message.member ?? resolver.member(message.author.id))?.roles, guildId);
+    const roleIcon = hasAvatar ? highestRoleIcon : null;
     const badges = useMemo(
       () =>
         hasFlag(message.flags, MessageFlags.SuppressNotifications)
@@ -326,7 +331,7 @@ export const MessageHeader = memo(
       [message.flags],
     );
     const popoutProps = { message, user, guildId };
-    const avatar = compact ? null : (
+    const avatar = hasAvatar && (
       <>
         <MessageUserPopout {...popoutProps} targetElementRef={avatarRef}>
           {({ onClick: togglePopout, ...triggerProps }) => (
@@ -347,7 +352,10 @@ export const MessageHeader = memo(
               src={avatarSrc}
               data-user-id={user.id}
               aria-hidden
-              className={clsx(styles.avatar, { [styles.clickable]: hasPopout || onClickAvatar != null })}
+              className={clsx(styles.avatar, {
+                [styles.compact]: compact,
+                [styles.clickable]: hasPopout || onClickAvatar != null,
+              })}
               alt=" "
             />
           )}
@@ -357,7 +365,7 @@ export const MessageHeader = memo(
     );
     return (
       <>
-        {avatar}
+        {!compact && avatar}
         <H
           className={clsx(styles.header, className)}
           aria-describedby={ariaDescribedBy}
@@ -372,6 +380,7 @@ export const MessageHeader = memo(
               isInline={false}
             />
           ) : null}
+          {compact && avatar}
           <span
             id={usernameId}
             className={clsx(styles.headerText, {
