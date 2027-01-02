@@ -13,7 +13,16 @@ export interface PluginManifest {
   authors: string[];
 }
 
-/** Everything added through this is removed when the plugin stops. */
+/** Something that can be patched. */
+export interface PatchName {
+  path: string;
+  name: string;
+}
+
+/**
+ * Everything added through this is removed when the plugin stops. `client`, `core` and `mana` are part of the app, so they
+ * aren't there yet while `patches` runs.
+ */
 export interface PluginContext {
   /** The real client, not a restricted one. */
   client: core.Client;
@@ -26,6 +35,29 @@ export interface PluginContext {
 
   /** Everything from `discord-mana`: components, icons, modals and tokens. */
   mana: typeof mana;
+
+  /**
+   * Replaces a function, component, hook or constant of the app, for everything that uses it. `path` is the file or a
+   * folder that it's in, like `@/features/messages`. `create` gets what's there now and returns what should be there. It
+   * can run again when another plugin stops.
+   *
+   * Throws when there's no such name. Returns a function that undoes it.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Only who patches it knows its type.
+  patch: <Original = any>(path: string, name: string, create: (original: Original) => Original) => () => void;
+
+  /** The same for a property of an object, like an action of a store or something of the browser. */
+  patchMethod: <Target extends object, Key extends keyof Target>(
+    target: Target,
+    key: Key,
+    create: (original: Target[Key]) => Target[Key],
+  ) => () => void;
+
+  /** What can be patched and has all these words in its path or name. Handy in the console. */
+  findNames: (text: string) => PatchName[];
+
+  /** What a component or function of the app is called. Null for what isn't at the top level of a file. */
+  findNameOf: (value: unknown) => PatchName | null;
 
   /** They're on the page of the plugin in the settings. `id` only has to be unique in the plugin. */
   defineSettings: typeof defineSettings;
@@ -46,7 +78,13 @@ export interface PluginContext {
 
 export interface Plugin {
   manifest: PluginManifest;
-  start: (context: PluginContext) => void | Promise<void>;
+
+  /** Runs before the app's own code, so nothing has used yet what it patches. The app waits until it returns. */
+  patches?: (context: PluginContext) => void;
+
+  /** Runs when the app is ready, before it shows anything. */
+  start?: (context: PluginContext) => void | Promise<void>;
+
   stop?: () => void;
 }
 

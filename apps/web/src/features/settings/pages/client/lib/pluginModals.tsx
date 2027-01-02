@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
-import { defineAlert, defineConfirm, errorMessage } from '@/features/modals';
-import { installPlugin, removePlugin, turnOnPlugin } from '@/features/plugins';
+import { defineAlert, defineConfirm } from '@/features/modals';
+import { describePluginError, installPlugin, removePlugin, turnOnPlugin } from '@/features/plugins';
 
 /** What a plugin can do, before it runs for the first time. */
 const getWarning = (name: string, confirmText: string) => ({
@@ -11,7 +11,7 @@ const getWarning = (name: string, confirmText: string) => ({
 
 const installFailed = defineAlert<{ name: string; error: unknown }>(({ name, error }) => ({
   title: intl.formatToPlainString(t.CLIENT_PLUGIN_INSTALL_FAILED, { name }),
-  subtitle: error instanceof Error ? error.message : errorMessage(error),
+  subtitle: describePluginError(error),
 }));
 
 const install = async (file: File) => {

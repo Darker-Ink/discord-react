@@ -2,6 +2,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 // eslint-disable-next-line no-restricted-imports -- Vite doesn't read the path aliases for its own config.
 import { intl } from '../../packages/intl/build/plugin.ts';
+import { appEntry } from './build/appEntry.ts';
 import { createClassNames } from './build/classNames.ts';
 import { getCommit } from './build/commit.ts';
 import { clientProperties } from './build/clientProperties/index.ts';
@@ -9,6 +10,7 @@ import { devSourceMaps } from './build/devSourceMaps.ts';
 import { fastConnect } from './build/fastConnect.ts';
 import { homePage } from './build/homePage.ts';
 import { siteHeaders } from './build/siteHeaders.ts';
+import { patching } from './build/patching/index.ts';
 import { version } from './build/version.ts';
 
 /** Before it's minified, in bytes. */
@@ -29,6 +31,8 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     intl(),
     react(),
+    patching(),
+    appEntry(),
     clientProperties(),
     fastConnect(),
     devSourceMaps(),
@@ -55,10 +59,11 @@ export default defineConfig(({ mode }) => ({
           return `assets/${facadeModuleId?.startsWith(LANGUAGE) ? 'languages/' : ''}[name]-[hash].js`;
         },
 
-        // Hundreds of small files that the start needs become a few large ones. What others build on has its own, so that
-        // its styles come before theirs.
+        // Hundreds of small files that the start needs become a few large ones. All styles are in one, because files that are
+        // split by size mix up which styles win.
         codeSplitting: {
           groups: [
+            { name: 'styles', test: /\.css$/, tags: ['$initial'], priority: 2 },
             { name: 'libraries', test: /node_modules/, tags: ['$initial'], priority: 1, maxSize: MAX_CHUNK_SIZE },
             { name: 'mana', test: MANA_BASE, tags: ['$initial'], priority: 1, maxSize: MAX_CHUNK_SIZE },
             { name: 'messages', test: MANA_MESSAGES, tags: ['$initial'], priority: 1, maxSize: MAX_CHUNK_SIZE },

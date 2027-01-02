@@ -1,14 +1,20 @@
 import type { PluginFile } from '@discord/core';
-import { intl, t } from '@discord/i18n';
+import { t } from '@discord/i18n';
 import type { Plugin } from '@discord/plugin-api';
 import { forgetGroups, type PluginInfo } from '@discord/settings';
+import { getBlamed, getPatching, loadNames, setFailureHandler } from '@/features/plugins/patching';
 import { browserFiles } from './browserFiles';
-import { importPlugin } from './importPlugin';
+import { loadAppParts } from './createPluginContext';
+import { getSourceName, importPlugin } from './importPlugin';
+import { PluginError } from './PluginError';
 import { findPlugin, pluginsStore, updatePlugin, type InstalledPlugin } from './pluginsStore';
-import { runPlugin, type RunningPlugin } from './runPlugin';
+import { preparePlugin, type RunningPlugin } from './preparePlugin';
 import { forgetPlugin, getSavedPlugins, savePlugin } from './savedPlugins';
 import { getSettingsStart } from './settingsStart';
-import { takeStartMark } from './startMark';
+import { markStarting, takeStartMark, unmarkAll } from './startMark';
+
+/** In milliseconds. */
+const START_TIME = 3000;
 
 const files = window.desktop?.plugins ?? browserFiles;
 
@@ -24,8 +30,6 @@ const inOrder = <Result>(action: () => Promise<Result>): Promise<Result> => {
 
   return result;
 };
-
-const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 const toInfo = ({ manifest: { id, name, version, description, authors } }: Plugin): PluginInfo => ({
   id,
@@ -44,15 +48,15 @@ const stop = (file: string) => {
 const fail = (file: string, error: unknown) => {
   console.error(`The plugin ${file} failed`, error);
   stop(file);
-  updatePlugin(file, { error: describe(error) });
+  updatePlugin(file, { error });
 };
 
 const isIdTaken = (id: string, file: string) => {
   return [...running].some(([otherFile, other]) => otherFile !== file && other.id === id);
 };
 
-/** Shows the error on the plugin when it fails. Without a `plugin`, it's loaded from its file. */
-const start = async (file: PluginFile, loaded?: Plugin) => {
+/** Gets a plugin ready to start, with its patches. Shows the error on the plugin when that fails. */
+const prepare = async (file: PluginFile, loaded?: Plugin) => {
   const { name } = file;
 
   stop(name);
@@ -65,16 +69,32 @@ const start = async (file: PluginFile, loaded?: Plugin) => {
     updatePlugin(name, { info, isOn: true, error: null });
 
     if (isIdTaken(info.id, name)) {
-      throw new Error(intl.string(t.CLIENT_PLUGIN_ID_TAKEN));
+      throw new PluginError(t.CLIENT_PLUGIN_ID_TAKEN);
     }
 
-    const result = await runPlugin(plugin, { file: name, onError: (error) => fail(name, error) });
-
-    running.set(name, result);
-    updatePlugin(name, { settings: result.settings });
+    await loadNames();
+    running.set(name, preparePlugin(plugin, { file: name, onError: (error) => fail(name, error) }));
   } catch (error) {
     fail(name, error);
   }
+};
+
+const startPrepared = (name: string) => {
+  const plugin = running.get(name);
+
+  try {
+    plugin?.start();
+    updatePlugin(name, { settings: plugin?.settings ?? [] });
+  } catch (error) {
+    fail(name, error);
+  }
+};
+
+/** Without a `plugin`, it's loaded from its file. */
+const start = async (file: PluginFile, loaded?: Plugin) => {
+  await prepare(file, loaded);
+  await loadAppParts();
+  startPrepared(file.name);
 };
 
 /** Looks up what's installed, and stops what isn't anymore. */
@@ -108,32 +128,107 @@ const readFiles = async () => {
 
 const findFile = async (name: string) => (await readFiles()).find((file) => file.name === name);
 
-/** Starts the ones that are on. Nothing is loaded while there are none. */
-export const startPlugins = () =>
-  inOrder(async () => {
-    const crashed = takeStartMark();
-    const saved = getSavedPlugins();
+const turnOff = (name: string) => {
+  const saved = getSavedPlugins()[name];
 
-    if (crashed && saved[crashed]) {
-      savePlugin(crashed, { ...saved[crashed], isOn: false });
-    }
+  if (saved) {
+    savePlugin(name, { ...saved, isOn: false });
+  }
+};
 
-    if (!crashed && !Object.values(getSavedPlugins()).some(({ isOn }) => isOn)) {
-      return;
-    }
+const isOn = (name: string) => getSavedPlugins()[name]?.isOn ?? false;
 
+/**
+ * Loads the ones that are on and adds their patches, before the code of the app runs. Nothing is loaded while there are
+ * none.
+ */
+export const preparePlugins = async () => {
+  const crashed = takeStartMark();
+
+  crashed.forEach(turnOff);
+
+  if (!crashed.length && !Object.keys(getSavedPlugins()).some(isOn)) {
+    return;
+  }
+
+  await inOrder(async () => {
     const found = await readFiles();
 
-    if (crashed) {
-      updatePlugin(crashed, { error: intl.string(t.CLIENT_PLUGIN_CRASHED) });
+    crashed.forEach((name) => updatePlugin(name, { error: new PluginError(t.CLIENT_PLUGIN_CRASHED) }));
+
+    for (const file of found.filter(({ name }) => isOn(name))) {
+      await prepare(file);
     }
 
-    for (const file of found) {
-      if (getSavedPlugins()[file.name]?.isOn) {
-        await start(file);
-      }
-    }
-  }).catch((error: unknown) => console.error("The plugins couldn't be started", error));
+    // What they patched is only used from here on.
+    getPatching().forEach(markStarting);
+    window.addEventListener('pagehide', unmarkAll, { once: true });
+  }).catch((error: unknown) => console.error("The plugins couldn't be loaded", error));
+};
+
+/** Starts the ones that are ready, before the app shows anything. */
+export const startPlugins = async () => {
+  if (running.size) {
+    await loadAppParts();
+    getRunning().forEach(startPrepared);
+  }
+};
+
+const getRunning = () => [...running.keys()];
+
+/** Some time after the app shows, so that a plugin that makes it hang is noticed too. */
+export const finishStart = () => {
+  setTimeout(unmarkAll, START_TIME);
+};
+
+const findCulprits = (error: unknown) => {
+  const blamed = getBlamed(error);
+  const stack = error instanceof Error ? (error.stack ?? '') : '';
+
+  return getRunning().filter((name) => (blamed ? name === blamed : stack.includes(getSourceName(name))));
+};
+
+/** When nothing says which one it was, all of them: a patched value can break something far away from it. */
+const findSuspects = (error: unknown) => {
+  const culprits = findCulprits(error);
+
+  return culprits.length ? culprits : [...getPatching()];
+};
+
+const stopAll = (names: string[], error: unknown) => {
+  names.forEach((name) => fail(name, error));
+
+  return names.length > 0;
+};
+
+/** Stops the plugins that broke a part of the app, which the rest survived. */
+export const stopAfterError = (error: unknown) => stopAll(findCulprits(error), error);
+
+/** Stops the plugins that broke all of it. False when there are none, so it's the app's own mistake. */
+export const stopAfterCrash = (error: unknown) => stopAll(findSuspects(error), error);
+
+/** When the app's code couldn't even run. It can't run twice, so the page loads again without them. */
+export const reloadAfterCrash = (error: unknown) => {
+  const suspects = findSuspects(error);
+
+  if (!suspects.length) {
+    throw error;
+  }
+
+  console.error('The app failed with its plugins', error);
+  window.removeEventListener('pagehide', unmarkAll);
+  unmarkAll();
+  suspects.forEach(markStarting);
+  window.location.reload();
+};
+
+setFailureHandler((name, error) => {
+  if (running.has(name)) {
+    fail(name, error);
+  } else {
+    console.error(`The plugin ${name} failed`, error);
+  }
+});
 
 export const refreshPlugins = () => inOrder(readFiles);
 

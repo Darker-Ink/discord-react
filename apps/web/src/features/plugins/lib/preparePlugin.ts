@@ -1,23 +1,27 @@
 import type { Plugin } from '@discord/plugin-api';
 import type { SettingsGroup } from '@discord/settings';
+import { createPluginContext } from './createPluginContext';
 import { markStarting, unmarkStarting } from './startMark';
 
 export interface RunningPlugin {
   id: string;
   settings: SettingsGroup[];
+
+  /** Needs the app's own code, unlike everything before it. Throws when it fails. */
+  start: () => void;
+
   stop: () => void;
 }
 
-interface RunOptions {
+interface PrepareOptions {
   file: string;
 
   /** It failed after it started, while it was waiting for something. */
   onError: (error: unknown) => void;
 }
 
-/** Starts a plugin. Throws when that fails, and then nothing of it is left. */
-export const runPlugin = async (plugin: Plugin, { file, onError }: RunOptions): Promise<RunningPlugin> => {
-  const { createPluginContext } = await import('./createPluginContext');
+/** Lets a plugin add its patches. Throws when that fails, and then nothing of it is left. */
+export const preparePlugin = (plugin: Plugin, { file, onError }: PrepareOptions): RunningPlugin => {
   const cleanups: (() => void)[] = [];
   const settings: SettingsGroup[] = [];
 
@@ -33,27 +37,34 @@ export const runPlugin = async (plugin: Plugin, { file, onError }: RunOptions): 
   const cleanUp = () => cleanups.splice(0).reverse().forEach(attempt);
 
   const context = createPluginContext({
+    file,
     pluginId: plugin.manifest.id,
     onStop: (cleanup) => cleanups.push(cleanup),
     onSettings: (group) => settings.push(group),
   });
 
-  markStarting(file);
+  const run = (action: () => void) => {
+    markStarting(file);
 
-  try {
-    // The app doesn't wait for it.
-    void plugin.start(context)?.catch(onError);
-  } catch (error) {
-    cleanUp();
+    try {
+      action();
+    } catch (error) {
+      cleanUp();
 
-    throw error;
-  } finally {
-    unmarkStarting();
-  }
+      throw error;
+    } finally {
+      unmarkStarting(file);
+    }
+  };
+
+  run(() => plugin.patches?.(context));
 
   return {
     id: plugin.manifest.id,
     settings,
+
+    // The app doesn't wait for it.
+    start: () => run(() => void plugin.start?.(context)?.catch(onError)),
 
     stop: () => {
       attempt(() => plugin.stop?.());

@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, Heading, InlineNotice, SettingsIcon, SwitchControl, Text, Tooltip } from 'discord-mana';
 import { useId } from 'react';
-import { turnOffPlugin, turnOnPlugin, type InstalledPlugin } from '@/features/plugins';
+import { describePluginError, turnOffPlugin, turnOnPlugin, type InstalledPlugin } from '@/features/plugins';
 import { openPluginSettings } from '@/features/settings/pages/client/lib/openPlugin';
 import { confirmFirstRun } from '@/features/settings/pages/client/lib/pluginModals';
 import styles from './PluginCard.module.css';
@@ -67,8 +67,13 @@ export const PluginCard = ({ plugin }: PluginCardProps) => {
         </Text>
       )}
 
-      {error && (
-        <InlineNotice type="critical" role="status" title={intl.string(t.CLIENT_PLUGIN_FAILED)} message={error} />
+      {error !== null && (
+        <InlineNotice
+          type="critical"
+          role="status"
+          title={intl.string(t.CLIENT_PLUGIN_FAILED)}
+          message={describePluginError(error)}
+        />
       )}
     </div>
   );

@@ -12,8 +12,8 @@ export interface InstalledPlugin {
 
   isOn: boolean;
 
-  /** Why it isn't running although it's on. */
-  error: string | null;
+  /** Why it isn't running although it's on, for `describePluginError`. Null when it's fine. */
+  error: unknown;
 
   /** Only while it runs. */
   settings: SettingsGroup[];

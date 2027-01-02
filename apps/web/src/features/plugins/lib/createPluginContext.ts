@@ -1,12 +1,12 @@
-import * as core from '@discord/core';
 import type { PluginContext } from '@discord/plugin-api';
 import { data, defineSettings, select, slider, toggle, type SettingsGroup } from '@discord/settings';
-import * as mana from 'discord-mana';
 import * as React from 'react';
-import { client } from '@/shared/lib/client';
+import { findNameOf, findNames, patch, patchMethod } from '@/features/plugins/patching';
+import type { appParts } from './appParts';
 import { getSettingsStart } from './settingsStart';
 
 interface ContextOptions {
+  file: string;
   pluginId: string;
 
   /** Runs when the plugin stops. */
@@ -15,44 +15,82 @@ interface ContextOptions {
   onSettings: (group: SettingsGroup) => void;
 }
 
-/** What a plugin gets. Loaded late, because all of discord-mana comes with it. */
-export const createPluginContext = ({ pluginId, onStop, onSettings }: ContextOptions): PluginContext => ({
-  client,
-  core,
-  React,
-  mana,
+type AppParts = typeof appParts;
 
-  defineSettings: (declaration) => {
-    const group = defineSettings({
-      ...declaration,
-      id: `${getSettingsStart(pluginId)}${declaration.id}`,
-      hasOwnPage: true,
-    });
+let loadedParts: AppParts | null = null;
 
-    onSettings(group);
-    onStop(group.unregister);
+export const loadAppParts = async () => {
+  ({ appParts: loadedParts } = await import('./appParts'));
+};
 
-    return group;
-  },
+const getPart = <Name extends keyof AppParts>(name: Name): AppParts[Name] => {
+  if (!loadedParts) {
+    throw new Error(`\`${name}\` isn't there yet in \`patches\`. Use it in \`start\`, or in what replaces something.`);
+  }
 
-  toggle,
-  select,
-  slider,
-  data,
+  return loadedParts[name];
+};
 
-  addStyles: (css) => {
-    const style = document.createElement('style');
+/** What a plugin gets. */
+export const createPluginContext = ({ file, pluginId, onStop, onSettings }: ContextOptions): PluginContext => {
+  /** Undoes it when the plugin stops, or before. */
+  const untilStop = (undo: () => void) => {
+    onStop(undo);
 
-    style.dataset.plugin = pluginId;
-    style.textContent = css;
-    document.head.append(style);
+    return undo;
+  };
 
-    const remove = () => style.remove();
+  return {
+    get client() {
+      return getPart('client');
+    },
 
-    onStop(remove);
+    get core() {
+      return getPart('core');
+    },
 
-    return remove;
-  },
+    get mana() {
+      return getPart('mana');
+    },
 
-  onStop,
-});
+    React,
+
+    patch: (path, name, create) => untilStop(patch(path, name, { plugin: file, create: create as never })),
+
+    patchMethod: (target, key, create) =>
+      untilStop(patchMethod(target, key, { plugin: file, create: create as never })),
+
+    findNames,
+    findNameOf,
+
+    defineSettings: (declaration) => {
+      const group = defineSettings({
+        ...declaration,
+        id: `${getSettingsStart(pluginId)}${declaration.id}`,
+        hasOwnPage: true,
+      });
+
+      onSettings(group);
+      onStop(group.unregister);
+
+      return group;
+    },
+
+    toggle,
+    select,
+    slider,
+    data,
+
+    addStyles: (css) => {
+      const style = document.createElement('style');
+
+      style.dataset.plugin = pluginId;
+      style.textContent = css;
+      document.head.append(style);
+
+      return untilStop(() => style.remove());
+    },
+
+    onStop,
+  };
+};
