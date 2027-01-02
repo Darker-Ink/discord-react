@@ -32,7 +32,7 @@ export const ForumTagModal = ({ channel, tag, ...props }: ForumTagModalProps) =>
   const emojiPicker = useEmojiPicker(useChannel(channel.id));
   const [name, setName] = useState(tag?.name ?? '');
   const [emoji, setEmoji] = useState(() => getTagEmoji(tag));
-  const [isModerated, setModerated] = useState(tag?.moderated ?? false);
+  const [isModerated, setModerated] = useState(tag?.moderated);
 
   const hasChanged =
     name !== tag?.name ||
@@ -114,7 +114,7 @@ export const ForumTagModal = ({ channel, tag, ...props }: ForumTagModalProps) =>
         <Checkbox
           label={intl.string(t.FORUM_MODERATED_TAG_CHECKBOX)}
           labelType="secondary"
-          checked={isModerated}
+          checked={isModerated ?? false}
           onChange={setModerated}
         />
       </Stack>
