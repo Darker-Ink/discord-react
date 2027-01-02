@@ -60,6 +60,7 @@ import { createSettingsActions } from './settings';
 import { createStageActions } from './stages';
 import { createSpotifyActions } from './spotify';
 import { createStreamActions } from './streams';
+import { createStudentHubActions } from './studentHubs';
 import { createSubscriptionActions } from './subscriptions';
 import { createThreadActions } from './threads';
 import { createTypingActions } from './typing';
@@ -77,6 +78,7 @@ import { watchOwnPresence } from './watchOwnPresence';
 import { watchSlowmode } from './watchSlowmode';
 
 export type * from './account';
+export type * from './studentHubs';
 export type * from './applications';
 export type * from './auditLog';
 export type { Credentials, MfaChallenge, PasswordResetMethod } from './auth';
@@ -208,6 +210,7 @@ export const createActions = (context: ActionContext) => {
     scheduledMessages: createScheduledMessageActions(context, uploader),
     spotify: createSpotifyActions(context),
     stages,
+    studentHubs: createStudentHubActions(context),
     subscriptions: createSubscriptionActions(context),
     threads,
     uploads: createUploadActions(context, uploader),

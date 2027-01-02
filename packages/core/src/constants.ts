@@ -581,6 +581,13 @@ export const Routes = {
     retention: (guildId: string) => route`/guilds/${guildId}/analytics/growth-activation/retention`,
   },
 
+  /** The hubs of schools. */
+  studentHubs: {
+    lookup: '/guilds/automations/email-domain-lookup',
+    verifyCode: '/guilds/automations/email-domain-lookup/verify-code',
+    waitlist: '/hub-waitlist/signup',
+  },
+
   /** The "Server Hub", a page with widgets. The API calls it a space. */
   serverHubs: {
     root: (guildId: string) => route`/guilds/${guildId}/space`,

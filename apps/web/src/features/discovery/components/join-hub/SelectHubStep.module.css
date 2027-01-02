@@ -1,0 +1,41 @@
+.hubs {
+  height: 400px;
+}
+
+.hub {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 8px;
+  background-color: var(--background-mod-normal);
+  cursor: pointer;
+}
+
+.hub:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.name {
+  flex: 1;
+  margin-inline-start: 16px;
+}
+
+.arrow {
+  color: var(--icon-muted);
+}
+
+.nothing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 16px 24px 0;
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.title {
+  margin-bottom: 8px;
+}

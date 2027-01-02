@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { Button, HubIcon, Text, tokens } from 'discord-mana';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
+import { discoveryModals } from '@/features/discovery/modals';
 import styles from './JoinHubCard.module.css';
 
 export const JoinHubCard = ({ hasHub }: { hasHub: boolean }) => (
@@ -21,7 +21,7 @@ export const JoinHubCard = ({ hasHub }: { hasHub: boolean }) => (
       fullWidth
       variant={hasHub ? 'secondary' : 'active'}
       text={intl.string(hasHub ? t.HUB_EMAIL_CONNECTION_JOIN_ANOTHER : t.HUB_EMAIL_CONNECTION_JOIN_MY_SCHOOOL)}
-      onClick={notBuiltYet}
+      onClick={() => void discoveryModals.joinHub.open()}
     />
   </div>
 );
