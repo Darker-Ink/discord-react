@@ -18,6 +18,11 @@
   margin-inline-start: auto;
 }
 
+.spinner {
+  width: 16px;
+  height: 16px;
+}
+
 .code {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

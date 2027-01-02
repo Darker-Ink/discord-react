@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { Fragment, useState } from 'react';
-import { Badge, CircleCheckIcon, Clickable, CopyIcon, Heading, Spinner, Text, Tooltip } from 'discord-mana';
+import { Badge, CircleCheckIcon, Clickable, CopyIcon, Heading, Spinner, SpinnerTypes, Text, Tooltip } from 'discord-mana';
 import styles from './VerificationCode.module.css';
 
 /** As in the styles. */
@@ -47,12 +47,16 @@ export const VerificationCode = ({ title, code, isVerified }: VerificationCodePr
           </Tooltip>
         )}
 
-        {code && isVerified !== undefined && (
+        {isVerified !== undefined && (
           <div className={styles.state}>
-            <Badge
-              type={{ text: intl.string(isVerified ? t.E2EE_VERIFIED : t.NEW) }}
-              variant={isVerified ? 'primary' : 'critical'}
-            />
+            {code ? (
+              <Badge
+                type={{ text: intl.string(isVerified ? t.E2EE_VERIFIED : t.NEW) }}
+                variant={isVerified ? 'primary' : 'critical'}
+              />
+            ) : (
+              <Spinner type={SpinnerTypes.SPINNING_CIRCLE} className={styles.spinner} />
+            )}
           </div>
         )}
       </div>

@@ -1,6 +1,6 @@
 import { HelpArticle } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { InlineNotice, Stack, Text, type ModalRenderProps } from 'discord-mana';
+import { InlineNotice, Text, type ModalRenderProps } from 'discord-mana';
 import { FormModal } from '@/features/modals';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { VerificationCode } from '@/shared/components/VerificationCode';
@@ -68,15 +68,17 @@ export const VerifyDeviceModal = ({
     canSubmit={code !== null}
     onSubmit={isVerified ? onClear : onVerify}
   >
-    <Stack gap={16}>
+    <div>
       {verifiedDeviceCount > 0 && (
-        <InlineNotice
-          type="info"
-          role="none"
-          message={intl.formatToPlainString(t.E2EE_USER_EXISTING_PERSISTENT_VERIFICATIONS, {
-            count: verifiedDeviceCount,
-          })}
-        />
+        <div className={styles.notice}>
+          <InlineNotice
+            type="info"
+            role="none"
+            message={intl.formatToPlainString(t.E2EE_USER_EXISTING_PERSISTENT_VERIFICATIONS, {
+              count: verifiedDeviceCount,
+            })}
+          />
+        </div>
       )}
 
       <VerificationCode title={intl.string(t.E2EE_VERIFICATION_CODE)} code={code} isVerified={isVerified} />
@@ -84,6 +86,6 @@ export const VerifyDeviceModal = ({
       <Text variant="body-sm/normal" color="text-muted" className={styles.explanation}>
         {getExplanation({ user, isMyKeyPersistent, isTheirKeyPersistent })}
       </Text>
-    </Stack>
+    </div>
   </FormModal>
 );

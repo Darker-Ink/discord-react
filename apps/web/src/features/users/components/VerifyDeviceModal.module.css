@@ -1,3 +1,8 @@
+.notice {
+  margin-bottom: var(--space-16);
+}
+
 .explanation {
+  margin: var(--space-8) 0 var(--space-16);
   text-align: center;
 }

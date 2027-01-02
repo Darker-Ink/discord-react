@@ -119,6 +119,18 @@ export const samples: ModalSamples = {
         user: nelly,
         code,
         isVerified: false,
+        isMyKeyPersistent: false,
+        isTheirKeyPersistent: false,
+        onVerify: log,
+        onClear: log,
+      });
+    },
+
+    'Verify device, others were verified': () => {
+      return userModals.verifyDevice.open({
+        user: nelly,
+        code,
+        isVerified: true,
         verifiedDeviceCount: 1,
         isMyKeyPersistent: true,
         isTheirKeyPersistent: false,
