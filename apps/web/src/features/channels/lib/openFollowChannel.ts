@@ -3,14 +3,10 @@ import { channelModals } from '@/features/channels/modals';
 import { client } from '@/shared/lib/client';
 import { getGuild } from '@/shared/lib/guildData';
 
-/** Where the messages of an announcement channel can go: channels that the user may add webhooks to. */
-const getDestinations = (followedId: string) => {
+/** Where the messages of an announcement channel can go: text channels that the user may add webhooks to. */
+const getDestinations = () => {
   const channels = Object.values(client.stores.channels.getState().channels).filter(({ id, type }) => {
-    return (
-      id !== followedId &&
-      (type === ChannelType.GuildText || type === ChannelType.GuildAnnouncement) &&
-      client.permissions.getChannel(id) & Permissions.ManageWebhooks
-    );
+    return type === ChannelType.GuildText && client.permissions.getChannel(id) & Permissions.ManageWebhooks;
   });
 
   return Object.values(client.stores.guilds.getState().guilds)
@@ -23,6 +19,6 @@ export const openFollowChannel = (channel: Channel) => {
   const guild = getGuild(channel.guild_id);
 
   if (guild) {
-    void channelModals.followChannel.open({ channel, guild, destinations: getDestinations(channel.id) });
+    void channelModals.followChannel.open({ channel, guild, destinations: getDestinations() });
   }
 };

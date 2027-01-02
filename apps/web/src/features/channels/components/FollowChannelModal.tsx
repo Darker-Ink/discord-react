@@ -28,7 +28,7 @@ type GuildName = Pick<APIGuild, 'id' | 'name' | 'icon'>;
 export interface FollowDestination {
   guild: GuildName;
 
-  /** Text and announcement channels they can manage webhooks in. */
+  /** Text channels they can manage webhooks in. */
   channels: ChannelSummary[];
 }
 

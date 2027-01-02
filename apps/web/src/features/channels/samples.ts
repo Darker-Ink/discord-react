@@ -73,7 +73,7 @@ const threads = [
   },
 ];
 
-const followDestinations = [{ guild, channels: [general, artwork, announcements] }];
+const followDestinations = [{ guild, channels: [general, artwork] }];
 
 const newMemberTask = {
   guildId: guild.id,
