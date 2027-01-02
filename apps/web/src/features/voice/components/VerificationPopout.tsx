@@ -1,11 +1,11 @@
 import { intl, t } from '@discord/i18n';
 import { Button, Heading, Text, TextButton } from 'discord-mana';
 import { useId, type ReactNode } from 'react';
+import { isLinkedRole, linkedRoleModals } from '@/features/linked-roles';
 import { accountModals, editPhone, resendVerificationEmail } from '@/features/account';
 import picture from '@/features/voice/assets/verification.svg';
 import { useVerificationGate } from '@/shared/hooks/useVerificationGate';
 import { useCurrentUser, useGuild } from '@/shared/hooks/useEntities';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { MIN_ACCOUNT_AGE, MIN_MEMBER_AGE } from '@/shared/lib/verificationAges';
 import styles from './VerificationPopout.module.css';
 
@@ -75,11 +75,11 @@ const useStep = (guildId: string): VerificationStep | null => {
   }
 
   // Only roles that are for linked accounts can be taken.
-  return role && role.tags?.guild_connections === null
+  return role && isLinkedRole(role)
     ? {
         text: intl.format(t.GUILD_VERIFICATION_VOICE_MISSING_ROLE, { roleName: `@${role.name}` }),
         button: intl.string(t.GUILD_VERIFICATION_GET_ROLE),
-        onClick: notBuiltYet,
+        onClick: () => void linkedRoleModals.getRole.open({ guildId: guildId, roleId: role.id }),
       }
     : null;
 };

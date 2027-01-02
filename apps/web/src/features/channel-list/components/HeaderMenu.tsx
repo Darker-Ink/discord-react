@@ -10,6 +10,7 @@ import {
   DoorExitIcon,
   GroupPlusIcon,
   GuildTagChip,
+  LinkIcon,
   Menu,
   MenuCheckboxItem,
   MenuGroup,
@@ -30,6 +31,7 @@ import {
   openServerTag,
 } from '@/features/guilds';
 import { openInvite } from '@/features/invites';
+import { getLinkedRoles, linkedRoleModals } from '@/features/linked-roles';
 import { MODERATOR_PERMISSIONS } from '@/features/members/lib/membersPage';
 import { openServerSettings } from '@/features/server-settings';
 import { threadModals, useActiveThreads } from '@/features/threads';
@@ -133,6 +135,15 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
         )}
 
         <MenuItem id="app-directory" label={intl.string(t.APP_DIRECTORY)} icon={AppsIcon} action={openApps} />
+
+        {getLinkedRoles(guild).length > 0 && (
+          <MenuItem
+            id="linked-roles"
+            label={intl.string(t.CONNECTIONS_ROLES_CHANNEL_NAME)}
+            icon={LinkIcon}
+            action={() => void linkedRoleModals.list.open({ guildId: guild.id })}
+          />
+        )}
       </MenuGroup>
 
       <MenuGroup>

@@ -1,8 +1,9 @@
+import { isLinkedRole, leaveLinkedRole } from '@/features/linked-roles';
 import { Permissions, type Guild, type Member, type Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { IdIcon, Menu, MenuItem, UserProfileRoleList } from 'discord-mana';
 import { useState } from 'react';
-import { isLinkedRole, leaveLinkedRole, takeRole } from '@/features/user-profile/lib/memberRoles';
+import { takeRole } from '@/features/user-profile/lib/memberRoles';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser } from '@/shared/hooks/useEntities';

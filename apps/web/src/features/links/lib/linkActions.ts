@@ -17,7 +17,7 @@ export const LINK_ACTIONS = {
     if (interaction.type === 'channel') {
       void goToChannel(interaction);
     } else if (interaction.type === 'staticRoute') {
-      openNamedPage(interaction.guildId, interaction.route);
+      openNamedPage(interaction.guildId, interaction.route, interaction.itemId);
     } else if (interaction.type === 'link' && interaction.event.currentTarget.localName !== 'a') {
       // The other links go through `followLink`.
       void openAttachment(interaction.href);

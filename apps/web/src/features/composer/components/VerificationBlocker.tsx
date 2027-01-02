@@ -3,9 +3,9 @@ import { intl, t } from '@discord/i18n';
 import { Button, Text } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { accountModals, editPhone, resendVerificationEmail } from '@/features/account';
+import { isLinkedRole, linkedRoleModals } from '@/features/linked-roles';
 import { Countdown } from '@/shared/components/Countdown';
 import { useCurrentUser, useGuild } from '@/shared/hooks/useEntities';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { MIN_ACCOUNT_AGE, MIN_MEMBER_AGE } from '@/shared/lib/verificationAges';
 import { ChatBlocker } from './ChatBlocker';
 
@@ -30,8 +30,12 @@ const getStep = (gate: VerificationGate, guild: Guild, user: User): Verification
     const message = intl.format(t.GUILD_VERIFICATION_TEXT_MISSING_ROLE, { roleName: `@${role.name}` });
 
     // Only roles that are for linked accounts can be taken.
-    return role.tags?.guild_connections === null
-      ? { message, button: intl.string(t.GUILD_VERIFICATION_GET_ROLE), onClick: notBuiltYet }
+    return isLinkedRole(role)
+      ? {
+          message,
+          button: intl.string(t.GUILD_VERIFICATION_GET_ROLE),
+          onClick: () => void linkedRoleModals.getRole.open({ guildId: guild.id, roleId: role.id }),
+        }
       : { message };
   }
 
