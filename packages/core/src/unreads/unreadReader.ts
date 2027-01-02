@@ -233,6 +233,11 @@ export const createUnreadReader = (
 
     /** Whether marking the channel as read would change something. */
     needsRead: (channel: Channel, readState: ReadState | undefined) => {
+      // Nobody ever wrote there, or it would have one.
+      if (isPrivateChannel(channel) && !readState) {
+        return false;
+      }
+
       return canTrack(channel) && ((readState?.mentionCount ?? 0) > 0 || hasNewMessages(channel, readState));
     },
 
