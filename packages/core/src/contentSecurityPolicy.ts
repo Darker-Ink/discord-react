@@ -2,6 +2,9 @@ import { DISCORD_ENDPOINTS } from './endpoints';
 
 const { api, cdn, mediaProxy } = DISCORD_ENDPOINTS;
 
+/** Google's server where files for messages go. Discord hands out an address on it for each one. */
+export const UPLOAD_HOST = 'discord-attachments-uploads-prd.storage.googleapis.com';
+
 const HCAPTCHA = ['https://hcaptcha.com', 'https://*.hcaptcha.com'];
 
 /** The second one has the proxies for images and videos from other sites. */
@@ -44,8 +47,7 @@ const DIRECTIVES: Record<string, string[]> = {
     // Voice servers, which use many ports.
     'wss://*.discord.media:*',
 
-    // Files are uploaded to Google's servers.
-    'https://discord-attachments-uploads-prd.storage.googleapis.com',
+    `https://${UPLOAD_HOST}`,
     ...SPOTIFY,
     ...DISCORD_MEDIA,
 
