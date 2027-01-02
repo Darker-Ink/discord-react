@@ -1,11 +1,11 @@
 import { ChannelType, isBlocked, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { HeaderBar, PhoneCallIcon, VideoIcon } from 'discord-mana';
-import { useCallShortcut } from '@/features/direct-calls/hooks/useCallShortcut';
 import { useCallState } from '@/features/direct-calls/hooks/useCallState';
 import { joinCall, startCall } from '@/features/direct-calls/lib/startCall';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useUser } from '@/shared/hooks/useEntities';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { isProvisional } from '@/shared/lib/names';
 
 /** The header buttons of a DM or group that start or join its call. */
@@ -35,7 +35,7 @@ export const CallButtons = ({ channel }: { channel: Channel }) => {
   };
 
   // With Shift nobody is called, like with the buttons.
-  useCallShortcut('start', (event) => {
+  useShortcutTarget('startCall', (event) => {
     if (problem === null && !isUnavailable && !isJoined && !user?.bot) {
       press(event, false);
     }

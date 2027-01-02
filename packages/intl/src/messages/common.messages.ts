@@ -37,6 +37,7 @@ export default defineMessages({
   INBOX: 'Inbox',
   JOIN: 'Join',
   LEARN_MORE: 'Learn More',
+  LINK_COPIED: 'Link Copied!',
   LOADING: 'Loading',
   MORE: 'More',
   MUTED_UNTIL_TIME: 'Muted until {endTime}',

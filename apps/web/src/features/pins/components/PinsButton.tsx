@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { useHasUnreadPins } from '@/features/pins/hooks/useHasUnreadPins';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { useHeaderPopout } from '@/shared/hooks/useHeaderPopout';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { PinsPopout } from './PinsPopout';
 
 /** The button in the channel header that shows the pinned messages. */
@@ -12,10 +13,13 @@ export const PinsButton = ({ channelId }: { channelId: string }) => {
   const channel = useChannel(channelId);
   const hasUnread = useHasUnreadPins(channelId);
   const label = intl.string(t.PINNED_MESSAGES);
+  const popout = useHeaderPopout('pins');
+
+  useShortcutTarget('togglePins', () => (popout.shouldShow ? popout.onRequestClose() : popout.onRequestOpen()));
 
   return (
     <Popout
-      {...useHeaderPopout('pins')}
+      {...popout}
       targetElementRef={buttonRef}
       position="bottom"
       align="right"

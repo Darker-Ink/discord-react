@@ -21,6 +21,8 @@ import { messageModals } from '@/features/message-modals';
 import { useCanUpload } from '@/features/composer/hooks/useCanUpload';
 import { getScheduleLabels } from '@/features/composer/lib/getScheduleLabels';
 import { usePermissions } from '@/shared/hooks/usePermissions';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
+import { getOpenChannelId } from '@/shared/lib/routes';
 import { addUploads } from '@/features/composer/lib/uploads';
 
 interface AttachMenuProps {
@@ -46,6 +48,19 @@ export const AttachMenu = ({ channel, isDisabled, className }: AttachMenuProps) 
   const canUpload = useCanUpload(channel);
   const listenInvite = useListenInviteItem(channel);
   const canSendPolls = !isDisabled && can(Permissions.SendPolls);
+
+  // The input of a thread next to the channel isn't meant.
+  useShortcutTarget(
+    'uploadFile',
+    () => {
+      if (channel.id !== getOpenChannelId()) {
+        return false;
+      }
+
+      inputRef.current?.click();
+    },
+    canUpload,
+  );
 
   const createPoll = () => void messageModals.createPoll.open({ channel });
 

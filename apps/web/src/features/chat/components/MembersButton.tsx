@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { GroupIcon, HeaderBar } from 'discord-mana';
 import { setMemberListShown, useMemberListShown } from '@/features/member-list';
 import { useOpenSearch } from '@/features/search';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 
 export const MembersButton = ({ channel }: { channel: Channel }) => {
   const isChosen = useMemberListShown();
@@ -14,6 +15,8 @@ export const MembersButton = ({ channel }: { channel: Channel }) => {
     closeSearch();
     setMemberListShown(!isShown);
   };
+
+  useShortcutTarget('toggleMembers', toggle);
 
   return (
     <HeaderBar.Icon

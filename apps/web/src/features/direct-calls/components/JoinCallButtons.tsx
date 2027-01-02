@@ -1,10 +1,10 @@
 import { intl, t } from '@discord/i18n';
 import { PhoneCallIcon, VideoIcon, XSmallIcon } from 'discord-mana';
 import { CallActionButton } from '@/features/call';
-import { useCallShortcut } from '@/features/direct-calls/hooks/useCallShortcut';
 import { useCameraCount } from '@/features/direct-calls/hooks/useCameraCount';
 import { joinCall } from '@/features/direct-calls/lib/startCall';
 import { CameraMenu, voiceModals } from '@/features/voice';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { client } from '@/shared/lib/client';
 
 interface JoinCallButtonsProps {
@@ -36,7 +36,7 @@ export const JoinCallButtons = ({
     onJoin?.();
   };
 
-  useCallShortcut('accept', () => join(false));
+  useShortcutTarget('acceptCall', () => join(false));
 
   const dismiss = isRinging && (
     <CallActionButton

@@ -10,7 +10,7 @@ export { useTypists, type Typist } from './hooks/useTypists';
 export { renderTypingText } from './lib/renderTypingText';
 export { useUploads } from './hooks/useUploads';
 export { useHasStatus } from './hooks/useHasStatus';
-export { composerStore, startEditing, startReply, stopEditing, stopReply } from './lib/composerStore';
+export { composerStore, removeSticker, startEditing, startReply, stopEditing, stopReply } from './lib/composerStore';
 export { registerMessageFocus } from './lib/focusMessages';
 export { canInsertInto, focusEditor, insertIntoEditor } from './lib/openEditors';
 export { getThreadUploadsId } from './lib/uploads';

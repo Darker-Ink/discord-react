@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { HeaderBar, UserCircleStatusIcon } from 'discord-mana';
 import { useOpenSearch } from '@/features/search';
 import { setProfilePanelShown, useProfilePanelShown } from '@/features/user-profile';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 
 interface ProfilePanelButtonProps {
   channel: Channel;
@@ -29,6 +30,8 @@ export const ProfilePanelButton = ({ channel, isUnavailable }: ProfilePanelButto
     closeSearch();
     setProfilePanelShown(!isShown);
   };
+
+  useShortcutTarget('toggleMembers', toggle, !isUnavailable);
 
   return (
     <HeaderBar.Icon

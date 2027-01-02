@@ -86,7 +86,7 @@ export const KEYBIND_ACTIONS: KeybindAction[] = [
     id: 'toggle-voice-channel-chat',
     label: t.KEYBIND_TOGGLE_VOICE_CHANNEL_CHAT,
     description: t.KEYBIND_DESCRIPTION_TOGGLE_VOICE_CHANNEL_CHAT,
-    onPress: toggleCallChat,
+    onPress: () => void toggleCallChat(client.stores.ownVoice.getState().channelId ?? ''),
   },
 
   {
