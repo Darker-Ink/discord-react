@@ -2,6 +2,7 @@ import {
   getOverride,
   isChannelMuted,
   isFavorited,
+  isMuted,
   isOptedIn,
   isThread,
   isVocal,
@@ -59,6 +60,7 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
     subtitles,
     hiddenNames,
     isOptInActive,
+    suggestedIds,
     isVoiceExpanded,
   } = options;
 
@@ -76,6 +78,10 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
   /** These are never hidden. */
   const isImportant = ({ id }: Channel) => {
     return id === selectedId || id === connectedId || (unreads.get(id)?.mentionCount ?? 0) > 0;
+  };
+
+  const isMutedWithParent = ({ id, parent_id: parentId }: Channel) => {
+    return isMuted(getOverride(settings, id)) || isMuted(getOverride(settings, parentId));
   };
 
   const isShown = (channel: Channel) => {
@@ -209,10 +215,20 @@ export const createListItems = (options: ListItemsOptions): ListItem[] => {
 
   const isWithVoice = (channel: Channel) => isVocal(channel) && (isVoiceExpanded || hasPeople(channel));
 
-  /** What the user didn't pick but is in right now, or is mentioned in. */
+  const isSuggested = (channel: Channel) => {
+    if (isImportant(channel)) {
+      return true;
+    }
+
+    return isThread(channel)
+      ? getUnread(channel).isUnread || suggestedIds.includes(channel.id)
+      : suggestedIds.includes(channel.id) && !isMutedWithParent(channel);
+  };
+
+  /** What the user didn't pick but may want to see now. */
   const createSuggestedItems = (): ListItem[] => {
     const suggested = unpicked.filter((channel) => {
-      return !isWithVoice(channel) && [channel, ...getThreads(channel)].some(isImportant);
+      return !isWithVoice(channel) && [channel, ...getThreads(channel)].some(isSuggested);
     });
 
     return suggested.length === 0

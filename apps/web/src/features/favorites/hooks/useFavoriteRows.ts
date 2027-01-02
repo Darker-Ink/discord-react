@@ -177,6 +177,7 @@ export const useFavoriteRows = (groups: ChannelGroup[], selectedId: string | nul
           selectedId,
           hiddenNames,
           isOptInActive: false,
+          suggestedIds: [],
           isVoiceExpanded: true,
         }),
       ),

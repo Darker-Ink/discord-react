@@ -178,6 +178,11 @@ export const createUnreadReader = (
 
     isMutedAnywhere,
 
+    /** Whether the user opened it in the last days, for a list that only has what they picked. */
+    wasVisitedRecently: (channel: Channel, readState: ReadState | undefined) => {
+      return readState !== undefined && wasVisitedRecently(channel, readState);
+    },
+
     /** False for age-restricted channels when the user isn't old enough. */
     canSeeContent,
 

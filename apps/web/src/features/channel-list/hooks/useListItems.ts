@@ -7,6 +7,7 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { useShortcuts } from '@/features/channel-list/hooks/useShortcuts';
+import { useSuggestedIds } from '@/features/channel-list/hooks/useSuggestedIds';
 import { useVoiceStates } from '@/features/channel-list/hooks/useVoiceStates';
 import { useVoiceSubtitles } from '@/features/channel-list/hooks/useVoiceSubtitles';
 import { createListItems } from '@/features/channel-list/lib/createListItems';
@@ -77,6 +78,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
   const hasTasks = useHasTasks(guildId);
   const hidesResources = hasServerGuide(guild);
   const isOptInOn = isOptInActive(guild, settings);
+  const suggestedIds = useSuggestedIds(guildId, channels, isOptInOn);
   const isVoiceExpanded = useIsVoiceExpanded(guildId);
   const connectedId = useClientStore('ownVoice', ({ channelId }) => channelId);
   const subtitles = useVoiceSubtitles(guildId, channels);
@@ -102,6 +104,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
       subtitles,
       hiddenNames,
       isOptInActive: isOptInOn,
+      suggestedIds,
       isVoiceExpanded,
     });
   }, [
@@ -121,6 +124,7 @@ export const useListItems = (guildId: string, selectedId: string | null) => {
     subtitles,
     hiddenNames,
     isOptInOn,
+    suggestedIds,
     isVoiceExpanded,
   ]);
 };

@@ -170,6 +170,9 @@ export interface ListItemsOptions {
   /** The user only sees the channels they picked, and what's suggested to them. */
   isOptInActive: boolean;
 
+  /** What's suggested besides the channels that are open or have mentions: new ones, and where the user was lately. */
+  suggestedIds: string[];
+
   /** Shows all voice channels that the user didn't pick, not only the ones with people in them. */
   isVoiceExpanded: boolean;
 }
