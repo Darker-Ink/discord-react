@@ -2,7 +2,7 @@ import type { Message } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Clickable, FocusRing, MessageType, SystemMessage, Text, useListItem, XSmallIcon } from 'discord-mana';
 import type { KeyboardEvent } from 'react';
-import { jump } from '@/features/inbox/lib/jump';
+import { jumpToMessage } from '@/features/inbox/lib/jump';
 import { getHiddenReason, StaticMessage } from '@/features/messages';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import styles from './UnreadMessage.module.css';
@@ -23,14 +23,14 @@ const HiddenMessage = ({ reason }: { reason: 'blocked' | 'ignored' }) => (
 );
 
 export const UnreadMessage = ({ message, isGroupStart }: UnreadMessageProps) => {
-  const { id, channel_id: channelId, type } = message;
+  const { id, type } = message;
   const itemProps = useListItem(id);
   const hiddenReason = useClientStore('relationships', (state) => getHiddenReason(state, message));
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if ((event.key === 'Enter' || event.key === ' ') && event.target === event.currentTarget) {
       event.preventDefault();
-      jump(channelId, event, id);
+      jumpToMessage(message, event);
     } else if (event.key === 'ArrowLeft') {
       event.currentTarget.closest('[data-unread-id]')?.querySelector<HTMLElement>('[role="listitem"]')?.focus();
     }
@@ -40,7 +40,7 @@ export const UnreadMessage = ({ message, isGroupStart }: UnreadMessageProps) => 
     <FocusRing offset={FOCUS_OFFSET}>
       <div {...itemProps} className={styles.message} onKeyDown={onKeyDown}>
         {type !== MessageType.ThreadCreated && (
-          <Clickable className={styles.jump} onClick={(event) => jump(channelId, event, id)}>
+          <Clickable className={styles.jump} onClick={(event) => jumpToMessage(message, event)}>
             <Text variant="body-xs/medium" color="currentColor">
               {intl.string(t.JUMP)}
             </Text>

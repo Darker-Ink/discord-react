@@ -1,4 +1,6 @@
+import type { Message } from '@discord/core';
 import { navigate } from 'wouter/use-browser-location';
+import { askBeforeJump } from '@/features/messages';
 import { client } from '@/shared/lib/client';
 import { closeInbox } from '@/shared/lib/inbox';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -12,4 +14,9 @@ export const jump = (channelId: string, { shiftKey = false } = {}, messageId?: s
   if (!shiftKey) {
     closeInbox();
   }
+};
+
+/** The same, unless the user doesn't want to see who wrote it. */
+export const jumpToMessage = (message: Message, event?: { shiftKey?: boolean }) => {
+  askBeforeJump(message, () => jump(message.channel_id, event, message.id));
 };

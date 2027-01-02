@@ -2,7 +2,7 @@ import type { Message } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ChatArrowRightIcon, CheckmarkLargeIcon } from 'discord-mana';
 import type { KeyboardEvent, MouseEvent } from 'react';
-import { jump } from '@/features/inbox/lib/jump';
+import { jumpToMessage } from '@/features/inbox/lib/jump';
 import { useChannel } from '@/shared/hooks/useEntities';
 import { client } from '@/shared/lib/client';
 import { CardButton } from './CardButton';
@@ -13,7 +13,7 @@ import { InboxCard } from './InboxCard';
 export const MentionCard = ({ message }: { message: Message }) => {
   const { id, channel_id: channelId } = message;
   const channel = useChannel(channelId);
-  const open = (event: MouseEvent | KeyboardEvent) => jump(channelId, event, id);
+  const open = (event: MouseEvent | KeyboardEvent) => jumpToMessage(message, event);
 
   return (
     channel && (

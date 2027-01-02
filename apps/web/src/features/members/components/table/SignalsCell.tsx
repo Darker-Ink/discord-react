@@ -5,7 +5,7 @@ import { Countdown } from '@/shared/components/Countdown';
 import { useNow } from '@/shared/hooks/useNow';
 import { isTimedOut } from '@/shared/lib/isTimedOut';
 import { PersonWarningIcon } from '@/features/members/components/PersonWarningIcon';
-import { isSpammer } from '@/features/members/lib/isSpammer';
+import { isSpammer } from '@/shared/lib/isSpammer';
 import styles from './SignalsCell.module.css';
 
 const ICON = { size: 'custom', width: 20, height: 20 } as const;

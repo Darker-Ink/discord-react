@@ -19,6 +19,7 @@ import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import { useShownMessage } from '@/features/messages/hooks/useShownMessage';
 import { describeCommandError, describeInteractionError } from '@/features/messages/lib/describeInteractionError';
+import { askBeforeJump } from '@/features/messages/lib/askBeforeJump';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { isAutomodAlert } from '@/features/messages/lib/readAutomodAlert';
@@ -126,6 +127,16 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
     }
   };
 
+  const openReplied = () => {
+    const jump = () => jumpTo(reference!.message_id!, { returnId: id });
+
+    if (message.referenced_message) {
+      askBeforeJump(message.referenced_message, jump);
+    } else {
+      jump();
+    }
+  };
+
   const onInteraction: MessageProps['onInteraction'] = async ({ data }) => {
     try {
       await client.interactions.sendComponent(message, guildId ?? undefined, data);
@@ -190,11 +201,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           )}
           addReactionButton={abilities.canReact ? <AddReactionButton message={message} /> : undefined}
           onSuppressEmbeds={abilities.canSuppressEmbeds ? (event) => suppressEmbeds(message, event) : undefined}
-          onClickReply={
-            reference?.message_id && !isSystemMessage(message)
-              ? () => jumpTo(reference.message_id!, { returnId: id })
-              : undefined
-          }
+          onClickReply={reference?.message_id && !isSystemMessage(message) ? openReplied : undefined}
         >
           {renderBody(message, isEditing)}
         </MessageView>

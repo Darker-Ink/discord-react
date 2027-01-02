@@ -2,7 +2,7 @@ import { getSearchKey, isBlockedOrIgnored, type Channel, type Message, type Sear
 import { MessageActionsContext } from 'discord-mana';
 import { useMemo } from 'react';
 import { useLocation } from 'wouter';
-import { useRequestMembers } from '@/features/messages';
+import { askBeforeJump, useRequestMembers } from '@/features/messages';
 import { createHighlighter, getSearchedWords } from '@/features/search/lib/highlight';
 import { useSearchEntry } from '@/features/search/lib/searchStore';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -64,10 +64,10 @@ export const ResultList = ({ results }: { results: SearchResults }) => {
   const words = useMemo(() => getSearchedWords(filters.content ?? ''), [filters.content]);
   const highlight = useMemo(() => createHighlighter(words), [words]);
 
-  const jumpTo = (message: Pick<Message, 'id' | 'channel_id'>) => {
+  const jumpTo = (message: Message) => {
     const guildId = client.stores.channels.getState().channels[message.channel_id]?.guild_id;
 
-    navigate(getChannelPath(guildId, message.channel_id, message.id));
+    askBeforeJump(message, () => navigate(getChannelPath(guildId, message.channel_id, message.id)));
   };
 
   const actions = useNavigation('', () => {});
