@@ -64,8 +64,6 @@ export const Waveform = ({
   const fade = useRef<{ from: Colors; startedAt: number } | null>(null);
   const shownColors = useRef<Colors | null>(null);
   const handlers = useRef({ onDrag, onDragEnd });
-  handlers.current = { onDrag, onDragEnd };
-
   const levels = useMemo(
     () => fitLevels(decodeWaveform(waveform), width == null ? undefined : countBars(width)),
     [waveform, width],
@@ -74,6 +72,10 @@ export const Waveform = ({
   const { track, played, waiting } = useColors(hasPlayed, playing);
   const reached = hasPlayed ? Math.max(0, Math.round((currentTime / duration) * levels.length)) : levels.length;
   const scale = window.devicePixelRatio;
+
+  useEffect(() => {
+    handlers.current = { onDrag, onDragEnd };
+  });
 
   useEffect(() => {
     const canvas = ref.current!;
