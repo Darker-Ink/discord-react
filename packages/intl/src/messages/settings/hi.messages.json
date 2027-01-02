@@ -614,6 +614,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "आपकी प्रोफ़ाइल विज़िबिलिटी **{settingName}** पर सेट है. क्या आप अपनी एक्टिविटी शेयरिंग सेटिंग को भी **{settingName}** पर अपडेट करेंगे? इससे इन सर्वर में एक्टिविटी बंद हो जाएगी",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "क्या एक्टिविटी भी शेयर करना बंद करेंगे?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "फ़्रेंड्स ने अपनी प्रोफ़ाइल अपडेट की",
+  "PS_TWO_WAY_UPSELL_BODY": "अब आप अपने PlayStation 5 पर Discord वॉयस चैनल में चैट और वॉयस कॉल कर सकते हैं! इस फ़ीचर को ऑन करने के लिए आपको अपने PlayStation™Network पर दोबारा कनेक्ट करना पड़ेगा. [और ज़्यादा जानें]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "अपने PlayStation 5 पर Discord ऑडियो भेजें!",
   "QUIET_MODE_DISABLED_BY": "इसे साइलेंट मोड ने डिसेबल किया है",
   "REACTION_NOTIFICATIONS_DISABLED": "कभी नहीं",
   "REACTION_NOTIFICATIONS_ENABLED": "सभी मैसेज",
@@ -1050,5 +1052,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "किसी दूसरे वॉयस चैनल पर स्विच करने से पहले कन्फ़र्मेशन प्रॉम्प्ट दें.",
   "WANT_TO_CONNECT_A_GAME": "क्या आप अपने अकाउंट से कोई गेम कनेक्ट करना चाहते हैं? [और जानें]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "मैं कौन सी एक्टिविटी शेयर करता/करती हूं",
-  "WHERE_I_SHARE_ACTIVITY": "मैं एक्टिविटी कहां शेयर करूं"
+  "WHERE_I_SHARE_ACTIVITY": "मैं एक्टिविटी कहां शेयर करूं",
+  "XBOX_TWO_WAY_UPSELL_BODY": "अब आप Discord वॉइस चैनल्स पर चैट और अपने Xbox पर वॉइस कॉल्स कर सकते हैं! इस फ़ीचर को चालू करने के लिए आपको Xbox से रीकनेक्ट करना होगा. [और ज़्यादा जानें]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "अपने Xbox पर Discord ऑडियो भेजें!"
 }

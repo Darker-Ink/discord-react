@@ -606,6 +606,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "La visibilité de ton profil est réglée sur **{settingName}**. Souhaites-tu aussi mettre à jour tes paramètres de partage d'activité sur **{settingName}** ? Cette option désactivera l'activité sur ces serveurs",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Arrêter aussi le partage d'activité ?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Des ami(e)s mettent leur profil à jour",
+  "PS_TWO_WAY_UPSELL_BODY": "Tu peux maintenant discuter via les salons ou les appels vocaux de Discord sur ta PlayStation 5 ! Tu devras te reconnecter au PlayStation™Network pour activer cette fonctionnalité. [En savoir plus]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Envoie le son de Discord sur ta PlayStation 5 !",
   "QUIET_MODE_DISABLED_BY": "Cette option est désactivée par le mode Concentration",
   "REACTION_NOTIFICATIONS_DISABLED": "Jamais",
   "REACTION_NOTIFICATIONS_ENABLED": "Tous les messages",
@@ -1036,5 +1038,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Afficher une fenêtre de confirmation avant de passer à un autre salon vocal.",
   "WANT_TO_CONNECT_A_GAME": "Tu veux connecter un jeu à ton compte ? [En savoir plus]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Quelle activité je partage",
-  "WHERE_I_SHARE_ACTIVITY": "Où je partage l'activité"
+  "WHERE_I_SHARE_ACTIVITY": "Où je partage l'activité",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Tu peux maintenant discuter via les salons ou les appels vocaux de Discord sur ta Xbox ! Tu devras te reconnecter à Xbox pour activer cette fonctionnalité. [En savoir plus]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Envoie le son de Discord sur ta Xbox !"
 }

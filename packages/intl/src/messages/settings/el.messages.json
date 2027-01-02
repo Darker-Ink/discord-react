@@ -606,6 +606,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Η ορατότητα του προφίλ σου έχει οριστεί σε **{settingName}**. Να ενημερωθούν και οι ρυθμίσεις κοινοποίησης της δραστηριότητάς σου σε **{settingName}**; Αυτό θα απενεργοποιήσει τη δραστηριότητα σε αυτούς τους διακομιστές",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Να διακοπεί και η κοινοποίηση δραστηριότητας;",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Οι φίλοι ενημερώνουν το προφίλ τους",
+  "PS_TWO_WAY_UPSELL_BODY": "Τώρα μπορείς να μιλάς στα κανάλια ομιλίας και τις φωνητικές κλήσεις του Discord στο PlayStation 5 σου! Θα χρειαστεί να συνδεθείς ξανά στο PlayStation™Network για να ενεργοποιήσεις αυτή τη λειτουργία. [Μάθε περισσότερα]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Στείλε ήχο από το Discord στο PlayStation 5 σου!",
   "QUIET_MODE_DISABLED_BY": "Αυτό είναι απενεργοποιημένο από τη Λειτουργία συγκέντρωσης",
   "REACTION_NOTIFICATIONS_DISABLED": "Ποτέ",
   "REACTION_NOTIFICATIONS_ENABLED": "Όλα τα μηνύματα",
@@ -1040,5 +1042,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Εμφάνιση προτροπής επιβεβαίωσης πριν από την εναλλαγή σε διαφορετικό κανάλι ομιλίας.",
   "WANT_TO_CONNECT_A_GAME": "Θέλεις να συνδέσεις ένα παιχνίδι στον λογαριασμό σου; [Μάθε περισσότερα]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Ποια δραστηριότητα κοινοποιώ",
-  "WHERE_I_SHARE_ACTIVITY": "Πού κοινοποιώ δραστηριότητα"
+  "WHERE_I_SHARE_ACTIVITY": "Πού κοινοποιώ δραστηριότητα",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Τώρα μπορείς να μιλάς στα κανάλια ομιλίας και τις φωνητικές κλήσεις του Discord στο Xbox σου! Θα χρειαστεί να επανασυνδεθείς στο Xbox για να ενεργοποιήσεις αυτή τη λειτουργία. [Μάθε περισσότερα]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Στείλε ήχο από το Discord στο Xbox σου!"
 }

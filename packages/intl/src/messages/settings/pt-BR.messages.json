@@ -607,6 +607,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Sua visibilidade de perfil está definida como **{settingName}**. Atualizar suas configurações de compartilhamento de atividade para **{settingName}** também? Isso desativará a atividade nestes servidores",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Parar de compartilhar atividade também?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Amigos atualizam o perfil deles",
+  "PS_TWO_WAY_UPSELL_BODY": "Agora você pode conversar em canais de voz e chamadas de voz do Discord no seu PlayStation 5! Você vai precisar se reconectar à PlayStation™Network para habilitar essa funcionalidade. [Saiba mais]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Envie áudios do Discord para seu PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Isso é desativado pelo modo Foco",
   "REACTION_NOTIFICATIONS_DISABLED": "Nunca",
   "REACTION_NOTIFICATIONS_ENABLED": "Todas as mensagens",
@@ -1043,5 +1045,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Mostrar um aviso de confirmação antes de mudar para um canal de voz diferente.",
   "WANT_TO_CONNECT_A_GAME": "Quer conectar um jogo à sua conta? [Saiba mais]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Que atividades eu compartilho",
-  "WHERE_I_SHARE_ACTIVITY": "Onde eu compartilho atividades"
+  "WHERE_I_SHARE_ACTIVITY": "Onde eu compartilho atividades",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Agora você pode conversar em canais de voz e chamadas de voz do Discord no seu Xbox! Você precisa se reconectar ao Xbox para habilitar esta funcionalidade. [Saiba Mais]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Envie áudios do Discord para seu Xbox!"
 }

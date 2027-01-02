@@ -606,6 +606,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Din profilsynlighet är inställd på **{settingName}**. Vill du uppdatera inställningarna för aktivitetsdelning till **{settingName}** också? Detta stänger av aktivitet på dessa servrar",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Sluta dela aktivitet också?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Vänner som har uppdaterat sin profil",
+  "PS_TWO_WAY_UPSELL_BODY": "Nu kan du chatta i Discords röstkanaler och med röstsamtal på din PlayStation 5! Du behöver återansluta till PlayStation™Network för att kunna aktivera den här funktionen. [Läs mer]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Skicka Discord-ljud till din PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Det här är inaktiverat av Fokuseringsläget",
   "REACTION_NOTIFICATIONS_DISABLED": "Aldrig",
   "REACTION_NOTIFICATIONS_ENABLED": "Alla meddelanden",
@@ -1037,5 +1039,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Visa en bekräftelsefråga innan du byter till en annan röstkanal.",
   "WANT_TO_CONNECT_A_GAME": "Vill du ansluta ett spel till ditt konto? [Läs mer]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Vilken aktivitet jag delar",
-  "WHERE_I_SHARE_ACTIVITY": "Där jag delar aktivitet"
+  "WHERE_I_SHARE_ACTIVITY": "Där jag delar aktivitet",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Nu kan du chatta i Discords röstkanaler och med röstsamtal på din Xbox! Du behöver återansluta till Xbox för att kunna aktivera den här funktionen. [Läs mer]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Skicka Discord-ljud till din Xbox!"
 }

@@ -614,6 +614,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "プロフィールの公開範囲は**{settingName}**に設定されています。アクティビティ共有設定も**{settingName}**に更新しますか？この設定により、これらのサーバーでのアクティビティが無効になります",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "アクティビティの共有も停止しますか？",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "フレンドがプロフィールを更新",
+  "PS_TWO_WAY_UPSELL_BODY": "PS5上でDiscordのボイスチャンネル・チャットとボイス通話に参加できるようになりました！この機能を有効にするには、PlayStation™Networkと再接続する必要があります。[詳しくはこちら]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Discordの音声をPlayStation 5に送ろう！",
   "QUIET_MODE_DISABLED_BY": "これはフォーカスモードにより無効です",
   "REACTION_NOTIFICATIONS_DISABLED": "受け取らない",
   "REACTION_NOTIFICATIONS_ENABLED": "すべてのメッセージ",
@@ -1049,5 +1051,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "別のボイスチャンネルに切り替える前に、確認プロンプトを表示します。",
   "WANT_TO_CONNECT_A_GAME": "ゲームをアカウントに連携しますか？[詳細はこちら]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "共有しているアクティビティ",
-  "WHERE_I_SHARE_ACTIVITY": "アクティビティを共有する場所"
+  "WHERE_I_SHARE_ACTIVITY": "アクティビティを共有する場所",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Xbox上でDiscordのボイスチャンネル・チャットやボイス通話に参加できるようになりました！　この機能を有効にするにはXboxに再接続する必要があります。[詳しくはこちら]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Discordの音声をXboxに送ろう！"
 }

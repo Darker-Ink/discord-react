@@ -10,6 +10,7 @@ import { ConnectionDetails } from './ConnectionDetails';
 import { ConnectionHeader } from './ConnectionHeader';
 import { ConnectionServerRow } from './ConnectionServerRow';
 import { ConnectionSwitches } from './ConnectionSwitches';
+import { ReconnectNotice } from './ReconnectNotice';
 import { VerifiedTick } from './VerifiedTick';
 import styles from './ConnectionFrame.module.css';
 
@@ -41,6 +42,7 @@ export const ConnectionCard = ({ account }: ConnectionCardProps) => {
         onDisconnect={() => void confirmDisconnect.open({ account, platform })}
       />
 
+      <ReconnectNotice account={account} />
       {!revoked && <ConnectionDetails account={account} isMissingHinted={platform.hasDetails} />}
       <ConnectionSwitches account={account} changes={changes} className={styles.options} />
       {(revoked || integrations.length > 0) && <Divider />}

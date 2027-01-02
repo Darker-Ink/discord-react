@@ -601,6 +601,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Vidljivost tvojeg profila postavljena je na **{settingName}**. Želiš li ažurirati i svoje postavke dijeljenja aktivnosti na **{settingName}**? To će isključiti aktivnost na tim serverima",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Želiš li prestati dijeliti i aktivnost?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Prijatelji ažuriraju svoje profile",
+  "PS_TWO_WAY_UPSELL_BODY": "Sada na PlayStation 5 možeš chatati na Discordovim glasovnim kanalima i u glasovnim pozivima! Morat ćeš se ponovno povezati na PlayStation™Network da bi mogao/la omogućiti tu značajku. [Doznaj više]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Pošalji zvuk s Discorda na svoj PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Ovo je onemogućio način rada za fokusiranje",
   "REACTION_NOTIFICATIONS_DISABLED": "Nikada",
   "REACTION_NOTIFICATIONS_ENABLED": "Sve poruke",
@@ -1033,5 +1035,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Prikaži potvrdnu poruku prije prijelaza na drugi glasovni kanal.",
   "WANT_TO_CONNECT_A_GAME": "Želiš povezati neku igru sa svojim računom? [Doznaj više]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Koju aktivnost dijelim",
-  "WHERE_I_SHARE_ACTIVITY": "Gdje dijelim aktivnost"
+  "WHERE_I_SHARE_ACTIVITY": "Gdje dijelim aktivnost",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Od sada možeš na chat u Discordovim glasovnim kanalima i glasovnim pozivima i koristeći svoj Xbox! Da bi to bilo moguće, morat ćeš ponovno povezati svoj Xbox. [Doznaj više]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Pošalji Discord audio na svoj Xbox!"
 }

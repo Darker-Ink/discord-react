@@ -615,6 +615,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Видимість вашого профілю встановлено на **{settingName}**. Оновити налаштування спільного доступу до активності на **{settingName}** також? Це вимкне активність на цих серверах",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Припинити також ділитися активністю?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Друзі оновлюють свій профіль",
+  "PS_TWO_WAY_UPSELL_BODY": "Тепер ви можете спілкуватися в голосових каналах і приймати дзвінки в Discord на PlayStation 5! Щоб увімкнути цю функцію, повторно підключіться до PlayStation™Network. [Дізнатися більше]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Надсилайте аудіоповідомлення в Discord на PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Відключено в режимі концентрації",
   "REACTION_NOTIFICATIONS_DISABLED": "Ніколи",
   "REACTION_NOTIFICATIONS_ENABLED": "Всі повідомлення",
@@ -1050,5 +1052,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Перед перемиканням на інший голосовий канал показувати запит на підтвердження.",
   "WANT_TO_CONNECT_A_GAME": "Бажаєте підключити гру до свого акаунта? [Докладніше]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Якою активністю я ділюся",
-  "WHERE_I_SHARE_ACTIVITY": "Де я ділюся активністю"
+  "WHERE_I_SHARE_ACTIVITY": "Де я ділюся активністю",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Тепер ви можете спілкуватися в голосових каналах Discord і приймати голосові дзвінки на Xbox! Повторно підключіться до Xbox, щоб активувати цю функцію. [Дізнатися більше]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Перемкніть звук з Discord на Xbox!"
 }

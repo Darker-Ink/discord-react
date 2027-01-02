@@ -597,6 +597,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Deine Profilsichtbarkeit ist auf **{settingName}** eingestellt. Sollen deine Einstellungen zum Teilen von Aktivitäten auch zu **{settingName}** geändert werden? Dadurch werden Aktivitäten auf diesen Servern deaktiviert.",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Aktivität auch nicht mehr teilen?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Freunde aktualisieren ihr Profil",
+  "PS_TWO_WAY_UPSELL_BODY": "Jetzt kannst du auf deiner PlayStation 5 in Discord-Sprachkanälen und -Sprachanrufen chatten! Um dieses Feature zu aktivieren, musst du erneut eine Verbindung mit PlayStation™Network herstellen. [Mehr erfahren]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Sende Discord-Audio an deine PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Durch den Konzentrationsmodus deaktiviert",
   "REACTION_NOTIFICATIONS_DISABLED": "Nie",
   "REACTION_NOTIFICATIONS_ENABLED": "Alle Nachrichten",
@@ -1028,5 +1030,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Eine Bestätigungsaufforderung zeigen, bevor du zu einem anderen Sprachkanal wechselst.",
   "WANT_TO_CONNECT_A_GAME": "Möchtest du ein Spiel mit deinem Account verbinden? [Mehr erfahren]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Welche Aktivitäten ich teile",
-  "WHERE_I_SHARE_ACTIVITY": "Wo ich Aktivität teile"
+  "WHERE_I_SHARE_ACTIVITY": "Wo ich Aktivität teile",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Jetzt kannst du auf deiner Xbox in Discord-Sprachkanälen und -Sprachanrufen chatten! Du musst die Verbindung zu Xbox erneut herstellen, um dieses Feature zu aktivieren. [Mehr erfahren]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Sende Discord-Audio an deine Xbox!"
 }

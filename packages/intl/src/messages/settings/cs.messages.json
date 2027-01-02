@@ -607,6 +607,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Viditelnost tvého profilu je nastavena na **{settingName}**. Chceš taky aktualizovat nastavení sdílení aktivity na **{settingName}**? Tím vypneš aktivitu na těchto serverech.",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Přestat sdílet taky aktivitu v profilu?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Přátelé si aktualizují profil",
+  "PS_TWO_WAY_UPSELL_BODY": "Teď můžeš chatovat prostřednictvím hlasových kanálů a hovorů na Discordu na své konzoli PlayStation 5! Jestli chceš tuto funkci používat, budeš se muset k PlayStation™Network připojit znovu. [Zjistit více]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Pošli si zvuk z Discordu na svou konzoli PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Tohle je v režimu soustředění vypnuté",
   "REACTION_NOTIFICATIONS_DISABLED": "Nikdy",
   "REACTION_NOTIFICATIONS_ENABLED": "Všechny zprávy",
@@ -1042,5 +1044,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Zobrazovat žádost o potvrzení před přepnutím na jiný hlasový kanál.",
   "WANT_TO_CONNECT_A_GAME": "Chceš ke svému účtu připojit hru? [Zjistit více]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Jakou aktivitu sdílím",
-  "WHERE_I_SHARE_ACTIVITY": "Kde sdílím aktivitu"
+  "WHERE_I_SHARE_ACTIVITY": "Kde sdílím aktivitu",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Teď můžeš chatovat prostřednictvím hlasových kanálů a hovorů na Discordu na své konzoli Xbox! Tuto funkci povolíš po opětovném připojení konzole Xbox. [Zjistit více]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Pošli si zvuk na Discordu do své konzole Xbox!"
 }

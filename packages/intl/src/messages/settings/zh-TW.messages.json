@@ -616,6 +616,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "您的個人資料可見度已設定為 **{settingName}**。是否也要將動態分享設定更新為 **{settingName}**？這樣便能於這些伺服器關閉動態",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "是否也要停止分享動態？",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "好友更新個人資料",
+  "PS_TWO_WAY_UPSELL_BODY": "現在您可以在 PlayStation 5 上透過 Discord 的語音頻道和語音通話功能聊天！請重新連接 PlayStation™Network 以啟用此功能。[瞭解更多]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "將 Discord 音訊傳送至您的 PlayStation 5！",
   "QUIET_MODE_DISABLED_BY": "這已經被「專注模式」停用",
   "REACTION_NOTIFICATIONS_DISABLED": "永不",
   "REACTION_NOTIFICATIONS_ENABLED": "所有訊息",
@@ -1053,5 +1055,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "在切換至不同語音頻道之前顯示確認提示。",
   "WANT_TO_CONNECT_A_GAME": "想將遊戲連接到您的帳號？[瞭解更多]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "我分享的動態",
-  "WHERE_I_SHARE_ACTIVITY": "我分享活動的位置"
+  "WHERE_I_SHARE_ACTIVITY": "我分享活動的位置",
+  "XBOX_TWO_WAY_UPSELL_BODY": "現在您可以在 Xbox 上用 Discord 的語音頻道和語音通話聊天！若要啟用此功能，您必須重新連結 Xbox。[瞭解更多]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "將 Discord 音訊傳送至您的 Xbox！"
 }

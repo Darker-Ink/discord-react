@@ -614,6 +614,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Видимостта на профила ти е зададена на **{settingName}**. Искаш ли да актуализираш и настройката си за споделяне на активност на **{settingName}**? Това ще изключи опцията за активност за тези сървъри",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Да се спре ли и споделянето на активност?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Приятелите ти актуализират своите профили",
+  "PS_TWO_WAY_UPSELL_BODY": "Сега можеш да чатиш в гласови канали в Discord и в гласови обаждания на твоя PlayStation 5! Ще трябва да се свържеш повторно към своя PlayStation™Network, за да активираш тази функция. [Научи повече]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Изпрати аудио от Discord към своя PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Това е деактивирано от режима за фокусиране",
   "REACTION_NOTIFICATIONS_DISABLED": "Никога",
   "REACTION_NOTIFICATIONS_ENABLED": "Всички съобщения",
@@ -1050,5 +1052,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Показване на подкана за потвърждение преди преминаване към друг гласов канал.",
   "WANT_TO_CONNECT_A_GAME": "Искаш да свържеш игра към акаунта си? [Научи повече]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Каква дейност споделям",
-  "WHERE_I_SHARE_ACTIVITY": "Където споделям дейност"
+  "WHERE_I_SHARE_ACTIVITY": "Където споделям дейност",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Сега можеш да говориш в гласови канали на Discord и да използваш гласови обаждания на своя Xbox! Ще трябва да се свържеш повторно към своя Xbox, за да активираш тази функция. [Научи повече]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Изпрати Discord аудио до своя Xbox!"
 }

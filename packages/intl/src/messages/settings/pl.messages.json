@@ -616,6 +616,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Widoczność Twojego profilu jest ustawiona na **{settingName}**. Zaktualizować ustawienia udostępniania aktywności na **{settingName}**? Spowoduje to wyłączenie aktywności na tych serwerach",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Przestać udostępniać również aktywność?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Znajomi aktualizują swój profil",
+  "PS_TWO_WAY_UPSELL_BODY": "Teraz możesz rozmawiać na kanałach głosowych i wykonywać połączenia głosowe Discorda z poziomu PlayStation 5! Musisz połączyć się ponownie z PlayStation™Network, aby włączyć tę funkcję. [Dowiedz się więcej]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Wysyłaj dźwięk Discorda na PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "To jest wyłączone w trybie skupienia.",
   "REACTION_NOTIFICATIONS_DISABLED": "Nigdy",
   "REACTION_NOTIFICATIONS_ENABLED": "Wszystkie wiadomości",
@@ -1051,5 +1053,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Pokaż monit o potwierdzenie przed przełączeniem na inny kanał głosowy.",
   "WANT_TO_CONNECT_A_GAME": "Chcesz połączyć grę ze swoim kontem? [Dowiedz się więcej]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Jaką aktywność udostępniam",
-  "WHERE_I_SHARE_ACTIVITY": "Gdzie udostępniam aktywność"
+  "WHERE_I_SHARE_ACTIVITY": "Gdzie udostępniam aktywność",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Teraz możesz rozmawiać na kanałach głosowych i wykonywać połączenia głosowe Discorda z poziomu Xboxa! Aby włączyć tę funkcję, musisz ponownie nawiązać połączenie z Xboxem. [Dowiedz się więcej]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Wysyłaj dźwięk Discorda na swojego Xboxa!"
 }

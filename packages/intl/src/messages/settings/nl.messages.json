@@ -590,6 +590,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Je profielzichtbaarheid is ingesteld op **{settingName}**. Wil je de instelling voor het delen van activiteit ook aanpassen naar **{settingName}**? Hiermee schakel je in deze servers het delen van je activiteit uit",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Ook stoppen met activiteit delen?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Vrienden updaten hun profiel",
+  "PS_TWO_WAY_UPSELL_BODY": "Je kunt nu op Discord-spraakkanalen chatten en spraakoproepen doen op je PlayStation 5! Je moet opnieuw verbinding maken met PlayStation™Network om deze functie in te schakelen. [Meer informatie]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Stuur Discord-audio naar je PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Dit is uitgeschakeld vanwege de Focusmodus",
   "REACTION_NOTIFICATIONS_DISABLED": "Nooit",
   "REACTION_NOTIFICATIONS_ENABLED": "Alle berichten",
@@ -1017,5 +1019,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Toon een bevestigingsprompt voordat je overschakelt naar een ander spraakkanaal.",
   "WANT_TO_CONNECT_A_GAME": "Wil je een game verbinden met je account? [Meer informatie]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Welke activiteit ik deel",
-  "WHERE_I_SHARE_ACTIVITY": "Waar ik activiteit deel"
+  "WHERE_I_SHARE_ACTIVITY": "Waar ik activiteit deel",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Je kunt nu op je Xbox chatten en spraakoproepen doen in Discord-spraakkanalen! Je moet opnieuw verbinding maken met je Xbox om deze functie in te schakelen. [Meer informatie]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Stuur Discord-audio naar je Xbox!"
 }

@@ -604,6 +604,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Vizibilitatea profilului tău este setată la **{settingName}**. Vrei să actualizezi și setările de partajare a activității la **{settingName}**? Astfel, vei opri afișarea activității pe serverele respective",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Vrei să oprești și partajarea activității?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Prietenii își actualizează profilul",
+  "PS_TWO_WAY_UPSELL_BODY": "Acum poți vorbi pe canalele de voce Discord și poți face apeluri vocale direct de pe PlayStation 5! Va trebui să te reconectezi la PlayStation Network pentru a putea activa funcția. [Află mai multe]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Trimite sunetul de pe Discord pe PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Opțiunea este dezactivată de modul Silențios",
   "REACTION_NOTIFICATIONS_DISABLED": "Niciodată",
   "REACTION_NOTIFICATIONS_ENABLED": "Toate mesajele",
@@ -1029,5 +1031,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Arată o solicitare de confirmare înainte de a trece într-un alt canal de voce.",
   "WANT_TO_CONNECT_A_GAME": "Vrei să asociezi un joc la contul tău? [Află mai multe]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Ce activitate partajez",
-  "WHERE_I_SHARE_ACTIVITY": "Unde îmi partajez activitatea"
+  "WHERE_I_SHARE_ACTIVITY": "Unde îmi partajez activitatea",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Acum poți vorbi pe canalele de voce Discord și poți face apeluri vocale direct de pe Xbox! Va trebui să te reconectezi la Xbox pentru a activa funcția. [Află mai multe]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Trimite sunetul de pe Discord pe Xbox!"
 }

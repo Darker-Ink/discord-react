@@ -607,6 +607,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Tavo profilio matomumo nustatymas yra **{settingName}**. Ar veiklos bendrinimo nustatymus irgi pakeisti į **{settingName}**? Taip išjungsi veiklą šiuose serveriuose",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Nustoti bendrinti ir veiklą?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Draugai atnaujina savo profilį",
+  "PS_TWO_WAY_UPSELL_BODY": "Dabar gali bendrauti Discord balso kanaluose ir atlikti balso skambučius per savo PlayStation 5! Kad įjungtum šią funkciją, reikės iš naujo prisijungti prie PlayStation™Network. [Sužinoti daugiau]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Siųsk Discord garsą į PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Šią funkciją išjungė Susikaupimo režimas",
   "REACTION_NOTIFICATIONS_DISABLED": "Niekada",
   "REACTION_NOTIFICATIONS_ENABLED": "Visi Pranešimai",
@@ -1043,5 +1045,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Prieš perjungiant į kitą balso kanalą rodomas patvirtinimo iššokantysis langas.",
   "WANT_TO_CONNECT_A_GAME": "Nori susieti žaidimą su savo paskyra? [Sužinoti daugiau]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Kokią veiklą bendrinu",
-  "WHERE_I_SHARE_ACTIVITY": "Kur bendrinu veiklą"
+  "WHERE_I_SHARE_ACTIVITY": "Kur bendrinu veiklą",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Dabar gali bendrauti Discord balso kanaluose ir atlikti balso skambučius per Xbox! Tam, kad įjungtum šią funkciją, turėsi iš naujo prisijungti prie Xbox. [Sužinoti daugiau]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Siųsk Discord garsą į Xbox!"
 }

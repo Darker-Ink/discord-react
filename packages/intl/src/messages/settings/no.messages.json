@@ -600,6 +600,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Profilsynligheten din er satt til **{settingName}**. Vil du også oppdatere aktivitetsdelingsinnstillingene til **{settingName}**? Dette slår av aktivitet i disse serverne",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Slutte å dele aktivitet også?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Venner oppdaterer profilen",
+  "PS_TWO_WAY_UPSELL_BODY": "Nå kan du chatte i Discord-talekanaler og ha stemmesamtaler på PlayStation 5! Du må koble til PlayStation Network på nytt for å aktivere funksjonen. [Mer info]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Send Discord-lyd til PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Dette blir deaktivert av Fokusmodus",
   "REACTION_NOTIFICATIONS_DISABLED": "Aldri",
   "REACTION_NOTIFICATIONS_ENABLED": "Alle meldinger",
@@ -1032,5 +1034,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Vis en bekreftelsesmelding før du bytter til en annen talekanal.",
   "WANT_TO_CONNECT_A_GAME": "Vil du koble et spill til kontoen din? [Mer info]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Hvilken aktivitet du deler",
-  "WHERE_I_SHARE_ACTIVITY": "Hvor du deler aktivitet"
+  "WHERE_I_SHARE_ACTIVITY": "Hvor du deler aktivitet",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Nå kan du chatte i Discord-talekanaler og ha stemmesamtaler på Xbox! Du må koble til Xbox-en din på nytt for å ta i bruk dette. [Mer info]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Send Discord-lyd til Xbox-en din!"
 }

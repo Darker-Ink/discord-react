@@ -610,6 +610,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Profil görünürlüğün **{settingName}** olarak ayarlandı. Etkinlik paylaşımı ayarını da **{settingName}** olarak güncellemek ister misin? Bu ayar, bu sunuculardaki etkinliği kapatacak.",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Etkinlik paylaşımı da durdurulsun mu?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Arkadaşlar profilini güncelledi",
+  "PS_TWO_WAY_UPSELL_BODY": "Artık PlayStation 5'in üzerinden Discord Ses Kanalları ve Sesli Aramalarla sohbet edebilirsin! Bu özelliği etkinleştirmek için PlayStation™Network'e tekrar bağlanman gerekiyor. [Daha fazla bilgi]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Discord'un sesini PlayStation 5'inden duy!",
   "QUIET_MODE_DISABLED_BY": "Odak Modu tarafından devre dışı bırakıldı",
   "REACTION_NOTIFICATIONS_DISABLED": "Asla",
   "REACTION_NOTIFICATIONS_ENABLED": "Tüm Mesajlar",
@@ -1043,5 +1045,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Farklı bir ses kanalına geçmeden önce onay istemini göster.",
   "WANT_TO_CONNECT_A_GAME": "Hesabına bir oyun bağlamak mı istiyorsun? [Daha fazla bilgi edin]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Paylaştığım Etkinlikler",
-  "WHERE_I_SHARE_ACTIVITY": "Etkinliği Paylaştığım Yerler"
+  "WHERE_I_SHARE_ACTIVITY": "Etkinliği Paylaştığım Yerler",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Artık Xbox'ın üzerinden Discord Ses Kanalları ve Sesli Aramalarla sohbet edebilirsin! Bu özelliği etkinleştirmek için tekrardan Xbox'a bağlanmalısın. [Daha Fazla Bilgi Edin]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Discord'un sesini Xbox'ından duy!"
 }

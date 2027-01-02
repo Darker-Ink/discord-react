@@ -608,6 +608,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "A profilod láthatósági beállítása: **{settingName}**. A tevékenységmegosztási beállításaidat is a következőre módosítod: **{settingName}**? Ezzel kikapcsolod a tevékenységeket ezeknél a szervereknél",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "A tevékenység megosztását is leállítod?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Barátok módosítják a profiljukat",
+  "PS_TWO_WAY_UPSELL_BODY": "Most már a Discord hangcsatornáin is cseveghetsz és hanghívásokat is indíthatsz a PlayStation 5 konzolodon! Újra csatlakoznod kell a PlayStation™Network hálózathoz a funkció engedélyezéséhez. [További tájékoztatás]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Küldd a Discord hangját a PlayStation 5 konzolra!",
   "QUIET_MODE_DISABLED_BY": "A Fókusz mód letiltja ezt",
   "REACTION_NOTIFICATIONS_DISABLED": "Soha",
   "REACTION_NOTIFICATIONS_ENABLED": "Összes üzenet",
@@ -1042,5 +1044,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Megerősítő kérdés megjelenítése, mielőtt másik hangcsatornára váltasz.",
   "WANT_TO_CONNECT_A_GAME": "Hozzá szeretnél kapcsolni egy játékot a fiókodhoz? [További tájékoztatás]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Milyen tevékenységeket osztok meg",
-  "WHERE_I_SHARE_ACTIVITY": "Hol osztok meg tevékenységeket?"
+  "WHERE_I_SHARE_ACTIVITY": "Hol osztok meg tevékenységeket?",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Most már a Discord hangcsatornáin is cseveghetsz és hanghívásokat is indíthatsz az Xboxodon! Újra kell csatlakoztatnod az Xboxodat a funkció engedélyezéséhez. [További tájékoztatás]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Küldd a Discord hangját az Xboxodra!"
 }

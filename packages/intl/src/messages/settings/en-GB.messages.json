@@ -94,6 +94,7 @@
   "PROFILE_PRIVACY_ACTIVITY_SHARING_SUMMARY_NONE": "Control how your game and app activity is shared – what’s visible and who sees it. **You’re currently not sharing activity in any servers.**",
   "PROFILE_PRIVACY_ACTIVITY_SHARING_SUMMARY_SINGLE": "Control how your game and app activity is shared – what’s visible and who sees it. You’re sharing activity with **{guildName}**.",
   "PROFILE_PRIVACY_SUBTITLE": "Control who can see your profile info – like your bio and connected accounts. [Learn more]({learnMoreUrl})",
+  "PS_TWO_WAY_UPSELL_BODY": "Now you can chat in Discord Voice Channels and Voice Calls on your PlayStation 5! You’ll need to reconnect to PlayStation™Network in order to enable this feature. [Learn more]({help_article})",
   "ROLE_COLOR_HELP": "Members use the colour of the highest role they have on the roles list.",
   "ROLE_EDIT_MEMBERS_MISSING": "Not all members are shown, use search to find specific members",
   "ROLE_EDIT_TITLE_WITH_NAME": "Edit Role – {roleName}",

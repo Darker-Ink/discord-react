@@ -614,6 +614,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "프로필 공개 범위가 **{settingName}** 설정으로 되어 있어요. 활동 공유 설정도 **{settingName}** 설정으로 업데이트할까요? 이렇게 하면 해당 서버에서 활동 공유가 꺼져요.",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "활동 공유도 그만할까요?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "친구들의 프로필 업데이트",
+  "PS_TWO_WAY_UPSELL_BODY": "이제 PlayStation 5에서 Discord 음성 채널과 음성 통화로 대화할 수 있어요! 이 기능을 활성화하려면 PlayStation™Network에 다시 연결해야 해요. [자세히 알아보기]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Discord 오디오를 PlayStation 5로 보내세요!",
   "QUIET_MODE_DISABLED_BY": "집중 모드로 인해 비활성화되었어요",
   "REACTION_NOTIFICATIONS_DISABLED": "사용 안 함",
   "REACTION_NOTIFICATIONS_ENABLED": "모든 메시지",
@@ -1050,5 +1052,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "다른 음성 채널로 변경하기 전에 확인 질문을 표시해요.",
   "WANT_TO_CONNECT_A_GAME": "계정에 게임을 연결하고 싶으신가요? [자세히 알아보기]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "공유할 활동",
-  "WHERE_I_SHARE_ACTIVITY": "활동을 공유할 공간"
+  "WHERE_I_SHARE_ACTIVITY": "활동을 공유할 공간",
+  "XBOX_TWO_WAY_UPSELL_BODY": "이제 Xbox에서 Discord 음성 채널과 음성 통화로 대화할 수 있어요! 이 기능을 활성화하려면 Xbox에 다시 연결해야 해요. [자세히 알아보기]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Discord 오디오를 Xbox로 보내세요!"
 }

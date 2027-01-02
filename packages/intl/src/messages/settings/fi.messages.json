@@ -609,6 +609,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Profiilisi näkyvyysasetukseksi on asetettu **{settingName}**. Päivitetäänkö myös **{settingName}** samaksi toiminnan jakamisen osalta? Toimintasi näyttö poistetaan tällöin käytöstä näillä palvelimilla",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Lopetetaanko myös toiminnan jakaminen?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Kaverisi päivittää profiiliaan",
+  "PS_TWO_WAY_UPSELL_BODY": "Voit nyt keskustella Discordin puhekanavilla ja puheluissa PlayStation 5 ‑konsolillasi! Sinun on muodostettava PlayStation™Network ‑yhteys uudelleen, jotta voit ottaa tämän ominaisuuden käyttöön. [Lisätietoja]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Lähetä Discordin äänet PlayStation 5 ‑konsoliisi!",
   "QUIET_MODE_DISABLED_BY": "Tämä on keskittymistilan käytöstä poistama",
   "REACTION_NOTIFICATIONS_DISABLED": "Ei koskaan",
   "REACTION_NOTIFICATIONS_ENABLED": "Kaikki viestit",
@@ -1045,5 +1047,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Näytä vahvistuskehote ennen toiselle puhekanavalle vaihtamista.",
   "WANT_TO_CONNECT_A_GAME": "Haluatko yhdistää pelin tiliisi? [Lisätietoja]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Jakamani toiminta",
-  "WHERE_I_SHARE_ACTIVITY": "Paikat, joissa jaan toimintani tilatietona"
+  "WHERE_I_SHARE_ACTIVITY": "Paikat, joissa jaan toimintani tilatietona",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Voit nyt keskustella Discordin puhekanavilla ja puheluissa Xboxillasi! Xbox-yhteys on muodostettava uudelleen, jotta voit ottaa tämän ominaisuuden käyttöön. [Lisätietoja]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Lähetä Discordin äänet Xbox-konsoliisi!"
 }

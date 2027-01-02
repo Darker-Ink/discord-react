@@ -615,6 +615,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "การมองเห็นโปรไฟล์ของคุณตั้งค่าเป็น **{settingName}** ต้องการอัปเดตการตั้งค่าการแชร์กิจกรรมเป็น **{settingName}** ด้วยหรือไม่ การดำเนินการนี้จะปิดกิจกรรมในเซิร์ฟเวอร์เหล่านี้",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "หยุดแชร์กิจกรรมด้วยหรือไม่",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "เพื่อน ๆ อัปเดตโปรไฟล์ของตน",
+  "PS_TWO_WAY_UPSELL_BODY": "ตอนนี้คุณสามารถแชทในช่องสำหรับแชทด้วยเสียงของ Discord และโทรแบบเสียงบน PlayStation 5 ของคุณได้แล้ว! คุณจะต้องเชื่อมต่อกับ PlayStation™Network ใหม่เพื่อเปิดใช้งานฟีเจอร์นี้ [เรียนรู้เพิ่มเติม]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "ส่งเสียง Discord ไปยัง PlayStation 5 ของคุณ!",
   "QUIET_MODE_DISABLED_BY": "รายการนี้ถูกปิดใช้งานโดยโหมดโฟกัส",
   "REACTION_NOTIFICATIONS_DISABLED": "ไม่ต้อง",
   "REACTION_NOTIFICATIONS_ENABLED": "ข้อความทั้งหมด",
@@ -1051,5 +1053,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "แสดงข้อความยืนยันก่อนเปลี่ยนไปยังช่องสำหรับแชทด้วยเสียงอื่น",
   "WANT_TO_CONNECT_A_GAME": "ต้องการเชื่อมต่อเกมกับบัญชีของคุณหรือไม่ [เรียนรู้เพิ่มเติม]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "กิจกรรมที่ฉันแชร์",
-  "WHERE_I_SHARE_ACTIVITY": "ตำแหน่งที่ฉันแชร์กิจกรรม"
+  "WHERE_I_SHARE_ACTIVITY": "ตำแหน่งที่ฉันแชร์กิจกรรม",
+  "XBOX_TWO_WAY_UPSELL_BODY": "ตอนนี้คุณสามารถแชทในช่องสำหรับพูดของ Discord และโทรแบบเสียงบน Xbox ของคุณ! คุณต้องเชื่อมต่อกับ Xbox ใหม่เพื่อเปิดใช้งานฟีเจอร์นี้ [เรียนรู้เพิ่มเติม]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "ส่งเสียง Discord ไปยัง Xbox ของคุณ!"
 }

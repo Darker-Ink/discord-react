@@ -600,6 +600,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Din profilsynlighed er sat til **{settingName}**. Vil du også opdatere dine indstillinger for aktivitetsdeling til **{settingName}**? Dette vil slå aktivitet fra på disse servere",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Stop også med at dele aktivitet?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Venner opdaterer deres profil",
+  "PS_TWO_WAY_UPSELL_BODY": "Nu kan du chatte på Discord-talekanaler og taleopkald på din PlayStation 5! Du skal oprette forbindelse til PlayStation™Network igen for at aktivere funktionen. [Få mere at vide]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Send Discord-lyd til din PlayStation 5!",
   "QUIET_MODE_DISABLED_BY": "Dette er deaktiveret i Fokustilstand",
   "REACTION_NOTIFICATIONS_DISABLED": "Aldrig",
   "REACTION_NOTIFICATIONS_ENABLED": "Alle beskeder",
@@ -1030,5 +1032,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Vis en bekræftelsesprompt, før du skifter til en anden stemmekanal.",
   "WANT_TO_CONNECT_A_GAME": "Vil du forbinde et spil til din konto? [Få mere at vide]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Hvilken aktivitet jeg deler",
-  "WHERE_I_SHARE_ACTIVITY": "Hvor jeg deler aktivitet"
+  "WHERE_I_SHARE_ACTIVITY": "Hvor jeg deler aktivitet",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Nu kan du chatte på Discord-talekanaler og taleopkald på din Xbox! Du skal genoprette forbindelse til Xbox for at aktivere denne funktion. [Få mere at vide]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Send Discord-lyd til din Xbox!"
 }

@@ -728,6 +728,9 @@ export default defineMessages({
     'Your profile visibility is set to **{settingName}**. Update your activity sharing settings to **{settingName}** too? This will turn off activity in these servers',
   PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE: 'Stop sharing activity too?',
   PROFILE_UPDATES_NOTIFICATIONS_TITLE: 'Friends update their profile',
+  PS_TWO_WAY_UPSELL_BODY:
+    "Now you can chat in Discord Voice Channels and Voice Calls on your PlayStation 5! You'll need to reconnect to PlayStation Network in order to enable this feature. [Learn more]({help_article})",
+  PS_TWO_WAY_UPSELL_TITLE: 'Send Discord audio to your PlayStation 5!',
   QUIET_MODE_DISABLED_BY: 'This is disabled by Focus Mode',
   REACTION_NOTIFICATIONS_DISABLED: 'Never',
   REACTION_NOTIFICATIONS_ENABLED: 'All Messages',
@@ -1227,4 +1230,7 @@ export default defineMessages({
   WANT_TO_CONNECT_A_GAME: 'Want to connect a game to your account? [Learn more]({helpdeskArticle})',
   WHAT_ACTIVITY_I_SHARE: 'What Activity I Share',
   WHERE_I_SHARE_ACTIVITY: 'Where I Share Activity',
+  XBOX_TWO_WAY_UPSELL_BODY:
+    "Now you can chat in Discord Voice Channels and Voice Calls on your Xbox! You'll need to reconnect to Xbox in order to enable this feature. [Learn more]({help_article})",
+  XBOX_TWO_WAY_UPSELL_TITLE: 'Send Discord audio to your Xbox!',
 });

@@ -605,6 +605,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "Khả năng hiển thị hồ sơ của bạn được đặt là **{settingName}**. Bạn có muốn đồng thời cập nhật cài đặt chia sẻ hoạt động thành **{settingName}**? Thao tác này sẽ tắt hoạt động trong các máy chủ này",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "Đồng thời ngừng chia sẻ hoạt động?",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "Bạn bè cập nhật hồ sơ của họ",
+  "PS_TWO_WAY_UPSELL_BODY": "Bạn hiện đã có thể trò chuyện trong Kênh thoại và Cuộc gọi thoại Discord trên PlayStation 5! Bạn sẽ cần phải kết nối lại với PlayStation™Network để kích hoạt tính năng này. [Tìm hiểu thêm]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "Gửi thoại Discord đến PS5 của bạn!",
   "QUIET_MODE_DISABLED_BY": "Chế Độ Tập Trung đã tắt tùy chọn này",
   "REACTION_NOTIFICATIONS_DISABLED": "Không bao giờ",
   "REACTION_NOTIFICATIONS_ENABLED": "Tất cả các tin nhắn",
@@ -1038,5 +1040,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "Hiển thị thông báo nhắc nhở xác nhận trước khi chuyển sang kênh thoại khác.",
   "WANT_TO_CONNECT_A_GAME": "Muốn kết nối trò chơi với tài khoản của bạn? [Tìm hiểu thêm]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "Hoạt Động Nào Tôi Chia Sẻ",
-  "WHERE_I_SHARE_ACTIVITY": "Nơi tôi chia sẻ hoạt động"
+  "WHERE_I_SHARE_ACTIVITY": "Nơi tôi chia sẻ hoạt động",
+  "XBOX_TWO_WAY_UPSELL_BODY": "Giờ đây, bạn có thể trò chuyện trong Kênh thoại Discord và Cuộc gọi Thoại trên Xbox của mình! Bạn sẽ cần kết nối lại với Xbox để bật tính năng này. [Tìm hiểu thêm]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "Gửi thoại Discord đến Xbox của bạn!"
 }

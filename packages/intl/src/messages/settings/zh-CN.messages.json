@@ -613,6 +613,8 @@
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_DESC": "您的个人资料可见性已设置为 **{settingName}**。是否也要将您的动态分享设置更新为 **{settingName}**？之后，您的动态将不会在这些服务器中更新",
   "PROFILE_TO_ACTIVITY_UPSELL_STOP_SHARING_TITLE": "是否同样停止分享动态？",
   "PROFILE_UPDATES_NOTIFICATIONS_TITLE": "好友更新了其个人资料",
+  "PS_TWO_WAY_UPSELL_BODY": "现在您可以在 PlayStation 5 上的 Discord 语音频道和语音通话中聊天了！您需要重新连接到 PlayStation™Network 才能启用此功能。[了解更多]({help_article})",
+  "PS_TWO_WAY_UPSELL_TITLE": "将 Discord 语音发送至 PlayStation 5！",
   "QUIET_MODE_DISABLED_BY": "已被专注模式禁用",
   "REACTION_NOTIFICATIONS_DISABLED": "永不",
   "REACTION_NOTIFICATIONS_ENABLED": "所有消息",
@@ -1050,5 +1052,7 @@
   "VOICE_AND_VIDEO_SWITCH_CHANNEL_ALERT_NOTE": "在切换至不同语音频道之前，显示确认提示。",
   "WANT_TO_CONNECT_A_GAME": "想把游戏关联至您的账号？[了解更多]({helpdeskArticle})",
   "WHAT_ACTIVITY_I_SHARE": "我分享的动态",
-  "WHERE_I_SHARE_ACTIVITY": "我分享动态的位置"
+  "WHERE_I_SHARE_ACTIVITY": "我分享动态的位置",
+  "XBOX_TWO_WAY_UPSELL_BODY": "现在您可以在 Xbox 上的 Discord 语音频道和语音通话中聊天！您需要重新连接到 Xbox 才能启用此功能。[了解更多]({help_article})",
+  "XBOX_TWO_WAY_UPSELL_TITLE": "将 Discord 语音发送至 Xbox！"
 }
