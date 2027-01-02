@@ -11,12 +11,12 @@ const findMentions = (scroller: HTMLElement) => {
   });
 
   return {
-    above: items.findLast(({ middle }) => middle < top)?.element,
-    below: items.find(({ middle }) => middle > bottom)?.element,
+    above: items.find(({ middle }) => middle < top)?.element,
+    below: items.findLast(({ middle }) => middle > bottom)?.element,
   };
 };
 
-/** Whether there are mentions above or below what's visible, and a way to scroll to the closest one. */
+/** Whether there are mentions above or below what's visible, and a way to scroll to the furthest one. */
 export const useHiddenMentions = (scrollerRef: RefObject<HTMLElement | null>) => {
   const [hidden, setHidden] = useState({ above: false, below: false });
   const unreads = useClientStore('guildUnreads', (state) => state.unreads);
