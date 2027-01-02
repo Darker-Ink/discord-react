@@ -1,6 +1,7 @@
 import {
   getInheritedNotificationLevel,
   getOverride,
+  isOptInActive,
   NotificationLevel,
   Permissions,
   type Channel,
@@ -14,6 +15,7 @@ import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useGuild, useGuildSettings } from '@/shared/hooks/useEntities';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
+import { renderPickItem } from '@/features/channel-list/lib/renderPickItem';
 import { client } from '@/shared/lib/client';
 import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
@@ -38,6 +40,8 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
   const isCollapsed = override?.collapsed ?? false;
   const areAllCollapsed = categoryIds.every((id) => getOverride(settings, id)?.collapsed);
 
+  const isOptIn = isOptInActive(guild, settings);
+
   return (
     <Menu
       navId="category-menu"
@@ -55,6 +59,8 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
       </MenuGroup>
 
       <MenuGroup>
+        {isOptIn && renderPickItem(category, settings)}
+
         <MenuCheckboxItem
           id="collapse"
           label={intl.string(t.COLLAPSE_CATEGORY)}
@@ -87,7 +93,7 @@ export const CategoryMenu = ({ category, guildId, onClose }: CategoryMenuProps) 
       </MenuGroup>
 
       <MenuGroup>
-        {canManage && (
+        {canManage && !isOptIn && (
           <MenuItem id="move" label={intl.string(t.MOVE_TO_MENU)}>
             <MenuItem
               id="move-first"

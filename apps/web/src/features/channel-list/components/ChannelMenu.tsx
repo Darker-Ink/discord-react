@@ -3,6 +3,7 @@ import {
   getInheritedNotificationLevel,
   getOverride,
   isFavorited,
+  isOptInActive,
   isVocal,
   Permissions,
   STAGE_MODERATOR_PERMISSIONS,
@@ -36,6 +37,7 @@ import { useChannelSiblings } from '@/features/channel-list/hooks/useChannelSibl
 import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
 import { useHiddenNames } from '@/features/channel-list/lib/hiddenNames';
 import { renderHideNamesItem } from '@/features/channel-list/lib/renderHideNamesItem';
+import { renderPickItem } from '@/features/channel-list/lib/renderPickItem';
 import { renderStatusItem } from '@/features/channel-list/lib/renderStatusItem';
 
 interface ChannelMenuProps {
@@ -53,6 +55,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const siblings = useChannelSiblings(channel, useChannelGroups(guild.id));
 
   const favorite = useFavoriteItems(channel);
+  const isOptIn = isOptInActive(guild, settings);
   const isPinned = isFavorited(channel.id, settings);
   const hasHiddenNames = useHiddenNames()[channel.id] ?? false;
   const status = useClientStore('voiceChannels', ({ info }) => info[guild.id]?.[channel.id]?.status) ?? undefined;
@@ -108,6 +111,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
           action={() => void client.guilds.setChannelPinned(guild.id, channel.id, !isPinned)}
         />
 
+        {isOptIn && renderPickItem(channel, settings)}
         {renderCopyItem(intl.string(t.COPY_LINK), getChannelLink(guild.id, channel.id))}
       </MenuGroup>
 
@@ -125,6 +129,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
 
       <MenuGroup>
         {canManage &&
+          !isOptIn &&
           renderMoveItem({
             channel,
             ...siblings,
