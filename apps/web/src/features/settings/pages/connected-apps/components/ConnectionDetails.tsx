@@ -2,6 +2,7 @@ import type { ConnectedAccount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Badge, Text } from 'discord-mana';
 import { getDetails } from '@/features/settings/pages/connected-apps/lib/details';
+import { formatConnectionDay } from '@/features/settings/pages/connected-apps/lib/formatConnectionDay';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { ConnectionDetail } from './ConnectionDetail';
 import { RefreshButton } from './RefreshButton';
@@ -16,19 +17,11 @@ interface ConnectionDetailsProps {
   isMissingHinted: boolean;
 }
 
-const formatDay = (date: string) => {
-  const day = new Date(date);
-
-  return Number.isNaN(day.getTime())
-    ? undefined
-    : intl.data.formatDate(day, { month: 'short', day: 'numeric', year: 'numeric' });
-};
-
 /** What the service says about the account, like how old it is. */
 export const ConnectionDetails = ({ account, isMissingHinted }: ConnectionDetailsProps) => {
   const metadata = account.metadata ?? {};
   const details = getDetails(account.type, metadata);
-  const memberSince = metadata.created_at && formatDay(metadata.created_at);
+  const memberSince = formatConnectionDay(metadata.created_at);
   const isEmpty = details.length === 0 && !memberSince;
 
   if (isEmpty && !isMissingHinted) {

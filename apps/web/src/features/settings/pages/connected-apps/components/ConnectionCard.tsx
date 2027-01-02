@@ -1,6 +1,6 @@
 import type { ConnectedAccount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Divider, Field, InlineNotice, Switch } from 'discord-mana';
+import { Divider, Field, InlineNotice } from 'discord-mana';
 import { connectService } from '@/features/account';
 import { useConnectionChanges } from '@/features/settings/pages/connected-apps/hooks/useConnectionChanges';
 import { useShownPlatform } from '@/features/settings/pages/connected-apps/hooks/useShownPlatform';
@@ -9,6 +9,7 @@ import { getPlatform } from '@/features/settings/pages/connected-apps/lib/platfo
 import { ConnectionDetails } from './ConnectionDetails';
 import { ConnectionHeader } from './ConnectionHeader';
 import { ConnectionServerRow } from './ConnectionServerRow';
+import { ConnectionSwitches } from './ConnectionSwitches';
 import { VerifiedTick } from './VerifiedTick';
 import styles from './ConnectionFrame.module.css';
 
@@ -20,7 +21,7 @@ export const ConnectionCard = ({ account }: ConnectionCardProps) => {
   const { type, name, revoked, metadata, integrations = [] } = account;
   const platform = getPlatform(type);
   const shown = useShownPlatform(type);
-  const { isVisible, hasVisibleDetails, syncsFriends, showsActivity, save, show } = useConnectionChanges(account);
+  const changes = useConnectionChanges(account);
 
   if (!platform) {
     return null;
@@ -41,40 +42,7 @@ export const ConnectionCard = ({ account }: ConnectionCardProps) => {
       />
 
       {!revoked && <ConnectionDetails account={account} isMissingHinted={platform.hasDetails} />}
-
-      <div className={styles.options}>
-        <Switch
-          label={intl.string(t.DISPLAY_ON_PROFILE)}
-          checked={isVisible}
-          onChange={(visibility) => void show({ visibility })}
-        />
-
-        {platform.hasDetails && (
-          <Switch
-            label={intl.string(t.DISPLAY_DETAILS_ON_PROFILE)}
-            checked={hasVisibleDetails}
-            disabled={!isVisible || !metadata}
-            onChange={(isShown) => void show({ metadata_visibility: isShown })}
-          />
-        )}
-
-        {platform.hasActivity && (
-          <Switch
-            label={intl.formatToPlainString(t.DISPLAY_ACTIVITY, { platform: shown.name })}
-            checked={showsActivity}
-            onChange={(isShown) => void save({ show_activity: isShown })}
-          />
-        )}
-
-        {platform.hasFriends && (
-          <Switch
-            label={intl.string(t.SYNC_FRIENDS)}
-            checked={syncsFriends}
-            onChange={(isOn) => void save({ friend_sync: isOn })}
-          />
-        )}
-      </div>
-
+      <ConnectionSwitches account={account} changes={changes} className={styles.options} />
       {(revoked || integrations.length > 0) && <Divider />}
 
       {revoked && (

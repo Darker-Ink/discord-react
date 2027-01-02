@@ -1,10 +1,10 @@
 import type { AuthorizeInfo } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { UserFlags } from 'discord-api-types/v10';
 import { Avatar, AvatarSizes, BotTag, Heading, Text } from 'discord-mana';
 import { getListedScopes, isSocialLayer } from '@/features/apps/lib/scopes';
 import { getAvatarURL } from '@/shared/lib/avatars';
 import { getAppIconURL } from '@/shared/lib/cdn';
+import { isVerifiedBot } from '@/shared/lib/isVerifiedBot';
 import styles from './AppHeading.module.css';
 
 interface AppHeadingProps {
@@ -13,8 +13,6 @@ interface AppHeadingProps {
 }
 
 const ICON_SIZE = 128;
-
-const isVerified = (flags: number | undefined) => ((flags ?? 0) & UserFlags.VerifiedBot) !== 0;
 
 /** The app and the user next to each other, and what this is about. */
 export const AppHeading = ({ info: { application, user, bot }, scopes }: AppHeadingProps) => (
@@ -55,7 +53,7 @@ export const AppHeading = ({ info: { application, user, bot }, scopes }: AppHead
       <>
         <Text variant="body-lg/semibold" color="text-strong">
           {application.name}
-          {bot && <BotTag className={styles.tag} verified={isVerified(bot.public_flags)} />}
+          {bot && <BotTag className={styles.tag} verified={isVerifiedBot(bot)} />}
         </Text>
 
         <Text variant="body-md/normal" color="text-default">
