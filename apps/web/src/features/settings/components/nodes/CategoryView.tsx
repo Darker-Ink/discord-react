@@ -25,7 +25,7 @@ const CategoryHeader = ({ node }: CategoryHeaderProps) => {
 
         {description !== undefined && (
           <Stack direction="horizontal" align="center" gap={4}>
-            <Text variant="body-sm/normal" color="text-subtle">
+            <Text variant="body-sm/normal" color="text-subtle" className={styles.description}>
               {description}
             </Text>
 

@@ -2,6 +2,7 @@ export { defineSettings } from './defineSettings';
 
 export {
   data,
+  isValidValue,
   number,
   select,
   slider,

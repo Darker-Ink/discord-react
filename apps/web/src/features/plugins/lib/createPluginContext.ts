@@ -1,3 +1,4 @@
+import { getMessage, intl } from '@discord/i18n';
 import type { PluginContext } from '@discord/plugin-api';
 import { data, defineSettings, number, select, slider, text, toggle, type SettingsGroup } from '@discord/settings';
 import * as React from 'react';
@@ -56,6 +57,12 @@ export const createPluginContext = ({ file, pluginId, onStop, onSettings }: Cont
     React,
     findNames,
     findNameOf,
+
+    translate: (name, values = {}) => {
+      const message = getMessage(name);
+
+      return message ? intl.formatToPlainString(message, values as never) : '';
+    },
 
     defineSettings: (declaration) => {
       const group = defineSettings({

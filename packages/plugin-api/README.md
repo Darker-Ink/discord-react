@@ -126,7 +126,9 @@ These don't need the name of anything, so they're the safest to use.
 - `addMessageExtra(Component)`: something under the content of messages.
 - `beforeSend(change)`: changes a message before it's sent or edited. Null stops it.
 - `beforeShow(change)`: changes how a message looks for the user. Null hides it.
-- `addStyles(css)`, `defineSettings(group)` and `onStop(cleanup)`.
+- `translate(name, values)`: the app's own text in the user's language, like `translate('MESSAGE_EDITED')`. The names are in `packages/intl/src/messages`.
+- `defineSettings(group)`: settings on the plugin's own page, made with `toggle`, `select`, `slider`, `text` and `number`. `data` is for values without a control.
+- `addStyles(css)` and `onStop(cleanup)`.
 
 ## Good to know
 

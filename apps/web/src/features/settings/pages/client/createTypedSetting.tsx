@@ -1,5 +1,5 @@
 import { getText } from '@discord/i18n';
-import type { NumberSetting, SettingsGroup, TextSetting } from '@discord/settings';
+import { isValidValue, type NumberSetting, type SettingsGroup, type TextSetting } from '@discord/settings';
 import { NumberInput, TextArea, TextInput } from 'discord-mana';
 import { useState } from 'react';
 
@@ -31,13 +31,13 @@ const NumberField = ({ group, name, setting }: TypedSettingProps<NumberSetting>)
   const { min, max, step } = setting;
   const savedValue = group.use(name) as number;
 
-  // Empty while another number is typed.
-  const [isEmpty, setIsEmpty] = useState(false);
+  /** What's in the field while the user types, which can be empty or too small. Only numbers that fit are saved. */
+  const [typed, setTyped] = useState<{ value: number | undefined } | null>(null);
 
-  const save = (value: number | undefined) => {
-    setIsEmpty(value === undefined);
+  const change = (value: number | undefined) => {
+    setTyped({ value });
 
-    if (value !== undefined) {
+    if (value !== undefined && isValidValue(setting, value)) {
       group.set(name, value);
     }
   };
@@ -45,12 +45,12 @@ const NumberField = ({ group, name, setting }: TypedSettingProps<NumberSetting>)
   return (
     <NumberInput
       {...getTexts(setting)}
-      value={isEmpty ? undefined : savedValue}
+      value={typed ? typed.value : savedValue}
       min={min}
       max={max}
       step={step}
-      onChange={save}
-      onBlur={() => setIsEmpty(false)}
+      onChange={change}
+      onBlur={() => setTyped(null)}
     />
   );
 };

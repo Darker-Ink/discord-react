@@ -67,6 +67,12 @@ export interface PluginContext extends PluginHelpers {
   /** What a component or function of the app is called. Null for what isn't at the top level of a file. */
   findNameOf: (value: unknown) => PatchName | null;
 
+  /**
+   * The app's own text by its name, like `translate('MESSAGE_EDITED')`, in the language of the user. Empty when the app
+   * doesn't have it.
+   */
+  translate: (name: string, values?: Record<string, unknown>) => string;
+
   /** They're on the page of the plugin in the settings. `id` only has to be unique in the plugin. */
   defineSettings: typeof defineSettings;
 
