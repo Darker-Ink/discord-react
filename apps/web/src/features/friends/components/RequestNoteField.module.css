@@ -4,10 +4,12 @@
 }
 
 .input {
+  display: block;
+  box-sizing: border-box;
   width: 100%;
-  min-height: 41px;
-  max-height: 300px;
-  padding: 0 0 1px;
+  min-height: 44px;
+  max-height: 304px;
+  padding: 0 0 4px;
   border: none;
   background: transparent;
   color: var(--text-subtle);
