@@ -2,7 +2,6 @@ import type { DirectoryApplication } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   Button,
-  FlagIcon,
   IconButton,
   LinkIcon,
   Menu,
@@ -48,7 +47,6 @@ const MoreMenu = ({ app, hasLink, onClose }: MoreMenuProps) => (
         <MenuItem
           id="copy"
           label={intl.string(t.APP_DIRECTORY_PROFILE_SHARE_BUTTON)}
-          leadingAccessory={{ type: 'icon', icon: LinkIcon }}
           action={() => void copyAppLink(app.id)}
         />
       </MenuGroup>
@@ -59,10 +57,7 @@ const MoreMenu = ({ app, hasLink, onClose }: MoreMenuProps) => (
         id="report"
         label={intl.string(t.REPORT_APP)}
         color="danger"
-        leadingAccessory={{ type: 'icon', icon: FlagIcon }}
-        action={() =>
-          void openReport({ name: 'application', application: app as never, entrypoint: 'app_directory' } as never)
-        }
+        action={() => void openReport({ name: 'application', application: app, entrypoint: 'app_directory' })}
       />
     </MenuGroup>
 
