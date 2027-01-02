@@ -2,6 +2,7 @@ import type * as core from '@discord/core';
 import type { data, defineSettings, select, slider, toggle } from '@discord/settings';
 import type * as mana from 'discord-mana';
 import type * as React from 'react';
+import type { PluginHelpers } from './helpers';
 
 export interface PluginManifest {
   /** Letters, digits, dots, dashes and underscores. Don't change it between versions, saved settings use it. */
@@ -23,7 +24,7 @@ export interface PatchName {
  * Everything added through this is removed when the plugin stops. `client`, `core` and `mana` are part of the app, so they
  * aren't there yet while `patches` runs.
  */
-export interface PluginContext {
+export interface PluginContext extends PluginHelpers {
   /** The real client, not a restricted one. */
   client: core.Client;
 
@@ -52,6 +53,13 @@ export interface PluginContext {
     key: Key,
     create: (original: Target[Key]) => Target[Key],
   ) => () => void;
+
+  /**
+   * What the app has under that name now, like a component or a function to use. Throws when there's no such name, or
+   * when the app hasn't loaded its file yet.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Only who uses it knows its type.
+  get: <Value = any>(path: string, name: string) => Value;
 
   /** What can be patched and has all these words in its path or name. Handy in the console. */
   findNames: (text: string) => PatchName[];

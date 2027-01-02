@@ -1,8 +1,9 @@
 import type { PluginContext } from '@discord/plugin-api';
 import { data, defineSettings, select, slider, toggle, type SettingsGroup } from '@discord/settings';
 import * as React from 'react';
-import { findNameOf, findNames, patch, patchMethod } from '@/features/plugins/patching';
-import type { appParts } from './appParts';
+import { createHelpers } from '@/features/plugins/helpers/createHelpers';
+import { blamePlugin, findNameOf, findNames, getValue, patch, patchMethod } from '@/features/plugins/patching';
+import { getPart, onAppReady } from './getPart';
 import { getSettingsStart } from './settingsStart';
 
 interface ContextOptions {
@@ -15,22 +16,6 @@ interface ContextOptions {
   onSettings: (group: SettingsGroup) => void;
 }
 
-type AppParts = typeof appParts;
-
-let loadedParts: AppParts | null = null;
-
-export const loadAppParts = async () => {
-  ({ appParts: loadedParts } = await import('./appParts'));
-};
-
-const getPart = <Name extends keyof AppParts>(name: Name): AppParts[Name] => {
-  if (!loadedParts) {
-    throw new Error(`\`${name}\` isn't there yet in \`patches\`. Use it in \`start\`, or in what replaces something.`);
-  }
-
-  return loadedParts[name];
-};
-
 /** What a plugin gets. */
 export const createPluginContext = ({ file, pluginId, onStop, onSettings }: ContextOptions): PluginContext => {
   /** Undoes it when the plugin stops, or before. */
@@ -40,7 +25,22 @@ export const createPluginContext = ({ file, pluginId, onStop, onSettings }: Cont
     return undo;
   };
 
+  const patchers: Pick<PluginContext, 'patch' | 'patchMethod' | 'get'> = {
+    patch: (path, name, create) => untilStop(patch(path, name, { plugin: file, create: create as never })),
+
+    patchMethod: (target, key, create) => {
+      return untilStop(patchMethod(target, key, { plugin: file, create: create as never }));
+    },
+
+    get: getValue,
+  };
+
+  const helpers = createHelpers({ ...patchers, getPart, onAppReady, onFailure: (error) => blamePlugin(file, error) });
+
   return {
+    ...patchers,
+    ...helpers,
+
     get client() {
       return getPart('client');
     },
@@ -54,12 +54,6 @@ export const createPluginContext = ({ file, pluginId, onStop, onSettings }: Cont
     },
 
     React,
-
-    patch: (path, name, create) => untilStop(patch(path, name, { plugin: file, create: create as never })),
-
-    patchMethod: (target, key, create) =>
-      untilStop(patchMethod(target, key, { plugin: file, create: create as never })),
-
     findNames,
     findNameOf,
 

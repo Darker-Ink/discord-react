@@ -4,7 +4,7 @@ import type { Plugin } from '@discord/plugin-api';
 import { forgetGroups, type PluginInfo } from '@discord/settings';
 import { getBlamed, getPatching, loadNames, setFailureHandler } from '@/features/plugins/patching';
 import { browserFiles } from './browserFiles';
-import { loadAppParts } from './createPluginContext';
+import { loadAppParts } from './getPart';
 import { getSourceName, importPlugin } from './importPlugin';
 import { PluginError } from './PluginError';
 import { findPlugin, pluginsStore, updatePlugin, type InstalledPlugin } from './pluginsStore';

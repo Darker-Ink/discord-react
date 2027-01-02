@@ -1,9 +1,20 @@
 import { applyPatches, type Patch } from './applyPatches';
 import { findPlace } from './names';
-import { addPatch } from './registry';
+import { addPatch, isLoaded, readPlace } from './registry';
 
 /** Replaces something at the top level of a module. Returns a function that undoes it. */
 export const patch = (path: string, name: string, options: Patch) => addPatch(findPlace(path, name), options);
+
+/** What something at the top level of a module is now. */
+export const getValue = (path: string, name: string) => {
+  const place = findPlace(path, name);
+
+  if (!isLoaded(place)) {
+    throw new Error(`${path} isn't loaded yet, so there's no ${name}.`);
+  }
+
+  return readPlace(place) as never;
+};
 
 interface MethodPatches {
   original: unknown;
