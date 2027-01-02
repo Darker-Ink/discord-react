@@ -12,6 +12,9 @@ export interface PopoutWindowOptions {
   /** A `tile` has no room for modals: they show in the app's own window. */
   kind: 'call' | 'tile';
 
+  /** What's in the window belongs to it. */
+  channelId: string;
+
   /** What's in it. It renders `PopoutWindow`. */
   render: () => ReactNode;
 }
@@ -19,6 +22,7 @@ export interface PopoutWindowOptions {
 export interface OpenPopoutWindow {
   key: string;
   kind: PopoutWindowOptions['kind'];
+  channelId: string;
   render: PopoutWindowOptions['render'];
   view: Window;
 

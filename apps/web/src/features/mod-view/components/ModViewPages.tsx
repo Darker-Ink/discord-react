@@ -3,7 +3,7 @@ import { animated, useTransition } from '@react-spring/web';
 import { AccessibilityPreferencesContext } from 'discord-mana';
 import { useContext } from 'react';
 import { showModViewInfo, type ModView } from '@/features/mod-view/lib/modViews';
-import { useSearchEscape } from '@/features/search';
+import { useEscapeTarget } from '@/shared/hooks/useEscapeTarget';
 import { InfoPage } from './info/InfoPage';
 import { LogPage } from './log/LogPage';
 import { MessagesPage } from './messages/MessagesPage';
@@ -26,7 +26,7 @@ export const ModViewPages = ({ guild, view: { userId, page }, onReload, onClose 
   const isInfo = page.type === 'info';
   const goBack = () => showModViewInfo(guild.id);
 
-  useSearchEscape(isInfo ? onClose : goBack);
+  useEscapeTarget(isInfo ? onClose : goBack);
 
   const transitions = useTransition(page, {
     keys: ({ type }) => type,

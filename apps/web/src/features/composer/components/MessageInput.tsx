@@ -251,14 +251,10 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
       return;
     }
 
-    if (event.key === 'Escape' && (reply || sticker)) {
+    // What it ends in the whole channel is in `readChannel`.
+    if (event.key === 'Escape' && hasFiles && !hasModifier) {
       event.preventDefault();
-
-      if (reply) {
-        stopReply(id);
-      } else {
-        removeSticker(id);
-      }
+      client.uploads.clear(id);
     }
 
     if (event.key !== 'ArrowUp' || draft !== '' || hasModifier) {

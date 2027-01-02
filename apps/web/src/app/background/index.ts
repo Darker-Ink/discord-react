@@ -13,6 +13,7 @@ import { startSuggestingDevices, startWatchingDeniedDevices, startWatchingFullSt
 import { client } from '@/shared/lib/client';
 import { startDesktopBranding } from './desktopBranding';
 import { startKeepingScreenOn } from './keepScreenOn';
+import { startEscape } from '@/app/shortcuts/escape/startEscape';
 import { startShortcuts } from '@/app/shortcuts/startShortcuts';
 import { startTray } from '@/app/tray/startTray';
 import { startKeepingOnTop } from './keepOnTop';
@@ -36,6 +37,7 @@ export const startBackground = () => {
   startAwayReports();
   startKeybinds();
   startShortcuts();
+  startEscape();
   startPushToTalk();
   startCallSounds();
   startSoundboard();

@@ -5,11 +5,11 @@ import { Button, Text, ThemeProvider, ThemeTypes, useSpring } from 'discord-mana
 import clsx from 'clsx';
 import { useState } from 'react';
 import { useLocation } from 'wouter';
-import { useCallShortcut } from '@/features/direct-calls/hooks/useCallShortcut';
 import { useCallState } from '@/features/direct-calls/hooks/useCallState';
 import { useCameraCount } from '@/features/direct-calls/hooks/useCameraCount';
 import { useWindowDrag } from '@/features/direct-calls/hooks/useWindowDrag';
 import { getStartPosition, savePosition } from '@/features/direct-calls/lib/windowPosition';
+import { useEscapeTarget } from '@/shared/hooks/useEscapeTarget';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -57,7 +57,7 @@ export const IncomingCall = ({ channel, index, motion }: IncomingCallProps) => {
     'animate-always',
   );
 
-  useCallShortcut('decline', () => void client.calls.stopRinging(id));
+  useEscapeTarget(() => void client.calls.stopRinging(id), { isFirst: true });
 
   const caller = (
     <>

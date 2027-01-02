@@ -73,7 +73,7 @@ export const setPopoutWindowOnTop = (key: string, isOnTop: boolean) => {
 };
 
 /** Opens a window with a part of the app in it, or brings it to the front. Browsers only allow it after a click. */
-export const openPopoutWindow = ({ key, kind, width, height, render }: PopoutWindowOptions) => {
+export const openPopoutWindow = ({ key, kind, channelId, width, height, render }: PopoutWindowOptions) => {
   if (store.getState()[key]) {
     focusPopoutWindow(key);
 
@@ -97,7 +97,7 @@ export const openPopoutWindow = ({ key, kind, width, height, render }: PopoutWin
     return;
   }
 
-  const open: OpenPopoutWindow = { key, kind, render, view, root: null, isOnTop: false };
+  const open: OpenPopoutWindow = { key, kind, channelId, render, view, root: null, isOnTop: false };
 
   store.setState({ [key]: open });
   startWindow(open);
@@ -119,6 +119,10 @@ export const startPopoutWindows = () => {
 };
 
 export const isPopoutWindowOpen = (key: string) => key in store.getState();
+
+/** Undefined for the app's own window. */
+export const getPopoutChannelId = (view: Window) =>
+  Object.values(store.getState()).find((open) => open.view === view)?.channelId;
 
 export const usePopoutWindows = () => useStore(store);
 

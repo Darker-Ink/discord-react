@@ -4,6 +4,7 @@ export { PopoutWindowHost } from './components/PopoutWindowHost';
 export {
   closePopoutWindow,
   focusPopoutWindow,
+  getPopoutChannelId,
   isPopoutWindowOpen,
   openPopoutWindow,
   setPopoutWindowOnTop,

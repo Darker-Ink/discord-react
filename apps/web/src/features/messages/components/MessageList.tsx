@@ -4,13 +4,13 @@ import { MediaViewerProvider, MessageActionsContext, MessagesWrapper, NewMessage
 import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { useChannelAbilities } from '@/features/messages/hooks/useChannelAbilities';
-import { useEscapeKey } from '@/features/messages/hooks/useEscapeKey';
 import { useHistory } from '@/features/messages/hooks/useHistory';
 import { useJump } from '@/features/messages/hooks/useJump';
 import { MessageContext, type MessageContextValue } from '@/features/messages/hooks/useMessageContext';
 import { useMessageScroll } from '@/features/messages/hooks/useMessageScroll';
 import { useViewerOptions } from '@/features/page-menus';
 import { handleJumpToTop } from '@/features/messages/lib/jumpRequests';
+import { registerListEnd } from '@/features/messages/lib/listEnds';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { useQuickReplies } from '@/features/messages/hooks/useQuickReplies';
@@ -96,12 +96,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
 
   const readEverything = useCallback(() => void client.readStates.markRead(channelId), [channelId]);
 
-  const onEscape = useCallback(() => {
-    readEverything();
-    goToPresent();
-  }, [readEverything, goToPresent]);
-
-  useEscapeKey(channelId, onEscape);
+  useEffect(() => registerListEnd(channelId, goToPresent), [channelId, goToPresent]);
 
   useShortcutTarget('readServer', () => goToEnd(true));
 

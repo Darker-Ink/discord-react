@@ -2,7 +2,7 @@ import { getSearchKey, type Channel, type SearchPlace, type SearchResults as Res
 import { intl, t } from '@discord/i18n';
 import { AdvancedScrollerThin, InlineNotice, type AdvancedScrollerHandle } from 'discord-mana';
 import { useEffect, useRef } from 'react';
-import { useSearchEscape } from '@/features/search/hooks/useSearchEscape';
+import { useEscapeTarget } from '@/shared/hooks/useEscapeTarget';
 import { closeSearch } from '@/features/search/lib/searchActions';
 import { getLimitText, isOverPageLimit, MAX_PAGES } from '@/features/search/lib/pageLimit';
 import { useSearchEntry } from '@/features/search/lib/searchStore';
@@ -53,7 +53,7 @@ const OpenSearchResults = ({ results, channel, place }: ResultsBodyProps) => {
 
   const isLimited = isOverPageLimit(total);
 
-  useSearchEscape(() => closeSearch(key));
+  useEscapeTarget(() => closeSearch(key));
 
   useEffect(() => {
     if (shownBefore.current !== showsHidden) {
