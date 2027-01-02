@@ -42,7 +42,9 @@ import { createServerListsStore } from './serverLists';
 import { createWelcomeScreensStore } from './welcomeScreens';
 import { createGuildSettingsStore } from './guildSettings';
 import { createGuildUnreadsStore } from './guildUnreads';
+import { createHiddenMediaStore } from './hiddenMedia';
 import { createIdleStore } from './idle';
+import { createMediaScansStore } from './mediaScans';
 import { createMemberCountsStore } from './memberCounts';
 import { createMemberListsStore } from './memberLists';
 import { createMemberSearchesStore } from './memberSearches';
@@ -140,6 +142,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     viewedRoles: createViewedRolesStore(dispatcher),
     userSettings: createUserSettingsStore(dispatcher),
     idle: createIdleStore(dispatcher),
+    mediaScans: createMediaScansStore(dispatcher),
     sessions: createSessionsStore(dispatcher),
     typing: createTypingStore(dispatcher),
     slowmode: createSlowmodeStore(dispatcher),
@@ -189,6 +192,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
 
   const ownPresence = createOwnPresenceStore(independent);
   const readers = createReaders(independent);
+  const hiddenMedia = createHiddenMediaStore(independent);
   const messages = createMessagesStore(dispatcher, independent);
   const savedMessages = createSavedMessagesStore(dispatcher, independent);
   const recentMentions = createRecentMentionsStore(dispatcher, independent, readers.permissions);
@@ -200,6 +204,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
 
   return {
     ...independent,
+    hiddenMedia,
     messages,
     messagePreviews,
     savedMessages,

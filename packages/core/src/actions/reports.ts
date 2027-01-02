@@ -28,13 +28,13 @@ export const createReportActions = ({ rest }: ActionContext) => ({
   submit: (name: string, body: ReportBody) => rest.post(Routes.reports.root(name), { body: { name, ...body } }),
 
   /** Tells Discord that its filter for sensitive media was wrong. This sends them the media. */
-  reportNotSensitive: (message: MessageReference, attachments: Pick<APIAttachment, 'id'>[]) => {
+  reportNotSensitive: (message: MessageReference, media: { id: string; isEmbed?: boolean }[]) => {
     return rest.post(Routes.messages.reportFalsePositive, {
       body: {
         channel_id: message.channel_id,
         message_id: message.id,
-        attachment_ids: attachments.map(({ id }) => id),
-        embed_ids: [],
+        attachment_ids: media.filter(({ isEmbed }) => !isEmbed).map(({ id }) => id),
+        embed_ids: media.filter(({ isEmbed }) => isEmbed).map(({ id }) => id),
       },
     });
   },

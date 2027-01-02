@@ -33,6 +33,7 @@ export * from './recentActivity';
 export * from './rest';
 export * from './search';
 export * from './scheduledEvents';
+export * from './sensitiveMedia';
 export * from './serverHubs';
 export * from './spotify';
 export * from './stores';

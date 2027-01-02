@@ -72,6 +72,7 @@ import { createVoiceDeviceActions } from './voiceDevices';
 import { createVoiceSession } from '@core/voice/session';
 import { createBadgeActions } from './badges';
 import { createWishlistActions } from './wishlists';
+import { watchMediaScans } from './watchMediaScans';
 import { watchMutes } from './watchMutes';
 import { watchNotifications } from './watchNotifications';
 import { watchOwnPresence } from './watchOwnPresence';
@@ -121,6 +122,7 @@ export type { OutgoingVoiceEffect } from './voice';
 export type { CameraPreview, MicrophoneTest } from './voiceDevices';
 
 export const createActions = (context: ActionContext) => {
+  watchMediaScans(context);
   watchMutes(context);
   watchNotifications(context);
   watchOwnPresence(context);

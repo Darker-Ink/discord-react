@@ -83,4 +83,7 @@ export interface MessageClientEvents {
 
   /** AutoMod didn't like it. Null takes the notice away. */
   MESSAGE_BLOCKED: { channelId: string; messageId: string; blocked: BlockedByAutomod | null };
+
+  /** Discord didn't check its pictures for sensitive media in time. */
+  MEDIA_SCAN_TIMEOUT: { messageId: string };
 }

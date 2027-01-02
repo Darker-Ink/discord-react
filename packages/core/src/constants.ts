@@ -408,6 +408,12 @@ export const Routes = {
       `/attachments/${uploadName.split('/').map(encodeURIComponent).join('/')}` as Path,
 
     refreshUrls: '/attachments/refresh-urls',
+    /** Asks Discord to look for sensitive media. */
+    scanMedia: (channelId: string) => route`/channels/${channelId}/explicit-media`,
+
+    /** The same for messages of many channels. */
+    scanAllMedia: '/messages/explicit-media',
+
     reportFalsePositive: '/attachments/report-false-positive',
     reportOwnFalsePositive: '/attachments/sender-report-false-positive',
 

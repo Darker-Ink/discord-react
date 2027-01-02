@@ -79,7 +79,7 @@ export interface ReadyPayload {
   guildJoinRequests: GuildJoinRequest[];
 
   /** Pictures that were checked with an older version are checked again. */
-  contentScanVersion: number;
+  contentScanVersion: number | null;
 
   /** Replaces the token that was used to connect. */
   newToken?: string;
@@ -163,7 +163,7 @@ export const normalizeReady = (raw: RawReady): ReadyPayload => {
     authSessionId: raw.auth_session_id_hash ?? null,
     notificationFlags: raw.notification_settings?.flags ?? 0,
     guildJoinRequests: raw.guild_join_requests ?? [],
-    contentScanVersion: raw.explicit_content_scan_version ?? 0,
+    contentScanVersion: raw.explicit_content_scan_version ?? null,
     newToken: raw.auth_token,
   };
 };
