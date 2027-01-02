@@ -37,3 +37,7 @@ export const AGE_VERIFICATION_OBSCURE_REASONS: ReadonlySet<ObscureReason> = new 
   ObscureReason.GORE_CONTENT,
   ObscureReason.SELF_HARM_CONTENT,
 ]);
+
+/** Discord found something in it, it's not only waiting for the check. */
+export const isKnownSensitive = (reason: ObscureReason | null | undefined) =>
+  reason != null && AGE_VERIFICATION_OBSCURE_REASONS.has(reason);

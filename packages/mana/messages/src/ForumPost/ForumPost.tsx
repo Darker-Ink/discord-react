@@ -3,7 +3,6 @@ import clsx from 'clsx';
 import { Badge, Clickable, Heading, HeadingLevel, Text, useListItem } from '@discord-mana/components';
 import { FocusBlock } from '../media/FocusBlock/FocusBlock';
 import { MediaImage } from '../media/MediaRenderers/MediaRenderers';
-import { ObscureReason } from '../media/constants';
 import { useMediaContext } from '../media/MediaContext';
 import { isAnimatedImage } from '../media/mediaUrl';
 import { ObscuredTag } from './ObscuredTag';
@@ -26,6 +25,7 @@ import { ForumPostTags } from './ForumPostTags';
 import { getForumPostFirstMedia, getTopReaction } from './forumPostUtils';
 import { useForumPostData } from './resolvers';
 import { ForumSortOrder, type ForumPostDataProps, type ForumPostMedia } from './types';
+import { useMediaObscurity } from './useMediaObscurity';
 import channelStyles from './ForumChannel.module.css';
 import markupStyles from '../markup/markup.module.css';
 import styles from './ForumPost.module.css';
@@ -130,10 +130,9 @@ export interface ForumPostMediaPreviewProps {
 export const ForumPostMediaPreview = ({ media, className }: ForumPostMediaPreviewProps) => {
   const canAnimate = useCanAnimateMedia();
   const { gifAutoPlay } = useMediaContext();
-  const i18n = useForumPostI18n();
-  const obscured = media.spoiler;
-  const obscureReason = obscured ? ObscureReason.SPOILER : null;
-  const { src, width, height, alt } = media;
+  const { reason: obscureReason, alt } = useMediaObscurity()(media);
+  const obscured = obscureReason != null;
+  const { src, width, height } = media;
   return (
     <FocusBlock>
       <div className={clsx(styles.bodyMedia, className)} onClick={(event) => event.stopPropagation()}>
@@ -143,7 +142,7 @@ export const ForumPostMediaPreview = ({ media, className }: ForumPostMediaPrevie
           height={height}
           minWidth={72}
           minHeight={72}
-          alt={alt != null && obscured ? i18n.SPOILER_HIDDEN : alt}
+          alt={alt}
           autoPlay={gifAutoPlay}
           animated={isAnimatedImage({ src, srcIsAnimated: media.srcIsAnimated }) && !obscured && canAnimate}
           srcIsAnimated={media.srcIsAnimated}

@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "कॉन्टेंट की वॉर्निंग: इसमें संवेदनशील कॉन्टेंट हो सकता है",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count}d पहले पोस्ट किया गया",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count}h पहले पोस्ट किया गया",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "{count}m पहले पोस्ट किया गया",

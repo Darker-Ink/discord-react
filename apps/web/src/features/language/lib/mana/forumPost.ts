@@ -16,6 +16,7 @@ export const createForumPostText = (): ForumPostI18n => ({
   POST_AUTHOR: (name) => intl.formatToPlainString(t.FORUM_POST_AUTHOR_A11Y_LABEL, { name }),
   OBSCURED_CONTENT: intl.string(t.OBSCURED_CONTENT),
   SPOILER_HIDDEN: intl.string(t.SPOILER_HIDDEN_A11Y_LABEL),
+  SENSITIVE_HIDDEN: intl.string(t.EXPLICIT_CONTENT_ALT),
   VIDEO: intl.string(t.VIDEO),
 
   TIME_AGO_MINUTES: (count) => intl.formatToPlainString(t.THREAD_BROWSER_TIMESTAMP_MINUTES, { count }),

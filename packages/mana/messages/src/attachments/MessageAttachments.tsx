@@ -15,7 +15,7 @@ import { preloadZoomedImage } from '../media/preload';
 import { MediaImage, MediaVideoWithAltText } from '../media/MediaRenderers/MediaRenderers';
 import { MediaPlayer } from '../media/MediaPlayer/MediaPlayer';
 import { formatFileSize, getAttachmentFileName } from '../media/utils/filesize';
-import type { ObscureReason } from '../media/constants';
+import { isKnownSensitive, type ObscureReason } from '../media/constants';
 import type { MediaViewerItem } from '../media/mediaViewerTypes';
 import { toFavoritableGif, useGifFavoriteButton } from '../media/useGifFavoriteButton';
 import { FileAttachment } from './FileAttachment';
@@ -265,7 +265,10 @@ export const MessageAttachments = ({
     const visible = attachments.filter((attachment) => !hasFlag(attachment.flags, AttachmentFlags.IsThumbnail));
     if (visible.length === 0) return [];
     const viewerItems = visible
-      .map((attachment) => attachmentToMediaViewerItem(attachment, message))
+      .map((attachment) => {
+        const reason = getSensitiveReason?.({ kind: 'attachment', media: attachment });
+        return attachmentToMediaViewerItem(attachment, message, isKnownSensitive(reason));
+      })
       .filter((item): item is MediaViewerItem => item.type !== 'INVALID');
     const options = { shouldHideMediaOptions };
     const handlers = createMediaViewerHandlers(

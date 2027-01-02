@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Предупреждение о контенте: возможно наличие контента откровенного характера",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Публикация создана {count} д. назад",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Публикация создана {count} ч. назад",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Публикация создана {count} мин. назад",

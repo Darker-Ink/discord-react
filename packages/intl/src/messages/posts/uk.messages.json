@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Попередження про вміст: може містити матеріали делікатного характеру",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Публікація створена {count} д. тому",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Публікація створена {count} г. тому",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Публікація створена {count} хв. тому",

@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Ostrzeżenie o zawartości: może zawierać wrażliwe treści",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Opublikowano {count} d. temu",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Opublikowano {count} godz. temu",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Opublikowano {count} min temu",

@@ -126,7 +126,7 @@ export interface EmojiSprite {
 /** Media that Discord checks for sensitive content. */
 export type SensitiveMedia =
   | { kind: 'attachment'; media: APIAttachment }
-  | { kind: 'embed'; media: MessageEmbed }
+  | { kind: 'embed'; media: Pick<MessageEmbed, 'flags' | 'contentScanVersion' | 'image' | 'thumbnail' | 'video'> }
   | { kind: 'component'; media: UnfurledMediaItem };
 
 export interface MessageResolvers

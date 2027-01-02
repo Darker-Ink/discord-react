@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Sisältövaroitus: tämä saattaa sisältää arkaluonteista sisältöä",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Julkaistu {count} pv sitten",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Julkaistu {count} t sitten",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Julkaistu {count} min sitten",

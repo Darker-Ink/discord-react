@@ -18,6 +18,7 @@ export const DEFAULT_FORUM_POST_I18N = {
   POST_AUTHOR: (name: string) => `${name}, post author`,
   OBSCURED_CONTENT: 'Obscured content',
   SPOILER_HIDDEN: 'spoiler, hidden',
+  SENSITIVE_HIDDEN: 'Content Warning: This may contain sensitive content',
   VIDEO: 'Video',
   TIME_AGO_MINUTES: (count: number) => `${count}m ago`,
   TIME_AGO_HOURS: (count: number) => `${count}h ago`,

@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "คำเตือนเกี่ยวกับเนื้อหา: อาจมีเนื้อหาที่ละเอียดอ่อน",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "โพสต์เมื่อ {count} วันที่แล้ว",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "โพสต์เมื่อ {count} ชั่วโมงที่แล้ว",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "โพสต์เมื่อ {count} นาทีที่แล้ว",

@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "内容预警：可能包含敏感内容",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count} 天前发帖",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count} 小时前发帖",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "最后发帖于 {count} 分钟前",

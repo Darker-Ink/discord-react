@@ -53,7 +53,9 @@ export const createMosaicItemFromAttachment = (
 export const attachmentToMediaViewerItem = (
   attachment: APIAttachment,
   message?: APIMessageAttachmentContext,
+  isSensitive?: boolean,
 ): Omit<MediaViewerItem, 'type'> & { type: MediaViewerItem['type'] | 'INVALID' } => ({
+  isSensitive,
   url: attachment.url,
   proxyUrl: attachment.proxy_url,
   height: attachment.height,

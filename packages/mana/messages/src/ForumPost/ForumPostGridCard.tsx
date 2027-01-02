@@ -2,7 +2,6 @@ import { memo, useMemo, useRef, useState, type CSSProperties, type MouseEvent, t
 import clsx from 'clsx';
 import { Badge, Clickable, Heading, HeadingLevel, Text } from '@discord-mana/components';
 import { GifIcon, ImageIcon, PlayIcon } from '@discord-mana/icons';
-import { ObscureReason } from '../media/constants';
 import { FocusBlock } from '../media/FocusBlock/FocusBlock';
 import { useMediaContext } from '../media/MediaContext';
 import { MediaImage } from '../media/MediaRenderers/MediaRenderers';
@@ -34,6 +33,7 @@ import { MediaPostThumbnail } from './MediaPostThumbnail';
 import { ObscuredTag } from './ObscuredTag';
 import { useForumPostData } from './resolvers';
 import type { APIForumChannel, ForumPostDataProps, ForumPostMedia } from './types';
+import { useMediaObscurity } from './useMediaObscurity';
 import channelStyles from './ForumChannel.module.css';
 import styles from './ForumPostGridCard.module.css';
 
@@ -115,9 +115,9 @@ export interface ForumPostMediaMosaicProps {
 /** Up to four of the post's media in the card's frame, with play and GIF icons and "+N" for the rest. */
 export const ForumPostMediaMosaic = memo(
   ({ media, width, height, shouldMaintainAspectRatio = false }: ForumPostMediaMosaicProps) => {
-    const i18n = useForumPostI18n();
     const { gifAutoPlay } = useMediaContext();
     const canAnimate = useCanAnimateMedia();
+    const getObscurity = useMediaObscurity();
     const containsVideo = media.some((item) => item.isVideo);
     const containsGif = media.some((item) => isAnimatedImage({ src: item.src, srcIsAnimated: item.srcIsAnimated }));
     const shown = media.slice(0, 4);
@@ -126,14 +126,14 @@ export const ForumPostMediaMosaic = memo(
       <div className={styles.bodyMedia} style={{ width, height }}>
         {shown.map((item, index) => {
           const box = layout[index]!;
-          const obscured = item.spoiler;
+          const { reason: obscureReason, alt } = getObscurity(item);
+          const obscured = obscureReason != null;
           const size = {
             minWidth: 2 * (box.width as number),
             minHeight: 2 * (box.height as number),
             maxWidth: 2 * (box.width as number),
             maxHeight: 2 * (box.height as number),
           };
-          const alt = item.alt != null && obscured ? i18n.SPOILER_HIDDEN : item.alt;
           // Media posts show GIFs frozen (as a png from the media proxy) unless they autoplay.
           const still = isGifUrl(item.src) ? item.src.replace(/\.gif(?=$|\?)/, '.png') : item.src;
           return (
@@ -177,7 +177,7 @@ export const ForumPostMediaMosaic = memo(
               )}
               {obscured && (
                 <div className={styles.obscuredTagContainer}>
-                  <ObscuredTag obscureReason={ObscureReason.SPOILER} iconClassName={styles.obscuredTag} />
+                  <ObscuredTag obscureReason={obscureReason} iconClassName={styles.obscuredTag} />
                 </div>
               )}
             </div>

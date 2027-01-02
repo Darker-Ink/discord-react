@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Inhaltswarnung: Enthält möglicherweise sensible Inhalte",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Vor {count} Tag(en) gepostet",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Vor {count} Stunde(n) gepostet",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Vor {count} Minute(n) gepostet",

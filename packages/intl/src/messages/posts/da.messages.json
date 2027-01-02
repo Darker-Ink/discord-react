@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Indholdsadvarsel: Dette kan indeholde følsomt indhold",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Opslået for {count}d siden",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Opslået for {count}t siden",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Opslået for {count}m siden",

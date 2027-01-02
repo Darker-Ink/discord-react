@@ -1,5 +1,6 @@
 import { isImageFile, isVideoFile } from '../attachments/attachmentMedia';
 import { AttachmentFlags, hasFlag } from '../attachments/types';
+import { createUnfurledMediaItem, type APIUnfurledMediaItem } from '../MediaGallery/MediaGallery';
 import { getSnowflakeTimestamp } from '../Message/MessageContent';
 import { ReactionType, type MessageReaction } from '../Message/Reactions';
 import type { APIMessage, APIReactionEmoji, APIThreadChannel } from '../Message/types';
@@ -61,6 +62,7 @@ const attachmentMedia = (message: APIMessage): ForumPostMedia[] =>
         isVideo,
         isThumbnail: hasFlag(attachment.flags, AttachmentFlags.IsThumbnail),
         srcIsAnimated: hasFlag(attachment.flags, AttachmentFlags.IsAnimated),
+        source: { kind: 'attachment' as const, media: attachment },
       },
     ];
   });
@@ -81,29 +83,24 @@ const embedMedia = (message: APIMessage, hasSpoilerEmbeds: boolean): ForumPostMe
         spoiler: hasSpoilerEmbeds,
         isVideo: proxyURL != null && VIDEO_URL_RE.test(proxyURL),
         srcIsAnimated: (((image as { flags?: number }).flags ?? 0) & EMBED_FLAG_IS_ANIMATED) !== 0,
+        source: {
+          kind: 'embed' as const,
+          media: { flags: embed.flags, contentScanVersion: embed.content_scan_version },
+        },
       },
     ];
   });
 
-interface ComponentMedia {
-  url: string;
-  proxy_url?: string;
-  width?: number | null;
-  height?: number | null;
-  content_type?: string;
-  flags?: number;
-}
-
 interface MediaComponent {
   type: number;
-  media?: ComponentMedia;
+  media?: APIUnfurledMediaItem;
   spoiler?: boolean;
-  items?: { media: ComponentMedia; spoiler?: boolean }[];
+  items?: { media: APIUnfurledMediaItem; spoiler?: boolean }[];
   components?: MediaComponent[];
   accessory?: MediaComponent;
 }
 
-const componentItem = (media: ComponentMedia, spoiler: boolean): ForumPostMedia | null => {
+const componentItem = (media: APIUnfurledMediaItem, spoiler: boolean): ForumPostMedia | null => {
   const kind = media.content_type?.split('/')[0];
   if (kind !== 'image' && kind !== 'video') return null;
   return {
@@ -114,6 +111,7 @@ const componentItem = (media: ComponentMedia, spoiler: boolean): ForumPostMedia 
     spoiler,
     isVideo: kind === 'video',
     srcIsAnimated: ((media.flags ?? 0) & COMPONENT_MEDIA_FLAG_IS_ANIMATED) !== 0,
+    source: { kind: 'component', media: createUnfurledMediaItem(media) },
   };
 };
 

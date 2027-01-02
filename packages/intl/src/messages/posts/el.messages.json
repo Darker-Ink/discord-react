@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Προειδοποίηση περιεχομένου: Ενδέχεται να περιέχει ευαίσθητο περιεχόμενο",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Δημοσιεύτηκε πριν από {count}η",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Δημοσιεύτηκε πριν από {count}ώ",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Δημοσιεύτηκε πριν από {count}λ",

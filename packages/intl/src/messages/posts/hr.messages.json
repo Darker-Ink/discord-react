@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Upozorenje u vezi sadržaja: može biti osjetljiv",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Objavljeno prije {count} dana",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Objavljeno prije {count} h",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Objavljeno prije {count} min",

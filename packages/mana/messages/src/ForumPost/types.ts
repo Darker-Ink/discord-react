@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { APIMessage, APIThreadChannel } from '../Message/types';
+import type { SensitiveMedia } from '../MessageComponents/resolvers';
 
 /** The order a forum lists its posts in (`default_sort_order`). */
 export const ForumSortOrder = { LATEST_ACTIVITY: 0, CREATION_DATE: 1 } as const;
@@ -75,6 +76,8 @@ export interface ForumPostMedia {
   /** Media channels use the attachment flagged as the thumbnail. */
   isThumbnail?: boolean;
   srcIsAnimated: boolean;
+  /** Where it comes from, for `getSensitiveReason`. */
+  source?: SensitiveMedia;
 }
 
 /** The data a forum post card reads; each one falls back to the resolvers when missing. */

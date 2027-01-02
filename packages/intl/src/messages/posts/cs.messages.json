@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Varování před obsahem: Může zahrnovat citlivý obsah",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Zveřejněno před {count} d",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Zveřejněno před {count} h",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Zveřejněno před {count} min",

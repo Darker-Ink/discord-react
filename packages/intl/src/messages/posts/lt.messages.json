@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Įspėjimas dėl turinio: čia gali būti neskelbtino turinio",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Įkelta prieš {count} d.",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Įkelta prieš {count} val.",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Įkelta prieš {count} min.",

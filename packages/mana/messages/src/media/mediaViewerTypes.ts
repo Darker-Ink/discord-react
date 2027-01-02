@@ -32,6 +32,8 @@ export interface MediaViewerItem {
   trigger?: string;
   initialTimeSec?: number;
   sourceMetadata?: MediaSourceMetadata;
+  /** Blurred until the user asks for it, as in the message. */
+  isSensitive?: boolean;
   children?: (props: { src: string; size: { width: number; height: number }; alt?: string | null }) => ReactNode;
 }
 

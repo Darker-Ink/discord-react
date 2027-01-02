@@ -3,6 +3,7 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './posts' };
 
 export default defineMessages({
+  EXPLICIT_CONTENT_ALT: 'Content Warning: This may contain sensitive content',
   FORM_POST_CREATED_AGO_TIMESTAMP_DAYS: 'Posted {count}d ago',
   FORM_POST_CREATED_AGO_TIMESTAMP_HOURS: 'Posted {count}h ago',
   FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES: 'Posted {count}m ago',

@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Innehållsvarning: Detta kan ha känsligt innehåll",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Postades för {count} d sedan",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Postades för {count} h sedan",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Postades för {count} m sedan",

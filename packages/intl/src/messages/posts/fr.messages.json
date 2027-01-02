@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Avertissement sur le contenu : ceci peut contenir du contenu sensible",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Posté il y a {count} j",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Posté il y a {count} h",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Posté il y a {count} min",

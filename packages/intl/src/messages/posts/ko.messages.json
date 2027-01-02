@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "콘텐츠 경고: 민감한 콘텐츠가 포함되어 있을 수 있어요",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count}일 전에 포스팅됨",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count}시간 전에 포스팅됨",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "{count}분 전에 포스팅됨",

@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "內容警告：可能包含敏感內容",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count} 天前張貼",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count} 小時前張貼",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "{count} 分鐘前張貼",

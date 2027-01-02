@@ -11,7 +11,7 @@ import type {
   MediaMosaicRenderProps,
   MediaMosaicVideoRenderProps,
 } from '../MediaMosaic/types';
-import { ImageReadyState, ObscureReason } from '../media/constants';
+import { ImageReadyState, isKnownSensitive, ObscureReason } from '../media/constants';
 import { useMediaContext } from '../media/MediaContext';
 import { Image } from '../media/Image/Image';
 import { MediaImage, MediaVideoWithAltText } from '../media/MediaRenderers/MediaRenderers';
@@ -114,8 +114,9 @@ const isAnimated = (media: UnfurledMediaItem) =>
   (media.flags & UnfurledMediaItemFlags.IsAnimated) === UnfurledMediaItemFlags.IsAnimated;
 
 /** The media viewer item for gallery media. */
-export const unfurledMediaToMediaViewerItem = (media: UnfurledMediaItem, message?: unknown) => ({
+export const unfurledMediaToMediaViewerItem = (media: UnfurledMediaItem, message?: unknown, isSensitive?: boolean) => ({
   ...media,
+  isSensitive,
   type: getViewerType(media),
   original: media.url,
   srcIsAnimated: isAnimated(media),
@@ -313,7 +314,10 @@ export const MediaGallery = <M,>({
       spoiler: item.spoiler ?? false,
     }));
     const viewerItems = galleryItems
-      .map((item) => unfurledMediaToMediaViewerItem(item.media, message))
+      .map(({ media }) => {
+        const reason = getSensitiveReason?.({ kind: 'component', media });
+        return unfurledMediaToMediaViewerItem(media, message, isKnownSensitive(reason));
+      })
       .filter(
         (item): item is MediaViewerItem & ReturnType<typeof unfurledMediaToMediaViewerItem> => item.type !== 'INVALID',
       );

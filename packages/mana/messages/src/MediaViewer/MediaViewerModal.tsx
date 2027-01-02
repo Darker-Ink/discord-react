@@ -52,7 +52,8 @@ import {
   type IconProps,
 } from '@discord-mana/icons';
 import { ThemeTypes } from '@discord-mana/tokens';
-import { MediaLayoutType } from '../media/constants';
+import { MediaLayoutType, ObscureReason } from '../media/constants';
+import { ObscuredContent } from '../media/ObscuredContent/ObscuredContent';
 import { useMediaContext } from '../media/MediaContext';
 import { LazyImage } from '../media/LazyImage/LazyImage';
 import { Video } from '../media/MediaPlayer/Video';
@@ -273,15 +274,27 @@ Thumbnails.displayName = 'MediaViewerThumbnails';
 const ObscureWrapper = ({
   children,
   isObscured,
+  src,
 }: {
   children: (obscured: boolean) => ReactNode;
   isObscured: boolean;
   src: string;
 }) => {
-  // Sensitive-media detection needs the client's content scanning; nothing is obscured here.
-  if (isObscured)
-    return <div className={clsx(carouselStyles.obscureWrapper, carouselStyles.obscure)}>{children(true)}</div>;
-  return <>{children(false)}</>;
+  if (!isObscured) return <>{children(false)}</>;
+  return (
+    <ObscuredContent
+      key={src}
+      type={ObscuredContent.Types.ATTACHMENT}
+      reason={ObscureReason.EXPLICIT_CONTENT}
+      isSingleMosaicItem
+    >
+      {(hidden) => (
+        <div className={clsx(carouselStyles.obscureWrapper, { [carouselStyles.obscure]: hidden })}>
+          {children(hidden)}
+        </div>
+      )}
+    </ObscuredContent>
+  );
 };
 
 ObscureWrapper.displayName = 'MediaViewerObscureWrapper';
@@ -295,7 +308,7 @@ export interface MediaViewerCarouselProps {
   isItemObscured?: (item: MediaViewerItem) => boolean;
 }
 
-const NEVER_OBSCURED = () => false;
+const isSensitive = (item: MediaViewerItem) => item.isSensitive === true;
 
 /** The media, the previous/next buttons and the thumbnail strip. Arrow keys and Space navigate. */
 export const MediaViewerCarousel = ({
@@ -303,7 +316,7 @@ export const MediaViewerCarousel = ({
   startIndex = 0,
   onIndexChange,
   shouldHideMediaOptions = false,
-  isItemObscured = NEVER_OBSCURED,
+  isItemObscured = isSensitive,
 }: MediaViewerCarouselProps) => {
   const { i18n } = useMediaContext();
   const [currentIndex, setCurrentIndex] = useState(startIndex);

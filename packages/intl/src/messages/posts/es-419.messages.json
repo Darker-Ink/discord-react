@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Advertencia de contenido: esto puede contener material delicado",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Publicado hace {count} d",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Publicado hace {count} h",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Publicado hace {count} min",

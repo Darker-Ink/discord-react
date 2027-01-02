@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Tartalommal kapcsolatos figyelmeztetés: Érzékeny tartalmat foglalhat magában",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "{count} napja írt bejegyzést",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "{count} órája írt bejegyzést",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "{count} perce írt bejegyzést",

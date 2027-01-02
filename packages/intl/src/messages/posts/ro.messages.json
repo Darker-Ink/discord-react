@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Avertisment privind conținutul: poate include conținut sensibil",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Postat acum {count} z",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Postat acum {count} o",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Postat acum {count} m",

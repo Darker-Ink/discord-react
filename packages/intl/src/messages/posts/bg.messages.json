@@ -1,4 +1,5 @@
 {
+  "EXPLICIT_CONTENT_ALT": "Предупреждение за съдържание: тук може да има чувствително съдържание",
   "FORM_POST_CREATED_AGO_TIMESTAMP_DAYS": "Публикувано преди {count} д",
   "FORM_POST_CREATED_AGO_TIMESTAMP_HOURS": "Публикувано преди {count} ч",
   "FORM_POST_CREATED_AGO_TIMESTAMP_MINUTES": "Публикувано преди {count} м",
