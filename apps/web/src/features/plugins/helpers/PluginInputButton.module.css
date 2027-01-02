@@ -1,0 +1,14 @@
+/* The same size and place as the buttons that it's next to. */
+.space {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: var(--custom-channel-textarea-text-area-height);
+  margin-inline-end: var(--space-8);
+}
+
+.button {
+  min-width: var(--space-32);
+  min-height: var(--space-32);
+}

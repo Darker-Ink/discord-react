@@ -7,6 +7,7 @@ import type { MessageInput } from '@/features/composer/components/MessageInput';
 import type { MessageToolbar } from '@/features/messages/components/MessageToolbar';
 import type { HelperTools } from './types';
 import { withBefore, withContext } from './wrap';
+import styles from './PluginInputButton.module.css';
 
 type Create<Place extends keyof ButtonPlaces> = (props: ButtonPlaces[Place]) => PluginButton | null;
 
@@ -60,11 +61,18 @@ const addInputButton = ({ patch, getPart }: HelperTools, create: Create<'chat-in
     return (
       button &&
       Icon && (
-        <Tooltip text={button.label} ariaHidden>
-          <ChannelTextAreaButton aria-label={button.label} isActive={button.isActive} onClick={button.onClick}>
-            <Icon size="md" color="currentColor" />
-          </ChannelTextAreaButton>
-        </Tooltip>
+        <div className={styles.space}>
+          <Tooltip text={button.label} ariaHidden>
+            <ChannelTextAreaButton
+              className={styles.button}
+              aria-label={button.label}
+              isActive={button.isActive}
+              onClick={button.onClick}
+            >
+              <Icon size="refresh_sm" color="currentColor" />
+            </ChannelTextAreaButton>
+          </Tooltip>
+        </div>
       )
     );
   };
