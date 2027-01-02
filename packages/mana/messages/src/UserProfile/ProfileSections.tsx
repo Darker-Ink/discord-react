@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import clsx from 'clsx';
 import {
   Clickable,
@@ -39,6 +39,7 @@ export interface UserProfileSectionProps {
   hideHeading?: boolean;
   introText?: ReactNode;
   className?: string;
+  ref?: Ref<HTMLElement>;
   children?: ReactNode;
 }
 
@@ -52,11 +53,12 @@ export const UserProfileSection = ({
   hideHeading = false,
   introText,
   className,
+  ref,
   children,
 }: UserProfileSectionProps) => {
   const headingId = useId();
   return (
-    <section className={clsx(sectionStyles.section, className)} aria-labelledby={headingId}>
+    <section ref={ref} className={clsx(sectionStyles.section, className)} aria-labelledby={headingId}>
       {hideHeading ? (
         <HiddenVisually>
           <H id={headingId}>{heading}</H>

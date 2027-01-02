@@ -1,4 +1,5 @@
 import {
+  useContext,
   useEffect,
   useId,
   useMemo,
@@ -11,6 +12,7 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import {
+  AccessibilityPreferencesContext,
   Button,
   Clickable,
   EditableText,
@@ -230,6 +232,7 @@ const ProfileColumn = ({
   onSendMessage,
   hasEntered,
   startsWithNote,
+  startsWithConnections,
   fadeInProfileFrame,
   otherProfile,
   editing,
@@ -243,6 +246,7 @@ const ProfileColumn = ({
   onSendMessage?: () => void;
   hasEntered: boolean;
   startsWithNote: boolean;
+  startsWithConnections: boolean;
   fadeInProfileFrame: boolean;
   otherProfile?: UserProfileOtherProfile | null;
   editing?: UserProfileModalEditing | null;
@@ -265,6 +269,16 @@ const ProfileColumn = ({
   });
   const hasRoles = useHasRoles(data);
   const connections = data.profile?.connected_accounts ?? [];
+  const { reducedMotion } = useContext(AccessibilityPreferencesContext);
+  const hasConnections = connections.length > 0;
+  const connectionsRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (startsWithConnections && hasEntered && hasConnections) {
+      connectionsRef.current?.scrollIntoView({ behavior: reducedMotion.enabled ? 'auto' : 'smooth' });
+    }
+  }, [startsWithConnections, hasEntered, hasConnections, reducedMotion.enabled]);
+
   // As state, so that the editor only comes once its anchor is in the page.
   const [badgeEditorAnchor, setBadgeEditorAnchor] = useState<HTMLDivElement | null>(null);
   const badgeEditorRef = useMemo(() => ({ current: badgeEditorAnchor }), [badgeEditorAnchor]);
@@ -384,8 +398,9 @@ const ProfileColumn = ({
             <ProfileRoles data={data} />
           </UserProfileSection>
         )}
-        {(connections.length > 0 || editing?.onAddConnection != null) && (
+        {(hasConnections || editing?.onAddConnection != null) && (
           <UserProfileSection
+            ref={connectionsRef}
             heading={i18n.CONNECTIONS}
             headingVariant="body-xs/medium"
             headingColor="text-subtle"
@@ -775,6 +790,8 @@ export interface UserProfileModalProps extends UserProfileDataProps {
   showNote?: boolean;
   /** Puts the focus in the note when the modal has opened. */
   startsWithNote?: boolean;
+  /** Scrolls to the connected accounts when the modal has opened. */
+  startsWithConnections?: boolean;
   /** Shows the online status on the avatar. Defaults to `true`. */
   showStatus?: boolean;
   /** Takes the place of what tabs usually show. The `WIDGETS` and `WISHLIST` tabs are there when they're in here. */
@@ -818,6 +835,7 @@ export const UserProfileModal = ({
   onSendMessage: onSendMessageProp,
   showNote = true,
   startsWithNote = false,
+  startsWithConnections = false,
   showStatus = true,
   tabContents,
   canLeaveTab,
@@ -958,6 +976,7 @@ export const UserProfileModal = ({
                   guildId={guildId}
                   showNote={showNote}
                   startsWithNote={startsWithNote}
+                  startsWithConnections={startsWithConnections}
                   showStatus={showStatus}
                   onSendMessage={onSendMessage}
                   hasEntered={transitionState == null || transitionState === ModalTransitionState.ENTERED}

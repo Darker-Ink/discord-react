@@ -7,6 +7,9 @@ interface FullProfileOptions {
   /** Starts editing the note right away. */
   focusesNote?: boolean;
 
+  /** Scrolls to their connected accounts. */
+  showsConnections?: boolean;
+
   /** The server it's opened in, when it shows their main profile. */
   originGuildId?: string | null;
 

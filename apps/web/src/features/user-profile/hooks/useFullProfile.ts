@@ -24,6 +24,7 @@ export interface FullProfileProps extends ModalRenderProps {
   originGuildId?: string | null;
 
   focusesNote?: boolean;
+  showsConnections?: boolean;
 
   /** The tab to start with. Otherwise it's the first one with something in it. */
   tab?: UserProfileModalTabSection;
@@ -33,7 +34,7 @@ const showError = () => showProfileNotice('somethingWentWrong');
 
 /** What the full profile of anyone has, in its tabs too. */
 export const useFullProfile = (
-  { user, focusesNote, tab, guildId: _guildId, originGuildId: _originGuildId, ...modalProps }: FullProfileProps,
+  { user, focusesNote, showsConnections, tab, guildId: _guildId, originGuildId: _originGuildId, ...modalProps }: FullProfileProps,
   data: ReturnType<typeof useProfileData>,
 ): ProfileModalProps => {
   const currentUser = useCurrentUser();
@@ -56,6 +57,7 @@ export const useFullProfile = (
     user,
     currentUser,
     startsWithNote: focusesNote,
+    startsWithConnections: showsConnections,
     recentActivity,
     initialTabSection: tab ?? openingTab,
 
