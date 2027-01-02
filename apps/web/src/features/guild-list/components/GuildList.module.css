@@ -36,6 +36,9 @@
 }
 
 .scroller > .items {
+  /* The scrollbar is on top of it, and doesn't move it. */
+  width: var(--custom-guild-list-width);
+
   /* To scroll the last button above the fade. */
   padding-block-end: calc(var(--space-xs) + var(--fade-height));
 }

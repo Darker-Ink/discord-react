@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { ListNavigatorProvider, ScrollerNone, useJumpSectionProps } from 'discord-mana';
+import { ListNavigatorProvider, ScrollerThin, useJumpSectionProps } from 'discord-mana';
 import { useRef } from 'react';
 import { useRoute } from 'wouter';
 import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
@@ -38,7 +38,7 @@ export const GuildList = () => {
         {...navigator.containerProps}
         {...useJumpSectionProps()}
       >
-        <ScrollerNone ref={scrollerRef} className={styles.scroller}>
+        <ScrollerThin ref={scrollerRef} fade className={styles.scroller}>
           <div className={styles.items} {...dragHandlers}>
             <HomeButton isSelected={guildId === null && !isDiscovering} />
             <UnreadPrivateChannels selectedId={channelId} />
@@ -68,7 +68,7 @@ export const GuildList = () => {
             <UnavailableServers />
             <ListButtons />
           </div>
-        </ScrollerNone>
+        </ScrollerThin>
 
         <HiddenMentions scrollerRef={scrollerRef} />
       </nav>
