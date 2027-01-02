@@ -1,7 +1,8 @@
 import { getText } from '@discord/i18n';
 import type { Setting, SettingsGroup } from '@discord/settings';
-import { category, select, slider, toggle } from '@/features/settings/lib/nodes/define';
+import { category, custom, select, slider, toggle } from '@/features/settings/lib/nodes/define';
 import type { SettingsNode } from '@/features/settings/lib/nodes/types';
+import { createTypedSetting } from './createTypedSetting';
 
 const createSetting = (group: SettingsGroup, name: string, setting: Setting): SettingsNode | null => {
   if (setting.type === 'data') {
@@ -46,6 +47,9 @@ const createSetting = (group: SettingsGroup, name: string, setting: Setting): Se
         onChange: (value) => group.set(name, value),
         formatValue: (value) => `${Math.round(value)}${setting.unit ?? ''}`,
       });
+
+    default:
+      return custom({ ...input, Component: createTypedSetting(group, name, setting) });
   }
 };
 

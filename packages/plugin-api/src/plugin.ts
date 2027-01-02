@@ -1,5 +1,5 @@
 import type * as core from '@discord/core';
-import type { data, defineSettings, select, slider, toggle } from '@discord/settings';
+import type { data, defineSettings, number, select, slider, text, toggle } from '@discord/settings';
 import type * as mana from 'discord-mana';
 import type * as React from 'react';
 import type { PluginHelpers } from './helpers';
@@ -73,6 +73,8 @@ export interface PluginContext extends PluginHelpers {
   toggle: typeof toggle;
   select: typeof select;
   slider: typeof slider;
+  text: typeof text;
+  number: typeof number;
 
   /** For values that don't have a control. */
   data: typeof data;

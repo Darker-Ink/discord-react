@@ -28,6 +28,19 @@ export interface SliderOptions extends SettingOptions<number> {
   unit?: string;
 }
 
+export interface TextOptions extends SettingOptions<string> {
+  placeholder?: TextSource;
+
+  /** For longer text. */
+  hasLines?: boolean;
+}
+
+export interface NumberOptions extends SettingOptions<number> {
+  min?: number;
+  max?: number;
+  step?: number;
+}
+
 export interface DataOptions<Value> {
   default: Value;
   isValid: (value: unknown) => value is Value;
@@ -45,13 +58,21 @@ export interface SliderSetting extends SliderOptions {
   type: 'slider';
 }
 
+export interface TextSetting extends TextOptions {
+  type: 'text';
+}
+
+export interface NumberSetting extends NumberOptions {
+  type: 'number';
+}
+
 /** For values that need their own UI, like a custom theme. */
 export interface DataSetting<Value = unknown> extends DataOptions<Value> {
   type: 'data';
   hidden: true;
 }
 
-export type Setting = ToggleSetting | SelectSetting | SliderSetting | DataSetting;
+export type Setting = ToggleSetting | SelectSetting | SliderSetting | TextSetting | NumberSetting | DataSetting;
 
 export type SettingValue<Definition extends Setting = Setting> = Definition['default'];
 
@@ -63,6 +84,11 @@ export const select = <const Value extends string>(options: SelectOptions<Value>
 });
 
 export const slider = (options: SliderOptions): SliderSetting => ({ type: 'slider', ...options });
+
+export const text = (options: TextOptions): TextSetting => ({ type: 'text', ...options });
+
+/** A box to type a number in. */
+export const number = (options: NumberOptions): NumberSetting => ({ type: 'number', ...options });
 
 export const data = <Value>(options: DataOptions<Value>): DataSetting<Value> => ({
   type: 'data',
@@ -95,6 +121,12 @@ export const isValidValue = <Definition extends Setting>(
 
     case 'slider':
       return typeof value === 'number' && value >= setting.min && value <= setting.max;
+
+    case 'text':
+      return typeof value === 'string';
+
+    case 'number':
+      return typeof value === 'number' && value >= (setting.min ?? -Infinity) && value <= (setting.max ?? Infinity);
 
     case 'data':
       return setting.isValid(value);

@@ -2,14 +2,18 @@ export { defineSettings } from './defineSettings';
 
 export {
   data,
+  number,
   select,
   slider,
+  text,
   toggle,
   type DataSetting,
+  type NumberSetting,
   type SelectSetting,
   type Setting,
   type SettingValue,
   type SliderSetting,
+  type TextSetting,
   type ToggleSetting,
 } from './definitions';
 

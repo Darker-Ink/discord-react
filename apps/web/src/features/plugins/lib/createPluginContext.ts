@@ -1,5 +1,5 @@
 import type { PluginContext } from '@discord/plugin-api';
-import { data, defineSettings, select, slider, toggle, type SettingsGroup } from '@discord/settings';
+import { data, defineSettings, number, select, slider, text, toggle, type SettingsGroup } from '@discord/settings';
 import * as React from 'react';
 import { createHelpers } from '@/features/plugins/helpers/createHelpers';
 import { blamePlugin, findNameOf, findNames, getValue, patch, patchMethod } from '@/features/plugins/patching';
@@ -73,6 +73,8 @@ export const createPluginContext = ({ file, pluginId, onStop, onSettings }: Cont
     toggle,
     select,
     slider,
+    text,
+    number,
     data,
 
     addStyles: (css) => {
