@@ -21,11 +21,13 @@ export const deleteUnclaimedAccount = defineConfirm(() => ({
 
 /** An account that owns something can't be disabled or deleted. */
 export const ownsServers = defineAlert(() => ({
+  isButtonFocused: false,
   title: intl.string(t.DELETE_ACCOUNT_TRANSFER_OWNERSHIP_TITLE),
   subtitle: intl.string(t.DELETE_ACCOUNT_TRANSFER_OWNERSHIP_BODY),
 }));
 
 export const ownsTeams = defineAlert(() => ({
+  isButtonFocused: false,
   title: intl.string(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_TITLE),
   subtitle: intl.format(t.DELETE_ACCOUNT_TEAM_OWNERSHIP_BODY, { devPortalLink: DiscordURL.DeveloperTeams }),
 }));

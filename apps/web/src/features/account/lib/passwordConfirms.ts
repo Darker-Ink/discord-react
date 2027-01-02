@@ -22,6 +22,7 @@ const definePasswordConfirm = <Props extends object = object>(
 });
 
 const leaveFailed = defineAlert(({ reason }: { reason?: string }) => ({
+  isButtonFocused: false,
   title: intl.string(t.DELETE_ACCOUNT_ERROR),
   subtitle: reason,
 }));

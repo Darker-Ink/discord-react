@@ -34,6 +34,7 @@ export const automodModals = {
   })),
 
   cannotRemoveAutomodRule: defineAlert(({ reason }: { reason: 'community' | 'default' }) => ({
+    isButtonFocused: false,
     title: intl.string(t.GUILD_AUTOMOD_RULE_DELETE_ERROR_CONFIRM_MODAL_HEADER),
 
     subtitle: intl.string(

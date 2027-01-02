@@ -34,6 +34,7 @@ export const deniesOwnPermission = defineConfirm(({ name }: { name: string }) =>
 
 /** The guide for new members leads there. */
 export const cannotBePrivate = defineAlert(({ onOpenSettings: onClick }: { onOpenSettings: () => void }) => ({
+  isButtonFocused: false,
   title: intl.string(t.CANNOT_PRIVATIZE_CHANNEL),
   subtitle: intl.format(t.DESIGNATE_OTHER_CHANNEL_ONBOARDING_PRIVATE, { onClick }),
 }));

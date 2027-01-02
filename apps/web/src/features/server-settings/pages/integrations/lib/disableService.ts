@@ -30,6 +30,7 @@ const confirmDisable = defineConfirm(({ guild, integration }: DisableProps) => (
 }));
 
 const cannotDisable = defineAlert(({ type }: Integration) => ({
+  isButtonFocused: false,
   title: intl.string(t.DISABLE_INTEGRATION_TITLE),
 
   subtitle: intl.string(

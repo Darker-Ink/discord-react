@@ -67,6 +67,7 @@ export const answersToDropdown = defineConfirm(({ onConfirm }: { onConfirm: () =
 }));
 
 export const entireServerExclusive = defineAlert(() => ({
+  isButtonFocused: false,
   title: intl.string(t.GUILD_ROLE_SUBSCRIPTION_FORMAT_ALL_CHANNELS_DIALOG_TITLE),
   subtitle: intl.string(t.GUILD_ROLE_SUBSCRIPTION_FORMAT_ALL_CHANNELS_DIALOG_TEXT),
   buttonText: intl.string(t.GOT_IT),

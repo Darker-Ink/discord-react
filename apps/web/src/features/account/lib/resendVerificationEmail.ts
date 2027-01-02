@@ -4,6 +4,7 @@ import { defineAlert } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
 const emailSent = defineAlert(({ email }: { email: string }) => ({
+  isButtonFocused: false,
   title: intl.string(t.VERIFICATION_EMAIL_TITLE),
   subtitle: intl.format(t.VERIFICATION_EMAIL_BODY, { email }),
 }));
