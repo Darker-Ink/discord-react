@@ -4,7 +4,7 @@ Tick something once it works like it does in Discord. There are 20 items, so eac
 
 - [x] Login
 - [x] Server list
-- [ ] Channel list
+- [x] Channel list
 - [ ] Reading messages
 - [ ] Sending messages and files
 - [x] Reactions, emoji and stickers
