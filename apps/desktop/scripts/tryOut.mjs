@@ -53,7 +53,8 @@ const findPage = async () => {
       () => [],
     );
 
-    const page = pages.find(({ url }) => url.startsWith('app://'));
+    // At the first start there's an empty page for a moment, see `moveOldStorage.ts`.
+    const page = pages.find(({ url }) => url.startsWith('app://') && !url.endsWith('/blank'));
 
     if (page) {
       return page;
@@ -86,11 +87,18 @@ const connect = async (url) => {
     answers.delete(message.id);
   });
 
+  // Nothing answers anymore once the page is gone.
+  const closed = new Promise((_resolve, reject) => {
+    socket.addEventListener('close', () => reject(new Error('The page closed')));
+  });
+
+  closed.catch(() => {});
+
   return (method, params = {}) => {
     id += 1;
     socket.send(JSON.stringify({ id, method, params }));
 
-    return new Promise((resolve) => answers.set(id, resolve));
+    return Promise.race([new Promise((resolve) => answers.set(id, resolve)), closed]);
   };
 };
 
