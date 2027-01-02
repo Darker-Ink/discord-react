@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Đã gửi quá nhiều DM tới các thành viên máy chủ không phải bạn bè trong 24 giờ qua",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "Đã cách ly",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Đã tham gia Discord (lâu nhất trước)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Đã tham gia Discord (mới nhất trước)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Đã tham gia Discord (mới nhất trước)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Đơn đăng ký của {username}"
 }

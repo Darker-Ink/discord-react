@@ -103,6 +103,13 @@ export const createApplicantActions = ({ rest, dispatcher, stores }: ActionConte
       });
     },
 
+    /** What the person in the group DM for an application wrote. */
+    loadInterviewed: async (requestId: string) => {
+      dispatcher.dispatch('APPLICANT_LOADED', {
+        request: await rest.get<GuildJoinRequest>(Routes.members.anyJoinRequest(requestId)),
+      });
+    },
+
     /** Opens a group DM with the person to talk about it. Resolves with the id of the channel. */
     interview: async (requestId: string) => {
       const channel = await rest.post<RawChannel>(Routes.members.joinRequestChannel(requestId));

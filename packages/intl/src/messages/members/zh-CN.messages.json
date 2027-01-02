@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "在过去 24 小时内向服务器成员（非好友）发送过量私信",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "隔离中",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "注册 Discord 时间（时间升序排列）",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "注册 Discord 时间（时间降序排列）"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "注册 Discord 时间（时间降序排列）",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username} 的加入申请"
 }

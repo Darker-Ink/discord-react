@@ -1,4 +1,4 @@
-import { ChannelType, type Channel, type User } from '@discord/core';
+import { ChannelType, hasFlag, INTERVIEW_CHANNEL_FLAG, type Channel, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   AvatarSizes,
@@ -7,6 +7,7 @@ import {
   ChannelWelcomeHeader,
   Heading,
 } from 'discord-mana';
+import { InterviewStart } from '@/features/members';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useRecipients } from '@/shared/hooks/useRecipients';
@@ -26,7 +27,11 @@ export const PrivateChannelStart = ({ channel }: { channel: Channel }) => {
   const [recipient] = useRecipients(channel);
 
   if (channel.type === ChannelType.GroupDM) {
-    return <GroupStart channel={channel} />;
+    return hasFlag(channel.flags, INTERVIEW_CHANNEL_FLAG) ? (
+      <InterviewStart channel={channel} />
+    ) : (
+      <GroupStart channel={channel} />
+    );
   }
 
   return (

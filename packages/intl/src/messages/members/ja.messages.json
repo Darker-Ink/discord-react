@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "過去24時間に、フレンドでないサーバーメンバーに過剰な数のDMを送信した",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "隔離されました",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Discordに参加（古い順）",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Discordに参加（新しい順）"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Discordに参加（新しい順）",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username}の申請"
 }

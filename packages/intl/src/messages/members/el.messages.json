@@ -71,5 +71,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Έστειλε υπερβολικά πολλά ΑΜ σε μέλη διακομιστή που δεν είναι φίλοι τις τελευταίες 24 ώρες",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "Σε καραντίνα",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Έγινε μέλος στο Discord (τα παλαιότερα πρώτα)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Έγινε μέλος στο Discord (τα νεότερα πρώτα)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Έγινε μέλος στο Discord (τα νεότερα πρώτα)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Αίτηση του χρήστη {username}"
 }

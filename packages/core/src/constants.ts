@@ -1112,6 +1112,9 @@ export const PROVISIONAL_ACCOUNT_FLAG = 1 << 23;
 /** The flag of a private channel that's not in the list, like the ones of games. */
 export const UNLISTED_CHANNEL_FLAG = 1 << 26;
 
+/** The flag of a group DM about someone's application to a server. Its id is the one of the application. */
+export const INTERVIEW_CHANNEL_FLAG = 1 << 16;
+
 /** In seconds. */
 export const MAX_SLOWMODE = 21_600;
 

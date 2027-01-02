@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "În ultimele 24 de ore, a trimis un număr excesiv de mesaje directe către membri ai serverului care nu îi sunt prieteni",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "În carantină",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "S-a alăturat Discord (cei mai vechi)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "S-a alăturat Discord (cei mai noi)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "S-a alăturat Discord (cei mai noi)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Cererea lui {username}"
 }

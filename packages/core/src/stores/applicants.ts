@@ -119,6 +119,8 @@ export const createApplicantsStore = createEventStore<ApplicantsState>({
       lists: omit(state.lists, getApplicantListId(guildId, status)),
     }),
 
+    APPLICANT_LOADED: (state, { request }) => addRequests(state, [request]),
+
     APPLICANT_HISTORY_LOADED: (state, { guildId, userId, requests }) => ({
       ...addRequests(state, requests),
       byUser: { ...state.byUser, [getApplicantHistoryId(guildId, userId)]: requests.map(getJoinRequestId) },

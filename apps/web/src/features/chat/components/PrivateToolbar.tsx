@@ -1,9 +1,10 @@
-import { ChannelType, type CallStream, type Channel } from '@discord/core';
+import { ChannelType, hasFlag, INTERVIEW_CHANNEL_FLAG, type CallStream, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { GroupPlusIcon, HeaderBar } from 'discord-mana';
 import { LiveBadge } from '@/features/call';
 import { CallButtons } from '@/features/direct-calls';
 import { openAddPeople } from '@/features/dms';
+import { InterviewToolbar } from '@/features/members';
 import { PinsButton } from '@/features/pins';
 import { useUser } from '@/shared/hooks/useEntities';
 import { MembersButton } from './MembersButton';
@@ -29,6 +30,7 @@ export const PrivateToolbar = ({ channel, isInCall, stream }: PrivateToolbarProp
 
   return (
     <>
+      {hasFlag(channel.flags, INTERVIEW_CHANNEL_FLAG) && <InterviewToolbar channelId={channel.id} />}
       {stream && <LiveBadge stream={stream} size="large" hasQuality />}
       <CallButtons channel={channel} />
       <PinsButton channelId={channel.id} />

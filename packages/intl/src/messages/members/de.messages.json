@@ -70,5 +70,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Übermäßig viele Direktnachrichten an nicht befreundete Servermitglieder in den letzten 24 Stunden",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "In Quarantäne gestellt",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Discord beigetreten (Älteste zuerst)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Discord beigetreten (Neueste zuerst)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Discord beigetreten (Neueste zuerst)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Bewerbung von {username}"
 }

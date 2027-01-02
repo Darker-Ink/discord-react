@@ -72,5 +72,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Har sendt for mange direkte beskeder til servermedlemmer, der ikke er venner, inden for de sidste 24 timer",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "Sat i karantæne",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Tilsluttede sig Discord (ældste først)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Tilsluttede sig Discord (nyeste først)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Tilsluttede sig Discord (nyeste først)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Ansøgning fra {username}"
 }

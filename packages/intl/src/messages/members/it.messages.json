@@ -71,5 +71,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Ha inviato troppi messaggi diretti a membri del server che non sono suoi amici nelle ultime 24 ore",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "In quarantena",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Iscrizione a Discord (prima il meno recente)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Iscrizione a Discord (prima il più recente)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Iscrizione a Discord (prima il più recente)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Candidatura di {username}"
 }

@@ -72,5 +72,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Enviaste demasiados MD a miembros del servidor que no son tus amigos en las últimas 24 horas",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "En cuarentena",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Se unió a Discord (más antiguos primero)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Se unió a Discord (más recientes primero)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Se unió a Discord (más recientes primero)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Solicitud de {username}"
 }

@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "在過去 24 小時內傳送過多私訊給非好友的伺服器成員",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "已隔離",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "加入Discord 時間 (由舊到新)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "加入 Discord 時間 (由新到舊)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "加入 Discord 時間 (由新到舊)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username}的申請"
 }

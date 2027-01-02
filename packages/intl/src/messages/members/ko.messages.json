@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "지난 24시간 동안 친구가 아닌 서버 멤버에게 과도한 DM 전송",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "격리됨",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Discord 계정 생성일(오래된 순)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Discord 계정 생성일(최신순)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Discord 계정 생성일(최신순)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username} 님의 지원서"
 }

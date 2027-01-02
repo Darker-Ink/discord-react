@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Sendte uvanlig mange DM-er til servermedlemmer som ikke var vedkommendes venner, de siste 24 timene",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "I karantene",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Ble med i Discord (eldste first)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Ble med i Discord (nyeste first)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Ble med i Discord (nyeste first)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username} sin søknad"
 }

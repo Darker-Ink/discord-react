@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Lähettänyt kohtuuttomasti yksityisviestejä viimeisen 24 tunnin aikana palvelimen jäsenille, jotka eivät ole kavereita",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "Karanteenissa",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Liittynyt Discordiin (vanhimmat ensin)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Liittynyt Discordiin (uusimmat ensin)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Liittynyt Discordiin (uusimmat ensin)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Käyttäjän {username} hakemus"
 }

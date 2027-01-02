@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Za posledních 24 hodin poslal/a příliš mnoho PZ členům serveru, se kterými nejsou přáteli",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "V karanténě",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Přidání na Discord (od nejstarších)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Přidání na Discord (od nejnovějších)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Přidání na Discord (od nejnovějších)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Žádost od {username}"
 }

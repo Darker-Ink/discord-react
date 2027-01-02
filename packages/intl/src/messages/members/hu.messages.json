@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Túl sok közvetlen üzenetet küldött az elmúlt 24 órában olyan szervertagoknak, akik nem a barátai",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "Karanténba helyezve",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Csatlakozás a Discordhoz (Legrégebbiek elöl)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Csatlakozás a Discordhoz (Legújabbak elöl)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Csatlakozás a Discordhoz (Legújabbak elöl)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username} jelentkezése"
 }

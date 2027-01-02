@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Skickade väldigt många direktmeddelanden till servermedlemmar som inte var vänner de senaste 24 timmarna",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "I karantänläge",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Gick med i Discord (äldst först)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Gick med i Discord (nyast först)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Gick med i Discord (nyast först)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username}s ansökan"
 }

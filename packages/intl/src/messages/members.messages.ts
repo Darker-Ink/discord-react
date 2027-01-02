@@ -83,4 +83,5 @@ export default defineMessages({
   MEMBER_SAFETY_USERNAME_QUARANTINED: 'Quarantined',
   MEMBER_SAFETY_USER_JOINED_AT_ASC: 'Joined Discord (Oldest first)',
   MEMBER_SAFETY_USER_JOINED_AT_DESC: 'Joined Discord (Newest first)',
+  MEMBER_VERIFICATION_USERS_APPLICATION: "{username}'s application",
 });

@@ -1,4 +1,5 @@
 {
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "User can’t talk in server until they change their member name",
-  "MEMBER_SAFETY_TABLE_SEARCH_PLACEHOLDER": "Search by username or ID"
+  "MEMBER_SAFETY_TABLE_SEARCH_PLACEHOLDER": "Search by username or ID",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "{username}’s application"
 }

@@ -45,6 +45,7 @@ export interface GuildClientEvents {
   /** The list is loaded anew, from its other end. */
   APPLICANTS_RESET: ApplicantList;
 
+  APPLICANT_LOADED: { request: GuildJoinRequest };
   APPLICANT_HISTORY_LOADED: { guildId: string; userId: string; requests: GuildJoinRequest[] };
 
   ONBOARDING_CHANGE: { guildId: string; onboarding: Loadable<Onboarding> };

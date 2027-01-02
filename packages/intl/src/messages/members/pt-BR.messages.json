@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Enviou mensagens diretas excessivas para membros não amigos do servidor nas últimas 24 horas",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "Em quarentena",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Entrou no Discord (mais antigo primeiro)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Ingressou no Discord (mais recente primeiro)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Ingressou no Discord (mais recente primeiro)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Solicitação de {username}"
 }

@@ -73,5 +73,6 @@
   "MEMBER_SAFETY_UNUSUAL_DM_ACTIVITY_TOOLTIP": "Poslao/la je prekomjeran broj direktnih poruka članovima servera koji nisu prijatelji u posljednja 24 sata",
   "MEMBER_SAFETY_USERNAME_QUARANTINED": "U karanteni",
   "MEMBER_SAFETY_USER_JOINED_AT_ASC": "Pridružio/la se Discordu (počevši od najstarijeg)",
-  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Pridružio/la se Discordu (počevši od najnovijeg)"
+  "MEMBER_SAFETY_USER_JOINED_AT_DESC": "Pridružio/la se Discordu (počevši od najnovijeg)",
+  "MEMBER_VERIFICATION_USERS_APPLICATION": "Zahtjev korisnika {username}"
 }
