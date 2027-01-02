@@ -5,6 +5,7 @@ import { Popout, Tooltip } from 'discord-mana';
 import { memo, useRef, useState } from 'react';
 import { useChannelRow } from '@/features/channel-list/hooks/useChannelRow';
 import { useUserDrop } from '@/features/channel-list/hooks/useUserDrop';
+import { useVoiceNames } from '@/features/channel-list/hooks/useVoiceNames';
 import type { ChannelItem } from '@/features/channel-list/lib/listItems';
 import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
 import { renderVoiceInfo } from '@/features/channel-list/lib/voiceInfo';
@@ -41,6 +42,7 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
   const rowRef = useRef<HTMLLIElement>(null);
   const [isPopoutOpen, setPopoutOpen] = useState(false);
   const [isHovered, setHovered] = useState(false);
+  const names = useVoiceNames(guild.id, states);
   const gate = useVerificationGate(guild.id);
   const { can } = usePermissions(id);
   const { isOver, dropProps } = useUserDrop(channel);
@@ -97,7 +99,7 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
             onClick={isLocked ? undefined : click}
             tooltip={isFull ? intl.string(t.UNABLE_TO_JOIN_CHANNEL_FULL) : null}
             dragProps={{ ...dragProps, ...dropProps }}
-            label={getRowLabel({ channel, isUnread, mentionCount })}
+            label={getRowLabel({ channel, isUnread, mentionCount, names })}
             height={height}
             isSelected={isSelected}
             isUnread={isUnread && isConnected}
