@@ -53,7 +53,7 @@ export const addFriend = async (user: Person, options: FriendRequestOptions = {}
   }
 
   // Discord only asks about strangers itself while it isn't known that they're one.
-  return request(user, isStranger === false ? { ...options, confirmStranger: true } : options);
+  return request(user, isStranger === false ? { confirmStranger: true, ...options } : options);
 };
 
 /** Says to Discord that it didn't ask about strangers yet. */
