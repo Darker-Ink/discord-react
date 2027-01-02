@@ -1,4 +1,5 @@
 import { intl, t, type PlainMessage } from '@discord/i18n';
+import { clsx } from 'clsx';
 import { BoostGemIcon, Clickable, Text, Tooltip } from 'discord-mana';
 import { useUnlock } from '@/features/boosts/hooks/useUnlock';
 import styles from './UnlockMark.module.css';
@@ -12,15 +13,17 @@ interface UnlockMarkProps {
 
   /** Like "LVL 2". */
   level: PlainMessage;
+
+  className?: string;
 }
 
 /** Next to the name of something that needs boosts: the level for it, or that it's unlocked. */
-export const UnlockMark = ({ guildId, isUnlocked, skuId, level }: UnlockMarkProps) => {
+export const UnlockMark = ({ guildId, isUnlocked, skuId, level, className }: UnlockMarkProps) => {
   const unlock = useUnlock(guildId, skuId);
 
   const mark = (
     <Tooltip position="left" text={intl.string(isUnlocked ? t.PREMIUM_GUILD_INCLUDED : t.CLICK_TO_LEARN_MORE)}>
-      <div className={styles.mark}>
+      <div className={clsx(styles.mark, className)}>
         <BoostGemIcon
           className={styles.icon}
           size="custom"

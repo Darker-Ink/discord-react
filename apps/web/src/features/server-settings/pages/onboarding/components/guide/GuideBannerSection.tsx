@@ -37,6 +37,7 @@ export const GuideBannerSection = ({ guild }: { guild: Guild }) => {
         </Heading>
 
         <UnlockMark
+          className={styles.mark}
           guildId={guild.id}
           isUnlocked={isUnlocked}
           skuId={PowerupSku.Level2}

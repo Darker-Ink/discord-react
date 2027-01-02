@@ -1,11 +1,18 @@
 .header {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   align-items: center;
 }
 
 .title {
   margin-bottom: 8px;
+}
+
+.header .mark {
+  margin-bottom: 8px;
+  padding-inline: 4px;
+  color: var(--interactive-text-default);
+  border-radius: var(--radius-md);
 }
 
 .explainer {
