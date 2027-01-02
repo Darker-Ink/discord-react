@@ -1,7 +1,7 @@
 import type { DirectoryApplication } from '@discord/core';
 import { getLanguageName, intl, LOCALES, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Button, FileIcon, Heading, LinkIcon, LockIcon, ServerIcon, StackedGuildIcons, Text } from 'discord-mana';
+import { Clickable, FileIcon, Heading, LinkIcon, LockIcon, ServerIcon, StackedGuildIcons, Text } from 'discord-mana';
 import { GuildFeature } from 'discord-api-types/v10';
 import type { ReactNode } from 'react';
 import { useMutualServers } from '@/features/discovery/hooks/useMutualServers';
@@ -113,13 +113,15 @@ export const AppFactList = ({ app, isGrid = false }: AppFactListProps) => {
         <Fact title={intl.string(t.APP_DIRECTORY_PROFILE_CATEGORIES_HEADING)}>
           <div className={styles.categories}>
             {categories.map(({ id, name }) => (
-              <Button
+              <Clickable
                 key={id}
-                variant="secondary"
-                size="sm"
-                text={name}
+                className={styles.category}
                 onClick={() => openAppSearch({ query: '', categoryId: id })}
-              />
+              >
+                <Text variant="body-sm/semibold" color="redesign-button-tertiary-text">
+                  {name}
+                </Text>
+              </Clickable>
             ))}
           </div>
         </Fact>

@@ -128,7 +128,7 @@ export const AppPictures = ({ name, items: allItems }: AppPicturesProps) => {
       {count > 1 && (
         <div className={styles.pages}>
           <Clickable className={styles.arrow} aria-label={intl.string(t.BACK)} onClick={() => show(index - 1)}>
-            <ArrowLargeLeftIcon size="xs" color="currentColor" />
+            <ArrowLargeLeftIcon size="sm" color="currentColor" />
           </Clickable>
 
           <div className={styles.dots}>
@@ -143,7 +143,7 @@ export const AppPictures = ({ name, items: allItems }: AppPicturesProps) => {
           </div>
 
           <Clickable className={styles.arrow} aria-label={intl.string(t.NEXT)} onClick={() => show(index + 1)}>
-            <ArrowLargeRightIcon size="xs" color="currentColor" />
+            <ArrowLargeRightIcon size="sm" color="currentColor" />
           </Clickable>
         </div>
       )}
