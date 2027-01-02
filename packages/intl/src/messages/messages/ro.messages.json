@@ -222,6 +222,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Selectează cel mult {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Selectează cel puțin {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Acțiuni pentru mesaj",
+  "NEWS_CHANNEL_PUBLISH": "Publică",
+  "NEWS_CHANNEL_PUBLISHED": "Publicat",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "De-abia am sosit, salut!",
   "NEW_MESSAGES": "{count, plural, one {# mesaj nou} other {# mesaje noi}} de la {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ mesaje noi de la {timestamp, time, short}",

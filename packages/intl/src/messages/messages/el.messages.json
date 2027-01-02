@@ -225,6 +225,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Επίλεξε το πολύ {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Επίλεξε τουλάχιστον {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Ενέργειες Μηνύματος",
+  "NEWS_CHANNEL_PUBLISH": "Δημοσίευση",
+  "NEWS_CHANNEL_PUBLISHED": "Δημοσιεύθηκε",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Είμαι καινούργιος εδώ, πες ένα γεια!",
   "NEW_MESSAGES": "{count, plural, one {# νέο μήνυμα} other {# νέα μηνύματα}} από {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ νέα μηνύματα από {timestamp, time, short}",

@@ -224,6 +224,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Wybierz maksymalnie {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Wybierz co najmniej {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Działania związane z wiadomościami",
+  "NEWS_CHANNEL_PUBLISH": "Opublikuj",
+  "NEWS_CHANNEL_PUBLISHED": "Opublikowano",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Jestem tutaj nowy(-a), przywitaj się!",
   "NEW_MESSAGES": "{count, plural, one {# nowa wiadomość} other {# nowe wiadomości}} od {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ nowych wiadomości od {timestamp, time, short}",

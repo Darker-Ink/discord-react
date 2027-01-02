@@ -227,6 +227,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "選択できる上限数は{count}です",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "少なくとも {count} つ選択してください",
   "MESSAGE_UTILITIES_A11Y_LABEL": "メッセージ操作",
+  "NEWS_CHANNEL_PUBLISH": "公開",
+  "NEWS_CHANNEL_PUBLISHED": "公開済み",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "新しい参加者です、よろしくお願いします！",
   "NEW_MESSAGES": "{timestamp, time, short}以来{count, number}件の新着メッセージ",
   "NEW_MESSAGES_ESTIMATED": "{timestamp, time, short}から{count}+件の新着メッセージ",

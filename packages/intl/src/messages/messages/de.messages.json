@@ -216,6 +216,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Wähle höchstens {count} aus",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Wähle mindestens {count} aus.",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Nachrichtenaktionen",
+  "NEWS_CHANNEL_PUBLISH": "Veröffentlichen",
+  "NEWS_CHANNEL_PUBLISHED": "Veröffentlicht",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Ich bin neu hier, sagt Hi!",
   "NEW_MESSAGES": "{count, plural, one {# neue Nachricht} other {# neue Nachrichten}} seit {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ neue Nachrichten seit {timestamp, time, short}",

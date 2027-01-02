@@ -219,6 +219,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Vælg højst {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Vælg mindst {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Handlinger for besked",
+  "NEWS_CHANNEL_PUBLISH": "Udgiv",
+  "NEWS_CHANNEL_PUBLISHED": "Udgivet",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Jeg er ny her, sig hej!",
   "NEW_MESSAGES": "{count, plural, one {# ny besked} other {# nye beskeder}} siden {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ nye beskeder siden {timestamp, time, short}",

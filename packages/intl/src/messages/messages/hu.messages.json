@@ -225,6 +225,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Válassz legfeljebb ennyit: {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Válassz legalább ennyit: {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Üzenetműveletek",
+  "NEWS_CHANNEL_PUBLISH": "Közzététel",
+  "NEWS_CHANNEL_PUBLISHED": "Közzétéve",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Új vagyok itt, üdvözölj!",
   "NEW_MESSAGES": "{count, number} új üzenet {timestamp, time, short} óta",
   "NEW_MESSAGES_ESTIMATED": "{count}+ új üzenet {timestamp, time, short} óta",

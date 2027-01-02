@@ -228,6 +228,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Выберите не более {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Выберите хотя бы {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Действия с сообщениями",
+  "NEWS_CHANNEL_PUBLISH": "Опубликовать",
+  "NEWS_CHANNEL_PUBLISHED": "Опубликовано",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Я тут впервые, встречайте!",
   "NEW_MESSAGES": "{count, plural, one {# новое сообщение} few {# новых сообщения} other {# новых сообщений}} с {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ новых сообщений с {timestamp, time, short}",

@@ -227,6 +227,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "최대 {count}개 선택",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "최소 {count}개 선택",
   "MESSAGE_UTILITIES_A11Y_LABEL": "메시지 작업",
+  "NEWS_CHANNEL_PUBLISH": "발행",
+  "NEWS_CHANNEL_PUBLISHED": "발행 완료",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "저 새로 들어왔어요, 환영해 주세요!",
   "NEW_MESSAGES": "{timestamp, time, short} 이후로 읽지 않은 메시지가 {count, number}개 있어요",
   "NEW_MESSAGES_ESTIMATED": "{timestamp, time, short} 이후로 읽지 않은 메시지가 {count}개 이상 있어요",

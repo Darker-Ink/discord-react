@@ -228,6 +228,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "最多可選擇 {count} 個",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "需選擇至少 {count} 則",
   "MESSAGE_UTILITIES_A11Y_LABEL": "訊息操作",
+  "NEWS_CHANNEL_PUBLISH": "發佈",
+  "NEWS_CHANNEL_PUBLISHED": "已發佈",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "我是新手，大家好！",
   "NEW_MESSAGES": "自 {timestamp, time, short} 以來有 {count, number} 則新訊息",
   "NEW_MESSAGES_ESTIMATED": "自 {timestamp, time, short} 有 {count}+ 則新訊息",

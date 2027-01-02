@@ -224,6 +224,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Избери най-много {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Избери поне {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Действия със съобщения",
+  "NEWS_CHANNEL_PUBLISH": "Публикувай",
+  "NEWS_CHANNEL_PUBLISHED": "Публикувано",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Отскоро съм тук, кажете „Здравей!“",
   "NEW_MESSAGES": "{count, plural, one {# ново съобщение} other {# нови съобщения}} от {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ нови съобщения от {timestamp, time, short}",

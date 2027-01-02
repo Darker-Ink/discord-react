@@ -219,6 +219,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Selecteer maximaal {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Selecteer minstens {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Berichtacties",
+  "NEWS_CHANNEL_PUBLISH": "Publiceren",
+  "NEWS_CHANNEL_PUBLISHED": "Gepubliceerd",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Ik ben nieuw hier! Kom gedag zeggen!",
   "NEW_MESSAGES": "{count, plural, one {# nieuw bericht} other {# nieuwe berichten}} sinds {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ nieuwe berichten sinds {timestamp, time, short}",

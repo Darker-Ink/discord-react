@@ -220,6 +220,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Najviše možeš odabrati {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Odaberi najmanje {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Radnje s porukama",
+  "NEWS_CHANNEL_PUBLISH": "Objavi",
+  "NEWS_CHANNEL_PUBLISHED": "Objavljeno",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Ja sam ovdje novi/nova, pozdravite me!",
   "NEW_MESSAGES": "{count, plural, one {# nova poruka} few {# nove poruke} other {# novih poruka}} od {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ novih poruka od {timestamp, time, short}",

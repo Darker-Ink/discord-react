@@ -221,6 +221,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Välj högst {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Välj minst {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Meddelandeåtgärder",
+  "NEWS_CHANNEL_PUBLISH": "Publicera",
+  "NEWS_CHANNEL_PUBLISHED": "Publicerat",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Jag är ny här, säg hej!",
   "NEW_MESSAGES": "{count, plural, one {# nytt meddelande} other {# nya meddelanden}} sedan {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ nya meddelanden sedan {timestamp, time, short}",

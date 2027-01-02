@@ -227,6 +227,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Valitse enintään {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Valitse vähintään {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Viestitoiminnot",
+  "NEWS_CHANNEL_PUBLISH": "Julkaise",
+  "NEWS_CHANNEL_PUBLISHED": "Julkaistu",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Olen uusi täällä, tervehdi minua!",
   "NEW_MESSAGES": "{count, plural, one {# uusi viesti} other {# uutta viestiä}} klo {timestamp, time, short} lähtien",
   "NEW_MESSAGES_ESTIMATED": "Yli {count} uutta viestiä klo {timestamp, time, short} lähtien",

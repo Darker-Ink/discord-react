@@ -226,6 +226,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Galima pasirinkti iki {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Reikia pasirinkti bent {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Veiksmai su žinutėmis",
+  "NEWS_CHANNEL_PUBLISH": "Publikuoti",
+  "NEWS_CHANNEL_PUBLISHED": "Paskelbta",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Aš čia pirmą kartą, užkalbinkit!",
   "NEW_MESSAGES": "{count, plural, one {# naujas pranešimas} few {# nauji pranešimai} other {# naujų pranešimų}} nuo {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ nauji pranešimai nuo {timestamp, time, short}",

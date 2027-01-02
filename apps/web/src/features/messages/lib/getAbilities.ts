@@ -11,6 +11,10 @@ export interface ChannelAbilities {
   canUseReactions: boolean;
 
   canManageMessages: boolean;
+
+  /** To the channels that follow this one. */
+  canPublish: boolean;
+
   canPin: boolean;
   canStartThreads: boolean;
   canReadHistory: boolean;
@@ -26,6 +30,8 @@ export interface MessageAbilities {
   canPin: boolean;
   canReact: boolean;
   canForward: boolean;
+  canPublish: boolean;
+  canReport: boolean;
   canSuppressEmbeds: boolean;
   canEndPoll: boolean;
   canStartThread: boolean;
@@ -67,6 +73,10 @@ const isEditable = ({ type, flags = 0, poll, message_snapshots: forwarded = [] }
   return EDITABLE.has(type) && !poll && forwarded.length === 0 && (flags & MessageFlags.IsVoiceMessage) === 0;
 };
 
+const isPublishable = ({ type, poll, message_reference: reference }: Message) => {
+  return type === MessageType.Default && !poll && !reference;
+};
+
 const hasOpenPoll = ({ poll }: Message) => {
   return Boolean(poll && !poll.results?.is_finalized && (!poll.expiry || Date.parse(poll.expiry) > Date.now()));
 };
@@ -78,6 +88,8 @@ const NOTHING: MessageAbilities = {
   canPin: false,
   canReact: false,
   canForward: false,
+  canPublish: false,
+  canReport: false,
   canSuppressEmbeds: false,
   canEndPoll: false,
   canStartThread: false,
@@ -101,6 +113,8 @@ export const getAbilities = (message: Message, channel: ChannelAbilities, viewer
     canPin: channel.canPin && !isSystemMessage(message),
     canReact: channel.canAddReactions,
     canForward: canForward(message),
+    canPublish: channel.canPublish && (isOwn || channel.canManageMessages) && isPublishable(message),
+    canReport: !isOwn && !isSystemMessage(message),
     canSuppressEmbeds: canModerate && embeds.length > 0,
     canEndPoll: isOwn && hasOpenPoll(message),
     canStartThread: channel.canStartThreads && !isSystemMessage(message) && !(flags & MessageFlags.HasThread),

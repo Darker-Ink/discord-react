@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { messages } from '@discord/settings';
 import {
   AccessibilityPreferencesContext,
+  AnnouncementsIcon,
   ArrowAngleLeftUpIcon,
   ArrowAngleRightUpIcon,
   BookmarkIcon,
@@ -18,6 +19,7 @@ import {
   HoverBarSeparator,
   IdIcon,
   LinkIcon,
+  MessageFlags,
   PinIcon,
   RetryIcon,
   ThreadIcon,
@@ -28,7 +30,7 @@ import {
 import { useContext } from 'react';
 import { useStore } from 'zustand';
 import { startEditing } from '@/features/composer';
-import { addBookmark, openForward, removeBookmark } from '@/features/message-modals';
+import { addBookmark, openForward, openPublish, removeBookmark } from '@/features/message-modals';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useMessageThread } from '@/features/messages/hooks/useMessageThread';
 import { useQuickReactions } from '@/features/messages/hooks/useQuickReactions';
@@ -151,7 +153,8 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
   const thread = useMessageThread(message);
   const { onOpenThread } = useMessageActions();
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
-  const { canReact, canReply, canEdit, canDelete, canForward, canStartThread } = abilities;
+  const { canReact, canReply, canEdit, canDelete, canForward, canPublish, canStartThread } = abilities;
+  const isPublished = ((message.flags ?? 0) & MessageFlags.Crossposted) !== 0;
   const isExpanded = isShiftPressed && !keyboardModeEnabled && !hasOpenPopout;
 
   return (
@@ -195,6 +198,15 @@ export const MessageToolbar = ({ message }: { message: Message }) => {
           label={intl.string(t.VIEW_THREAD)}
           icon={ThreadIcon}
           onClick={(event) => onOpenThread?.(thread.id, event)}
+        />
+      )}
+
+      {canPublish && (
+        <HoverBarButton
+          label={intl.string(isPublished ? t.NEWS_CHANNEL_PUBLISHED : t.NEWS_CHANNEL_PUBLISH)}
+          icon={AnnouncementsIcon}
+          onClick={() => void openPublish(message)}
+          disabled={isPublished}
         />
       )}
 

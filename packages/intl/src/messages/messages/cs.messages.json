@@ -222,6 +222,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Vyber max. {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Musíš vybrat alespoň {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Akce se zprávou",
+  "NEWS_CHANNEL_PUBLISH": "Publikovat",
+  "NEWS_CHANNEL_PUBLISHED": "Publikováno",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Ještě to tu neznám, provedete mě tady?",
   "NEW_MESSAGES": "{count, plural, one {# nová zpráva} few {# nové zprávy} other {# nových zpráv}} od {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ nových zpráv od {timestamp, time, short}",

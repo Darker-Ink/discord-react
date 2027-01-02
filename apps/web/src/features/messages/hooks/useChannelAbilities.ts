@@ -2,6 +2,7 @@ import { isLurking, isPrivateChannel, isThread, Permissions, type Channel } from
 import { useMemo } from 'react';
 import { useTimeoutEnd } from '@/features/composer/hooks/useTimeoutEnd';
 import { useThreadPrivacy } from '@/features/threads/hooks/useThreadPrivacy';
+import { useCanFollow } from '@/shared/hooks/useCanFollow';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import type { ChannelAbilities } from '@/features/messages/lib/getAbilities';
 import { useCurrentUser, useGuild, useMember } from '@/shared/hooks/useEntities';
@@ -12,6 +13,7 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
   const { can } = usePermissions(channel.id);
   const isPrivate = isPrivateChannel(channel);
   const canSend = useCanSend(channel);
+  const canPublish = useCanFollow(channel) && canSend;
   const isLocked = isThread(channel) && channel.thread_metadata?.locked === true && !can(Permissions.ManageThreads);
 
   const isClosed = isLocked && channel.thread_metadata?.archived === true;
@@ -36,6 +38,7 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
       canAddReactions,
       canUseReactions,
       canManageMessages,
+      canPublish,
       canPin,
       canStartThreads,
       canReadHistory,
@@ -46,6 +49,7 @@ export const useChannelAbilities = (channel: Channel): ChannelAbilities => {
       canAddReactions,
       canUseReactions,
       canManageMessages,
+      canPublish,
       canPin,
       canStartThreads,
       canReadHistory,

@@ -224,6 +224,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "En çok {count} adet seç",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "En az {count} adet seç",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Mesaj Eylemleri",
+  "NEWS_CHANNEL_PUBLISH": "Yayınla",
+  "NEWS_CHANNEL_PUBLISHED": "Yayınlandı",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Buralarda yeniyim, merhaba de!",
   "NEW_MESSAGES": "{timestamp, time, short} vaktinden beri {count, number} yeni mesaj",
   "NEW_MESSAGES_ESTIMATED": "{timestamp, time, short} vaktinden beri {count}+ yeni mesaj",

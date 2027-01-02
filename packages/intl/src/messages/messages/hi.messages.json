@@ -225,6 +225,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "ज़्यादा से ज़्यादा {count} सिलेक्ट करें",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "कम से कम {count} सलेक्ट करें",
   "MESSAGE_UTILITIES_A11Y_LABEL": "मैसेज एक्शन",
+  "NEWS_CHANNEL_PUBLISH": "पब्लिश करें",
+  "NEWS_CHANNEL_PUBLISHED": "पब्लिश किया गया",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "मैं यहां नया हूं, हैलो बोलो!",
   "NEW_MESSAGES": "{timestamp, time, short} से {count, plural, one {# नया मैसेज} other {# नए मैसेज}}",
   "NEW_MESSAGES_ESTIMATED": "{timestamp, time, short} से {count}+ नए मैसेज",

@@ -225,6 +225,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "选择至多 {count} 项",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "选择至少 {count} 项",
   "MESSAGE_UTILITIES_A11Y_LABEL": "消息操作",
+  "NEWS_CHANNEL_PUBLISH": "发布",
+  "NEWS_CHANNEL_PUBLISHED": "已发布",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "初来乍到，打个招呼吧！",
   "NEW_MESSAGES": "自从 {timestamp, time, short} 以来有 {count, number} 条新消息",
   "NEW_MESSAGES_ESTIMATED": "自从 {timestamp, time, short} 以来有 {count} 条以上的新消息",

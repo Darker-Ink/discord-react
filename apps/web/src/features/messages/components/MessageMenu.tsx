@@ -168,8 +168,7 @@ export const MessageMenu = ({ message, target, onClose }: MessageMenuProps) => {
         {(abilities.canDelete || sendState === 'failed') &&
           renderItem(t.DELETE_MESSAGE, TrashIcon, (event) => remove(message, event), true)}
 
-        {abilities.canForward &&
-          message.author.id !== viewer.userId &&
+        {abilities.canReport &&
           renderItem(t.REPORT_MESSAGE_MENU_OPTION, FlagIcon, () => void openReportMessage(message), true)}
       </MenuGroup>
 

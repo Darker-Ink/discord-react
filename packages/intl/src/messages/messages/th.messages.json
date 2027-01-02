@@ -225,6 +225,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "เลือก {count}ที่มากที่สุด",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "เลือกอย่างน้อย {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "การดำเนินการสำหรับข้อความ",
+  "NEWS_CHANNEL_PUBLISH": "เผยแพร่",
+  "NEWS_CHANNEL_PUBLISHED": "เผยแพร่แล้ว",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "ฉันเป็นสมาชิกใหม่ของที่นี่ สวัสดี!",
   "NEW_MESSAGES": "{count, number} ข้อความใหม่ ตั้งแต่ {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ ข้อความใหม่ เมื่อ {timestamp, time, short}",

@@ -250,6 +250,8 @@ export default defineMessages({
   MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT: 'Select at most {count}',
   MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT: 'Select at least {count}',
   MESSAGE_UTILITIES_A11Y_LABEL: 'Message Actions',
+  NEWS_CHANNEL_PUBLISH: 'Publish',
+  NEWS_CHANNEL_PUBLISHED: 'Published',
   NEW_MEMBER_BADGE_TOOLTIP_TEXT: "I'm new here, say hi!",
   NEW_MESSAGES: '{count, plural, one {# new message} other {# new messages}} since {timestamp, time, short}',
   NEW_MESSAGES_ESTIMATED: '{count}+ new messages since {timestamp, time, short}',

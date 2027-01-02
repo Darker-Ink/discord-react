@@ -225,6 +225,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Chọn tối đa {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Chọn ít nhất {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Tác Vụ Tin Nhắn",
+  "NEWS_CHANNEL_PUBLISH": "Phát hành",
+  "NEWS_CHANNEL_PUBLISHED": "Đã Đăng",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Tôi là người mới, chào cái nào!",
   "NEW_MESSAGES": "{count, number} tin nhắn mới từ lúc {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ các tin nhắn mới từ {timestamp, time, short}",

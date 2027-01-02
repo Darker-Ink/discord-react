@@ -222,6 +222,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Velg maks {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Velg minst {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Meldingshandlinger",
+  "NEWS_CHANNEL_PUBLISH": "Utgiver",
+  "NEWS_CHANNEL_PUBLISHED": "Publisert",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Jeg er ny her. Si hei!",
   "NEW_MESSAGES": "{count, plural, one {# ny melding} other {# nye meldinger}} siden {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count} + nye meldinger siden {timestamp, time, short}",

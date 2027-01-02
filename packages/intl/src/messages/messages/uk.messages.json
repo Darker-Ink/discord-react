@@ -226,6 +226,8 @@
   "MESSAGE_SELECT_COMPONENT_MAX_SELECT_REQUIREMENT": "Оберіть не більше {count}",
   "MESSAGE_SELECT_COMPONENT_SELECT_REQUIREMENT": "Обрати як мінімум {count}",
   "MESSAGE_UTILITIES_A11Y_LABEL": "Дії з повідомленнями",
+  "NEWS_CHANNEL_PUBLISH": "Опублікувати",
+  "NEWS_CHANNEL_PUBLISHED": "Опубліковано",
   "NEW_MEMBER_BADGE_TOOLTIP_TEXT": "Я тут новачок, зустрічайте!",
   "NEW_MESSAGES": "{count, plural, one {# нове повідомлення} few {# нових повідомлення} other {# нових повідомлень}} з {timestamp, time, short}",
   "NEW_MESSAGES_ESTIMATED": "{count}+ нових повідомлень з {timestamp, time, short}",

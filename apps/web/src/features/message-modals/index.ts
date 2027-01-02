@@ -5,6 +5,7 @@ export {
   openForward,
   openPinMessage,
   openPollVotes,
+  openPublish,
   openReactions,
   openRemoveEmbeds,
   openReportFirstMessage,

@@ -47,6 +47,9 @@ export const openUnpinMessage = (message: Message) => {
   return messageModals.unpinMessage.open({ message: toModalMessage(message) });
 };
 
+/** Asks before it goes to every channel that follows this one. */
+export const openPublish = (message: Message) => messageModals.publishMessage.open({ message });
+
 export const openEditPublished = (message: Message, content: string) => {
   return messageModals.editPublishedMessage.open({ message: toModalMessage(message), content });
 };
