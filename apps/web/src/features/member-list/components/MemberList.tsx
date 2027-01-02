@@ -1,6 +1,7 @@
 import { ChannelType, isThread, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MessageActionsContext, type MessageActions } from 'discord-mana';
+import { useMemo } from 'react';
 import { LINK_ACTIONS } from '@/features/links';
 import { PROFILE_POPOUT } from '@/features/user-profile';
 import { ResolversProvider } from '@/shared/components/ResolversProvider';
@@ -11,8 +12,6 @@ import { GroupMembers } from './GroupMembers';
 import { GuildMembers } from './GuildMembers';
 import styles from './MemberList.module.css';
 import { ThreadMembers } from './ThreadMembers';
-
-const ACTIONS: MessageActions = { ...LINK_ACTIONS, ...PROFILE_POPOUT };
 
 const Members = ({ channel }: { channel: Channel }) => {
   const parent = useChannel(channel.parent_id);
@@ -38,13 +37,16 @@ const OpenMemberList = ({ channel }: { channel: Channel }) => {
   const name = useChannelName(channel);
   const resolvers = useResolvers(channel.guild_id);
 
+  // Not outside, because these files and this one import each other.
+  const actions = useMemo<MessageActions>(() => ({ ...LINK_ACTIONS, ...PROFILE_POPOUT }), []);
+
   return (
     <aside
       className={styles.container}
       aria-label={channel.guild_id && intl.formatToPlainString(t.MEMBERS_LIST_LANDMARK_LABEL, { channel: name })}
     >
       <ResolversProvider resolvers={resolvers}>
-        <MessageActionsContext.Provider value={ACTIONS}>
+        <MessageActionsContext.Provider value={actions}>
           <Members channel={channel} />
         </MessageActionsContext.Provider>
       </ResolversProvider>
