@@ -107,6 +107,7 @@
   "UNCATEGORIZED": "カテゴリーなし",
   "UNLOCK_FORUM_POST": "投稿をロック解除",
   "UNLOCK_THREAD": "スレッドをロック解除",
+  "UNPIN_CHANNEL": "チャンネルのピンを外す",
   "VOICE_CHANNELS_CATEGORY_BUTTON_COLLAPSE": "ボイスチャンネルを非表示",
   "VOICE_CHANNELS_CATEGORY_BUTTON_EXPAND": "全て表示",
   "VOICE_CHANNELS_CATEGORY_HEADER": "現在アクティブ",

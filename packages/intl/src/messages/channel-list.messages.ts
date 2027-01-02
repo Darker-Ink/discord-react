@@ -116,6 +116,7 @@ export default defineMessages({
   UNCATEGORIZED: 'Uncategorized',
   UNLOCK_FORUM_POST: 'Unlock post',
   UNLOCK_THREAD: 'Unlock Thread',
+  UNPIN_CHANNEL: 'Unpin Channel',
   VOICE_CHANNELS_CATEGORY_BUTTON_COLLAPSE: 'Hide Voice Channels',
   VOICE_CHANNELS_CATEGORY_BUTTON_EXPAND: 'Show All',
   VOICE_CHANNELS_CATEGORY_HEADER: 'Active Now',

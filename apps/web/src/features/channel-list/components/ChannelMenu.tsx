@@ -2,6 +2,7 @@ import {
   ChannelType,
   getInheritedNotificationLevel,
   getOverride,
+  isFavorited,
   isVocal,
   Permissions,
   STAGE_MODERATOR_PERMISSIONS,
@@ -42,6 +43,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const isDeveloper = useDeveloperMode();
   const { categories, hasSiblings, isFirst, isLast } = useChannelSiblings(channel, guild.id);
 
+  const isPinned = isFavorited(channel.id, settings);
   const hasHiddenNames = useHiddenNames()[channel.id] ?? false;
   const status = useClientStore('voiceChannels', ({ info }) => info[guild.id]?.[channel.id]?.status) ?? undefined;
   const isConnected = useClientStore('ownVoice', ({ channelId }) => channelId === channel.id);
@@ -91,7 +93,12 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
           action={() => openInvite(guild.id, channel.id)}
         />
 
-        <MenuItem id="pin" label={intl.string(t.PIN_CHANNEL_TO_TOP)} />
+        <MenuItem
+          id="pin"
+          label={intl.string(isPinned ? t.UNPIN_CHANNEL : t.PIN_CHANNEL_TO_TOP)}
+          action={() => void client.guilds.setChannelPinned(guild.id, channel.id, !isPinned)}
+        />
+
         {renderCopyItem(intl.string(t.COPY_LINK), getChannelLink(guild.id, channel.id))}
       </MenuGroup>
 
