@@ -10,7 +10,15 @@ export const thumbHashToApproximateAspectRatio = (hash: Uint8Array) => {
   return lx / ly;
 };
 
-export const thumbHashToRGBA = (hash: Uint8Array, { detail = 1, pop = 1 }: { detail?: number; pop?: number } = {}) => {
+export interface ThumbHashOptions {
+  detail?: number;
+  /** How strong the colors are. */
+  pop?: number;
+  /** How strong light and dark are. Messages show half of it. */
+  contrast?: number;
+}
+
+export const thumbHashToRGBA = (hash: Uint8Array, { detail = 1, pop = 1, contrast = 0.5 }: ThumbHashOptions = {}) => {
   const { PI, min, max, cos, round } = Math;
   const header24 = hash[0] | (hash[1] << 8) | (hash[2] << 16);
   const header16 = hash[3] | (hash[4] << 8);
@@ -36,7 +44,7 @@ export const thumbHashToRGBA = (hash: Uint8Array, { detail = 1, pop = 1 }: { det
         ac.push((((hash[acStart + (acIndex >> 1)] >> ((acIndex++ & 1) << 2)) & 15) / 7.5 - 1) * scale);
     return ac;
   };
-  const lAc = decodeChannel(lx, ly, lScale / 2);
+  const lAc = decodeChannel(lx, ly, lScale * contrast);
   const pAc = decodeChannel(3, 3, pScale * pop);
   const qAc = decodeChannel(3, 3, qScale * pop);
   const aAc = hasAlpha ? decodeChannel(5, 5, aScale) : [];

@@ -6,8 +6,8 @@ import styles from './SourceTile.module.css';
 interface SourceTileProps {
   name: string;
 
-  /** What it looks like, as an address. Null shows an icon instead. */
-  preview: string | null;
+  /** What it looks like, as an address. */
+  preview: string;
 
   /** Before the name. */
   icon: ReactNode;
@@ -24,11 +24,7 @@ export const SourceTile = ({ name, preview, icon, action, isSelected = false, on
   <Clickable className={clsx(styles.source, isSelected && styles.selected)} onClick={onClick}>
     <div className={styles.frame}>
       <div className={styles.preview}>
-        {preview ? (
-          <img className={styles.image} src={preview} alt="" />
-        ) : (
-          <div className={styles.placeholder}>{icon}</div>
-        )}
+        <img className={styles.image} src={preview} alt="" />
 
         <div className={styles.overlay}>
           <Text className={styles.action} variant="body-sm/medium" color="none">

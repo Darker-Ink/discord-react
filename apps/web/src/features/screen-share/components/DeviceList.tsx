@@ -2,6 +2,7 @@ import type { VoiceDevice } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text, VideoIcon } from 'discord-mana';
 import { useEffect } from 'react';
+import { getCameraPicture } from '@/features/screen-share/lib/cameraPictures';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
@@ -50,11 +51,11 @@ export const DeviceList = ({ selectedId, onSelect }: DeviceListProps) => {
 
   return (
     <div className={listStyles.grid}>
-      {cameras.map((camera) => (
+      {cameras.map((camera, index) => (
         <SourceTile
           key={camera.id}
           name={camera.name}
-          preview={null}
+          preview={getCameraPicture(index)}
           icon={<VideoIcon size="xs" />}
           action={intl.string(t.GO_LIVE_DEVICE_HOVER_CTA)}
           isSelected={camera.id === selectedId}

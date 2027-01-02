@@ -1,4 +1,4 @@
-import type { ScreenSourceKind } from '@discord/core';
+import { SOURCE_HEIGHT, StreamPreset, type ScreenSourceKind, type VoiceDevice } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import {
@@ -11,6 +11,7 @@ import {
   type ModalRenderProps,
 } from 'discord-mana';
 import { useState } from 'react';
+import { findMicrophone } from '@/features/screen-share/lib/findMicrophone';
 import { share, shareChoice } from '@/features/screen-share/lib/shareScreen';
 import { SegmentedControl, type Segment } from '@/shared/components/SegmentedControl';
 import { client } from '@/shared/lib/client';
@@ -31,7 +32,7 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
   const hasSystemPicker = window.desktop?.screens.hasSystemPicker ?? false;
   const [tab, setTab] = useState<Tab>('window');
   const [pickedKind, setPickedKind] = useState<ScreenSourceKind | null>(null);
-  const [cameraId, setCameraId] = useState<string | null>(null);
+  const [camera, setCamera] = useState<VoiceDevice | null>(null);
 
   const [microphoneId, setMicrophoneId] = useState(() => {
     return client.stores.voiceSettings.getState().settings.inputDeviceId ?? USUAL_MICROPHONE;
@@ -45,6 +46,35 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
     { id: 'device', label: intl.string(t.GO_LIVE_MODAL_DEVICES), Icon: VideoIcon },
   ];
 
+  const openTab = (next: Tab) => {
+    setTab(next);
+    setCamera(null);
+
+    if (next !== 'device') {
+      return;
+    }
+
+    // Capture cards have no text to keep sharp, and no size of their own.
+    const { preset, height } = client.stores.streamSettings.getState().settings;
+
+    client.streams.setSettings({
+      preset: preset === StreamPreset.Documents ? StreamPreset.Video : preset,
+      height: height === SOURCE_HEIGHT ? 720 : height,
+    });
+  };
+
+  const selectCamera = (device: VoiceDevice) => {
+    const { devices } = client.stores.voiceSettings.getState();
+
+    const microphone = findMicrophone(
+      device,
+      devices.filter(({ kind }) => kind === 'input'),
+    );
+
+    setCamera(device);
+    setMicrophoneId(microphone?.id ?? USUAL_MICROPHONE);
+  };
+
   const finish = (isShared: boolean) => {
     if (isShared) {
       onClose();
@@ -52,14 +82,14 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
   };
 
   const shareDevice = async () => {
-    if (cameraId !== null) {
-      finish((await share({ device: { cameraId, microphoneId } })) === null);
+    if (camera) {
+      finish((await share({ device: { cameraId: camera.id, microphoneId } })) === null);
     }
   };
 
   const renderContent = () => {
     if (isDevice) {
-      return <DeviceList selectedId={cameraId} onSelect={({ id }) => setCameraId(id)} />;
+      return <DeviceList selectedId={camera?.id ?? null} onSelect={selectCamera} />;
     }
 
     return hasSystemPicker ? (
@@ -72,11 +102,7 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
   const renderButton = () => {
     if (isDevice) {
       return (
-        <Button
-          text={intl.string(t.GO_LIVE_MODAL_STREAM_CTA)}
-          disabled={cameraId === null}
-          onClick={() => void shareDevice()}
-        />
+        <Button text={intl.string(t.GO_LIVE_MODAL_STREAM_CTA)} disabled={!camera} onClick={() => void shareDevice()} />
       );
     }
 
@@ -103,14 +129,14 @@ export const GoLiveModal = ({ transitionState, onClose }: ModalRenderProps) => {
           <SegmentedControl
             segments={hasSystemPicker ? tabs.filter(({ id }) => id !== 'screen') : tabs}
             selectedId={tab}
-            onSelect={setTab}
+            onSelect={openTab}
           />
         </div>
 
         <ScrollerAuto className={styles.content}>{renderContent()}</ScrollerAuto>
 
         <div className={styles.footer}>
-          <ShareSummary />
+          <ShareSummary camera={camera} microphoneId={isDevice ? microphoneId : null} />
 
           <div className={styles.buttons}>
             {renderButton()}

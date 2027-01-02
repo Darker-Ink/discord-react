@@ -4,7 +4,8 @@ import { downloadApps } from '@/features/account/lib/toolModals';
 import { defineAlert, defineModal } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
-const goLiveModal = defineModal(() =>
+/** Only the desktop app has it. Browsers show their own. */
+export const goLiveModal = defineModal(() =>
   import('@/features/screen-share/components/GoLiveModal').then((module) => module.GoLiveModal),
 );
 

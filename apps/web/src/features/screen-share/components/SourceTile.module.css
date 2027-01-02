@@ -43,15 +43,6 @@
   object-fit: contain;
 }
 
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  background-color: var(--background-base-lower);
-  color: var(--icon-muted);
-}
-
 .overlay {
   position: absolute;
   inset: 0;
