@@ -6,12 +6,14 @@ import {
   ChevronSmallUpIcon,
   Clickable,
   GroupPlusIcon,
-  GuildBadge,
+  GuildHeaderBadge,
+  GuildProfileActionsContext,
   Popout,
   Text,
   Tooltip,
 } from 'discord-mana';
 import { useRef, useState, type Ref } from 'react';
+import { openBoosts } from '@/features/boosts';
 import { useShownMemberCount } from '@/features/channel-list/hooks/useShownMemberCount';
 import { setServerMenuOpen, useIsServerMenuOpen } from '@/features/channel-list/lib/serverMenu';
 import { renderMoveItem } from '@/features/guild-list';
@@ -26,6 +28,7 @@ import { HeaderMenu } from './HeaderMenu';
 
 const BANNER_SIZE = 480;
 const MENU_SPACING = 4;
+const BADGE_ACTIONS = { onOpenGuildBoosting: openBoosts };
 
 interface GuildHeaderProps {
   guild: Guild;
@@ -51,7 +54,9 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
   ));
 
   const badge = (
-    <GuildBadge className={styles.badge} guild={getBadgeGuild(guild)} tooltipColor="primary" tooltipPosition="bottom" />
+    <GuildProfileActionsContext.Provider value={BADGE_ACTIONS}>
+      <GuildHeaderBadge guild={getBadgeGuild(guild)} isMember />
+    </GuildProfileActionsContext.Provider>
   );
 
   return (
