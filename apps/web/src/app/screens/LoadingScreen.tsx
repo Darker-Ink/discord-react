@@ -1,5 +1,6 @@
 import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { branding } from '@discord/settings';
 import {
   AccessibilityPreferencesContext,
   Anchor,
@@ -12,6 +13,7 @@ import clsx from 'clsx';
 import { useContext, useEffect, useState } from 'react';
 import darkLogoUrl from '@/app/assets/loading-dark.webm?url';
 import lightLogoUrl from '@/app/assets/loading-light.webm?url';
+import octopusUrl from '@/shared/assets/brand/octopus.svg?url';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { pickLoadingTip } from './loadingTips';
 import styles from './LoadingScreen.module.css';
@@ -37,23 +39,43 @@ const useIsSlow = () => {
   return isSlow;
 };
 
-const Content = ({ isLeaving }: { isLeaving: boolean }) => {
+const Logo = ({ isLeaving }: { isLeaving: boolean }) => {
   const { theme } = useThemeContext();
   const { reducedMotion } = useContext(AccessibilityPreferencesContext);
+  const isDiscord = branding.use('isDiscord');
+
+  if (!isDiscord) {
+    return (
+      <div className={styles.logo}>
+        <img
+          className={clsx(styles.octopus, !reducedMotion.enabled && styles.swimming)}
+          src={octopusUrl}
+          alt={intl.string(t.LOADING)}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <video
+      className={styles.logo}
+      src={isThemeLight(theme) ? lightLogoUrl : darkLogoUrl}
+      autoPlay={!reducedMotion.enabled}
+      loop={!isLeaving}
+      muted
+      playsInline
+      aria-label={intl.string(t.LOADING)}
+    />
+  );
+};
+
+const Content = ({ isLeaving }: { isLeaving: boolean }) => {
   const [tip] = useState(pickLoadingTip);
   const isSlow = useIsSlow();
 
   return (
     <main className={styles.screen} data-is-leaving={isLeaving || undefined}>
-      <video
-        className={styles.logo}
-        src={isThemeLight(theme) ? lightLogoUrl : darkLogoUrl}
-        autoPlay={!reducedMotion.enabled}
-        loop={!isLeaving}
-        muted
-        playsInline
-        aria-label={intl.string(t.LOADING)}
-      />
+      <Logo isLeaving={isLeaving} />
 
       <div className={styles.tip}>
         <Text className={styles.title} variant="body-md/medium" color="text-subtle">

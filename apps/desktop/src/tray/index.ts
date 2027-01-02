@@ -3,6 +3,7 @@ import { app, nativeImage, Tray } from 'electron';
 import { getAssetPath } from '@desktop/assets';
 import { listen } from '@desktop/ipc';
 import { getSavedSettings, saveSettings } from '@desktop/system/settingsFile';
+import { getShownName } from './shownName';
 import { TRAY_CHANNELS } from './channels';
 import { createMenu, type TrayActions } from './menu';
 
@@ -13,11 +14,16 @@ let tray: Tray | null = null;
 
 let state: TrayState | null = null;
 
-/** Macs color the ones with this name themselves. */
+/** The others have no logo. */
+const LOGO_ICONS: TrayIcon[] = ['default', 'unread'];
+
 const loadIcon = (icon: TrayIcon) => {
+  const isDiscord = getSavedSettings().hasDiscordBranding && LOGO_ICONS.includes(icon);
+  const folder = `tray/${isDiscord ? 'discord/' : ''}${process.platform}`;
   const name = icon === 'default' ? 'tray' : `tray-${icon}`;
 
-  return nativeImage.createFromPath(getAssetPath(`tray/${process.platform}/${name}${isMac ? 'Template' : ''}.png`));
+  // Macs color the ones with this name themselves.
+  return nativeImage.createFromPath(getAssetPath(`${folder}/${name}${isMac ? 'Template' : ''}.png`));
 };
 
 /** A hidden window has to have a way back. Macs have the dock. */
@@ -31,11 +37,14 @@ export const explainTray = () => {
   }
 };
 
+/** For when the icons change. The page sends the texts of the menu again. */
+export const refreshTray = () => tray?.setImage(loadIcon(state?.icon ?? 'default'));
+
 /** Call this once the app is ready. */
 export const serveTray = (actions: TrayActions) => {
   const open = () => {
     tray = new Tray(loadIcon(state?.icon ?? 'default'));
-    tray.setToolTip(app.getName());
+    tray.setToolTip(getShownName());
 
     if (!isMac) {
       tray.on('click', actions.openWindow);
@@ -58,6 +67,7 @@ export const serveTray = (actions: TrayActions) => {
     }
 
     tray?.setImage(loadIcon(state.icon));
+    tray?.setToolTip(getShownName());
     tray?.setContextMenu(createMenu(loadIcon('default'), state, actions));
   });
 

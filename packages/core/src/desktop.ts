@@ -39,6 +39,9 @@ export interface DesktopWindow {
 
   setBadge: (badge: DesktopBadge) => void;
 
+  /** Whether the windows, the dock and the tray have Discord's icons or the app's own. The app remembers it. */
+  setBranding: (isDiscord: boolean) => void;
+
   /** How large everything in it is, in percent. */
   setZoom: (percent: number) => void;
 

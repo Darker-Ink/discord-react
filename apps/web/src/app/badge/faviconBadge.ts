@@ -1,3 +1,4 @@
+import discordFaviconUrl from '@/app/assets/favicon-discord.ico';
 import faviconUrl from '@/app/assets/favicon.ico';
 
 /** The biggest one in the icon file. */
@@ -56,40 +57,48 @@ const drawBadge = (context: CanvasRenderingContext2D, count: number) => {
   context.fillText(getText(count), Math.floor(center), Math.floor(SIZE - (count > 999 ? 0.2 : 0.15) * HEIGHT));
 };
 
-const loadIcon = async () => {
-  const icon = new Image();
+/** Without `decode`, because Chrome sometimes can't do that while the tab loads the same icon. */
+const loadIcon = (url: string) => {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const icon = new Image();
 
-  icon.src = faviconUrl;
-  await icon.decode();
-
-  return icon;
+    icon.addEventListener('load', () => resolve(icon));
+    icon.addEventListener('error', reject);
+    icon.src = url;
+  });
 };
 
-let icon: ReturnType<typeof loadIcon> | undefined;
-let shownCount = 0;
+const icons = new Map<string, ReturnType<typeof loadIcon>>();
+
+/** What's shown, or about to be. */
+let shown = '';
 
 /** Draws it like the library that Discord uses for it. -1 is a dot. */
-export const drawFaviconBadge = async (count: number) => {
+export const drawFaviconBadge = async (count: number, isDiscord = false) => {
+  const url = isDiscord ? discordFaviconUrl : faviconUrl;
+  const wanted = `${url} ${count}`;
   const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
   const context = document.createElement('canvas').getContext('2d');
 
-  shownCount = count;
+  shown = wanted;
 
   if (!link || !context) {
     return;
   }
 
   if (count === 0) {
-    link.href = faviconUrl;
+    link.href = url;
 
     return;
   }
 
-  icon ??= loadIcon();
+  const icon = icons.get(url) ?? loadIcon(url);
+
+  icons.set(url, icon);
   const image = await icon;
 
   // Another one was started while the icon was loading.
-  if (shownCount !== count) {
+  if (shown !== wanted) {
     return;
   }
 

@@ -1,12 +1,15 @@
 import type { DesktopBadge } from '@discord/core';
 import { BrowserWindow, type WebContents } from 'electron';
 import { listen } from '@desktop/ipc';
+import { saveSettings, getSavedSettings } from '@desktop/system/settingsFile';
+import { refreshTray } from '@desktop/tray';
+import { refreshIcons } from './appIcon';
 import { showBadge } from './badge';
 import { WINDOW_CHANNELS } from './channels';
 import { focusWindow } from './createWindow';
 import { allowPopout, getPopout } from './popouts';
 
-export { setDockIcon } from './appIcon';
+export { applyDockIcon } from './appIcon';
 export { createWindow, focusWindow, getMainWindow } from './createWindow';
 export { watchQuit } from './delayClose';
 
@@ -54,6 +57,16 @@ export const serveWindow = () => {
     if (process.platform === 'win32' && window && !window.isFocused()) {
       window.flashFrame(true);
       window.once('focus', () => window.flashFrame(false));
+    }
+  });
+
+  listen(WINDOW_CHANNELS.setBranding, (_event, isDiscord) => {
+    const hasDiscordBranding = isDiscord === true;
+
+    if (getSavedSettings().hasDiscordBranding !== hasDiscordBranding) {
+      saveSettings({ hasDiscordBranding });
+      refreshIcons();
+      refreshTray();
     }
   });
 

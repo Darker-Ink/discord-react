@@ -11,6 +11,7 @@ export { voiceEncryption, type VerifiedDevices } from './voiceEncryption';
 
 // The rest is on the page with what only this client has, in this order.
 export { themes } from './themes';
+export { branding } from './branding';
 export { emoji } from './emoji';
 export { lists } from './lists';
 export { layout } from './layout';

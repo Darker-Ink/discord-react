@@ -52,6 +52,7 @@ export const bridge: DesktopBridge = {
     setOnTop: (isOnTop, name) => ipcRenderer.send(WINDOW_CHANNELS.setOnTop, { name, isOnTop }),
     flash: () => ipcRenderer.send(WINDOW_CHANNELS.flash),
     setBadge: (badge) => ipcRenderer.send(WINDOW_CHANNELS.setBadge, badge),
+    setBranding: (isDiscord) => ipcRenderer.send(WINDOW_CHANNELS.setBranding, isDiscord),
     setZoom: (percent) => webFrame.setZoomFactor(percent / 100),
 
     onClose: (listener) => {

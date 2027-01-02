@@ -1,6 +1,6 @@
 import type { BrowserWindow, HandlerDetails, WindowOpenHandlerResponse } from 'electron';
 import { openExternalLink } from '@desktop/externalLinks';
-import { WEB_PREFERENCES, WINDOW_OPTIONS } from './windowOptions';
+import { getWindowOptions, WEB_PREFERENCES } from './windowOptions';
 
 const EMPTY_PAGE = 'about:blank';
 
@@ -25,7 +25,7 @@ const handleOpen = (details: HandlerDetails): WindowOpenHandlerResponse => {
   return {
     action: 'allow',
     overrideBrowserWindowOptions: {
-      ...WINDOW_OPTIONS,
+      ...getWindowOptions(),
 
       // It has nothing of its own: the app's page fills it, and talks to the main process for it.
       webPreferences: { ...WEB_PREFERENCES, preload: undefined },

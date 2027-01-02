@@ -26,7 +26,7 @@ import { serveTaskbar } from './taskbar';
 import { serveTray } from './tray';
 import { TRAY_CHANNELS } from './tray/channels';
 import { checkForUpdates, openRightVersion, serveUpdates } from './updates';
-import { createWindow, focusWindow, getMainWindow, serveWindow, setDockIcon, watchQuit } from './window';
+import { createWindow, focusWindow, getMainWindow, serveWindow, applyDockIcon, watchQuit } from './window';
 
 const start = async () => {
   registerAppScheme();
@@ -48,7 +48,7 @@ const start = async () => {
 
   await app.whenReady();
 
-  setDockIcon();
+  applyDockIcon();
   setMenu(checkForUpdates);
   limitPermissions();
   presentAsDiscord();

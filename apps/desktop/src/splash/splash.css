@@ -27,6 +27,31 @@ body {
   text-align: center;
 }
 
+.octopus {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 52px;
+  animation: swim 1.6s ease-in-out infinite;
+}
+
+@keyframes swim {
+  0%,
+  100% {
+    transform: translateY(6px) scale(1.04, 0.95);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(0.97, 1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .octopus {
+    animation: none;
+  }
+}
+
 .text {
   position: relative;
   top: -30px;

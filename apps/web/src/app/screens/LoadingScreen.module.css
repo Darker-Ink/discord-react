@@ -23,6 +23,28 @@
   transition-property: opacity, transform;
 }
 
+.octopus {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 52px;
+}
+
+.swimming {
+  animation: swim 1.6s ease-in-out infinite;
+}
+
+@keyframes swim {
+  0%,
+  100% {
+    transform: translateY(6px) scale(1.04, 0.95);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(0.97, 1.04);
+  }
+}
+
 .screen[data-is-leaving] .logo {
   opacity: 0;
   transform: scale(0.5);

@@ -8,6 +8,7 @@ export const WINDOW_CHANNELS = {
   setOnTop: 'window:set-on-top',
   flash: 'window:flash',
   setBadge: 'window:set-badge',
+  setBranding: 'window:set-branding',
 
   /** To the page, before the window closes. */
   closing: 'window:closing',

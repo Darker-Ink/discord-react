@@ -1,8 +1,9 @@
-import { notifications } from '@discord/settings';
+import { branding, notifications } from '@discord/settings';
 import { useEffect } from 'react';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useFriendRequestCount } from '@/shared/hooks/useFriendRequestCount';
-import { setTitleBadge } from '@/shared/lib/pageTitle';
+import { setTitleBadge, setTitleName } from '@/shared/lib/pageTitle';
+import { APP_NAME, DISCORD_NAME } from '@/shared/lib/project';
 import { showDesktopBadge } from './desktopBadge';
 import { drawFaviconBadge } from './faviconBadge';
 
@@ -25,19 +26,21 @@ const useBadgeCount = () => {
   return messages + requests + mentions || (isUnread && showsUnread ? -1 : 0);
 };
 
-const showBadge = (count: number) => {
+const showBadge = (count: number, isDiscord: boolean) => {
   if (window.desktop) {
     showDesktopBadge(count);
   } else {
     setTitleBadge(count);
-    void drawFaviconBadge(count);
+    setTitleName(isDiscord ? DISCORD_NAME : APP_NAME);
+    void drawFaviconBadge(count, isDiscord);
   }
 };
 
-/** Shows what's new in the title and icon of the tab, or on the icon of the desktop app. */
+/** Shows what's new in the title and icon of the tab, or on the icon of the desktop app. The login always has ours. */
 export const useBadge = () => {
   const count = useBadgeCount();
+  const isDiscord = branding.use('isDiscord');
 
-  useEffect(() => showBadge(count), [count]);
-  useEffect(() => () => showBadge(0), []);
+  useEffect(() => showBadge(count, isDiscord), [count, isDiscord]);
+  useEffect(() => () => showBadge(0, false), []);
 };

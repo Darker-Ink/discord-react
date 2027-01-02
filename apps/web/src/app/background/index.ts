@@ -11,6 +11,7 @@ import { startStageMusic } from '@/features/stages';
 import { startUpdates } from '@/features/updates';
 import { startSuggestingDevices, startWatchingDeniedDevices, startWatchingFullStreams } from '@/features/voice';
 import { client } from '@/shared/lib/client';
+import { startDesktopBranding } from './desktopBranding';
 import { startKeepingScreenOn } from './keepScreenOn';
 import { startTray } from '@/app/tray/startTray';
 import { startKeepingOnTop } from './keepOnTop';
@@ -38,6 +39,7 @@ export const startBackground = () => {
   startCallSounds();
   startSoundboard();
   startStageMusic();
+  startDesktopBranding();
   startTray();
   startOpeningFromMenu();
   startGames();

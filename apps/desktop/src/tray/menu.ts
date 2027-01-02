@@ -1,6 +1,7 @@
 import type { TrayAction, TrayState, TrayToggle } from '@discord/core';
-import { app, Menu, type MenuItemConstructorOptions, type NativeImage } from 'electron';
+import { Menu, type MenuItemConstructorOptions, type NativeImage } from 'electron';
 import { openExternalLink } from '@desktop/externalLinks';
+import { getShownName } from './shownName';
 
 /** The open source software in Discord's app. */
 const ACKNOWLEDGEMENTS = 'https://discord.com/acknowledgements';
@@ -26,7 +27,7 @@ const createToggle = ({ label, isOn, isDisabled }: TrayToggle, click: () => void
 /** Windows shows the app's name there, as a click on the icon opens the window. */
 const createTitle = (icon: NativeImage, open: string, { openWindow }: TrayActions): MenuItemConstructorOptions =>
   process.platform === 'win32'
-    ? { label: app.getName(), icon, enabled: false }
+    ? { label: getShownName(), icon, enabled: false }
     : { label: open, icon, click: openWindow };
 
 export const createMenu = (icon: NativeImage, { labels, call }: TrayState, actions: TrayActions) => {

@@ -1,6 +1,6 @@
 import { isEqual, type TrayState } from '@discord/core';
 import { intl } from '@discord/i18n';
-import { notifications } from '@discord/settings';
+import { branding, notifications } from '@discord/settings';
 import { openSettings } from '@/features/settings';
 import { client } from '@/shared/lib/client';
 import { getTrayState, TRAY_STORES } from './getTrayState';
@@ -43,6 +43,7 @@ export const startTray = () => {
 
   TRAY_STORES.forEach((store) => store.subscribe(update));
   notifications.subscribe('unreadBadge', update);
+  branding.subscribe('isDiscord', update);
   intl.onLocaleChange(update);
   update();
 };

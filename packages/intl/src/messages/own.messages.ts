@@ -59,6 +59,7 @@ export default defineMessages({
   CLIENT_BILLING_NOTICE_ACTION: 'Open Discord',
   CLIENT_BILLING_NOTICE_TITLE: "Payments and subscriptions can't be managed in Inkcord",
   CLIENT_SETTINGS: 'Inkcord',
+  CLIENT_SETTINGS_BRANDING: 'Branding',
   CLIENT_SETTINGS_CALLS: 'Calls',
   CLIENT_SETTINGS_CONFIRMATIONS: 'Confirmations',
   CLIENT_SETTINGS_CONFIRMATIONS_DESCRIPTION: 'Ask before doing these.',
@@ -102,6 +103,9 @@ export default defineMessages({
   CLIENT_SETTING_CUSTOM_TYPING: 'Custom typing indicators',
   CLIENT_SETTING_CUSTOM_TYPING_DESCRIPTION:
     'Show the ones people made for themselves. When off, everyone has the plain dots.',
+  CLIENT_SETTING_DISCORD_BRANDING: "Discord's branding",
+  CLIENT_SETTING_DISCORD_BRANDING_DESCRIPTION:
+    "Show Discord's logo and name instead of Inkcord's. The login page and the icon of the installed app stay the same.",
   CLIENT_SETTING_DISCOVER_BUTTON: 'Discover button',
   CLIENT_SETTING_DISCOVER_BUTTON_DESCRIPTION: 'Show it at the bottom of the server list.',
   CLIENT_SETTING_EMOJI_BUTTON: 'Emoji button',

@@ -9,7 +9,7 @@ import { navigateByHand } from './navigateByHand';
 import { servePopouts } from './popouts';
 import { recoverPage } from './recoverPage';
 import { getSavedWindow, MIN_HEIGHT, MIN_WIDTH } from './savedBounds';
-import { WEB_PREFERENCES, WINDOW_OPTIONS } from './windowOptions';
+import { getWindowOptions, WEB_PREFERENCES } from './windowOptions';
 
 /** The app's own, and not one that it popped out. */
 let mainWindow: BrowserWindow | null = null;
@@ -24,7 +24,7 @@ export const createWindow = () => {
     minHeight: MIN_HEIGHT,
     show: false,
     ...saved?.bounds,
-    ...WINDOW_OPTIONS,
+    ...getWindowOptions(),
     trafficLightPosition: { x: 9, y: 9 },
     webPreferences: {
       ...WEB_PREFERENCES,

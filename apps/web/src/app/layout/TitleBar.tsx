@@ -1,8 +1,9 @@
 import { intl, t } from '@discord/i18n';
-import { ClydeIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
+import { FriendsIcon, GuildIcon, Text } from 'discord-mana';
 import { useRoute } from 'wouter';
 import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
 import { HistoryButtons } from '@/app/window/HistoryButtons';
+import { HomeLogo } from '@/shared/components/Brand';
 import { WindowButtons } from '@/shared/components/WindowButtons';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuild } from '@/shared/hooks/useEntities';
@@ -10,7 +11,7 @@ import styles from './TitleBar.module.css';
 import { TitleBarButtons } from './TitleBarButtons';
 
 const PrivateTitle = ({ isChannel }: { isChannel: boolean }) => {
-  const Icon = isChannel ? ClydeIcon : FriendsIcon;
+  const Icon = isChannel ? HomeLogo : FriendsIcon;
 
   return (
     <>

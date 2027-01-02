@@ -1,9 +1,8 @@
 import { isSpeaking, ME, type TrayIcon, type TrayState } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { notifications } from '@discord/settings';
+import { branding, notifications } from '@discord/settings';
 import { client } from '@/shared/lib/client';
-
-const APP_NAME = 'Inkcord';
+import { APP_NAME, DISCORD_NAME } from '@/shared/lib/project';
 
 const { friends, gameFriends, guildUnreads, ownVoice, privateChannels, speaking, voiceStates } = client.stores;
 
@@ -65,16 +64,17 @@ const getIcon = (call: TrayState['call']): TrayIcon => {
 
 export const getTrayState = (): TrayState => {
   const call = getCall();
+  const appName = branding.get('isDiscord') ? DISCORD_NAME : APP_NAME;
 
   return {
     icon: getIcon(call),
     call,
 
     labels: {
-      open: intl.formatToPlainString(t.SYSTEM_TRAY_OPEN_APP, { appName: APP_NAME }),
+      open: intl.formatToPlainString(t.SYSTEM_TRAY_OPEN_APP, { appName }),
       checkForUpdates: intl.string(t.SYSTEM_TRAY_CHECK_FOR_UPDATES),
       acknowledgements: intl.string(t.ACKNOWLEDGEMENTS),
-      quit: intl.formatToPlainString(t.SYSTEM_TRAY_QUIT_APP, { appName: APP_NAME }),
+      quit: intl.formatToPlainString(t.SYSTEM_TRAY_QUIT_APP, { appName }),
       closeHint: intl.string(t.SYSTEM_TRAY_CLOSE_HINT),
     },
   };

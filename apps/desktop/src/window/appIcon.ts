@@ -1,21 +1,44 @@
-import { app } from 'electron';
+import { app, BrowserWindow } from 'electron';
 import { getAssetPath } from '@desktop/assets';
+import { getSavedSettings } from '@desktop/system/settingsFile';
 
-/**
- * For every window, its button in the taskbar and the list of open windows. The installed app on Windows has it in its
- * program, and on Macs windows have none.
- */
+const getIconPath = (end: string) =>
+  getAssetPath(`icons/${getSavedSettings().hasDiscordBranding ? 'discord' : 'inkcord'}${end}`);
+
+/** For every window, its button in the taskbar and the list of open windows. On Macs, windows have none. */
 export const getWindowIcon = () => {
-  if (process.platform === 'linux') {
-    return getAssetPath('icons/inkcord.png');
-  }
+  switch (process.platform) {
+    case 'darwin':
+      return undefined;
 
-  return process.platform === 'win32' && !app.isPackaged ? getAssetPath('icons/inkcord.ico') : undefined;
+    case 'win32':
+      return getIconPath('.ico');
+
+    default:
+      return getIconPath('.png');
+  }
 };
 
-/** Without an installer, the dock shows the icon of Electron. */
-export const setDockIcon = () => {
-  if (process.platform === 'darwin' && !app.isPackaged) {
-    app.dock?.setIcon(getAssetPath('icons/inkcord-mac.png'));
+const setDockIcon = () => {
+  if (process.platform === 'darwin') {
+    app.dock?.setIcon(getIconPath('-mac.png'));
   }
+};
+
+/** The installed app already has its own icon in the dock. Without an installer, it's the one of Electron. */
+export const applyDockIcon = () => {
+  if (!app.isPackaged || getSavedSettings().hasDiscordBranding) {
+    setDockIcon();
+  }
+};
+
+/** For what's already open. */
+export const refreshIcons = () => {
+  const icon = getWindowIcon();
+
+  if (icon) {
+    BrowserWindow.getAllWindows().forEach((window) => window.setIcon(icon));
+  }
+
+  setDockIcon();
 };

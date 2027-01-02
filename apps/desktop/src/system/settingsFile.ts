@@ -7,6 +7,9 @@ import { join } from 'node:path';
 export interface SavedSettings extends Omit<SystemSettings, 'opensOnStartup'> {
   /** They've been told that the app stays in the tray. */
   knowsTray: boolean;
+
+  /** The page tells it too late for the first windows. */
+  hasDiscordBranding: boolean;
 }
 
 const DEFAULTS: SavedSettings = {
@@ -14,6 +17,7 @@ const DEFAULTS: SavedSettings = {
   minimizesToTray: true,
   usesHardwareAcceleration: true,
   knowsTray: false,
+  hasDiscordBranding: false,
 };
 
 const getPath = () => join(app.getPath('userData'), 'system.json');

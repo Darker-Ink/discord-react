@@ -10,6 +10,9 @@ export interface PageTitle {
 }
 
 interface PageTitleState {
+  /** What the app is called. */
+  name: string;
+
   /** The newest comes first. What it doesn't have is taken from the ones under it. */
   titles: PageTitle[];
 
@@ -17,10 +20,7 @@ interface PageTitleState {
   badge: number;
 }
 
-// The window of the desktop app has its name somewhere else, and its icon has the badge.
-const START = window.desktop ? undefined : APP_NAME;
-
-const pageTitleStore = createStore<PageTitleState>(() => ({ titles: [], badge: 0 }));
+const pageTitleStore = createStore<PageTitleState>(() => ({ name: APP_NAME, titles: [], badge: 0 }));
 
 const getPrefix = (badge: number) => {
   if (badge === 0) {
@@ -30,11 +30,14 @@ const getPrefix = (badge: number) => {
   return badge < 0 ? '• ' : `(${badge}) `;
 };
 
-const getTitle = ({ titles, badge }: PageTitleState) => {
+const getTitle = ({ name, titles, badge }: PageTitleState) => {
   const location = titles.find((title) => title.location)?.location;
   const subsection = titles.find((title) => title.subsection)?.subsection;
 
-  return getPrefix(badge) + [START, subsection, location].filter(Boolean).join(' | ');
+  // The window of the desktop app has its name somewhere else, and its icon has the badge.
+  const start = window.desktop ? undefined : name;
+
+  return getPrefix(badge) + [start, subsection, location].filter(Boolean).join(' | ');
 };
 
 pageTitleStore.subscribe((state) => {
@@ -47,5 +50,7 @@ export const addPageTitle = (title: PageTitle) => {
 
   return () => pageTitleStore.setState(({ titles }) => ({ titles: titles.filter((other) => other !== title) }));
 };
+
+export const setTitleName = (name: string) => pageTitleStore.setState({ name });
 
 export const setTitleBadge = (badge: number) => pageTitleStore.setState({ badge });

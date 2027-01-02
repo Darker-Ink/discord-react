@@ -1,19 +1,24 @@
 import { app, BrowserWindow } from 'electron';
 import { getWindowIcon } from '@desktop/window/appIcon';
 import font from '@discord-mana/tokens/fonts/gg-sans-500.woff2?inline';
-import artwork from './connecting.webp?inline';
+import octopus from '@/shared/assets/brand/octopus.svg?inline';
+import { getSavedSettings } from '@desktop/system/settingsFile';
+import discordLogo from './connecting.webp?inline';
 import styles from './splash.css?raw';
 import { getStatusText, type SplashState } from './status';
 
 const WIDTH = 300;
 const HEIGHT = process.platform === 'darwin' ? 300 : 350;
 
-const PAGE = `<!doctype html>
+const DISCORD_LOGO = `<img width="200" height="200" src="${discordLogo}" alt="" />`;
+const OCTOPUS = `<img class="octopus" src="${octopus}" alt="" />`;
+
+const createPage = () => `<!doctype html>
 <meta charset="utf-8" />
 <title>${app.getName()}</title>
 <style>${styles.replace('FONT', font)}</style>
 <div>
-  <img width="200" height="200" src="${artwork}" alt="" />
+  ${getSavedSettings().hasDiscordBranding ? DISCORD_LOGO : OCTOPUS}
   <div class="text">
     <div class="status"></div>
     <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
@@ -78,7 +83,7 @@ export const openSplash = ({ isHidden }: { isHidden: boolean }) => {
     }
   });
 
-  void window.loadURL(`data:text/html;base64,${Buffer.from(PAGE).toString('base64')}`);
+  void window.loadURL(`data:text/html;base64,${Buffer.from(createPage()).toString('base64')}`);
 
   return {
     show: (next: SplashState) => {

@@ -1,8 +1,9 @@
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
+import { branding } from '@discord/settings';
 import { Clickable, Tooltip, useListItem } from 'discord-mana';
 import { useState } from 'react';
-import { pickIconName, type AppIcon } from '@/features/app-icons/lib/icons';
+import { DEFAULT_ICON_ID, INKCORD_ICON, pickIconName, type AppIcon } from '@/features/app-icons/lib/icons';
 import { SwatchSelection } from '@/shared/components/Swatches';
 import styles from './AppIconSwatch.module.css';
 
@@ -15,6 +16,7 @@ interface AppIconSwatchProps {
 
 export const AppIconSwatch = ({ icon, isSelected, isDisabled, onSelect }: AppIconSwatchProps) => {
   const [name, setName] = useState(() => intl.string(icon.name));
+  const isDiscord = branding.use('isDiscord');
   const listItemProps = useListItem(icon.id);
 
   return (
@@ -30,7 +32,7 @@ export const AppIconSwatch = ({ icon, isSelected, isDisabled, onSelect }: AppIco
           onClick={isSelected || isDisabled ? undefined : onSelect}
         >
           <img
-            src={icon.source}
+            src={icon.id === DEFAULT_ICON_ID && !isDiscord ? INKCORD_ICON : icon.source}
             alt={intl.string(t.SETTINGS_CUSTOM_APP_ICONS)}
             draggable={false}
             className={styles.picture}

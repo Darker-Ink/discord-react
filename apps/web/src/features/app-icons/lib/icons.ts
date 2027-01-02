@@ -1,6 +1,7 @@
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import blurple from '@/features/app-icons/assets/blurple.webp';
 import brandDark from '@/features/app-icons/assets/brand-dark.webp';
+import inkcord from '@/features/app-icons/assets/inkcord.webp';
 import manga from '@/features/app-icons/assets/manga.webp';
 import matteDark from '@/features/app-icons/assets/matte-dark.webp';
 import matteLight from '@/features/app-icons/assets/matte-light.webp';
@@ -34,6 +35,9 @@ export interface AppIcon {
 export const DEFAULT_ICON_ID = 'AppIcon';
 
 const PIRATE_ID = 'PirateIcon';
+
+/** In place of the default one, unless the user wants Discord's branding. */
+export const INKCORD_ICON = inkcord;
 
 /** The first one is there without Nitro too. */
 export const APP_ICONS: AppIcon[] = [

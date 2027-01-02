@@ -20,7 +20,7 @@ const config: Configuration = {
   },
 
   directories: { output: 'release' },
-  files: ['dist/**', 'assets/icons/*.png', 'assets/{badges,taskbar,tray}/**', 'package.json'],
+  files: ['dist/**', 'assets/icons/*.{ico,png}', 'assets/{badges,taskbar,tray}/**', 'package.json'],
 
   // A released app gets its web part and its updates from our server.
   extraResources: [isBundled ? { from: '../web/dist', to: 'web' } : { from: 'release/build.json', to: 'build.json' }],
