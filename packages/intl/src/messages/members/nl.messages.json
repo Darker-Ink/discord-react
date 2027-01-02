@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Beveiligingsacties bewerken",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Beveiligingsacties",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "De waarschuwing bekijken",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Ongebruikelijke pb-activiteit opgemerkt in {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Beveiligingsacties bewerken",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Ongebruikelijke deelnameactiviteit opgemerkt in {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Pb's en deelnameverzoeken voor {guildName} tot {time} gepauzeerd",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Privéberichten voor {guildName} tot {time} gepauzeerd",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Deelnameverzoeken voor {guildName} tot {time} gepauzeerd",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Persoonlijke link",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (persoonlijk)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Gebruiker mag niet praten in de server tot hij of zij een andere gebruikersnaam heeft",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Als opgelost markeren",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filter op basis van veiligheidsinfo, zoals time-outs of ongebruikelijke pb-activiteit.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Rollen toevoegen",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Veiligheidsmelding lid",

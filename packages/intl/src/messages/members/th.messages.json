@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "แก้ไขการดำเนินการรักษาความปลอดภัย",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "การดำเนินการรักษาความปลอดภัย",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "ตรวจสอบการแจ้งเตือน",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "ตรวจพบกิจกรรม DM ที่ผิดปกติใน {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "แก้ไขการดำเนินการรักษาความปลอดภัย",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "ตรวจพบกิจกรรมการเข้าร่วมที่ผิดปกติใน {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "DM และการเข้าร่วมถูกหยุดชั่วคราวสำหรับ {guildName} จนถึง {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "ข้อความส่วนตัวถูกหยุดชั่วคราวสำหรับ {guildName} จนถึง {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "การเข้าร่วมถูกหยุดชั่วคราวสำหรับ {guildName} จนถึง {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "URL แบบย่อ",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (แบบย่อ)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "ผู้ใช้ไม่สามารถพูดคุยในเซิร์ฟเวอร์ได้จนกว่าจะเปลี่ยนชื่อสมาชิกของตัวเอง",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "ทำเครื่องหมายว่าแก้ไขแล้ว",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "ตัวกรองอิงตามข้อมูลด้านความปลอดภัย เช่น การหมดเวลา หรือการมีส่วนร่วมในกิจกรรม DM ที่ผิดปกติ",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "เพิ่มบทบาท",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "สัญญาณความปลอดภัยของสมาชิก",

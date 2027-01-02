@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Editar medidas de seguridad",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Medidas de seguridad",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Revisar la alerta",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Actividad inusual de MD detectada en {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Editar medidas de seguridad",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Actividad inusual de usuarios que quieren unirse detectada en {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Los MD y la opción de unirse a {guildName} están en pausa hasta las {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Los mensajes directos están en pausa para {guildName} hasta las {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "La opción de unirse a {guildName} está en pausa hasta las {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "URL personalizada",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Personalizada)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "El usuario no puede hablar en el servidor hasta que cambie su nombre de usuario",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Marcar como resuelto",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtra según la información de seguridad, como suspensiones o participación en actividad inusual de MD.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Añadir roles",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Banderas de seguridad de los miembros",

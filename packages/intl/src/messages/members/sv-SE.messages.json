@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Ändra säkerhetsåtgärderna",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Säkerhetsåtgärder",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Granska varningen",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Ovanlig DM-aktivitet upptäckt i {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Ändra säkerhetsåtgärderna",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Ovanlig anslutningsaktivitet upptäckt i {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "DM och anslutningar har pausats för {guildName} till {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Direktmeddelanden har pausats för {guildName} till {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Anslutningar har pausats för {guildName} till {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Personlig URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (personlig)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Användare kan inte prata på servern förrän hen byter medlemsnamn",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Markera som löst",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filter baserat på säkerhetsinformation som t.ex. timeout eller inblandning i ovanlig DM-aktivitet.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Lägg till roller",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Medlemsäkerhetsflaggningar",

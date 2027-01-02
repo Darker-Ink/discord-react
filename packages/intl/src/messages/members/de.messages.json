@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Sicherheitsmaßnahmen bearbeiten",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Sicherheitsmaßnahmen",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Warnung überprüfen",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Verdächtige DM-Aktivität in {guildName} erkannt",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Sicherheitsmaßnahmen bearbeiten",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Verdächtige Beitrittsaktivität in {guildName} erkannt",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Direktnachrichten und Beitritte sind für {guildName} bis {time} pausiert",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Direktnachrichten sind für {guildName} bis {time} pausiert",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Beitritte sind für {guildName} bis {time} pausiert",
@@ -47,6 +51,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_INVITE": "Servereinladung",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Vanity-URL",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Benutzer können erst auf dem Server reden, wenn sie ihren Mitgliedernamen ändern.",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Als erledigt markieren",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtere basierend auf Sicherheitsinformationen, wie zum Beispiel nach Nutzern im Timeout oder Beteiligung an verdächtiger DM-Aktivität.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Rollen hinzufügen",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Mitglieder-Sicherheitsmeldungen",

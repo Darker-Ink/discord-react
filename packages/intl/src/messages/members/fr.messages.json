@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Modifier les actions de cybersécurité",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Actions de cybersécurité",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Consulter l'alerte",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Activité de message privé inhabituelle détectée sur {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Modifier les actions de cybersécurité",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Activité de connexion inhabituelle détectée sur {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Les messages privés et les connexions sont en pause pour {guildName} jusqu'au {time}.",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Les messages privés sont en pause pour {guildName} jusqu'au {time}.",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Les connexions sont en pause pour {guildName} jusqu'au {time}.",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "URL personnalisée",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (personnalisée)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "L'utilisateur ne peut pas discuter sur le serveur tant qu'il n'a pas modifié son nom de membre",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Marquer comme résolu",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtrer en fonction des informations de sécurité, telles que l'exclusion temporaire ou la participation à une activité inhabituelle en message privé.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Ajouter des rôles",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Signalements de sécurité des membres",

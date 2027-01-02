@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Uredi sigurnosne mjere",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Sigurnosne mjere",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Pregledaj upozorenje",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Otkrivena je neobična aktivnost u direktnoj poruci na {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Uredi sigurnosne mjere",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Otkrivena je neobična aktivnost pridruživanja na {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Direktne poruke i pridruživanja na {guildName} pauzirani su do {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Direktne poruke za {guildName} pauzirane su do {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Pridruživanja na {guildName} pauzirana su do {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Personalizirani URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Taština)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Korisnik ne može govoriti na serveru dok ne promijeni svoje člansko ime",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Označi kao riješeno",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtriraj na temelju sigurnosnih informacija, kao što je vrijeme isteka ili sudjelovanje u neuobičajenoj aktivnosti u direktnoj poruci.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Dodaj uloge",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Zastave sigurnosti članova",

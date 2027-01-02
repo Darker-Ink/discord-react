@@ -49,6 +49,7 @@ export interface CheckedRequirement extends RoleRequirement {
 
   /** For games: the connection that the account of the game goes with, and what the game has to be allowed for it. */
   identity_connected_account_type?: string | null;
+
   identity_auth_required_scopes?: string[] | null;
 }
 

@@ -3,8 +3,12 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './members' };
 
 export default defineMessages({
+  GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION: 'Edit Security Actions',
   GUILD_ANTIRAID_NAGBAR_ACTION: 'Security Actions',
+  GUILD_ANTIRAID_NAGBAR_ACTION_VIEW: 'Review the Alert',
+  GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW: 'Unusual DM activity detected in {guildName}',
   GUILD_ANTIRAID_NAGBAR_EDIT_ACTION: 'Edit Security Actions',
+  GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW: 'Unusual join activity detected in {guildName}',
   GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW: 'DMs and joins are paused for {guildName} until {time}',
   GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW: 'Direct messages are paused for {guildName} until {time}',
   GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW: 'Joins are paused for {guildName} until {time}',
@@ -56,6 +60,7 @@ export default defineMessages({
   MEMBER_SAFETY_JOIN_TYPE_VANITY_URL: 'Vanity URL',
   MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME: '{vanityUrl} (Vanity)',
   MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP: "User can't talk in server until they change their member name",
+  MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON: 'Mark as Resolved',
   MEMBER_SAFETY_SIGNALS_DESCRIPTION:
     'Filter based on safety info, such as timed out or engaging in unusual DM activity.',
   MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP: 'Add Roles',

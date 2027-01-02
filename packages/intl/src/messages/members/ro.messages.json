@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Editează acțiunile de securitate",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Acțiuni de securitate",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Verifică avertizarea",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "S-a detectat o activitate neobișnuită legată de mesajele directe în {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Editează acțiunile de securitate",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "S-a detectat o activitate neobișnuită de alăturare în {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Mesajele directe și alăturările sunt dezactivate temporar pentru {guildName} până la {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Mesajele directe sunt dezactivate temporar pentru {guildName} până la {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Alăturările sunt dezactivate temporar pentru {guildName} până la {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "URL personalizat",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (personalizat)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Utilizatorul nu poate vorbi pe server până nu-și schimbă numele de membru",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Marchează ca rezolvat",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtrează în funcție de informațiile de securitate, cum ar fi pusul pe pauză sau implicarea în activități neobișnuite legate de mesajele directe.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Adaugă roluri",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Semnale de siguranță membru",

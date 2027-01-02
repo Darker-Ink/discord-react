@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Изменить изоляцию сервера",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Изоляция сервера",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Посмотреть предупреждение",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Обнаружены подозрительные сообщения на сервере {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Изменить изоляцию сервера",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Обнаружен подозрительный наплыв новых участников на сервере {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Личные сообщения и прием новичков на сервер {guildName} приостановлены до {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Личные сообщение на сервере {guildName} недоступны до {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Прием новичков на сервер {guildName} приостановлен до {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Персональный URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (персональный)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Пользователь не может общаться на сервере, пока не изменит своё имя участника.",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Пометить как решённое",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Фильтр для безопасности — например, по отстранению или по подозрительным сообщениям.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Добавить роли",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Отметки о безопасности участника",

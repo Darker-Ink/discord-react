@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Edytuj działania bezpieczeństwa",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Działania bezpieczeństwa",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Zobacz alert",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Wykryto niecodzienną aktywność dotyczącą PW na serwerze {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Edytuj działania bezpieczeństwa",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Wykryto niecodzienną aktywność dotyczącą dołączania na serwerze {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "PW i możliwość dołączania są wstrzymane na serwerze {guildName} do {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Prywatne wiadomości są wstrzymane na serwerze {guildName} do {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Możliwość dołączania jest wstrzymana na serwerze {guildName} do {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Unikalny adres URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (unikalny)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Użytkownik nie może rozmawiać na serwerze, dopóki nie zmieni swojej nazwy członka",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Oznacz jako rozwiązane",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtruj na podstawie informacji o bezpieczeństwie takich jak przerwy lub niecodzienna aktywność dotycząca PW.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Dodaj role",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Flagi bezpieczeństwa członka",

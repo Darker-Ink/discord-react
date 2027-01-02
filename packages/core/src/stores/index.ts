@@ -64,6 +64,7 @@ export * from './unreadInbox';
 export * from './users';
 export * from './userSettings';
 export * from './viewedRoles';
+export * from './raidAlerts';
 export * from './stageInstances';
 export * from './voiceChannels';
 export * from './voiceEffects';

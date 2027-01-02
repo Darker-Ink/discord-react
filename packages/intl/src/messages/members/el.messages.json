@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Επεξεργασία ενεργειών ασφαλείας",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Ενέργειες ασφαλείας",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Επισκόπηση της ειδοποίησης",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Εντοπίστηκε ασυνήθιστη δραστηριότητα ΑΜ στον διακομιστή {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Επεξεργασία ενεργειών ασφαλείας",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Εντοπίστηκε ασυνήθιστη δραστηριότητα σύνδεσης στον διακομιστή {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Έγινε παύση των συνδέσεων και των ΑΜ για τον διακομιστή {guildName} έως τις {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Έγινε παύση των άμεσων μηνυμάτων για τον διακομιστή {guildName} έως τις {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Έγινε παύση των συνδέσεων για τον διακομιστή {guildName} έως τις {time}",
@@ -47,6 +51,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_FILTER_NAME": "Άλλοι μέθοδοι εγγραφής",
   "MEMBER_SAFETY_JOIN_TYPE_INVITE": "Πρόσκληση διακομιστή",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Ο χρήστης δεν μπορεί να μιλήσει στον διακομιστή μέχρι να αλλάξει το όνομα μέλους του",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Επισήμανση ως λυμένο",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Φίλτρο με βάση τις πληροφορίες ασφαλείας, όπως το διάλειμμα ή η ενασχόληση με ασυνήθιστη δραστηριότητα ΑΜ.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Προσθήκη ρόλων",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Σημαίες ασφαλείας μελών",

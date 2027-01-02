@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Editar ações de segurança",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Ações de segurança",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Revise o alerta",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Atividade incomum de DM detectada em {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Editar ações de segurança",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Atividade de entrada incomum detectada em {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Mensagens diretas e entradas estão pausadas para {guildName} até {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Mensagens diretas estão pausadas para {guildName} até {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Entradas estão pausadas para {guildName} até {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "URL personalizado",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Personalizado)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "O usuário não pode falar no servidor até que altere o nome de membro",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Marcar como resolvido",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtrar com base em informações de segurança, como membros com tempo esgotado ou envolvimento em atividade incomum de DM.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Adicionar Cargos",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Indicações de segurança para membros",

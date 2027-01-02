@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Modifica la modalità lockdown",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Misure di sicurezza",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Controlla la notifica",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Rilevata attività di MD insolita in {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Modifica la modalità lockdown",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Rilevate richieste di partecipazione insolite in {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "I messaggi diretti e le richieste di partecipazione di {guildName} sono sospesi fino alle {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "I messaggi diretti di {guildName} sono sospesi fino alle {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Le richieste di partecipazione di {guildName} sono sospese fino alle {time}",
@@ -47,6 +51,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_FILTER_NAME": "Altri metodi di partecipazione",
   "MEMBER_SAFETY_JOIN_TYPE_INVITE": "Invito al server",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "L'utente non può parlare nel server finché non cambia il proprio nome utente",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Segna come risolto",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtra in base alle informazioni di sicurezza, come essere in Time out o un'attività di messaggi diretti insolita.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Aggiungi ruoli",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Segnalazioni di sicurezza dei membri",

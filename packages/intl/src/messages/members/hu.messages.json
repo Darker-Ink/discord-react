@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Biztonsági intézkedések szerkesztése",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Biztonsági intézkedések",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Riasztás felülvizsgálata",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Szokatlan tevékenységet észleltünk a közvetlen üzeneteknél itt: {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Biztonsági intézkedések szerkesztése",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Szokatlan csatlakozási tevékenységet észleltünk itt: {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "A közvetlen üzenetek és a csatlakozások szünetelnek a(z) {guildName} szervernél a következő időpontig: {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "A közvetlen üzenetek szünetelnek a(z) {guildName} szervernél a következő időpontig: {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "A csatlakozások szünetelnek a(z) {guildName} szervernél a következő időpontig: {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Egyedi URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Egyéni)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "A felhasználó nem beszélhet ezen a szerveren, amíg nem módosítja a tagi nevét",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Megjelölés megoldottként",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Biztonsági információk (például felfüggesztés vagy szokatlan tevékenység a közvetlen üzenetekben) alapján szűrhetsz.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Rangok hozzáadása",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Tagok biztonsági megjelölései",

@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Upravit bezpečnostní akce",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Bezpečnostní akce",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Zkontrolovat upozornění",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Byla detekována neobvyklá aktivita PZ na severu {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Upravit bezpečnostní akce",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Bylo detekováno neobvyklé připojení na serveru {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "PZ a připojení jsou pro server {guildName} pozastaveny až do {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Přímé zprávy jsou pro server {guildName} pozastaveny až do {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Připojení jsou pro server {guildName} pozastavena až do {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Vlastní URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (vlastní)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Uživatel na serveru nemůže mluvit, dokud si nezmění své jméno člena",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Označit jako vyřešené",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtr vycházející z bezpečnostních informací, jako jsou například dočasné zablokování nebo zapojení do neobvyklé aktivity PZ.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Přidat role",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Bezpečnostní označení člena",

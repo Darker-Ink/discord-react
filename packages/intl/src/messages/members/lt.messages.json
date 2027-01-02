@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Redaguoti saugumo veiksmus",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Saugumo veiksmai",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Peržiūrėti įspėjimą",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Serveryje {guildName} aptiktas neįprastas AŽ aktyvumas",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Redaguoti saugumo veiksmus",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Serveryje {guildName} aptiktas neįprastas prisijungimų aktyvumas",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Serveryje {guildName} AŽ ir prisijungimai sustabdyti iki {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Serveryje {guildName} asmeninės žinutės sustabdytos iki {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Serveryje {guildName} prisijungimai sustabdyti iki {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Unikalus adresas",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (unikalus)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Naudotojas negali kalbėti serveryje, kol nepasikeis nario vardo",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Pažymėti kaip išspręstą",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtruojama pagal saugumo informaciją, tokią kaip laikinas nutildymas ar neįprastas AŽ aktyvumas.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Pridėti vaidmenis",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Narių pažymėjimai dėl saugos",

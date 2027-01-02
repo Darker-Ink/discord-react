@@ -32,8 +32,8 @@ export const createIncidentActions = ({ rest }: ActionContext) => ({
   /** Puts an alert for the other moderators in the server's safety channel. */
   reportRaid: (guildId: string) => rest.post(Routes.autoMod.reportRaid(guildId)),
 
-  /** Ends the alert about a raid, and says what it was. */
-  resolveRaid: (guildId: string, messageId: string, outcome: RaidOutcome) => {
+  /** Ends the alert about a raid, and says what it was. Without a message when the alert was never seen. */
+  resolveRaid: (guildId: string, messageId: string | null, outcome: RaidOutcome) => {
     return rest.post(Routes.autoMod.falseAlarm(guildId), { body: { alert_message_id: messageId, reason: outcome } });
   },
 

@@ -10,6 +10,7 @@ import { GuildList } from '@/features/guild-list';
 import { ViewedRolesBar } from '@/features/server-settings';
 import { ListenAlongBar, SpotifyPausedNotice } from '@/features/spotify';
 import { ONBOARDING_PAGE } from '@/features/onboarding';
+import { RaidBar } from '@/features/members';
 import { PendingMemberBar, PreviewBar, useLeavingPreviews } from '@/features/previews';
 import { RejoinNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
@@ -44,6 +45,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
       <div className={styles.notices}>
         <PreviewBar guildId={guildId} />
         {!isOnboarding && <PendingMemberBar guildId={guildId} />}
+        <RaidBar guildId={guildId} />
         <RejoinNotice />
         <SpotifyPausedNotice />
         <ViewedRolesBar guildId={guildId} />

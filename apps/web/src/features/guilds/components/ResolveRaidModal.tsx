@@ -16,8 +16,8 @@ const OUTCOMES: { label: PlainMessage; value: RaidOutcome }[] = [
 interface ResolveRaidModalProps extends ModalRenderProps {
   guildId: string;
 
-  /** The message with the alert. */
-  messageId: string;
+  /** The message with the alert, when it was seen. */
+  messageId: string | null;
 }
 
 export const ResolveRaidModal = ({ guildId, messageId, ...modalProps }: ResolveRaidModalProps) => {

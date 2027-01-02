@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Rediger sikkerhedshandlinger",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Sikkerhedshandlinger",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Se advarslen",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Usædvanlig DM-aktivitet registreret i {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Rediger sikkerhedshandlinger",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Usædvanlig tilmeldingsaktivitet registreret i {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "DM'er og tilmeldinger for {guildName} er sat på pause indtil {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Direkte beskeder for {guildName} er sat på pause indtil {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Tilmeldinger for {guildName} er sat på pause indtil {time}",
@@ -48,6 +52,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_INVITE": "Serverinvitation",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (vanity)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Brugeren kan ikke tale på serveren, før de ændrer deres medlemsnavn",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Marker som løst",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filtrer baseret på sikkerhedsoplysninger, såsom timeout eller deltagelse i usædvanlig DM-aktivitet.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Tilføj roller",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Medlemmernes sikkerhedsflag",

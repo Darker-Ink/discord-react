@@ -99,6 +99,7 @@ import { createUploadsStore } from './uploads';
 import { createUsersStore } from './users';
 import { createUnreadInboxStore } from './unreadInbox';
 import { createUserSettingsStore } from './userSettings';
+import { createRaidAlertsStore } from './raidAlerts';
 import { createViewedRolesStore } from './viewedRoles';
 import { createVoiceChannelsStore } from './voiceChannels';
 import { createVoiceEffectsStore } from './voiceEffects';
@@ -141,6 +142,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     channels: createChannelsStore(dispatcher, { currentUser }),
     guildSettings: createGuildSettingsStore(dispatcher),
     viewedRoles: createViewedRolesStore(dispatcher),
+    raidAlerts: createRaidAlertsStore(dispatcher),
     userSettings: createUserSettingsStore(dispatcher),
     idle: createIdleStore(dispatcher),
     mediaScans: createMediaScansStore(dispatcher),

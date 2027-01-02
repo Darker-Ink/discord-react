@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Редактиране на действия по сигурността",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Действия по сигурността",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Преглед на предупреждението",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Необичайна дейност в директните съобщения, отчетена в(ъв) {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Редактиране на действия по сигурността",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Необичайна дейност по присъединяване, отчетена в(ъв) {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Директните съобщения и заявките за присъединяване са поставени на пауза за {guildName} до {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Директните съобщения са поставени на пауза за {guildName} до {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Заявките за присъединяване са поставени на пауза за {guildName} до {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Рекламен URL адрес",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Реклама)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Потребителят не може да говори в сървър, докато не промени името си като член",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Отбелязване като разрешено",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Филтър, основан на информация за безопасност, като например тайм аут или участие в необичайна дейност в директни съобщения.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Добавяне на роли",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Флагове за безопасност на членовете",

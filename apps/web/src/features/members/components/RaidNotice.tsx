@@ -4,38 +4,15 @@ import { Button, Heading, ShieldIcon, Text } from 'discord-mana';
 import { openSecurityActions } from '@/features/guilds';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { MODERATOR_PERMISSIONS } from '@/features/members/lib/membersPage';
+import { openResolveRaid } from '@/features/members/lib/openResolveRaid';
+import { formatIncidentTime, getPauseTexts } from '@/features/members/lib/raidTexts';
 import styles from './RaidNotice.module.css';
-
-const DATE_FORMAT = { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' } as const;
-
-const formatTime = (time: number) => new Date(time).toLocaleString(intl.currentLocale, DATE_FORMAT);
-
-const getPauseTexts = ({ name }: Guild, { dmsPausedUntil, invitesPausedUntil }: GuildIncidents) => {
-  const values = { guildName: name, time: formatTime(dmsPausedUntil ?? invitesPausedUntil ?? 0) };
-
-  if (dmsPausedUntil && invitesPausedUntil) {
-    return {
-      title: intl.string(t.MEMBER_SAFETY_DM_AND_INVITES_PAUSED_HEADER),
-      note: intl.formatToPlainString(t.GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW, values),
-    };
-  }
-
-  return dmsPausedUntil
-    ? {
-        title: intl.string(t.MEMBER_SAFETY_DM_PAUSED_HEADER),
-        note: intl.formatToPlainString(t.GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW, values),
-      }
-    : {
-        title: intl.string(t.MEMBER_SAFETY_INVITES_PAUSED_HEADER),
-        note: intl.formatToPlainString(t.GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW, values),
-      };
-};
 
 const getRaidTexts = ({ incidents_data: data }: Guild, { hasDmSpam }: GuildIncidents) => ({
   title: intl.string(hasDmSpam ? t.MEMBER_SAFETY_DM_RAID_ALERT_HEADER : t.MEMBER_SAFETY_JOIN_RAID_ALERT_HEADER),
 
   note: intl.format(t.GUILD_AUTOMOD_NOTIFICATION_RAID_ACTION_DESCRIPTION, {
-    dateTime: formatTime(Date.parse(data?.raid_detected_at ?? data?.dm_spam_detected_at ?? '')),
+    dateTime: formatIncidentTime(Date.parse(data?.raid_detected_at ?? data?.dm_spam_detected_at ?? '')),
   }),
 });
 
@@ -56,9 +33,11 @@ export const RaidNotice = ({ guild }: { guild: Guild }) => {
 
   const { title, note } = isPaused ? getPauseTexts(guild, incidents) : getRaidTexts(guild, incidents);
 
+  const isRaid = incidents.hasRaid || incidents.hasDmSpam;
+
   return (
     <div className={styles.notice}>
-      <ShieldIcon size="md" className={styles.icon} color={isPaused ? 'var(--brand-360)' : 'var(--red-345)'} />
+      <ShieldIcon size="md" className={styles.icon} color={isPaused ? 'var(--brand-360)' : 'var(--red-new-30)'} />
 
       <div className={styles.text}>
         <Heading variant="heading-lg/semibold" color={isPaused ? 'text-brand' : 'text-feedback-critical'}>
@@ -69,6 +48,15 @@ export const RaidNotice = ({ guild }: { guild: Guild }) => {
           {note}
         </Text>
       </div>
+
+      {isRaid && canAct && (
+        <Button
+          size="sm"
+          variant="secondary"
+          text={intl.string(t.MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON)}
+          onClick={() => openResolveRaid(guild.id)}
+        />
+      )}
 
       <Button
         size="sm"

@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "सिक्योरिटी एक्शन एडिट करें",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "सिक्योरिटी एक्शन",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "अलर्ट को रिव्यू करें",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "{guildName} में असामान्य DM एक्टिविटी का पता चला है",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "सिक्योरिटी एक्शन एडिट करें",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "{guildName} में असामान्य जॉइन करने की एक्टिविटी का पता चला है",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "{guildName} के लिए DM और जॉइन को {time} तक रोक दिया गया है",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "{guildName} के लिए डायरेक्ट मैसेज को {time} तक रोक दिया गया है",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "{guildName} के लिए जॉइन को {time} तक रोक दिया गया है",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "वैनिटी URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (वैनिटी)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "मेंबर का नाम बदलने तक यूज़र सर्वर में बात नहीं कर सकते",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "रिज़ॉल्व्ड के तौर पर मार्क करें",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "समय खत्म होना या असामान्य DM एक्टिविटी में शामिल होना, जैसी सुरक्षा जानकारी के आधार पर फ़िल्टर करें.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "रोल्स ऐड करें",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "मेंबर सेफ़्टी फ़्लैग",

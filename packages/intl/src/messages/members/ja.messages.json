@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "セキュリティ措置を編集",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "セキュリティ措置",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "警告を確認",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "{guildName}で異常なDMアクティビティが検出されました",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "セキュリティ措置を編集",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "{guildName}で異常な加入アクティビティが検出されました",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "{guildName}では{time}までDMおよび加入が停止中です",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "{guildName}では{time}までダイレクトメッセージが停止中です",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "{guildName}では{time}まで加入が停止中です",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "バニティURL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl}（バニティ）",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "メンバー名を変更するまでサーバー内でトークできません",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "解決済みとしてマーク",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "タイムアウトや異常なDMアクティビティへの関与などの安全情報に基づいてフィルターします。",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "ロールを追加",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "メンバー セーフティフラッグ",

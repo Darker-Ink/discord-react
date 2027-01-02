@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Güvenlik Eylemlerini Düzenle",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Güvenlik Eylemleri",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Uyarıyı İncele",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "{guildName} sunucusunda sıra dışı DM etkinliği tespit edildi",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Güvenlik Eylemlerini Düzenle",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "{guildName} sunucusunda sıra dışı katılım etkinliği tespit edildi",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "DM'ler ve katılımlar, {guildName} sunucusunda {time} tarihine kadar duraklatıldı",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Direkt mesajlar, {guildName} sunucusunda {time} tarihine kadar duraklatıldı",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Katılımlar, {guildName} sunucusunda {time} tarihine kadar duraklatıldı",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Özel URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Özel)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Kullanıcı, üye adını değiştirene dek sunucuda konuşamaz.",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Çözüldü olarak işaretle",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Zaman aşımı veya sıra dışı DM etkinliğinde bulunma gibi güvenlik bilgilerine göre filtrele.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Rol Ekle",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Üye Güvenlik İşaretleri",

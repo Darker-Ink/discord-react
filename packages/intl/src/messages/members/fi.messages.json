@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Muokkaa turvallisuustoimintoja",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Turvallisuustoiminnot",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Tarkista hälytys",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Epätavallista yksityisviestitoimintaa havaittu täällä: {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Muokkaa turvallisuustoimintoja",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Epätavallista liittymistoimintaa havaittu täällä: {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Yksityisviestit ja liittymiset kohteessa {guildName} on keskeytetty {time} asti",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Yksityisviestit kohteessa {guildName} on keskeytetty {time} asti",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Liittymiset kohteessa {guildName} on keskeytetty {time} asti",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Personoitu osoite",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (personoitu)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Käyttäjä ei voi keskustella palvelimella ennen kuin hän muuttaa jäsennimensä",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Merkitse ratkaistuksi",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Suodatin, joka perustuu turvallisuustietoihin, kuten jäähyllä olemiseen tai epätavalliseen yksityisviestitoimintaan.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Lisää rooleja",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Jäsenten turvallisuusmerkinnät",

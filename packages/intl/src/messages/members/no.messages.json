@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Endre sikkerhetstiltak",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Sikkerhetstiltak",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Se gjennom varselet",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Uvanlig direktemeldingsaktivitet registrert i {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Endre sikkerhetstiltak",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Uvanlig tilkoblingsaktivitet registrert i {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "Direktemeldinger og tilkoblinger er satt på pause for {guildName} inntil {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Direktemeldinger er satt på pause for {guildName} inntil {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Tilkoblinger er satt på pause for {guildName} inntil {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "Forfengelighetsnettadresse",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Forfengelighet)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Brukeren kan ikke ytre noe på serveren før medlemsnavnet endres",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Merk som løst",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Filter bygger på sikkerhetsinformasjon, som timeout eller deltagelse i uvanlig DM-aktivitet.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Legg til roller",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Medlem, sikkerhetsflagging",

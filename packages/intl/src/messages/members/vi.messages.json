@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "Chỉnh Sửa Hành Động Bảo Mật",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "Hành Động Bảo Mật",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "Xem xét cảnh báo",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "Đã phát hiện hoạt động DM trong {guildName}",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "Chỉnh Sửa Hành Động Bảo Mật",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "Đã phát hiện hoạt động tham gia bất thường trong {guildName}",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "DM và hoạt động tham gia bị tạm dừng trong {guildName} cho tới {time}",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "Tin nhắn trực tiếp bị tạm dừng trong {guildName} cho tới {time}",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "Hoạt động tham gia bị tạm dừng trong {guildName} cho tới {time}",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "URL ảo",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (Ảo)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "Người dùng không thể trò chuyện trong máy chủ cho đến khi họ thay đổi tên thành viên",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "Đánh dấu là đã giải quyết",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "Lọc dựa trên thông tin an toàn, ví dụ như bị hạn chế hoặc tham gia các hoạt động DM bất thường.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "Thêm Vai Trò",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "Cờ an toàn cho thành viên",

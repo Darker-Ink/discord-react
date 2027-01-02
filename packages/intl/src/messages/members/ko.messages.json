@@ -1,6 +1,10 @@
 {
+  "GUILD_ANTIRAID_LOCKDOWN_NAGBAR_ACTION": "보안 조치 편집",
   "GUILD_ANTIRAID_NAGBAR_ACTION": "보안 조치",
+  "GUILD_ANTIRAID_NAGBAR_ACTION_VIEW": "경고 검토하기",
+  "GUILD_ANTIRAID_NAGBAR_DM_RAID_MESSAGE_2_NEW": "{guildName}에서 비정상적인 DM 활동 감지됨",
   "GUILD_ANTIRAID_NAGBAR_EDIT_ACTION": "보안 조치 편집",
+  "GUILD_ANTIRAID_NAGBAR_RAID_MESSAGE_2_NEW": "{guildName}에서 비정상적인 참가 활동 감지됨",
   "GUILD_ANTIRAID_PAUSE_DMS_AND_JOINS_NAGBAR_MESSAGE_NEW": "{guildName}에서 {time}까지 일시 DM 및 참가가 정지되었어요",
   "GUILD_ANTIRAID_PAUSE_DMS_NAGBAR_MESSAGE_NEW": "{guildName}에서 {time}까지 다이렉트 메시지가 일시 정지되었어요",
   "GUILD_ANTIRAID_PAUSE_JOINS_NAGBAR_MESSAGE_NEW": "{guildName}에서 {time}까지 참가가 일시 정지되었어요",
@@ -49,6 +53,7 @@
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL": "고유 URL",
   "MEMBER_SAFETY_JOIN_TYPE_VANITY_URL_LABEL_NAME": "{vanityUrl} (고유)",
   "MEMBER_SAFETY_QUARANTINED_USER_TOOLTIP": "사용자는 멤버 이름을 변경하기 전까지 서버에서 대화할 수 없어요",
+  "MEMBER_SAFETY_RESOLVE_RAID_ALERT_BUTTON": "해결로 표시하기",
   "MEMBER_SAFETY_SIGNALS_DESCRIPTION": "타임아웃 또는 비정상적인 DM 활동 참여 등 보안 정보를 기반으로 필터링합니다.",
   "MEMBER_SAFETY_TABLE_ADD_ROLES_TOOLTIP": "역할 추가",
   "MEMBER_SAFETY_TABLE_FLAGS_POPOUT_TITLE": "멤버 보안 제재",
