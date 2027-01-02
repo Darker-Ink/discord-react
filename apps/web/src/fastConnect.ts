@@ -1,6 +1,6 @@
-import { DISCORD_ENDPOINTS, getOpenToken, openEarlyConnection, parseAccounts } from '@discord/core/start';
+import { getOpenToken, limitConnections, openEarlyConnection, parseAccounts } from '@discord/core/start';
 import { getClientProperties, launch } from '@/shared/lib/clientProperties';
-import { testEndpoints } from '@/shared/lib/testEndpoints';
+import { currentEndpoints, currentServerId } from '@/shared/lib/server/currentServer';
 import { tokenStorage } from '@/shared/lib/tokenStorage';
 
 /**
@@ -10,11 +10,15 @@ import { tokenStorage } from '@/shared/lib/tokenStorage';
 const connect = async () => {
   window.start = { launch };
 
-  const token = getOpenToken(parseAccounts(await tokenStorage.load()));
+  const token = getOpenToken(parseAccounts(await tokenStorage.load(), currentServerId));
 
   if (token) {
+    if (!currentServerId) {
+      limitConnections();
+    }
+
     window.start.connection = openEarlyConnection({
-      gateway: testEndpoints.gateway ?? DISCORD_ENDPOINTS.gateway,
+      gateway: currentEndpoints.gateway,
       token,
       properties: getClientProperties(),
     });

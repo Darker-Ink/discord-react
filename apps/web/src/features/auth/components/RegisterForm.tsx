@@ -4,6 +4,7 @@ import { Button, Text, TextInput, Tooltip } from 'discord-mana';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { useRegistration } from '@/features/auth/hooks/useRegistration';
+import { ServerLine } from '@/features/servers';
 import { LOGIN_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -50,6 +51,7 @@ export const RegisterForm = ({ onTooYoung }: RegisterFormProps) => {
         }}
       >
         <AuthHeader title={intl.string(t.REGISTER_TITLE)} />
+        <ServerLine />
 
         <TextInput
           label={intl.string(t.FORM_LABEL_EMAIL)}

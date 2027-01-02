@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from 'zustand';
 import { useLogin } from '@/features/auth/hooks/useLogin';
 import { useTokenLoginShortcut } from '@/features/auth/hooks/useTokenLoginShortcut';
+import { useServerPicker } from '@/features/servers';
 import { useUnofficialNotice } from '@/features/unofficial';
 import { accounts } from '@/shared/lib/accounts';
 import { AuthScreen } from './AuthScreen';
@@ -28,9 +29,10 @@ const Step = () => {
 export const LoginScreen = () => {
   useTokenLoginShortcut();
   useUnofficialNotice();
+  useServerPicker();
 
   return (
-    <AuthScreen>
+    <AuthScreen hasServerButton>
       <Step />
     </AuthScreen>
   );

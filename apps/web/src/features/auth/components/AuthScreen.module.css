@@ -24,6 +24,13 @@
   inset-inline-start: 48px;
 }
 
+.server {
+  position: absolute;
+  top: 48px;
+  inset-inline-end: 48px;
+  z-index: 1;
+}
+
 .center {
   position: absolute;
   inset: 0;
@@ -48,6 +55,19 @@
   .background,
   .brand {
     display: none;
+  }
+
+  /* Under the logo of the box, which leaves room for it. */
+  .screen[data-has-server-button] {
+    --logo-space: 76px;
+  }
+
+  .server {
+    top: 72px;
+    inset-inline: 0;
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin-inline: auto;
   }
 
   .content {

@@ -3,6 +3,8 @@ import { Button, Stack } from 'discord-mana';
 import { useLocation } from 'wouter';
 import type { Login } from '@/features/auth/hooks/useLogin';
 import { usePasskeyLogin } from '@/features/auth/hooks/usePasskeyLogin';
+import { ServerLine } from '@/features/servers';
+import { currentServer } from '@/shared/lib/server/currentServer';
 import { REGISTER_PATH } from '@/shared/lib/routes';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -18,8 +20,11 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
   const [, navigate] = useLocation();
   const passkey = usePasskeyLogin();
 
+  // Codes and passkeys only work with Discord itself.
+  const isDiscord = currentServer === null;
+
   return (
-    <AuthBox isWide>
+    <AuthBox isWide={isDiscord}>
       <div className={styles.columns}>
         <form
           className={styles.form}
@@ -33,14 +38,17 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
             description={intl.string(wasPasswordReset() ? t.AUTH_LOGIN_BODY_PASSWORD_RESET : t.AUTH_LOGIN_BODY)}
           />
 
+          <ServerLine />
           <CredentialsFields login={login} />
 
           <Stack gap={8}>
             <Button text={intl.string(t._LOGIN)} type="submit" fullWidth loading={login.isLoggingIn} />
 
-            <div className={styles.passkey}>
-              <PasskeyLink passkey={passkey} />
-            </div>
+            {isDiscord && (
+              <div className={styles.passkey}>
+                <PasskeyLink passkey={passkey} />
+              </div>
+            )}
 
             <AuthLink
               question={intl.string(t.NEED_ACCOUNT)}
@@ -50,7 +58,7 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
           </Stack>
         </form>
 
-        <QrLogin passkey={passkey} />
+        {isDiscord && <QrLogin passkey={passkey} />}
       </div>
     </AuthBox>
   );

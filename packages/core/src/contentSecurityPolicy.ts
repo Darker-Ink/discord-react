@@ -62,6 +62,22 @@ const DIRECTIVES: Record<string, string[]> = {
   'frame-ancestors': ["'none'"],
 };
 
+const LOCAL = ['http://localhost:*', 'http://127.0.0.1:*'];
+
+/** For other servers than Discord, which can be anywhere. */
+const OTHER_SERVERS: Record<string, string[]> = {
+  'img-src': ['https:', ...LOCAL],
+  'media-src': ['https:', ...LOCAL],
+  'connect-src': ['https:', 'wss:', ...LOCAL, 'ws://localhost:*', 'ws://127.0.0.1:*'],
+};
+
+/** The page adds this one by itself while it's used with Discord, see `limitConnections`. */
+export const getDiscordPolicy = () => {
+  return Object.keys(OTHER_SERVERS)
+    .map((name) => [name, ...DIRECTIVES[name]!].join(' '))
+    .join('; ');
+};
+
 /**
  * Everything that the client may load and connect to, for the website and the desktop app. Scripts inside of the page
  * only run with their hash, like `sha256-…`.
@@ -70,6 +86,8 @@ export const getContentSecurityPolicy = (scriptHashes: string[] = []) => {
   const inPage = scriptHashes.map((hash) => `'${hash}'`);
 
   return Object.entries(DIRECTIVES)
-    .map(([name, sources]) => [name, ...sources, ...(name === 'script-src' ? inPage : [])].join(' '))
+    .map(([name, sources]) => {
+      return [name, ...sources, ...(OTHER_SERVERS[name] ?? []), ...(name === 'script-src' ? inPage : [])].join(' ');
+    })
     .join('; ');
 };

@@ -4,11 +4,13 @@ import type { Client } from '@core/createClient';
 import type { TokenStore } from '@core/desktop';
 import { isEqual } from '@core/lib';
 import { APIError } from '@core/rest';
+import { getServerId } from '@core/servers';
 import type { User } from '@core/types';
 import {
   forgetAccount,
   getOpenToken,
   invalidateAccount,
+  NO_ACCOUNTS,
   parseAccounts,
   putAccount,
   type SavedAccount,
@@ -27,10 +29,11 @@ export interface AccountsState {
  * `start` once in place of `auth.start`, and everything else follows the client's logins and logouts.
  */
 export const createAccounts = (client: Client, tokenStore: Pick<TokenStore, 'load' | 'save' | 'clear'>) => {
+  const serverId = getServerId(client.endpoints);
   const store = createStore<AccountsState>(() => ({ accounts: [], currentId: null }));
 
   /** Tokens stay in here, they're not for plugins that read stores. */
-  let saved: SavedAccounts = parseAccounts(null);
+  let saved: SavedAccounts = parseAccounts(null, serverId);
 
   let writing = Promise.resolve();
 
@@ -103,7 +106,7 @@ export const createAccounts = (client: Client, tokenStore: Pick<TokenStore, 'loa
     start: async () => {
       const text = await tokenStore.load().catch(() => null);
 
-      saved = parseAccounts(text);
+      saved = parseAccounts(text, serverId);
       store.setState({ accounts: saved.accounts, currentId: saved.currentId });
 
       const token = getOpenToken(saved);
@@ -155,6 +158,13 @@ export const createAccounts = (client: Client, tokenStore: Pick<TokenStore, 'loa
       if (token) {
         await client.auth.logoutToken(token);
       }
+    },
+
+    /** Forgets every account on this device. Call it before another server is used. */
+    forgetAll: async () => {
+      set({ ...NO_ACCOUNTS, serverId });
+      write();
+      await writing;
     },
 
     /** Finds out which of the others have to log in again. Call it when the list is shown. */

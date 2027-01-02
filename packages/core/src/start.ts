@@ -7,4 +7,6 @@ export * from './clientProperties/desktopPlatforms';
 export * from './clientProperties/launchProperties';
 export type { ClientProperties, LaunchProperties } from './clientProperties/types';
 export { DISCORD_ENDPOINTS, type Endpoints } from './endpoints';
+export { getServerId, parseServer, type Server } from './servers/server';
+export { limitConnections } from './limitConnections';
 export { openEarlyConnection, type EarlyConnection } from './gateway/openEarlyConnection';

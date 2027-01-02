@@ -8,6 +8,8 @@ export * from './createClient';
 export * from './constants';
 export * from './contentSecurityPolicy';
 export * from './endpoints';
+export * from './limitConnections';
+export * from './servers';
 // Keep this as `export *`, or declaration merging into ClientEvents stops working.
 export * from './events';
 export * from './expressions';

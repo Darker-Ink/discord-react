@@ -16,6 +16,9 @@ export interface SavedAccounts {
 
   /** From a login that wasn't ready yet, so nobody knows whose it is. */
   newToken?: string;
+
+  /** Where the tokens are from, see `getServerId`. Nothing for Discord. */
+  serverId?: string;
 }
 
 /** Discord's client doesn't keep more than this. */
@@ -23,17 +26,20 @@ export const MAX_ACCOUNTS = 5;
 
 export const NO_ACCOUNTS: SavedAccounts = { accounts: [], currentId: null, tokens: {} };
 
-/** Before there were several accounts, only the token was saved. */
-export const parseAccounts = (saved: string | null): SavedAccounts => {
-  if (!saved) {
-    return NO_ACCOUNTS;
-  }
-
+const parse = (saved: string): SavedAccounts => {
   try {
     return { ...NO_ACCOUNTS, ...(JSON.parse(saved) as Partial<SavedAccounts>) };
   } catch {
+    // Before there were several accounts, only the token was saved.
     return { ...NO_ACCOUNTS, newToken: saved };
   }
+};
+
+/** None when they're from another server than the one that's used now: it must never get their tokens. */
+export const parseAccounts = (saved: string | null, serverId: string | undefined): SavedAccounts => {
+  const accounts = saved ? parse(saved) : NO_ACCOUNTS;
+
+  return accounts.serverId === serverId ? accounts : { ...NO_ACCOUNTS, serverId };
 };
 
 /** Changes the account, or adds it. The oldest ones that are too many are forgotten. */
@@ -49,7 +55,7 @@ export const putAccount = (saved: SavedAccounts, user: User, token: string): Sav
   const ids = new Set(accounts.map((other) => other.id));
   const tokens = Object.entries({ ...saved.tokens, [id]: token }).filter(([userId]) => ids.has(userId));
 
-  return { accounts, currentId: id, tokens: Object.fromEntries(tokens) };
+  return { accounts, currentId: id, tokens: Object.fromEntries(tokens), serverId: saved.serverId };
 };
 
 export const forgetAccount = (saved: SavedAccounts, userId: string): SavedAccounts => {

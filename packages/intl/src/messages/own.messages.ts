@@ -198,4 +198,27 @@ export default defineMessages({
   CLIENT_PLUGINS_OPEN_FOLDER: 'Open Plugins Folder',
   CLIENT_PLUGINS_SEARCH: 'Search plugins',
   CLIENT_SETTINGS_PLUGINS: 'Plugins',
+  SERVER_BUTTON: 'Log in to $[{name}](nameHook)',
+  SERVER_BY_ADDRESS: 'Find them with one address',
+  SERVER_BY_HAND: 'Enter every address myself',
+  SERVER_CHECK: 'Check Address',
+  SERVER_FIELD_ADDRESS: 'Address',
+  SERVER_FIELD_API: 'API',
+  SERVER_FIELD_CDN: 'Files (CDN)',
+  SERVER_FIELD_GATEWAY: 'Gateway',
+  SERVER_FIELD_MEDIA: 'Media proxy',
+  SERVER_LINE: 'What you enter goes to {name} ({host}), not to Discord.',
+  SERVER_PROBLEM_ADDRESS: "This address can't be used. It has to be another one than Discord's.",
+  SERVER_PROBLEM_ENDPOINTS:
+    "One of these can't be used. They start with https:// or wss://, and can't be Discord's own.",
+  SERVER_PROBLEM_NOT_A_SERVER:
+    "There's a website here, but not a server that Inkcord can use. Try the address of its API.",
+  SERVER_PROBLEM_UNREACHABLE: 'No server that Inkcord can use answered here. Try the address of its API.',
+  SERVER_SUBTITLE: 'Use a server that works like Discord, but is run by someone else. They get what you log in with.',
+  SERVER_SUBTITLE_LOG_OUT:
+    'Use a server that works like Discord, but is run by someone else. Switching logs out every account on this device.',
+  SERVER_SWITCH: 'Switch',
+  SERVER_SWITCH_TO: 'Switch to {name}',
+  SERVER_TITLE: 'Use another server',
+  SERVER_USE_DISCORD: 'Go back to Discord',
 });
