@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName} klasöründe {mentions, plural, =0 {} other {, # okunmamış bahsetme}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {# bahsetme,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Okunmamış mesajlar, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Bu sunucu için davetler durduruldu",
   "JOIN_SERVER_BUTTON_CTA": "Bir sunucuya katıl",
   "MOVE_TO_FOLDER": "Klasör",
   "MOVE_TO_FOLDER_FIRST": "Klasörde Birinci",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Tüm Klasörleri Kapat",
   "SERVER_FOLDER_MARK_AS_READ": "Klasörü Okundu Olarak İşaretle",
   "SERVER_FOLDER_PLACEHOLDER": "Sunucu Klasörü",
-  "SERVER_FOLDER_SETTINGS": "Klasör Ayarları"
+  "SERVER_FOLDER_SETTINGS": "Klasör Ayarları",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Rolde görüntülüyorsun. Bildirimler göremediğin kanallarda olabilir."
 }

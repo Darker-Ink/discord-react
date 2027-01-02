@@ -1,0 +1,11 @@
+.more {
+  display: grid;
+  place-content: center;
+  min-width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  padding-inline: var(--space-8);
+  border-radius: 12px;
+  background: var(--background-base-lowest);
+  color: var(--text-default);
+}

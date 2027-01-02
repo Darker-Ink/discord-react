@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, mappa {mentions, plural, =0 {} other {, # olvasatlan említés}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {# említés,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Olvasatlan üzenetek, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Meghívók szüneteltetése ennél a szervernél",
   "JOIN_SERVER_BUTTON_CTA": "Csatlakozás szerverhez",
   "MOVE_TO_FOLDER": "Mappa",
   "MOVE_TO_FOLDER_FIRST": "Első a mappában",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Minden mappa bezárása",
   "SERVER_FOLDER_MARK_AS_READ": "Mappa megjelölése olvasottként",
   "SERVER_FOLDER_PLACEHOLDER": "Szervermappa",
-  "SERVER_FOLDER_SETTINGS": "Mappa beállítások"
+  "SERVER_FOLDER_SETTINGS": "Mappa beállítások",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Rangokkal tekinted meg. Előfordulhat, hogy az értesítések olyan csatornákon vannak, amelyeket nem látsz."
 }

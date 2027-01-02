@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}，資料夾 {mentions, plural, =0 {} other {，# 則未讀提示}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} =1 {# 則提及} other {# 則提及，}}{guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "未讀訊息，{guildName}",
+  "INVITES_DISABLED_TOOLTIP": "此伺服器已暫停邀請",
   "JOIN_SERVER_BUTTON_CTA": "加入伺服器",
   "MOVE_TO_FOLDER": "資料夾",
   "MOVE_TO_FOLDER_FIRST": "資料夾中的第一個",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "關閉所有資料夾",
   "SERVER_FOLDER_MARK_AS_READ": "將資料夾標記為已讀",
   "SERVER_FOLDER_PLACEHOLDER": "伺服器資料夾",
-  "SERVER_FOLDER_SETTINGS": "資料夾設定"
+  "SERVER_FOLDER_SETTINGS": "資料夾設定",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "您正在以身分檢視。通知可能會傳送到您無法檢視的頻道。"
 }

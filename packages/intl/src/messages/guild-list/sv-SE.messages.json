@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, mapp {mentions, plural, =0 {} one {, # oläst omnämning} other {, # olästa omnämningar}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# omnämning,} other {# omnämningar,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Olästa meddelanden, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Inbjudningar har pausats för servern",
   "JOIN_SERVER_BUTTON_CTA": "Anslut till en server",
   "MOVE_TO_FOLDER": "Mapp",
   "MOVE_TO_FOLDER_FIRST": "Först i mappen",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Stäng alla mappar",
   "SERVER_FOLDER_MARK_AS_READ": "Markera mapp som läst",
   "SERVER_FOLDER_PLACEHOLDER": "Servermapp",
-  "SERVER_FOLDER_SETTINGS": "Mappinställningar"
+  "SERVER_FOLDER_SETTINGS": "Mappinställningar",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Du visar som roller. Meddelanden kan finnas i kanaler du inte kan se."
 }

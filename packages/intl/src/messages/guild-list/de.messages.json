@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, Ordner {mentions, plural, =0 {} one {, # ungelesene Erwähnung} other {, # ungelesene Erwähnungen}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# Erwähnung} other {# Erwähnungen}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Ungelesene Nachrichten, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Einladungen für diesen Server pausiert",
   "JOIN_SERVER_BUTTON_CTA": "Server beitreten",
   "MOVE_TO_FOLDER": "Ordner",
   "MOVE_TO_FOLDER_FIRST": "Zuerst im Ordner",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Alle Ordner schließen",
   "SERVER_FOLDER_MARK_AS_READ": "Ordner als gelesen markieren",
   "SERVER_FOLDER_PLACEHOLDER": "Serverordner",
-  "SERVER_FOLDER_SETTINGS": "Ordnereinstellungen"
+  "SERVER_FOLDER_SETTINGS": "Ordnereinstellungen",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Du betrachtest den Server mit Rollen. Benachrichtigungen könnten aus Kanälen stammen, die du nicht sehen kannst."
 }

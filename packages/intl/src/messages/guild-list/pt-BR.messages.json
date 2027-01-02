@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, pasta {mentions, plural, =0 {} one {, # menção não lida} other {, # menções não lidas}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# menção} other {# menções,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Mensagens não lidas, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Convites desse servidor pausados",
   "JOIN_SERVER_BUTTON_CTA": "Entrar em um servidor",
   "MOVE_TO_FOLDER": "Pasta",
   "MOVE_TO_FOLDER_FIRST": "Primeiro na pasta",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Fechar todas as pastas",
   "SERVER_FOLDER_MARK_AS_READ": "Marcar pasta como lida",
   "SERVER_FOLDER_PLACEHOLDER": "Pasta do servidor",
-  "SERVER_FOLDER_SETTINGS": "Configurações de pasta"
+  "SERVER_FOLDER_SETTINGS": "Configurações de pasta",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Você está vendo como um cargo. As notificações poderão estar em canais que você não vê."
 }

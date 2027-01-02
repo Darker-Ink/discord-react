@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, složka {mentions, plural, =0 {} one {, # nepřečtená zmínka} few {, # nepřečtené zmínky} other {, # nepřečtených zmínek}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# zmínka,} few {# zmínky,} other {# zmínek,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Nepřečtené zprávy, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Pozvánky pro tento server jsou pozastaveny",
   "JOIN_SERVER_BUTTON_CTA": "Připojit k serveru",
   "MOVE_TO_FOLDER": "Složka",
   "MOVE_TO_FOLDER_FIRST": "První ve složce",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Zavřít všechny složky",
   "SERVER_FOLDER_MARK_AS_READ": "Označit složku jako přečtenou",
   "SERVER_FOLDER_PLACEHOLDER": "Serverová složka",
-  "SERVER_FOLDER_SETTINGS": "Nastavení složky"
+  "SERVER_FOLDER_SETTINGS": "Nastavení složky",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Právě prohlížíš obsah z pohledu rolí. Některá oznámení mohou být v kanálech, které momentálně nevidíš."
 }

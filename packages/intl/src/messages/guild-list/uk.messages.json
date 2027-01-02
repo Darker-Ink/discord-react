@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "Папка {folderName}, {mentions, plural, =0 {} one { # непрочитане згадування} few {# непрочитаних згадування} other { # непрочитаних згадувань}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# згадування} few {# згадування} other {# згадувань}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Непрочитані повідомлення, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Запрошення для цього сервера призупинені",
   "JOIN_SERVER_BUTTON_CTA": "Приєднатися до сервера",
   "MOVE_TO_FOLDER": "Папка",
   "MOVE_TO_FOLDER_FIRST": "На початок папки",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Закрити всі папки",
   "SERVER_FOLDER_MARK_AS_READ": "Позначити папку прочитаною",
   "SERVER_FOLDER_PLACEHOLDER": "Папка сервера",
-  "SERVER_FOLDER_SETTINGS": "Налаштування папки"
+  "SERVER_FOLDER_SETTINGS": "Налаштування папки",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Ти переглядаєш у певній ролі. Сповіщення можуть бути на каналах, яких ти не бачиш."
 }

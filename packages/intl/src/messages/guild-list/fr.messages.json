@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, dossier {mentions, plural, =0 {} one {, # mention non lue} other {, # mentions non lues}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# mention,} other {# mentions,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Messages non lus, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Invitations mises en pause pour ce serveur",
   "JOIN_SERVER_BUTTON_CTA": "Rejoindre un serveur",
   "MOVE_TO_FOLDER": "Dossier",
   "MOVE_TO_FOLDER_FIRST": "Premier dans le dossier",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Fermer tous les dossiers",
   "SERVER_FOLDER_MARK_AS_READ": "Marquer le dossier comme lu",
   "SERVER_FOLDER_PLACEHOLDER": "Dossier du serveur",
-  "SERVER_FOLDER_SETTINGS": "Paramètres du dossier"
+  "SERVER_FOLDER_SETTINGS": "Paramètres du dossier",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Tu visualises ce serveur depuis un rôle. Des notifications peuvent se trouver dans des salons que tu ne vois pas."
 }

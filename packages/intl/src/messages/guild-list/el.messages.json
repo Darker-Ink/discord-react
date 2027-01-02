@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, φάκελος {mentions, plural, =0 {} one {, # μη αναγνωσμένη αναφορά} other {, # μη αναγνωσμένες αναφορές}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# αναφορά,} other {# αναφορές,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Μη διαβασμένα μηνύματα, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Έγινε παύση των προσκλήσεων για αυτόν τον διακομιστή",
   "JOIN_SERVER_BUTTON_CTA": "Συνδεθείτε σε διακομιστή",
   "MOVE_TO_FOLDER": "Φάκελος",
   "MOVE_TO_FOLDER_FIRST": "Πρώτο στον φάκελο",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Κλείσιμο όλων των φακέλων",
   "SERVER_FOLDER_MARK_AS_READ": "Επισήμανση φακέλου ως αναγνωσμένου",
   "SERVER_FOLDER_PLACEHOLDER": "Φάκελος Διακομιστή",
-  "SERVER_FOLDER_SETTINGS": "Ρυθμίσεις φακέλου"
+  "SERVER_FOLDER_SETTINGS": "Ρυθμίσεις φακέλου",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Κάνεις προβολή ως ρόλοι. Οι ειδοποιήσεις μπορεί να γίνονται σε κανάλια που δεν μπορείς να δεις."
 }

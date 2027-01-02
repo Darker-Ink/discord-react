@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, फोल्डर {mentions, plural, =0 {} other {, # बिना पढ़े हुए मेंशन}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {# मेंशन}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "{guildName}, पढ़े नहीं गए मैसेज",
+  "INVITES_DISABLED_TOOLTIP": "इस सर्वर के लिए इनवाइट पॉज़ किए गए हैं",
   "JOIN_SERVER_BUTTON_CTA": "सर्वर जॉइन करें",
   "MOVE_TO_FOLDER": "फ़ोल्डर",
   "MOVE_TO_FOLDER_FIRST": "फ़ोल्डर में पहला",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "सभी फ़ोल्डर बंद करें",
   "SERVER_FOLDER_MARK_AS_READ": "फ़ोल्डर को रीड कर लिया गया है के तौर पर मार्क करें",
   "SERVER_FOLDER_PLACEHOLDER": "सर्वर फोल्डर",
-  "SERVER_FOLDER_SETTINGS": "फ़ोल्डर सेटिंग"
+  "SERVER_FOLDER_SETTINGS": "फ़ोल्डर सेटिंग",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "आप रोल के तौर पर देख रहे हैं. नोटिफिकेशन चैनल पर होंगे जो आप नहीं देख सकते हैं."
 }

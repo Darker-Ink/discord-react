@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, mappe {mentions, plural, =0 {} one {, # ulæst mention} other {, # ulæste mentions}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# omtale,} other {# omtaler,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Ulæste beskeder, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Invitationer sat på pause for denne server",
   "JOIN_SERVER_BUTTON_CTA": "Tilslut en server",
   "MOVE_TO_FOLDER": "Mappe",
   "MOVE_TO_FOLDER_FIRST": "Først i mappe",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Luk alle mapper",
   "SERVER_FOLDER_MARK_AS_READ": "Marker mappe som læst",
   "SERVER_FOLDER_PLACEHOLDER": "Servermappe",
-  "SERVER_FOLDER_SETTINGS": "Mappeindstillinger"
+  "SERVER_FOLDER_SETTINGS": "Mappeindstillinger",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Du får vist som roller. Der kan være meddelelser i kanaler, du ikke kan se."
 }

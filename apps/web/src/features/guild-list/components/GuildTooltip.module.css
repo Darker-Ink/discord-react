@@ -1,0 +1,31 @@
+.title {
+  display: flex;
+  align-items: flex-start;
+}
+
+.badge {
+  flex: none;
+  margin-inline-end: var(--space-8);
+  transform: translateY(calc(0.5lh - 50%));
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  min-width: 0;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.paused {
+  margin-block-start: 2px;
+}
+
+.viewedRoles {
+  margin-block: var(--space-8) var(--space-4);
+}
+
+.afterPeople {
+  margin-block-start: var(--space-8);
+}

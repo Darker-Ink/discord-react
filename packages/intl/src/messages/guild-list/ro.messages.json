@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, folder {mentions, plural, =0 {} one {, # mențiune necitită} other {, # mențiuni necitite}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# mențiune} other {# mențiuni}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Mesaje necitite, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Invitații oprite temporar pentru acest server",
   "JOIN_SERVER_BUTTON_CTA": "Alătură-te unui server",
   "MOVE_TO_FOLDER_FIRST": "Primul din folder",
   "MOVE_TO_FOLDER_LAST": "Ultimul din folder",
@@ -24,5 +25,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Închide toate folderele",
   "SERVER_FOLDER_MARK_AS_READ": "Marchează folder-ul ca citit",
   "SERVER_FOLDER_PLACEHOLDER": "Folder server",
-  "SERVER_FOLDER_SETTINGS": "Setări folder"
+  "SERVER_FOLDER_SETTINGS": "Setări folder",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Vizualizezi prin prisma unor roluri. Notificările pot proveni din canele pe care nu le poți vedea."
 }

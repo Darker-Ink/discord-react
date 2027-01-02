@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, kansio {mentions, plural, =0 {} one {, # lukematon maininta} other {, # lukematonta mainintaa}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# maininta} other {# mainintaa}}, {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Lukemattomat viestit, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Kutsut keskeytetty tällä palvelimella",
   "JOIN_SERVER_BUTTON_CTA": "Liity palvelimelle",
   "MOVE_TO_FOLDER": "Kansio",
   "MOVE_TO_FOLDER_FIRST": "Kansion ensimmäiseksi",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Sulje kaikki kansiot",
   "SERVER_FOLDER_MARK_AS_READ": "Merkitse kansio luetuksi",
   "SERVER_FOLDER_PLACEHOLDER": "Palvelimen kansio",
-  "SERVER_FOLDER_SETTINGS": "Kansioasetukset"
+  "SERVER_FOLDER_SETTINGS": "Kansioasetukset",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Tarkastelet palvelinta valittujen roolien oikeuksilla. Ilmoitukset ovat ehkä kanavilla, joita et näy valituille rooleille."
 }

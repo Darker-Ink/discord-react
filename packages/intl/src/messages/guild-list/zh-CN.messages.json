@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}，文件夹{mentions, plural, =0 {} other {，# 个未读提及}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {# 个提及，}}{guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "未读消息，{guildName}",
+  "INVITES_DISABLED_TOOLTIP": "此服务器的邀请已暂停",
   "JOIN_SERVER_BUTTON_CTA": "加入服务器",
   "MOVE_TO_FOLDER": "文件夹",
   "MOVE_TO_FOLDER_FIRST": "文件夹中的第一个",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "关闭所有文件夹",
   "SERVER_FOLDER_MARK_AS_READ": "将文件夹标记为已读",
   "SERVER_FOLDER_PLACEHOLDER": "服务器文件夹",
-  "SERVER_FOLDER_SETTINGS": "文件夹设置"
+  "SERVER_FOLDER_SETTINGS": "文件夹设置",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "您正以身份组进行查看。通知可能位于您无法查看的频道内。"
 }

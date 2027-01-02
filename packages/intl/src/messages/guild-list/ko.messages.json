@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, 폴더 {mentions, plural, =0 {} other {, 읽지 않은 멘션 #개}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {멘션 #개,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "읽지 않은 메시지, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "이 서버의 초대가 중단됨",
   "JOIN_SERVER_BUTTON_CTA": "서버 참가하기",
   "MOVE_TO_FOLDER": "폴더",
   "MOVE_TO_FOLDER_FIRST": "폴더 맨 앞",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "폴더 모두 닫기",
   "SERVER_FOLDER_MARK_AS_READ": "폴더 읽음으로 표시하기",
   "SERVER_FOLDER_PLACEHOLDER": "서버 폴더",
-  "SERVER_FOLDER_SETTINGS": "폴더 설정"
+  "SERVER_FOLDER_SETTINGS": "폴더 설정",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "역할을 적용해서 보고 계세요. 채널에서 볼 수 없는 알림이 있을 수도 있어요."
 }

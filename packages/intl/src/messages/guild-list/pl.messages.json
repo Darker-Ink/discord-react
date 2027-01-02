@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, folder {mentions, plural, =0 {} one {, # nieprzeczytana wzmianka} few {, # nieprzeczytane wzmianki} other {, # nieprzeczytanych wzmianek}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# wzmianka,} other {# wzmianek,} few {# wzmianki,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Nieprzeczytane wiadomości, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Wstrzymano zaproszenia na tym serwerze",
   "JOIN_SERVER_BUTTON_CTA": "Dołącz do serwera",
   "MOVE_TO_FOLDER_FIRST": "Na początek folderu",
   "MOVE_TO_FOLDER_LAST": "Na koniec folderu",
@@ -24,5 +25,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Zamknij wszystkie foldery",
   "SERVER_FOLDER_MARK_AS_READ": "Oznacz folder jako przeczytany",
   "SERVER_FOLDER_PLACEHOLDER": "Folder serwera",
-  "SERVER_FOLDER_SETTINGS": "Ustawienia folderu"
+  "SERVER_FOLDER_SETTINGS": "Ustawienia folderu",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Wyświetlasz w rolach. Powiadomienia mogą się znajdować na kanałach, których nie widzisz."
 }

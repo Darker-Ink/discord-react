@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, папка {mentions, plural, =0 {} one {, # непрочитанное упоминание} few {, # непрочитанных упоминания} other {, # непрочитанных упоминаний}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# упоминание,} few {# упоминания,} other {# упоминаний,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Непрочитанные сообщения, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Приглашения на этот сервер приостановлены",
   "JOIN_SERVER_BUTTON_CTA": "Присоединиться к серверу",
   "MOVE_TO_FOLDER": "Папка",
   "MOVE_TO_FOLDER_FIRST": "Первая позиция в папке",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Закрыть все папки",
   "SERVER_FOLDER_MARK_AS_READ": "Отметить папку как прочитанную",
   "SERVER_FOLDER_PLACEHOLDER": "Адрес сервера",
-  "SERVER_FOLDER_SETTINGS": "Настройки папки"
+  "SERVER_FOLDER_SETTINGS": "Настройки папки",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Вы просматриваете сервер от лица ролей. Полученные уведомления могут появляться на недоступных вам каналах."
 }

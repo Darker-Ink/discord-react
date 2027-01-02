@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, aplankas {mentions, plural, =0 {} one {, # neperskaitytas paminėjimas} few {, # neperskaityti paminėjimai} other {, # neperskaitytų paminėjimų}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# paminėjimas,} few {# paminėjimai,} other {# paminėjimų,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Neperskaitytos žinutės serveryje {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Šiame serveryje kvietimai laikinai sustabdyti",
   "JOIN_SERVER_BUTTON_CTA": "Prisijungti prie serverio",
   "MOVE_TO_FOLDER": "Aplankas",
   "MOVE_TO_FOLDER_FIRST": "Aplanko priekį",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Uždaryti visus aplankus",
   "SERVER_FOLDER_MARK_AS_READ": "Pažymėti aplanką kaip perskaitytą",
   "SERVER_FOLDER_PLACEHOLDER": "Serverio aplankas",
-  "SERVER_FOLDER_SETTINGS": "Aplanko nustatymai"
+  "SERVER_FOLDER_SETTINGS": "Aplanko nustatymai",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Tu peržiūri pasirinktu vaidmeniu. Pranešimai gali būti kanaluose, kurių negali matyti."
 }

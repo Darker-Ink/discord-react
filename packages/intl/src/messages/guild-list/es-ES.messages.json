@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, carpeta {mentions, plural, =0 {} one {, # mención sin leer} other {, # menciones sin leer}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} one {# mención,} other {# menciones,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Mensajes no leídos, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Invitaciones pausadas para este servidor",
   "JOIN_SERVER_BUTTON_CTA": "Unirse a un servidor",
   "MOVE_TO_FOLDER": "Carpeta",
   "MOVE_TO_FOLDER_FIRST": "Primero en la carpeta",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Cerrar todas las carpetas",
   "SERVER_FOLDER_MARK_AS_READ": "Marcar carpeta como leída",
   "SERVER_FOLDER_PLACEHOLDER": "Carpeta del servidor",
-  "SERVER_FOLDER_SETTINGS": "Ajustes de carpeta"
+  "SERVER_FOLDER_SETTINGS": "Ajustes de carpeta",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Lo estás viendo como roles. Es posible que las notificaciones aparezcan en canales que no puedes ver."
 }

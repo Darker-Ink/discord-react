@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, thư mục {mentions, plural, =0 {} other {, # đề cập chưa đọc}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {# đề cập,}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "Tin nhắn chưa đọc, {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "Đã tạm dừng lời mời trong máy chủ này",
   "JOIN_SERVER_BUTTON_CTA": "Tham gia máy chủ",
   "MOVE_TO_FOLDER": "Thư mục",
   "MOVE_TO_FOLDER_FIRST": "Đầu tiên trong Thư mục",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "Đóng tất cả các thư mục",
   "SERVER_FOLDER_MARK_AS_READ": "Đánh Dấu Thư Mục Là Đã Đọc",
   "SERVER_FOLDER_PLACEHOLDER": "Thư Mục Máy Chủ",
-  "SERVER_FOLDER_SETTINGS": "Cài Đặt Thư Mục"
+  "SERVER_FOLDER_SETTINGS": "Cài Đặt Thư Mục",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "Bạn đang xem theo vai trò. Thông báo có thể ở trong kênh mà bạn không xem được."
 }

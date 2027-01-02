@@ -14,6 +14,7 @@ export default defineMessages({
     '{folderName}, folder {mentions, plural, =0 {} one {, # unread mention} other {, # unread mentions}}',
   GUILD_TOOLTIP_A11Y_LABEL: '{mentions, plural, =0 {} one {# mention,} other {# mentions,}} {guildName}',
   GUILD_TOOLTIP_A11Y_LABEL_UNREADS: 'Unread messages, {guildName}',
+  INVITES_DISABLED_TOOLTIP: 'Invites paused for this server',
   JOIN_SERVER_BUTTON_CTA: 'Join a server',
   MOVE_TO_FOLDER: 'Folder',
   MOVE_TO_FOLDER_FIRST: 'First in Folder',
@@ -33,4 +34,5 @@ export default defineMessages({
   SERVER_FOLDER_MARK_AS_READ: 'Mark Folder As Read',
   SERVER_FOLDER_PLACEHOLDER: 'Server Folder',
   SERVER_FOLDER_SETTINGS: 'Folder Settings',
+  VIEW_AS_ROLES_MENTIONS_WARNING: "You are viewing as roles. Notifications may be in channels you can't see.",
 });

@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, フォルダ {mentions, plural, =0 {} other {, # 件の未読のメンション}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {# 件のメンション、}}{guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "未読メッセージ（{guildName}）",
+  "INVITES_DISABLED_TOOLTIP": "このサーバーの招待は停止中です",
   "JOIN_SERVER_BUTTON_CTA": "サーバーに参加",
   "MOVE_TO_FOLDER": "フォルダー",
   "MOVE_TO_FOLDER_FIRST": "フォルダー内の先頭",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "全てのフォルダを閉じる",
   "SERVER_FOLDER_MARK_AS_READ": "フォルダを既読にマークする",
   "SERVER_FOLDER_PLACEHOLDER": "サーバーフォルダー",
-  "SERVER_FOLDER_SETTINGS": "フォルダ設定"
+  "SERVER_FOLDER_SETTINGS": "フォルダ設定",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "特定のロールでサーバーを表示しています。閲覧できないチャンネルに通知が来ている可能性があります。"
 }

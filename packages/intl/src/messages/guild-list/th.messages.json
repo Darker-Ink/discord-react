@@ -9,6 +9,7 @@
   "GUILD_FOLDER_TOOLTIP_A11Y_LABEL": "{folderName}, โฟลเดอร์ {mentions, plural, =0 {} other {, # การกล่าวถึงที่ยังไม่ได้อ่าน}}",
   "GUILD_TOOLTIP_A11Y_LABEL": "{mentions, plural, =0 {} other {# การกล่าวถึง}} {guildName}",
   "GUILD_TOOLTIP_A11Y_LABEL_UNREADS": "ข้อความที่ยังไม่เปิดอ่าน {guildName}",
+  "INVITES_DISABLED_TOOLTIP": "หยุดใช้การเชิญชั่วคราวสำหรับเซิร์ฟเวอร์นี้แล้ว",
   "JOIN_SERVER_BUTTON_CTA": "เข้าร่วมเซิร์ฟเวอร์",
   "MOVE_TO_FOLDER": "โฟลเดอร์",
   "MOVE_TO_FOLDER_FIRST": "รายการแรกในโฟลเดอร์",
@@ -25,5 +26,6 @@
   "SERVER_FOLDER_COLLAPSE_ALL": "ปิดโฟลเดอร์ทั้งหมด",
   "SERVER_FOLDER_MARK_AS_READ": "ทำเครื่องหมายโฟลเดอร์ว่าอ่านแล้ว",
   "SERVER_FOLDER_PLACEHOLDER": "โฟลเดอร์เซิร์ฟเวอร์",
-  "SERVER_FOLDER_SETTINGS": "การตั้งค่าโฟลเดอร์"
+  "SERVER_FOLDER_SETTINGS": "การตั้งค่าโฟลเดอร์",
+  "VIEW_AS_ROLES_MENTIONS_WARNING": "คุณกำลังดูตามตำแหน่งอยู่ การแจ้งเตือนอาจมาจากช่องที่คุณมองไม่เห็น"
 }
