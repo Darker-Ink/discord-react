@@ -8,6 +8,7 @@
   "MEMBER_LIST_SHOWN": "멤버 목록 숨기기",
   "NEWS_CHANNEL": "공지 채널",
   "OPEN_CHANNEL_TOPIC": "채널 주제 열기",
+  "ROLE_REQUIRED_SINGLE_USER_MESSAGE": "(나만 이 채널을 볼 수 있어요)",
   "SHOW_USER_PROFILE": "사용자 프로필 보기",
   "START_VIDEO_CALL": "영상 통화 시작하기",
   "START_VOICE_CALL": "음성 통화 시작하기",

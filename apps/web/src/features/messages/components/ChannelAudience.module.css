@@ -1,0 +1,42 @@
+.audience {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.members {
+  display: flex;
+  align-items: center;
+  margin-inline-end: 6px;
+}
+
+.onlyName {
+  margin-inline: var(--space-8) 1ch;
+}
+
+.role {
+  --role-background: color-mix(in oklch, var(--role-color) 10%, var(--background-base-low));
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 4px 8px;
+  border: 1px solid color-mix(in oklch, var(--role-color) 20%, var(--border-subtle));
+  border-radius: var(--radius-sm);
+  background-color: var(--role-background);
+  color: var(--interactive-text-active);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.clickable:hover {
+  --role-background: color-mix(in oklch, var(--role-color) 30%, var(--background-base-low));
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--role-color);
+}

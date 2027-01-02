@@ -12,6 +12,7 @@ export default defineMessages({
   MEMBER_LIST_SHOWN: 'Hide Member List',
   NEWS_CHANNEL: 'Announcement Channel',
   OPEN_CHANNEL_TOPIC: 'Open Channel Topic',
+  ROLE_REQUIRED_SINGLE_USER_MESSAGE: '(Only you can see this channel)',
   SHOW_USER_PROFILE: 'Show User Profile',
   START_VIDEO_CALL: 'Start Video Call',
   START_VOICE_CALL: 'Start Voice Call',

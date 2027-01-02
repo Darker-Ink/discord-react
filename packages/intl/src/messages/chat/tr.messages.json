@@ -8,6 +8,7 @@
   "MEMBER_LIST_SHOWN": "Üye Listesini Gizle",
   "NEWS_CHANNEL": "Duyuru Kanalı",
   "OPEN_CHANNEL_TOPIC": "Açık Kanal Başlığı",
+  "ROLE_REQUIRED_SINGLE_USER_MESSAGE": "(Bu kanalı sadece sen görebilirsin)",
   "SHOW_USER_PROFILE": "Kullanıcı Profilini Göster",
   "START_VIDEO_CALL": "Görüntülü Arama Başlat",
   "START_VOICE_CALL": "Sesli Arama Başlat",

@@ -8,6 +8,7 @@
   "MEMBER_LIST_SHOWN": "Ocultar lista de membros",
   "NEWS_CHANNEL": "Canal de anúncios",
   "OPEN_CHANNEL_TOPIC": "Abrir assunto do canal",
+  "ROLE_REQUIRED_SINGLE_USER_MESSAGE": "(Apenas você pode ver este canal)",
   "SHOW_USER_PROFILE": "Mostrar perfil do usuário",
   "START_VIDEO_CALL": "Iniciar chamada de vídeo",
   "START_VOICE_CALL": "Iniciar chamada de voz",

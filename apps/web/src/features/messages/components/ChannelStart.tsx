@@ -1,11 +1,12 @@
-import { isPrivateChannel, isRestricted, isThread, Permissions, type Channel } from '@discord/core';
-import { ChannelWelcome, Markdown, ThreadWelcome } from 'discord-mana';
+import { ChannelType, isPrivateChannel, isRestricted, isThread, Permissions, type Channel } from '@discord/core';
+import { ChannelWelcome, Markdown, ThreadLockIcon, ThreadWelcome } from 'discord-mana';
 import { channelModals } from '@/features/channels';
 import { openChannelSettings } from '@/features/channel-settings';
 import { useIsDefaultChannel } from '@/features/messages/hooks/useIsDefaultChannel';
 import { useGuild, useUser } from '@/shared/hooks/useEntities';
 import { useIsPost } from '@/shared/hooks/useIsPost';
 import { usePermissions } from '@/shared/hooks/usePermissions';
+import { ChannelAudience } from './ChannelAudience';
 import { PostStart } from './PostStart';
 import { PrivateChannelStart } from './PrivateChannelStart';
 import { ServerStart } from './ServerStart';
@@ -15,7 +16,11 @@ const ThreadStart = ({ channel }: { channel: Channel }) => {
   const owner = useUser(channel.owner_id);
 
   return (
-    <ThreadWelcome channel={channel} startedBy={owner && <ThreadOwner user={owner} guildId={channel.guild_id} />} />
+    <ThreadWelcome
+      channel={channel}
+      icon={channel.type === ChannelType.PrivateThread ? ThreadLockIcon : undefined}
+      startedBy={owner && <ThreadOwner user={owner} guildId={channel.guild_id} />}
+    />
   );
 };
 
@@ -32,11 +37,14 @@ const ServerChannelStart = ({ channel }: { channel: Channel }) => {
     return <ServerStart guild={guild} />;
   }
 
+  const isPrivate = can(Permissions.ManageRoles) && isRestricted(guild, channel);
+
   return (
     <ChannelWelcome
       channel={channel}
-      isPrivate={can(Permissions.ManageRoles) && isRestricted(guild, channel)}
-      onEditChannel={can(Permissions.ManageChannels) ? () => openChannelSettings(channel.id) : undefined}
+      isPrivate={isPrivate}
+      members={isPrivate && <ChannelAudience channel={channel} guild={guild} />}
+      onEditChannel={isPrivate || can(Permissions.ManageChannels) ? () => openChannelSettings(channel.id) : undefined}
       onAddMembers={() => void channelModals.addMembers.open({ channel, guild })}
       renderTopic={(topic) => <Markdown content={topic} preset="message" />}
     />

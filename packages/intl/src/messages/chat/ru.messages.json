@@ -8,6 +8,7 @@
   "MEMBER_LIST_SHOWN": "Скрыть список участников",
   "NEWS_CHANNEL": "Канал с объявлениями",
   "OPEN_CHANNEL_TOPIC": "Открыть тему канала",
+  "ROLE_REQUIRED_SINGLE_USER_MESSAGE": "(Этот канал видите только вы)",
   "SHOW_USER_PROFILE": "Показать профиль пользователя",
   "START_VIDEO_CALL": "Начать видеозвонок",
   "START_VOICE_CALL": "Начать голосовой звонок",

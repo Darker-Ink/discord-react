@@ -8,6 +8,7 @@
   "MEMBER_LIST_SHOWN": "Сховати список учасників",
   "NEWS_CHANNEL": "Канал оголошень",
   "OPEN_CHANNEL_TOPIC": "Відкрити тему каналу",
+  "ROLE_REQUIRED_SINGLE_USER_MESSAGE": "(Тільки ти можеш бачити цей канал)",
   "SHOW_USER_PROFILE": "Показати профіль користувача",
   "START_VIDEO_CALL": "Розпочати відеовиклик",
   "START_VOICE_CALL": "Почати голосовий виклик",

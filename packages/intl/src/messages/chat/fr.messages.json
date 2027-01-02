@@ -8,6 +8,7 @@
   "MEMBER_LIST_SHOWN": "Masquer la liste des membres",
   "NEWS_CHANNEL": "Salon des annonces",
   "OPEN_CHANNEL_TOPIC": "Ouvrir le sujet du salon",
+  "ROLE_REQUIRED_SINGLE_USER_MESSAGE": "(Toi seul(e) peux voir ce salon)",
   "SHOW_USER_PROFILE": "Afficher le profil d'utilisateur",
   "START_VIDEO_CALL": "Démarrer un appel vidéo",
   "START_VOICE_CALL": "Démarrer un appel vocal",

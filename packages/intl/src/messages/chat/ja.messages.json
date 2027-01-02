@@ -8,6 +8,7 @@
   "MEMBER_LIST_SHOWN": "メンバーリストを非表示",
   "NEWS_CHANNEL": "アナウンスチャンネル",
   "OPEN_CHANNEL_TOPIC": "チャンネルトピックを開く",
+  "ROLE_REQUIRED_SINGLE_USER_MESSAGE": "（このチャンネルはあなただけに表示されています）",
   "SHOW_USER_PROFILE": "ユーザープロフィールを表示",
   "START_VIDEO_CALL": "ビデオ通話を開始",
   "START_VOICE_CALL": "音声通話を開始",
