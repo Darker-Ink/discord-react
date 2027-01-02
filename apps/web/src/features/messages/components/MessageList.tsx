@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { MessageActionsContext, MessagesWrapper, NewMessagesBar } from 'discord-mana';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
-import { StolenAccountBanner } from '@/features/dms';
+import { StolenAccountBanner, useBlockedInGroup } from '@/features/dms';
 import { useChannelAbilities } from '@/features/messages/hooks/useChannelAbilities';
 import { useHistory } from '@/features/messages/hooks/useHistory';
 import { useJump } from '@/features/messages/hooks/useJump';
@@ -78,6 +78,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   const actions = useNavigation(channelId, jumpTo);
 
   useReading(channelId);
+  useBlockedInGroup(channelId);
 
   // Threads start with the message that they were made from, or the one with the closest id.
   useEffect(() => {

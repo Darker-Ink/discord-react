@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Копирано",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Покана, изпратена до {username1}} =2 {Покана, изпратена до {username1} и {username2}} other {Покана, изпратена до {username1}, {username2} и още {remaining, plural, one {# друг} other {# други}}}}",
   "INVITE_TO_GROUP_DM": "Покана за присъединяване към съобщения към група",
+  "LEAVE": "Напусни",
   "LEAVE_GROUP_DM_BODY": "Наистина ли искаш да напуснеш **{name}**? Няма да можеш да се присъединиш пак към тази група, освен ако не те поканят отново.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Наистина ли искаш да напуснеш? Няма да можеш да се присъединиш пак към тази група, освен ако\n**{name}** не те добави отново.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Напусни групата {name}",

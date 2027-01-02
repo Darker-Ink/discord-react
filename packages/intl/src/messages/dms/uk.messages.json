@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Скопійовано",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Запрошення відправлено {username1}} =2 {Запрошення відправлено {username1} і {username2}} other {Запрошення відправлено {username1}, {username2} і {remaining, plural, one {# іншому} other {# іншим}}}}",
   "INVITE_TO_GROUP_DM": "Запросити до групового ПП",
+  "LEAVE": "Покинути",
   "LEAVE_GROUP_DM_BODY": "Точно залишити **{name}**? Ти не зможеш повернутися до цієї групи, доки не отримаєш нове запрошення.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Точно вийти? Ви не зможете повернутися до цієї групи, доки\n**{name}** не додасть вас знову.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Покинути групу {name}",

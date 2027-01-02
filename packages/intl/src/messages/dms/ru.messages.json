@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Скопировано",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Приглашение отправлено пользователю {username1}} =2 {Приглашение отправлено пользователям {username1} и {username2}} other {Приглашение отправлено пользователям {username1}, {username2} и ещё {remaining, plural, one {# человеку} other {# людям}}}}",
   "INVITE_TO_GROUP_DM": "Пригласить в групповой чат",
+  "LEAVE": "Покинуть",
   "LEAVE_GROUP_DM_BODY": "Вы уверены, что хотите покинуть **{name}**? Вы не сможете вернуться к этой группе, пока вас снова не пригласят.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Вы действительно хотите выйти? Вы не сможете присоединиться к этой группе\n**{name}**до тех пор, пока  не добавит вас снова.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Покинуть группу {name}",

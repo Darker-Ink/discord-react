@@ -20,6 +20,10 @@ export const dmModals = {
     import('./components/CleanUpGroupsModal').then((module) => module.CleanUpGroupsModal),
   ),
 
+  blockedInGroup: defineModal(() =>
+    import('./components/BlockedInGroupModal').then((module) => module.BlockedInGroupModal),
+  ),
+
   stolenAccount: defineModal(() =>
     import('./components/StolenAccountModal').then((module) => module.StolenAccountModal),
   ),

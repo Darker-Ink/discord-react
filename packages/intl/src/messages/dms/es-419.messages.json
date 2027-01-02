@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Elemento copiado",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Invitación enviada a {username1}} =2 {Invitación enviada a {username1} y {username2}} other {Invitación enviada a {username1}, {username2} y {remaining, plural, one {# otro} other {# otros}}}}",
   "INVITE_TO_GROUP_DM": "Invitar al grupo de MD",
+  "LEAVE": "Salir",
   "LEAVE_GROUP_DM_BODY": "¿Realmente quieres salir de **{name}**? No podrás volver a este grupo a menos que te inviten de nuevo.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "¿Realmente quieres salir? No podrás volver a este grupo a menos que\n**{name}** te añada de nuevo.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Abandonar el grupo {name}",

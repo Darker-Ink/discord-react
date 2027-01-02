@@ -74,6 +74,7 @@
   "INVITE_COPIED": "已複製",
   "INVITE_SENT_TO_USERS": "已向 {inviteCount, number} 個人傳送邀請",
   "INVITE_TO_GROUP_DM": "邀請加入群組訊息",
+  "LEAVE": "退出",
   "LEAVE_GROUP_DM_BODY": "您確定您要退出 **{name}**？ 您將無法重新加入此群組，除非您被重新邀請。",
   "LEAVE_GROUP_DM_MANAGED_BODY": "您確定您要退出？ 您將無法重新加入此群組，除非\n**{name}** 再次加入您。",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "退出 {name} 群組",

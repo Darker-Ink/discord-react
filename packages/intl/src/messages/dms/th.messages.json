@@ -74,6 +74,7 @@
   "INVITE_COPIED": "คัดลอกแล้ว",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {ส่งคำเชิญไปยัง {username1}} =2 {ส่งคำเชิญไปยัง {username1} และ {username2}} other {ส่งคำเชิญไปยัง {username1}, {username2} และอีก {remaining, number} คนแล้ว}}",
   "INVITE_TO_GROUP_DM": "เชิญเข้าสู่ DM กลุ่ม",
+  "LEAVE": "ออก",
   "LEAVE_GROUP_DM_BODY": "คุณแน่ใจหรือไม่ที่จะออกจาก **{name}** คุณจะไม่สามารถเข้ากลุ่มนี้ได้ใหม่จนกว่าจะได้รับเชิญเข้ามาอีกครั้ง",
   "LEAVE_GROUP_DM_MANAGED_BODY": "คุณแน่ใจหรือไม่ที่จะออก คุณจะไม่สามารถเข้าใหม่ได้จนกว่า \n**{name}** จะชวนคุณใหม่",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "ออกจากกลุ่ม {name}",

@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Copiat",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Invitație trimisă către {username1}} =2 {Invitație trimisă către {username1} și {username2}} other {Invitație trimisă către {username1}, {username2} și {remaining, number}încă }}",
   "INVITE_TO_GROUP_DM": "Invită la un DM de grup",
+  "LEAVE": "Ieși",
   "LEAVE_GROUP_DM_BODY": "Ești sigur ca vrei să părăsești **{name}**? Nu vei mai putea să te întorci în acest grup decât dacă ești reinvitat.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Ești sigur că vrei să pleci? Nu vei mai putea să te întorci în acest grup decât dacă \n**{name}**  te adaugă din nou.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Părăsește grupul {name}",

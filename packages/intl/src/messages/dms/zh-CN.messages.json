@@ -74,6 +74,7 @@
   "INVITE_COPIED": "已复制",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {邀请已发送至 {username1}} =2 {邀请已发送至 {username1} 和 {username2}} other {邀请已发送至 {username1}、{username2} 和其他 {remaining, number} 人}}",
   "INVITE_TO_GROUP_DM": "邀请加入群组私信",
+  "LEAVE": "离开",
   "LEAVE_GROUP_DM_BODY": "您确认退出 **{name}** 吗？除非被重新邀请，否则您将无法再次加入此群组。",
   "LEAVE_GROUP_DM_MANAGED_BODY": "您确认要离开吗？除非 \n**{name}** 重新添加您，否则您将无法再次加入该群组。",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "离开 {name} 群聊",

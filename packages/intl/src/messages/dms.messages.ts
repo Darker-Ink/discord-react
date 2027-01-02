@@ -92,6 +92,7 @@ export default defineMessages({
   INVITE_SENT_TO_USERS:
     '{inviteCount, plural, =1 {Invite sent to {username1}} =2 {Invite sent to {username1} and {username2}} other {Invite sent to {username1}, {username2}, and {remaining, plural, one {# other} other {# others}}}}',
   INVITE_TO_GROUP_DM: 'Invite to Group DM',
+  LEAVE: 'Leave',
   LEAVE_GROUP_DM_BODY:
     "Are you sure you want to leave **{name}**? You won't be able to rejoin this group unless you are re-invited.",
   LEAVE_GROUP_DM_MANAGED_BODY:

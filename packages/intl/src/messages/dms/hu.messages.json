@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Kimásolva",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Meghívó elküldve a következőnek: {username1}} =2 {Meghívó elküldve a következőknek: {username1} és {username2}} other {Meghívó elküldve a következőknek: {username1}, {username2} és {remaining, number} további személy}}",
   "INVITE_TO_GROUP_DM": "Meghívás csoportos DM-be",
+  "LEAVE": "Kilépés",
   "LEAVE_GROUP_DM_BODY": "Biztos, hogy távozni szeretnél innen: **{name}**? Nem fogsz tudni visszalépni újbóli meghívás nélkül.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Biztos, hogy távozni szeretnél? Nem tudsz majd újra csatlakozni a csoporthoz, csak ha\n**{name}** ismét hozzáad.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "{name} csoport elhagyása",

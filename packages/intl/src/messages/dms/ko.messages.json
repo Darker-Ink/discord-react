@@ -74,6 +74,7 @@
   "INVITE_COPIED": "복사됨",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {{username1} 님에게 초대를 보냈어요} =2 {{username1} 님 및 {username2} 님에게 초대를 보냈어요} other {{username1} 님, {username2} 님 및 {remaining, number}명의 사용자에게 초대를 보냈어요}}",
   "INVITE_TO_GROUP_DM": "그룹 메시지에 초대",
+  "LEAVE": "나가기",
   "LEAVE_GROUP_DM_BODY": "정말 **{name}** 여기서 나가시겠어요? 이 그룹에서 나가면 다시 초대를 받아야 해요.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "정말로 그룹에서 나가시겠어요?\n**{name}** 님이 다시 초대하지 않는 한 다시 참가할 수 없어요.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "{name} 그룹 나가기",

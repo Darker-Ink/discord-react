@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Kopiert",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Invitasjonen er sendt til {username1}} =2 {Invitasjonen er sendt til {username1} og {username2}} other {Invitasjonen er sendt til {username1}, {username2} og {remaining, plural, one {# annen} other {# andre}}}}",
   "INVITE_TO_GROUP_DM": "Inviter til gruppe-DM",
+  "LEAVE": "Forlat",
   "LEAVE_GROUP_DM_BODY": "Er du sikker på at du vil forlate **{name}**? Du kan ikke bli med i denne gruppen igjen med mindre du blir invitert på nytt.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Er du sikker på at du vil forlate? Du kan ikke bli med i denne gruppen igjen med mindre\n**{name}** legger deg til igjen.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Forlat {name}-gruppen",

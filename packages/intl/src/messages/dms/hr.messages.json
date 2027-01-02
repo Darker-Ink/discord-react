@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Kopirano",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Pozivnica je poslana korisniku {username1}} =2 {Pozivnica je poslana korisnicima {username1} i {username2}} other {Pozivnica je poslana korisnicima {username1}, {username2} i {remaining, plural, one {# drugom} other {# drugih}}}}",
   "INVITE_TO_GROUP_DM": "Pozovi u grupne direktne poruke",
+  "LEAVE": "Napusti",
   "LEAVE_GROUP_DM_BODY": "Jesi li siguran/na da želiš napustiti **{name}**? Moći ćeš se pridružiti ovoj grupi tek kad te netko ponovno pozove.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Jesi li siguran/na da želiš otići? Nećeš moći ponovo ući u ovu grupu osim ako te **{name}** ponovo ne doda.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Napusti grupu {name}",

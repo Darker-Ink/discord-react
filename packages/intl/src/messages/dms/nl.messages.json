@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Gekopieerd",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Uitnodiging verzonden naar {username1}} =2 {Uitnodiging verzonden naar {username1} en {username2}} other {Uitnodiging verzonden naar {username1}, {username2} en nog {remaining, plural, one {# iemand} other {# anderen}}}}",
   "INVITE_TO_GROUP_DM": "Uitnodiging voor groeps-pb",
+  "LEAVE": "Vertrekken",
   "LEAVE_GROUP_DM_BODY": "Weet je zeker dat je **{name}** wilt verlaten? Je kunt niet terugkeren naar de groep, tenzij je opnieuw wordt uitgenodigd.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Weet je zeker dat je wilt weggaan? Je kunt niet terugkeren naar deze groep, tenzij\n**{name}** jou opnieuw toevoegt.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Verlaat {name} Groep",

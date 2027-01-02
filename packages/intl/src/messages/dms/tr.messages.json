@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Kopyalandı",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {{username1} adlı oyuncuya davet gönderildi} =2 {{username1} ve {username2} adlı oyunculara davet gönderildi} other {{username1}, {username2} ve {remaining, number} diğer oyuncuya davet gönderildi}}",
   "INVITE_TO_GROUP_DM": "Grup DM'sine Davet et",
+  "LEAVE": "Ayrıl",
   "LEAVE_GROUP_DM_BODY": "**{name}** grubundan çıkmak istediğine emin misin? Tekrar davet edilmediğin sürece bu gruba tekrar katılamayacaksın.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Ayrılmak istediğine emin misin? **{name}** seni tekrar eklemedikçe bu\ngruba tekrar katılamayacaksın.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "{name} Grubundan Ayrıl",

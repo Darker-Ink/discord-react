@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Đã sao chép",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Đã gửi lời mời đến {username1}} =2 {Đã gửi lời mời đến {username1} và {username2}} other {Đã gửi lời mời đến {username1}, {username2} và {remaining, number} người khác}}",
   "INVITE_TO_GROUP_DM": "Mời vào DM Nhóm",
+  "LEAVE": "Rời khỏi",
   "LEAVE_GROUP_DM_BODY": "Bạn có chắc muốn rời khỏi **{name}** không? Bạn sẽ không thể tham gia nhóm này trừ khi được mời lại.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Bạn có chắc muốn rời nhóm không? Bạn sẽ không thể tham gia lại nhóm này trừ khi\n**{name}** thêm bạn lần nữa.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Rời Nhóm {name}",

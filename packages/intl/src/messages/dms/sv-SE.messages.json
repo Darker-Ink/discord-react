@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Kopierad",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Inbjudan skickad till {username1}} =2 {Inbjudan skickad till {username1} och {username2}} other {Inbjudan skickad till {username1}, {username2} och {remaining, plural, one {# annan} other {# andra}}}}",
   "INVITE_TO_GROUP_DM": "Bjud in till grupp-DM",
+  "LEAVE": "Lämna",
   "LEAVE_GROUP_DM_BODY": "Är du säker på att du vill lämna **{name}**? Du kommer inte att kunna återansluta till denna grupp om du inte får en ny inbjudan.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Är du säker på att du vill lämna? Du kommer inte att kunna återansluta till denna grupp såvida inte\n**{name}** lägger till dig igen.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Lämna gruppen {name}",

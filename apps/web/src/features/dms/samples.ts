@@ -70,6 +70,14 @@ export const samples: ModalSamples = {
 
     'Edit group': () => dmModals.editGroup.open({ group }),
     'Leave group': () => dmModals.leaveGroup.open({ group }),
+    
+'Blocked in a group': () =>
+      dmModals.blockedInGroup.open({
+        blockedIds: [nelly.id, phibi.id],
+        ignoredIds: [],
+        onLeave: () => {},
+      }),
+
     'Stolen account': () => dmModals.stolenAccount.open({ onMute: () => {} }),
     'Clean up groups': () => dmModals.cleanUpGroups.open({ groups: inactiveGroups }),
     'Clean up groups, nothing to do': () => dmModals.cleanUpGroups.open({ groups: [] }),

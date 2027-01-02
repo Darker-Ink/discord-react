@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Kopioitu",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Kutsu lähetetty käyttäjälle {username1}} =2 {Kutsu lähetetty käyttäjille {username1} ja {username2}} other {Kutsu lähetetty käyttäjille {username1} ja {username2} sekä {remaining, number} muulle käyttäjälle}}",
   "INVITE_TO_GROUP_DM": "Kutsu ryhmäkeskusteluun",
+  "LEAVE": "Poistu",
   "LEAVE_GROUP_DM_BODY": "Haluatko varmasti poistua ryhmästä **{name}**? Et voi palata ryhmään, ellei sinua kutsuta takaisin.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Haluatko varmasti poistua? Voit palata tähän ryhmään vain, jos\n**{name}** lisää sinut uudelleen.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Poistu ryhmästä {name}",

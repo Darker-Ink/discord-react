@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Copiato",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Invito inviato a {username1}} =2 {Invito inviato a {username1} e {username2}} other {Invito inviato a {username1}, {username2} e {remaining, plural, one {# altro} other {altri #}}}}",
   "INVITE_TO_GROUP_DM": "Invita a chat di gruppo",
+  "LEAVE": "Esci",
   "LEAVE_GROUP_DM_BODY": "Sei sicuro di voler uscire da **{name}**? Se sì, potrai rientrarci solo tramite invito.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Sei sicuro di voler uscire dal gruppo? Se sì, potrai rientrarci solo se rinvitato\nda **{name}**.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Esci dal gruppo {name}",

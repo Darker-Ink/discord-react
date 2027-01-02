@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Copiado",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Convite enviado para {username1}} =2 {Convites enviados para {username1} e {username2}} other {Convites enviados para {username1}, {username2} e {remaining, plural, one {# outra pessoa} other {# outras pessoas}}}}",
   "INVITE_TO_GROUP_DM": "Convidar para grupo privado",
+  "LEAVE": "Sair",
   "LEAVE_GROUP_DM_BODY": "Deseja mesmo sair de **{name}**? Você não poderá voltar a este grupo até receber um convite novamente.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Deseja mesmo sair? Você não será capaz de voltar para este grupo,\na menos que **{name}** adicione você novamente.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Sair do grupo {name}",

@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Zkopírováno",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Pozvánka odeslána uživateli {username1}} =2 {Pozvánka odeslána uživatelům {username1} a {username2}} other {Pozvánka odeslána uživatelům {username1}, {username2} a {remaining, plural, one {# dalšímu} other {# dalším}}}}",
   "INVITE_TO_GROUP_DM": "Pozvat do skupinové PZ",
+  "LEAVE": "Opustit",
   "LEAVE_GROUP_DM_BODY": "Určitě chceš opustit **{name}**? Nebudeš se moct do této skupiny vrátit, dokud opět nedostaneš pozvánku.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Určitě chceš odejít? Nebudeš se moct do této skupiny vrátit, dokud tě\n**{name}** opět nepřidá.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Opustit skupinu {name}",

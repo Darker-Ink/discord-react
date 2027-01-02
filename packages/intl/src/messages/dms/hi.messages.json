@@ -74,6 +74,7 @@
   "INVITE_COPIED": "कॉपी किया गया",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 { {username1}को इनवाइट भेजा गया} =2 {{username1} और {username2} } other { को इनवाइट भेजा गया {username1}, {username2}, और{remaining, number} और को इनवाइट भेजा गया}}",
   "INVITE_TO_GROUP_DM": "ग्रुप DM के लिए इनवाइट करें",
+  "LEAVE": "'' छोड़ दें",
   "LEAVE_GROUP_DM_BODY": "क्या आप वाकई में **{name}**को छोड़ना चाहते हैं? जब तक आपको फिर से इनवाइट नहीं किया जाता है तब तक आप इस ग्रुप को फिर से जॉइन नहीं कर पाएंगे.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "क्या आप वाकई इसे छोड़ना चाहते हैं? जब तक\n**{name}** आपको फिर से ऐड नहीं करते है तब तक आप इस ग्रुप को फिर से जॉइन नहीं कर पाएंगे.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "{name} ग्रुप को छोड़ दें",

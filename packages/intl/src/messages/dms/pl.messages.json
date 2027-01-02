@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Skopiowano",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Zaproszenie wysłane do {username1}} =2 {Zaproszenie wysłane do {username1} i {username2}} other {Zaproszenie wysłane do {username1}, {username2} i {remaining, plural, one {# innej osoby} other {# innych osób}}}}",
   "INVITE_TO_GROUP_DM": "Zaproś do prywatnej rozmowy grupowej",
+  "LEAVE": "Opuść",
   "LEAVE_GROUP_DM_BODY": "Czy na pewno chcesz opuścić **{name}**? Nie będziesz mógł ponownie dołączyć do tej grupy, dopóki nie zostaniesz ponownie zaproszony.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Czy na pewno chcesz wyjść? Nie będziesz w stanie ponownie dołączyć do tej grupy dopóki\n**{name}** nie doda Cię ponownie.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Opuść grupę {name}",

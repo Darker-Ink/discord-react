@@ -74,6 +74,7 @@
   "INVITE_COPIED": "コピーされました",
   "INVITE_SENT_TO_USERS": "招待{inviteCount, plural, =1 {件が{username1}に送信されました} =2 {件が{username1}と{username2}に送信されました} other {件が{username1}、{username2}、他{remaining, number}人に送信されました}}",
   "INVITE_TO_GROUP_DM": "グループDMに招待",
+  "LEAVE": "退出",
   "LEAVE_GROUP_DM_BODY": "本当に**{name}**から脱退しますか? 再度招待されるまで、このグループに参加することはできません。",
   "LEAVE_GROUP_DM_MANAGED_BODY": "本当に脱退しますか？\n**{name}**に再び追加されない限り、あなたは再度参加することはできません。",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "{name}グループから脱退",

@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Nukopijuota",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Kvietimas išsiųstas {username1}} =2 {Kvietimas išsiųstas {username1} ir {username2}} other {Kvietimas išsiųstas {username1}, {username2} ir dar {remaining, number}}}",
   "INVITE_TO_GROUP_DM": "Kviesti į grupinę AŽ",
+  "LEAVE": "Palikti",
   "LEAVE_GROUP_DM_BODY": "Ar tikrai nori palikti **{name}**? Tu negalėsi sugrįžti į šį serverį, nebent būsi iš naujo pakviestas.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Ar tikrai nori išeiti? Tu nebegalėsi prisijungti prie šios grupės, nebent \n**{name}** tave pridės dar kartą.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Palikti {name} Grupę",

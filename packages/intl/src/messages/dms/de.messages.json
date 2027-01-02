@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Kopiert",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Einladung gesendet an {username1}} =2 {Einladung gesendet an {username1} und {username2}} other {Einladung gesendet an {username1}, {username2} und {remaining, number} weitere}}",
   "INVITE_TO_GROUP_DM": "Zum Gruppenchat einladen",
+  "LEAVE": "Verlassen",
   "LEAVE_GROUP_DM_BODY": "Bist du sicher, dass du **{name}** verlassen möchtest? Du kannst dieser Gruppe nicht mehr beitreten, außer du wirst wieder eingeladen.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Bist du sicher, dass du die Gruppe verlassen möchtest? Du kannst dieser Gruppe nicht mehr beitreten, außer\n**{name}** lädt dich wieder ein.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Gruppe {name} verlassen",

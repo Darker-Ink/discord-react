@@ -74,6 +74,7 @@
   "INVITE_COPIED": "Αντιγράφηκε",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Η πρόσκληση στάλθηκε στον χρήστη {username1}} =2 {Η πρόσκληση στάλθηκε στους {username1} και {username2}} other {Η πρόσκληση στάλθηκε στους {username1}, {username2} και {remaining, plural, one {# άλλο} other {# άλλους}}}}",
   "INVITE_TO_GROUP_DM": "Πρόσκληση σε Ομαδικό ΑΜ",
+  "LEAVE": "Αποχώρηση",
   "LEAVE_GROUP_DM_BODY": "Είσαι σίγουρος ότι θέλεις να φύγεις από το **{name}**; Δεν θα μπορείς να ξαναμπείς σε αυτήν την ομάδα, εκτός αν σε προσκαλέσουν ξανά.",
   "LEAVE_GROUP_DM_MANAGED_BODY": "Είσαι σίγουρος ότι θέλεις να φύγεις; Δεν θα μπορείς να ξαναμπείς σε αυτή την ομάδα, εκτός αν ο χρήστης\n**{name}** σε προσθέσει πάλι.",
   "LEAVE_GROUP_DM_MANAGED_TITLE": "Αποχώρηση από την Ομάδα {name}",
