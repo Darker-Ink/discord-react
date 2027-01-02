@@ -1,14 +1,8 @@
-import {
-  AdvancedScrollerThin,
-  ListNavigatorContainer,
-  ListNavigatorProvider,
-  useMergeRefs,
-  type AdvancedScrollerHandle,
-} from 'discord-mana';
+import type { AdvancedScrollerHandle } from 'discord-mana';
 import clsx from 'clsx';
 import type { ReactNode, Ref } from 'react';
+import { NavigableScroller } from '@/shared/components/NavigableScroller';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
-import { useScrollerListNavigator } from '@/shared/hooks/useScrollerListNavigator';
 import styles from './InboxList.module.css';
 
 interface InboxListProps {
@@ -21,25 +15,8 @@ interface InboxListProps {
 }
 
 /** A list of cards that the arrow keys move through. */
-export const InboxList = ({ id, ref, onScroll, children }: InboxListProps) => {
-  const { navigator, setList } = useScrollerListNavigator<AdvancedScrollerHandle>(id);
-  const setRef = useMergeRefs(setList, ref);
+export const InboxList = (props: InboxListProps) => {
   const groupSpacing = useMessageGroupSpacing();
 
-  return (
-    <ListNavigatorProvider navigator={navigator}>
-      <ListNavigatorContainer>
-        {({ ref: _ref, ...props }) => (
-          <AdvancedScrollerThin
-            {...props}
-            ref={setRef}
-            className={clsx(styles.list, `group-spacing-${groupSpacing}`)}
-            onScroll={onScroll}
-          >
-            {children}
-          </AdvancedScrollerThin>
-        )}
-      </ListNavigatorContainer>
-    </ListNavigatorProvider>
-  );
+  return <NavigableScroller {...props} className={clsx(styles.list, `group-spacing-${groupSpacing}`)} />;
 };

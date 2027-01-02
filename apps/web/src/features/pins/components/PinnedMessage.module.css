@@ -10,7 +10,7 @@
   overflow: hidden;
 }
 
-.card > :first-child {
+.card > :first-child > * {
   margin-block: 0;
   margin-inline-start: -4px;
   padding-block: var(--space-16);

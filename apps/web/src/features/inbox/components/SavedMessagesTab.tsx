@@ -4,7 +4,7 @@ import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import { useEffect, useState } from 'react';
 import { useCurrentMinute } from '@/shared/hooks/useCurrentMinute';
-import { useLoadNearEnd } from '@/features/inbox/hooks/useLoadNearEnd';
+import { useLoadNearEnd } from '@/shared/hooks/useLoadNearEnd';
 import { useKeptOrder } from '@/features/inbox/hooks/useKeptOrder';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';

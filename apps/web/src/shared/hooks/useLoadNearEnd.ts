@@ -3,7 +3,7 @@ import { useCallback, useRef } from 'react';
 
 const DISTANCE = 250;
 
-/** Loads more when the user scrolls near the end of a list. Give both to `InboxList`. */
+/** Loads more when the user scrolls near the end of a list. Give both to the scroller. */
 export const useLoadNearEnd = (load: () => void, distance = DISTANCE) => {
   const ref = useRef<AdvancedScrollerHandle>(null);
 

@@ -1,11 +1,13 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { AdvancedScrollerThin, Button, Dialog, MessageActionsContext, PinIcon, Spinner, Text } from 'discord-mana';
-import { useEffect, useMemo } from 'react';
+import { Button, Dialog, MessageActionsContext, PinIcon, Spinner, Text } from 'discord-mana';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { useRequestMembers } from '@/features/messages';
 import { useHasUnreadPins } from '@/features/pins/hooks/useHasUnreadPins';
 import { usePins } from '@/features/pins/hooks/usePins';
+import { NavigableScroller } from '@/shared/components/NavigableScroller';
+import { useLoadNearEnd } from '@/shared/hooks/useLoadNearEnd';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -23,7 +25,10 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
   const { id: channelId } = channel;
   const guildId = channel.guild_id ?? null;
   const [, navigate] = useLocation();
-  const { pins, status, hasMore, loadMore } = usePins(channelId);
+  const { items: pins, status, hasMore } = usePins(channelId);
+  const loadMore = useCallback(() => void client.messages.loadPins(channelId), [channelId]);
+  const { ref, onScroll } = useLoadNearEnd(loadMore);
+  const canLoadMore = status === 'loaded' && hasMore;
   const messages = useMemo(() => pins.map(({ message }) => message), [pins]);
   const hasUnread = useHasUnreadPins(channelId);
   const title = intl.string(t.PINNED_MESSAGES);
@@ -56,7 +61,7 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
         </Text>
       </header>
 
-      <AdvancedScrollerThin className={styles.messages} role="list" aria-label={title}>
+      <NavigableScroller id="pins" ref={ref} className={styles.messages} onScroll={canLoadMore ? onScroll : undefined}>
         <MessageActionsContext.Provider value={actions}>
           {messages.map((message) => (
             <PinnedMessage key={message.id} message={message} onJump={() => jumpTo(message.id)} />
@@ -69,7 +74,7 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
           </div>
         )}
 
-        {status === 'loaded' && hasMore && (
+        {canLoadMore && (
           <div className={styles.more}>
             <Button
               variant="secondary"
@@ -82,7 +87,7 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
         )}
 
         {isEmpty && <NoPins isPrivate={!guildId} />}
-      </AdvancedScrollerThin>
+      </NavigableScroller>
 
       {isEmpty && <PinTip isPrivate={!guildId} />}
     </Dialog>

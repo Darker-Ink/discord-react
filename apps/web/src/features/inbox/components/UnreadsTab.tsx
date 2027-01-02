@@ -2,7 +2,7 @@ import { UnreadRank, type UnreadEntry } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { hasAnyModalOpen, InboxIcon, isMac, MessageDivider, Spinner } from 'discord-mana';
 import { Fragment, useEffect, useLayoutEffect } from 'react';
-import { useLoadNearEnd } from '@/features/inbox/hooks/useLoadNearEnd';
+import { useLoadNearEnd } from '@/shared/hooks/useLoadNearEnd';
 import { useAccountSetting } from '@/shared/hooks/useAccountSetting';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';

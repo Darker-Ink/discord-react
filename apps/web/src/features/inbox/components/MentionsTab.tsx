@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { AtIcon } from 'discord-mana';
 import { useEffect } from 'react';
-import { useLoadNearEnd } from '@/features/inbox/hooks/useLoadNearEnd';
+import { useLoadNearEnd } from '@/shared/hooks/useLoadNearEnd';
 import { loadMissingMentions } from '@/features/inbox/lib/mentionFilter';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
