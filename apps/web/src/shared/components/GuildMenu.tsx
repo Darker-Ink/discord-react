@@ -14,11 +14,12 @@ import { useHasUnreads } from '@/shared/hooks/useHasUnreads';
 import { client } from '@/shared/lib/client';
 import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
 import { renderAllChannelsItem } from '@/shared/lib/renderAllChannelsItem';
-import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { renderGuildSettingsItem } from '@/shared/lib/renderGuildSettingsItem';
 import { renderMuteItem } from '@/shared/lib/renderMuteItem';
 import { renderNotificationItem } from '@/shared/lib/renderNotificationItem';
 import { renderNotificationSwitches } from '@/shared/lib/renderNotificationSwitches';
+import { renderSecurityItem } from '@/shared/lib/renderSecurityItem';
+import { renderServerInfoItem } from '@/shared/lib/renderServerInfoItem';
 
 interface GuildMenuProps {
   guildId: string;
@@ -101,6 +102,8 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
       <MenuGroup>{children}</MenuGroup>
 
       <MenuGroup>
+        {renderSecurityItem(guild, canAny)}
+
         {guild.owner_id !== userId && (
           <MenuItem
             id="leave"
@@ -111,7 +114,7 @@ export const GuildMenu = ({ guildId, onClose, children }: GuildMenuProps) => {
         )}
       </MenuGroup>
 
-      <MenuGroup>{isDeveloper && renderCopyItem(intl.string(t.COPY_ID_GUILD), guildId)}</MenuGroup>
+      <MenuGroup>{isDeveloper && renderServerInfoItem(guild)}</MenuGroup>
     </Menu>
   );
 };

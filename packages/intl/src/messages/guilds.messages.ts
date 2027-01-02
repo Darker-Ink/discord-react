@@ -4,6 +4,7 @@ export const meta = { translationsPath: './guilds' };
 
 export default defineMessages({
   A11Y_ANNOUNCEMENT_RAID_REPORT_SUBMITTED: 'Raid report submitted',
+  ACTIVE_THREADS: 'Active Threads',
   ACTIVITY_SHARING_SHARE_INFO_INCLUDING_WHEN_AND_HOW_I_ENGAGE:
     'Share activity information from games and connected apps I use, including when and how I engage.',
   ACTIVITY_SHARING_SHARE_MY_ACTIVITY: 'Share my activity',
@@ -18,6 +19,9 @@ export default defineMessages({
     'Connect your accounts or apps to get Linked Roles in this server. [Learn more]({helpdeskArticleUrl}).',
   CONNECTIONS_ROLES_CHANNEL_LEAVE_VERIFIED_ROLE: 'Leave Linked Role',
   CONNECTIONS_ROLES_CHANNEL_NAME: 'Linked Roles',
+  COPY_ID_SERVER_INFO: 'Copy Server Info',
+  COPY_SERVER_BANNER_LINK: 'Copy Server Banner Image Link',
+  COPY_SERVER_ICON_LINK: 'Copy Server Icon Image Link',
   CREATE_SERVER_DEFAULT_SERVER_NAME_FORMAT: "{username}'s server",
   CREATE_SERVER_GUIDELINES: "By creating a server, you agree to Discord's **[Community Guidelines]({guidelinesURL})**.",
   DISABLE_DMS: 'Pause DMs',
@@ -85,6 +89,8 @@ export default defineMessages({
   GUILD_REPORT_RAID_MODAL_DESCRIPTION_CLICKABLE:
     'Which behavior best describes how this raid is currently disrupting your server? [Learn more about raids](onClick)',
   GUILD_REPORT_RAID_MODAL_TITLE: 'Report a Raid',
+  GUILD_SERVER_LOCKDOWN_CONTEXT_MENU_LOCK: 'Security Actions',
+  GUILD_SERVER_LOCKDOWN_CONTEXT_MENU_UNLOCK: 'Edit Security Actions',
   GUILD_SERVER_LOCKDOWN_DURATION_12_HOURS: '12 hours',
   GUILD_SERVER_LOCKDOWN_DURATION_1_HOUR: '1 hour',
   GUILD_SERVER_LOCKDOWN_DURATION_24_HOURS: '24 hours',

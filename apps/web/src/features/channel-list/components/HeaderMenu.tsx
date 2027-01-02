@@ -5,6 +5,7 @@ import {
   AppsIcon,
   BellIcon,
   CalendarPlusIcon,
+  ChatIcon,
   DoorExitIcon,
   GroupPlusIcon,
   GuildTagChip,
@@ -28,12 +29,16 @@ import {
 import { openInvite } from '@/features/invites';
 import { MODERATOR_PERMISSIONS } from '@/features/members/lib/membersPage';
 import { openServerSettings } from '@/features/server-settings';
+import { threadModals, useActiveThreads } from '@/features/threads';
 import { editProfile } from '@/features/user-profile';
+import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useCurrentUser, useGuildSettings } from '@/shared/hooks/useEntities';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { client } from '@/shared/lib/client';
 import { GUILD_SETTINGS_PERMISSIONS } from '@/shared/lib/guildSettingsPermissions';
 import { renderAllChannelsItem } from '@/shared/lib/renderAllChannelsItem';
+import { renderSecurityItem } from '@/shared/lib/renderSecurityItem';
+import { renderServerInfoItem } from '@/shared/lib/renderServerInfoItem';
 
 interface HeaderMenuProps {
   guild: Guild;
@@ -48,6 +53,8 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
   const areMutedHidden = settings?.hide_muted_channels ?? false;
   const incidents = getIncidents(guild);
   const { tag, badge } = guild.profile ?? {};
+  const hasThreads = useActiveThreads({ guildId: guild.id }).all.length > 0;
+  const isDeveloper = useDeveloperMode();
   const isCommunity = guild.features.includes(GuildFeature.Community);
 
   return (
@@ -106,6 +113,15 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
           />
         )}
 
+        {can(Permissions.ManageThreads) && hasThreads && (
+          <MenuItem
+            id="active-threads"
+            label={intl.string(t.ACTIVE_THREADS)}
+            icon={ChatIcon}
+            action={() => void threadModals.active.open({ guildId: guild.id })}
+          />
+        )}
+
         <MenuItem id="app-directory" label={intl.string(t.APP_DIRECTORY)} icon={AppsIcon} />
       </MenuGroup>
 
@@ -144,6 +160,8 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
+        {renderSecurityItem(guild, canAny, { hasIcon: true })}
+
         {isCommunity && canAny(...MODERATOR_PERMISSIONS) && !incidents?.hasRaid && !incidents?.hasDmSpam && (
           <MenuItem
             id="report-raid"
@@ -164,6 +182,8 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
           />
         )}
       </MenuGroup>
+
+      <MenuGroup>{isDeveloper && renderServerInfoItem(guild)}</MenuGroup>
     </Menu>
   );
 };

@@ -1,7 +1,7 @@
 import { getIncidents, type Guild, type GuildIncidents } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, Heading, ShieldIcon, Text } from 'discord-mana';
-import { guildModals } from '@/features/guilds/modals';
+import { openSecurityActions } from '@/features/guilds';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { MODERATOR_PERMISSIONS } from '@/features/members/lib/membersPage';
 import styles from './RaidNotice.module.css';
@@ -56,16 +56,6 @@ export const RaidNotice = ({ guild }: { guild: Guild }) => {
 
   const { title, note } = isPaused ? getPauseTexts(guild, incidents) : getRaidTexts(guild, incidents);
 
-  const openActions = () => {
-    const { dms_disabled_until: dmsUntil = null, invites_disabled_until: invitesUntil = null } =
-      guild.incidents_data ?? {};
-
-    void guildModals.securityActions.open({
-      guildId: guild.id,
-      incidents: { dms_disabled_until: dmsUntil, invites_disabled_until: invitesUntil },
-    });
-  };
-
   return (
     <div className={styles.notice}>
       <ShieldIcon size="md" className={styles.icon} color={isPaused ? 'var(--brand-360)' : 'var(--red-345)'} />
@@ -84,7 +74,7 @@ export const RaidNotice = ({ guild }: { guild: Guild }) => {
         size="sm"
         variant={isPaused ? 'primary' : 'critical-primary'}
         text={intl.string(isPaused ? t.GUILD_ANTIRAID_NAGBAR_EDIT_ACTION : t.GUILD_ANTIRAID_NAGBAR_ACTION)}
-        onClick={openActions}
+        onClick={() => openSecurityActions(guild)}
       />
     </div>
   );
