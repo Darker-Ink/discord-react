@@ -7,7 +7,7 @@
 An open-source client for Discord, rebuilt from scratch in React.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-5865F2)](LICENSE)
-[![Progress: 35%](https://img.shields.io/badge/progress-35%25-5865F2)](#progress)
+[![Progress: 40%](https://img.shields.io/badge/progress-40%25-5865F2)](#progress)
 [![Node 22.12+](https://img.shields.io/badge/node-22.12%2B-5865F2)](#running-it)
 
 [**Open in browser**](https://inkcord.discord-mana.dev) · [Download](#download) · [Progress](#progress) · [Plugins](packages/plugin-api/README.md)
@@ -47,7 +47,7 @@ The apps aren't signed, so Windows shows a warning and macOS blocks the first st
 
 ## Progress
 
-**35%, which is 7 of 20 areas.** An area only counts once it looks and works like Discord's, within 5% of the pixels. Most of the others work already and are somewhere between "usable" and "last differences". The checklist is in [PROGRESS.md](PROGRESS.md).
+**40%, which is 8 of 20 areas.** An area only counts once it looks and works like Discord's, within 5% of the pixels. Most of the others work already and are somewhere between "usable" and "last differences". The checklist is in [PROGRESS.md](PROGRESS.md).
 
 |     | Area                               | What works                                                                | What's left                                                                              |
 | --- | ---------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
