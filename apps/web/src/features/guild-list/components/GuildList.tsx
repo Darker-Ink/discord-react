@@ -9,7 +9,7 @@ import { useVisitedGuildIds } from '@/features/guild-list/hooks/useVisitedGuildI
 import { dragHandlers } from '@/features/guild-list/lib/dragHandlers';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
-import { DISCOVERY_ROUTE, FAVORITES } from '@/shared/lib/routes';
+import { DISCOVERY_ROUTE, FAVORITES, PENDING_SERVER_ROUTE } from '@/shared/lib/routes';
 import { FavoritesButton } from '@/features/favorites/components/FavoritesButton';
 import { FolderItem } from './FolderItem';
 import { GuildItem } from './GuildItem';
@@ -17,6 +17,7 @@ import styles from './GuildList.module.css';
 import { HiddenMentions } from './HiddenMentions';
 import { HomeButton } from './HomeButton';
 import { ListButtons } from './ListButtons';
+import { PendingServers } from './PendingServers';
 import { RestrictedServers } from './RestrictedServers';
 import { UnavailableServers } from './UnavailableServers';
 import { UnreadPrivateChannels } from './UnreadPrivateChannels';
@@ -26,6 +27,7 @@ export const GuildList = () => {
   const guildId = isFavorites ? FAVORITES : openGuildId;
   const hasFavorites = useClientStore('userSettings', ({ settings }) => hasFavoritesPage(settings?.favorites));
   const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
+  const [isPending] = useRoute(PENDING_SERVER_ROUTE);
   const entries = useClientStore('guildList', (state) => state.entries);
   const visitedIds = useVisitedGuildIds();
   const memberEntries = visitedIds.length === 0 ? entries : entries.filter(({ id }) => !visitedIds.includes(id));
@@ -44,13 +46,14 @@ export const GuildList = () => {
       >
         <ScrollerThin ref={scrollerRef} fade className={styles.scroller}>
           <div className={styles.items} {...dragHandlers}>
-            <HomeButton isSelected={guildId === null && !isDiscovering} />
+            <HomeButton isSelected={guildId === null && !isDiscovering && !isPending} />
             <UnreadPrivateChannels selectedId={channelId} />
 
             {visitedIds.map((id) => (
               <GuildItem key={id} guildId={id} isSelected={id === guildId} />
             ))}
 
+            <PendingServers />
             {(hasFavorites || isFavorites) && <FavoritesButton isSelected={isFavorites} />}
             <hr className={styles.separator} />
 

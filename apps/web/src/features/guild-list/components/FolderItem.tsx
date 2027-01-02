@@ -7,6 +7,7 @@ import { useIsFolderOpen } from '@/features/guild-list/lib/openFolders';
 import { FolderButton } from './FolderButton';
 import styles from './FolderItem.module.css';
 import { FolderServers } from './FolderServers';
+import { GuildItem } from './GuildItem';
 
 interface FolderItemProps {
   folder: GuildFolder;
@@ -38,10 +39,12 @@ export const FolderItem = memo(({ folder, selectedGuildId }: FolderItemProps) =>
 
       <FolderServers
         id={serversId}
-        folder={folder}
+        name={folder.name || undefined}
+        guildIds={folder.guildIds}
         isOpen={isOpen}
-        selectedGuildId={selectedGuildId}
-        onLeave={focusButton}
+        renderServer={(guildId) => (
+          <GuildItem guildId={guildId} isSelected={guildId === selectedGuildId} onLeave={focusButton} />
+        )}
       />
     </div>
   );

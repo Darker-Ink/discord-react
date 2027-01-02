@@ -1,8 +1,11 @@
 import { ActivityRestriction, hasFlag, ME, type AcceptedInvite, type Invite } from '@discord/core';
 import { InviteFlags } from 'discord-api-types/v10';
+import { navigate } from 'wouter/use-browser-location';
 import { getPrivacy, savePrivacy } from '@/features/guilds/lib/serverPrivacy';
 import { onboardNewMember } from '@/features/onboarding/lib/onboardMember';
+import { openJoinForm } from '@/features/previews';
 import { client } from '@/shared/lib/client';
+import { getPendingServerPath } from '@/shared/lib/routes';
 import { waitForState } from '@/shared/lib/waitForState';
 import { goToInvite } from './goToInvite';
 
@@ -66,7 +69,11 @@ const openJoinedServer = async (invite: AcceptedInvite, guildId: string) => {
 const join = async (key: string, location: string) => {
   const joined = await client.invites.accept(key, location);
 
-  if (joined.guild) {
+  if (joined.guild && joined.join_request) {
+    // They only get in once someone has read their application.
+    navigate(getPendingServerPath(joined.guild.id));
+    void openJoinForm(joined.guild.id);
+  } else if (joined.guild) {
     void openJoinedServer(joined, joined.guild.id);
   } else if (joined.channel) {
     void openGroup(joined);

@@ -16,6 +16,7 @@ interface JoinedGuild {
 /** Getting into servers without an invite, and what they ask of new members. */
 export const createJoiningActions = (context: ActionContext) => {
   const { rest, dispatcher, stores } = context;
+  let loadingGuilds: Promise<void> | undefined;
 
   const setRequest = (guildId: string, request: GuildJoinRequest | null) => {
     dispatcher.dispatch('JOIN_REQUEST_CHANGE', { guildId, request });
@@ -127,10 +128,15 @@ export const createJoiningActions = (context: ActionContext) => {
     },
 
     /** Gets the names and icons of the servers that the user asked to join. */
-    loadRequestedGuilds: async () => {
-      const guilds = await rest.get<GuildSummary[]>(Routes.me.joinRequestGuilds);
+    loadRequestedGuilds: () => {
+      loadingGuilds ??= rest
+        .get<GuildSummary[]>(Routes.me.joinRequestGuilds)
+        .then((guilds) => dispatcher.dispatch('JOIN_REQUEST_GUILDS_LOADED', { guilds }))
+        .finally(() => {
+          loadingGuilds = undefined;
+        });
 
-      dispatcher.dispatch('JOIN_REQUEST_GUILDS_LOADED', { guilds });
+      return loadingGuilds;
     },
 
     loadWelcomeScreen: createLoader<APIGuildWelcomeScreen>(context, {

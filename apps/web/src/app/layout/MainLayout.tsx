@@ -13,7 +13,7 @@ import { ONBOARDING_PAGE } from '@/features/onboarding';
 import { PendingMemberBar, PreviewBar, useLeavingPreviews } from '@/features/previews';
 import { RejoinNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
-import { DISCOVERY_ROUTE } from '@/shared/lib/routes';
+import { DISCOVERY_ROUTE, PENDING_SERVER_ROUTE } from '@/shared/lib/routes';
 import { CustomizePanels } from './CustomizePanels';
 import { LayoutGrid } from './LayoutGrid';
 import styles from './MainLayout.module.css';
@@ -25,8 +25,9 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
   const { guildId, channelId, isFavorites } = useCurrentRoute();
   const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
 
-  // The questions for new members take the place of everything but the server list.
+  // The questions for new members and the servers that don't let the user in yet only leave the server list.
   const isOnboarding = channelId === ONBOARDING_PAGE;
+  const [isPending] = useRoute(PENDING_SERVER_ROUTE);
 
   const panelsRef = usePanelsHeight();
 
@@ -48,7 +49,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
         <ViewedRolesBar guildId={guildId} />
       </div>
 
-      {!isOnboarding && (
+      {!isOnboarding && !isPending && (
         <div className={clsx(styles.channels, (guildId || isFavorites) && styles.ofServer)}>
           {isDiscovering && <DiscoverySidebar />}
           {isFavorites && <FavoritesSidebar />}
@@ -57,7 +58,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
         </div>
       )}
 
-      <div ref={panelsRef} className={styles.panels} hidden={isOnboarding}>
+      <div ref={panelsRef} className={styles.panels} hidden={isOnboarding || isPending}>
         <ListenAlongBar />
         <VoicePanel />
         <AccountPanel />

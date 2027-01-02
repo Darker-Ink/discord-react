@@ -7,3 +7,4 @@ export { WriteToJoin } from './components/WriteToJoin';
 export { useIsPreviewing } from './hooks/useIsPreviewing';
 export { useLeavingPreviews } from './hooks/useLeavingPreviews';
 export { useWelcome } from './hooks/useWelcome';
+export { openJoinForm } from './lib/openJoinForm';

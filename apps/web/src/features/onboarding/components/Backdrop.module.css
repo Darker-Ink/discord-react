@@ -21,11 +21,3 @@
   height: 100%;
   object-fit: cover;
 }
-
-.tint {
-  background: linear-gradient(rgb(var(--custom-tint) / 0.16), rgb(var(--custom-tint)));
-}
-
-.shade {
-  background: linear-gradient(hsl(var(--primary-800-hsl) / 0.5), hsl(var(--primary-800-hsl)));
-}

@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { CompassIcon, FriendsIcon, GuildIcon, StarIcon, Text } from 'discord-mana';
 import { useRoute } from 'wouter';
-import { DISCOVERY_ROUTE, MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
+import { DISCOVERY_ROUTE, MESSAGE_REQUESTS_PATH, PENDING_SERVER_ROUTE } from '@/shared/lib/routes';
 import { HistoryButtons } from '@/app/window/HistoryButtons';
 import { HomeLogo } from '@/shared/components/Brand';
 import { WindowButtons } from '@/shared/components/WindowButtons';
@@ -64,6 +64,7 @@ export const TitleBar = () => {
   const { guildId, channelId, isFavorites } = useCurrentRoute();
   const isPrivate = !guildId && !isFavorites;
   const [hasNoTitle] = useRoute(MESSAGE_REQUESTS_PATH);
+  const [isPending] = useRoute(PENDING_SERVER_ROUTE);
   const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
 
   return (
@@ -72,7 +73,7 @@ export const TitleBar = () => {
         {isFavorites && <FavoritesTitle />}
         {guildId && !isFavorites && <GuildTitle guildId={guildId} />}
         {isDiscovering && <DiscoveryTitle />}
-        {isPrivate && !hasNoTitle && !isDiscovering && <PrivateTitle isChannel={channelId !== null} />}
+        {isPrivate && !hasNoTitle && !isPending && !isDiscovering && <PrivateTitle isChannel={channelId !== null} />}
       </div>
 
       {window.desktop && <HistoryButtons />}

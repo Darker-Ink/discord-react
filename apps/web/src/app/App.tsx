@@ -13,6 +13,7 @@ import { FloatingCall, SoundGate } from '@/features/call';
 import { DiscoveryScreen } from '@/features/discovery';
 import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
+import { PendingServerScreen } from '@/features/pending-servers';
 import { PageMenuHost } from '@/features/page-menus';
 import { PopoutWindowHost } from '@/features/popout-windows';
 import { LayerHost } from '@/features/settings';
@@ -25,6 +26,7 @@ import {
   getChannelPath,
   LOGIN_PATH,
   MESSAGE_REQUESTS_PATH,
+  PENDING_SERVER_ROUTE,
   REGISTER_PATH,
   RESET_PASSWORD_PATH,
   VERIFY_EMAIL_PATH,
@@ -55,6 +57,12 @@ const LoggedInScreens = () => {
           <Route path={DISCOVERY_ROUTE}>
             <MainLayout>
               <DiscoveryScreen />
+            </MainLayout>
+          </Route>
+
+          <Route path={PENDING_SERVER_ROUTE}>
+            <MainLayout>
+              <PendingServerScreen />
             </MainLayout>
           </Route>
 

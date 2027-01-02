@@ -1,0 +1,19 @@
+.closed.closed {
+  --folder-size: var(--guildbar-avatar-size);
+}
+
+.icon {
+  display: grid;
+  place-content: center;
+  width: var(--guildbar-avatar-size);
+  height: var(--guildbar-avatar-size);
+  margin: auto;
+  color: var(--text-default);
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease-out;
+}
+
+.icon:hover {
+  background-color: var(--background-mod-normal);
+}

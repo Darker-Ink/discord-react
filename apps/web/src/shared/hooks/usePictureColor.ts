@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getPictureColor } from '@/features/onboarding/lib/getPictureColor';
+import { getPictureColor } from '@/shared/lib/getPictureColor';
 
 /** The main color of a picture, once it has loaded. */
 export const usePictureColor = (url: string | null) => {

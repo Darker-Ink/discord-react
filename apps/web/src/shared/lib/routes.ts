@@ -24,6 +24,11 @@ export const DISCOVERY_APPS_PATH = '/discovery/applications';
 /** All of the pages above. */
 export const DISCOVERY_ROUTE = '/discovery/*?';
 
+/** A server that the user applied to but isn't in. */
+export const PENDING_SERVER_ROUTE = '/member-verification/:guildId';
+
+export const getPendingServerPath = (guildId: string) => PENDING_SERVER_ROUTE.replace(':guildId', guildId);
+
 export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';
 
 /** A thread that's open next to its channel. */

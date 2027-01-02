@@ -9,21 +9,32 @@ export const confirmLosingProgress = defineConfirm(({ onConfirm }: { onConfirm: 
   onConfirm,
 }));
 
-export const applicationConfirms = {
-  withdrawApplication: defineConfirm(({ guild }: { guild: Pick<APIGuild, 'id' | 'name'> }) => ({
-    title: intl.string(t.MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE),
-    subtitle: intl.format(t.MEMBER_VERIFICATION_WITHDRAW_APPLICATION_CONFIRMATION, { name: guild.name }),
-    cancelText: intl.string(t.NEVERMIND),
-    confirmText: intl.string(t.YES_TEXT),
-    onConfirm: () => client.joining.withdrawRequest(guild.id),
-  })),
+interface WithdrawnProps {
+  onWithdrawn?: () => void;
+}
 
-  discardApplication: defineConfirm(({ guildId }: { guildId: string }) => ({
+const withdraw = async (guildId: string, onWithdrawn?: () => void) => {
+  await client.joining.withdrawRequest(guildId);
+  onWithdrawn?.();
+};
+
+export const applicationConfirms = {
+  withdrawApplication: defineConfirm(
+    ({ guild, onWithdrawn }: WithdrawnProps & { guild: Pick<APIGuild, 'id' | 'name'> }) => ({
+      title: intl.string(t.MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE),
+      subtitle: intl.format(t.MEMBER_VERIFICATION_WITHDRAW_APPLICATION_CONFIRMATION, { name: guild.name }),
+      cancelText: intl.string(t.NEVERMIND),
+      confirmText: intl.string(t.YES_TEXT),
+      onConfirm: () => withdraw(guild.id, onWithdrawn),
+    }),
+  ),
+
+  discardApplication: defineConfirm(({ guildId, onWithdrawn }: WithdrawnProps & { guildId: string }) => ({
     title: intl.string(t.MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE),
     subtitle: intl.string(t.MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION),
     cancelText: intl.string(t.NEVERMIND),
     confirmText: intl.string(t.YES_TEXT),
-    onConfirm: () => client.joining.withdrawRequest(guildId),
+    onConfirm: () => withdraw(guildId, onWithdrawn),
   })),
 
   /** Shown to moderators who answer someone that can't join anymore. */
