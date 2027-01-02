@@ -522,6 +522,8 @@ export const Autocomplete = ({
   const [visible, setVisible] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const shownKeyRef = useRef<string | null>(null);
+  // What the list was closed for. It stays closed until that changes.
+  const dismissedRef = useRef<{ text: string; version: number } | null>(null);
   const scrollerRef = useRef<AdvancedScrollerHandle>(null);
   // The client's ids look like `uid_42`.
   const id = `uid_${useId().replace(/[^a-z0-9]/gi, '')}`;
@@ -775,7 +777,11 @@ export const Autocomplete = ({
 
   // Query again as the text or the picked command changes (the client also waits for the next tick).
   useEffect(() => {
-    const timeout = setTimeout(update, 0);
+    const timeout = setTimeout(() => {
+      if (dismissedRef.current?.text === textValue && dismissedRef.current.version === storeVersion) return;
+      dismissedRef.current = null;
+      update();
+    }, 0);
     return () => clearTimeout(timeout);
   }, [textValue, storeVersion, update]);
 
@@ -905,14 +911,18 @@ export const Autocomplete = ({
         setSelectedIndex((next + count) % count);
         return true;
       },
-      onMaybeShowAutocomplete: update,
+      onMaybeShowAutocomplete: () => {
+        dismissedRef.current = null;
+        update();
+      },
       onHideAutocomplete: () => {
         shownKeyRef.current = null;
+        if (visible) dismissedRef.current = { text: textValue, version: storeVersion };
         setVisible(false);
         return visible;
       },
     }),
-    [query, select, selectedIndex, update, visible],
+    [query, select, selectedIndex, storeVersion, textValue, update, visible],
   );
 
   useEffect(() => {
@@ -1195,6 +1205,7 @@ export const Autocomplete = ({
   const list = (
     <AutocompleteIdContext.Provider value={{ id }}>
       <div
+        data-autocomplete=""
         className={clsx(
           rowStyles.autocomplete,
           styles.autocomplete,

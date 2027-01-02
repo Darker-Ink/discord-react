@@ -385,7 +385,7 @@ export const ApplicationCommandDiscovery = ({
   );
 
   return (
-    <div className={clsx(rowStyles.autocomplete, styles.outerWrapper)}>
+    <div data-autocomplete="" className={clsx(rowStyles.autocomplete, styles.outerWrapper)}>
       <div
         className={clsx(rowStyles.autocompleteInner, styles.wrapper)}
         onMouseDown={(event) => event.preventDefault()}
