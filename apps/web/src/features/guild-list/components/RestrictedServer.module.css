@@ -1,0 +1,4 @@
+.badge {
+  background-color: var(--status-warning-background);
+  color: var(--status-warning-text);
+}

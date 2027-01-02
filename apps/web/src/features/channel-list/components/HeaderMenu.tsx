@@ -7,6 +7,7 @@ import {
   CalendarPlusIcon,
   DoorExitIcon,
   GroupPlusIcon,
+  GuildTagChip,
   Menu,
   MenuCheckboxItem,
   MenuGroup,
@@ -17,7 +18,13 @@ import {
 } from 'discord-mana';
 import { renderCreateChannelItems } from '@/features/channels';
 import { openCreateEvent } from '@/features/events';
-import { guildModals, openLeaveServer, openNotificationSettings, openPrivacySettings } from '@/features/guilds';
+import {
+  guildModals,
+  openLeaveServer,
+  openNotificationSettings,
+  openPrivacySettings,
+  openServerTag,
+} from '@/features/guilds';
 import { openInvite } from '@/features/invites';
 import { MODERATOR_PERMISSIONS } from '@/features/members/lib/membersPage';
 import { openServerSettings } from '@/features/server-settings';
@@ -40,6 +47,7 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
   const settings = useGuildSettings(guild.id);
   const areMutedHidden = settings?.hide_muted_channels ?? false;
   const incidents = getIncidents(guild);
+  const { tag, badge } = guild.profile ?? {};
   const isCommunity = guild.features.includes(GuildFeature.Community);
 
   return (
@@ -50,6 +58,17 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
       onClose={onClose}
       onSelect={onClose}
     >
+      <MenuGroup>
+        {tag && guild.features.includes(GuildFeature.GuildTags) && (
+          <MenuItem
+            id="server-tag"
+            label={intl.string(t.GUILD_SETTINGS_TAGS_TITLE)}
+            icon={<GuildTagChip guildId={guild.id} guildTag={tag} guildBadge={badge} inline={false} />}
+            action={() => openServerTag(guild)}
+          />
+        )}
+      </MenuGroup>
+
       <MenuGroup>
         <MenuItem
           id="invite"
