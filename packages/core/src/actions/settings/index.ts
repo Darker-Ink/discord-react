@@ -14,6 +14,7 @@ import { createUseRecorder } from './createUseRecorder';
 import { createEntranceSoundActions } from './entranceSounds';
 import { createFavoriteChannelActions } from './favoriteChannels';
 import { createFavoriteActions } from './favorites';
+import { createFavoriteThreadActions } from './favoriteThreads';
 import { createStatusActions } from './status';
 import { createSuggestedChannelActions } from './suggestedChannels';
 
@@ -23,6 +24,7 @@ export const createSettingsActions = (context: ActionContext) => {
   const { dispatcher, stores } = context;
   const { userSettings } = stores;
   const editor = createSettingsEditor(context);
+  const favoriteChannels = createFavoriteChannelActions(context, editor);
 
   const get = <Name extends UserSettingName>(name: Name): UserSettingValue<Name> => {
     return getUserSetting(userSettings.getState().settings, name);
@@ -50,7 +52,8 @@ export const createSettingsActions = (context: ActionContext) => {
     ...editor,
     ...createStatusActions(context, editor),
     ...createFavoriteActions(context, editor),
-    ...createFavoriteChannelActions(context, editor),
+    ...favoriteChannels,
+    ...createFavoriteThreadActions(context, favoriteChannels),
     ...createSuggestedChannelActions(editor),
     ...createEntranceSoundActions(editor),
     recordUse: createUseRecorder(context, editor),

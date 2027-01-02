@@ -19,10 +19,14 @@ export const FavoritesSidebar = () => {
   const isEmpty = groups.length === 1 && groups[0].channels.length === 0;
 
   useEffect(() => {
-    if (isOnline) {
-      void client.threads.loadMissing(client.settings.getMissingFavoriteThreads());
+    if (!isOnline) {
+      return;
     }
-  }, [isOnline]);
+
+    void client.threads.loadMissing(client.settings.getMissingFavoriteThreads()).then(() => {
+      client.settings.pruneFavoriteThreads(channelId);
+    });
+  }, [isOnline, channelId]);
 
   return (
     <FavoritesContext value>
