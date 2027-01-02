@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Mô Tả (Văn Bản Thay Thế)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Quá nhiều mục tải lên!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Đây là sự khởi đầu của kênh {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Bạn không có quyền xem lịch sử tin nhắn của **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Chào mừng bạn đến với {channelName}!",
   "BEGINNING_DM": "Đây là phần mở đầu trong lịch sử các tin nhắn trực tiếp của bạn với **{username}**.",
   "BEGINNING_GROUP_DM": "Chào mừng đến với sự khởi đầu của nhóm **{name}**.",

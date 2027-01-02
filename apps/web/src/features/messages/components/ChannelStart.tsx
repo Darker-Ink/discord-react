@@ -1,5 +1,6 @@
 import { ChannelType, isPrivateChannel, isRestricted, isThread, Permissions, type Channel } from '@discord/core';
-import { ChannelWelcome, Markdown, ThreadLockIcon, ThreadWelcome } from 'discord-mana';
+import { intl, t } from '@discord/i18n';
+import { ChannelWelcome, Markdown, Text, ThreadLockIcon, ThreadWelcome } from 'discord-mana';
 import { channelModals } from '@/features/channels';
 import { openChannelSettings } from '@/features/channel-settings';
 import { useIsDefaultChannel } from '@/features/messages/hooks/useIsDefaultChannel';
@@ -11,6 +12,7 @@ import { PostStart } from './PostStart';
 import { PrivateChannelStart } from './PrivateChannelStart';
 import { ServerStart } from './ServerStart';
 import { ThreadOwner } from './ThreadOwner';
+import styles from './ChannelStart.module.css';
 
 const ThreadStart = ({ channel }: { channel: Channel }) => {
   const owner = useUser(channel.owner_id);
@@ -24,6 +26,13 @@ const ThreadStart = ({ channel }: { channel: Channel }) => {
   );
 };
 
+/** Shown in place of the start, because messages from before this visit may exist. */
+const NoHistoryStart = ({ name }: { name: string }) => (
+  <Text tag="div" variant="body-md/normal" className={styles.noHistory}>
+    {intl.format(t.BEGINNING_CHANNEL_NO_HISTORY, { channelName: name })}
+  </Text>
+);
+
 const ServerChannelStart = ({ channel }: { channel: Channel }) => {
   const guild = useGuild(channel.guild_id);
   const isDefault = useIsDefaultChannel(channel);
@@ -31,6 +40,10 @@ const ServerChannelStart = ({ channel }: { channel: Channel }) => {
 
   if (!guild) {
     return null;
+  }
+
+  if (!can(Permissions.ReadMessageHistory)) {
+    return <NoHistoryStart name={channel.name ?? ''} />;
   }
 
   if (isDefault) {

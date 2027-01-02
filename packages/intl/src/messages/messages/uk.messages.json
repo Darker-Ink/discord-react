@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Опис (ALT-текст)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Забагато завантажень!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Це початок каналу {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Ти не маєш дозволів на перегляд історії повідомлень каналу **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Вітаємо на каналі {channelName}!",
   "BEGINNING_DM": "Це є початок вашої історії обміну приватними повідомленнями з **{username}**.",
   "BEGINNING_GROUP_DM": "Ласкаво просимо до початку групи **{name}**.",

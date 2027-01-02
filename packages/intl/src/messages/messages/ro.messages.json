@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Descriere (Text Alt)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Prea multe încărcări!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Acesta este începutul canalului {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Nu ai permisiunea de a vizualiza istoricul mesajelor din **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Bine ai venit pe {channelName}!",
   "BEGINNING_DM": "Acesta este începutul istoricului de mesaje directe cu **{username}**.",
   "BEGINNING_GROUP_DM": "Bun venit la începutul grupului **{name} **.",

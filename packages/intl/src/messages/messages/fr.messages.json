@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Description (texte alternatif)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Uploads trop nombreux !",
   "BEGINNING_CHANNEL_DESCRIPTION": "C'est le début du salon {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Tu n'as pas la permission de consulter l'historique des messages de **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Bienvenue dans {channelName} !",
   "BEGINNING_DM": "Ceci est le début de l'historique de tes messages privés avec **{username}**.",
   "BEGINNING_GROUP_DM": "Bienvenue au début du groupe privé **{name}**.",

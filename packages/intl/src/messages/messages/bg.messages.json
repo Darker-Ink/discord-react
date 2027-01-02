@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Описание (алтернативен текст)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Твърде много качвания!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Това е началото на канала {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Нямаш разрешение да преглеждаш хронологията на съобщенията на **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Добре дошъл(ла) в {channelName}!",
   "BEGINNING_DM": "Това е началото на твоята хронология на директните съобщения с(ъс) **{username}**.",
   "BEGINNING_GROUP_DM": "Добре дошъл в началото на **{name}** групата.",

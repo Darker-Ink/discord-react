@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "描述（ALT 文本）",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "上传过多！",
   "BEGINNING_CHANNEL_DESCRIPTION": "这是 {channelName} 频道的起点。$[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "您没有权限浏览 **#{channelName}** 的历史信息。",
   "BEGINNING_CHANNEL_WELCOME": "欢迎来到 {channelName}！",
   "BEGINNING_DM": "这是您与 **{username}** 私信记录的开头。",
   "BEGINNING_GROUP_DM": "欢迎来到**{name}**组的开头。",

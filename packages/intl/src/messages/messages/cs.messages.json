@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Popis (alternativní text)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Příliš mnoho souborů pro nahrávání!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Tady je začátek kanálu {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Nemáš oprávnění k zobrazení historie zpráv kanálu **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Vítej v {channelName}!",
   "BEGINNING_DM": "Toto je začátek historie přímých zpráv s uživatelem **{username}**.",
   "BEGINNING_GROUP_DM": "Vítejte na začátku skupiny **{name}**.",

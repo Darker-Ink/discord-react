@@ -22,6 +22,7 @@ export default defineMessages({
   ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL: 'Description (Alt Text)',
   ATTACHMENT_TOO_MANY_ERROR_TITLE: 'Too many uploads!',
   BEGINNING_CHANNEL_DESCRIPTION: 'This is the start of the {channelName} channel. $[](topicHook)',
+  BEGINNING_CHANNEL_NO_HISTORY: 'You do not have permission to view the message history of **#{channelName}**.',
   BEGINNING_CHANNEL_WELCOME: 'Welcome to {channelName}!',
   BEGINNING_DM: 'This is the beginning of your direct message history with **{username}**.',
   BEGINNING_GROUP_DM: 'Welcome to the beginning of the **{name}** group.',

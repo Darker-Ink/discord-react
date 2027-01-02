@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "描述 (替代文字)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "上傳數量過多！",
   "BEGINNING_CHANNEL_DESCRIPTION": "這就是 {channelName} 頻道的起點。 $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "您沒有權限來讀取 **#{channelName}** 頻道的歷史訊息。",
   "BEGINNING_CHANNEL_WELCOME": "歡迎來到 {channelName}！",
   "BEGINNING_DM": "這是您與 **{username}** 私人訊息記錄的開頭。",
   "BEGINNING_GROUP_DM": "歡迎來到 **{name}** 群組的開頭。",

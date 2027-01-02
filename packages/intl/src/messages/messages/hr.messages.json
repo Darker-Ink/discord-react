@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Opis (Alt tekst)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Previše prenošenja!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Ovo je početak {channelName} kanala. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Nemaš dozvolu za pregled povijesti poruka u kanalu **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Dobro došao/la u {channelName}!",
   "BEGINNING_DM": "Ovo je početak tvoje povijesti razmjene direktnih poruka s korisnikom **{username}**.",
   "BEGINNING_GROUP_DM": "Dobro došao/la na početak grupe **{name}**.",

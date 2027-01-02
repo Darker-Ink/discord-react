@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Aprašas (alternatyvus tekstas)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Bandyta įkelti per daug failų!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Tai yra kanalo {channelName} pradžia. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Tu neturi teisės skaityti **#{channelName}** kanalo pranešimų istorijos.",
   "BEGINNING_CHANNEL_WELCOME": "Sveikiname prisijungus prie kanalo {channelName}!",
   "BEGINNING_DM": "Tai yra tavo asmeninės žinutės su **{username}** istorijos pradžia.",
   "BEGINNING_GROUP_DM": "Sveikas atvykęs į **{name}** grupės pradžią.",

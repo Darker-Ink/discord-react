@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Beskrivning (alt. text)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "För många uppladdningar!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Detta är starten av kanalen {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Du har inte behörighet att visa meddelandehistoriken för **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Välkommen till {channelName}!",
   "BEGINNING_DM": "Det här är början på din direktmeddelandehistorik med **{username}**.",
   "BEGINNING_GROUP_DM": "Välkommen till början av gruppen **{name}**.",

@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "डिस्क्रिप्शन (ALT टेक्स्ट)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "बहुत ज़्यादा अपलोड!",
   "BEGINNING_CHANNEL_DESCRIPTION": "यह {channelName} चैनल का स्टार्ट है. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "आपके पास **#{channelName}** मैसेज हिस्ट्री देखने की परमिशन नहीं है.",
   "BEGINNING_CHANNEL_WELCOME": "{channelName}में आपका स्वागत है!",
   "BEGINNING_DM": "ये **{username}** के साथ आपके डायरेक्ट मैसेज की हिस्ट्री की शुरुआत है.",
   "BEGINNING_GROUP_DM": "**{name}** ग्रुप की शुरूआत में ही आपका स्वागत है.",

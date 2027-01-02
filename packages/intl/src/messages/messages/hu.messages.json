@@ -17,6 +17,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Leírás (helyettesítő szöveg)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Túl sok feltöltés!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Elindult a(z) {channelName} csatorna. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Nincs jogod, hogy megnézd az üzenetelőzményeket a(z) **#{channelName}** csatornán.",
   "BEGINNING_CHANNEL_WELCOME": "Üdvözöl a(z) {channelName}!",
   "BEGINNING_DM": "Itt kezdődnek a közvetlen üzeneteid **{username}** felhasználóval.",
   "BEGINNING_GROUP_DM": "Üdv a **{name}** csoport kezdeténél.",

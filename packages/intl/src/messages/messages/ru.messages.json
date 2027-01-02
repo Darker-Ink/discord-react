@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Описание (alt-текст)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Слишком много вложений!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Это начало канала {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "У вас недостаточно прав для просмотра истории сообщений канала **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Добро пожаловать на канал {channelName}!",
   "BEGINNING_DM": "Это начало истории ваших личных сообщений с **{username}**.",
   "BEGINNING_GROUP_DM": "Добро пожаловать в начало группы **{name}**.",

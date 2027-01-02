@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Περιγραφή (εναλλακτικό κείμενο)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Πάρα πολλές μεταφορτώσεις!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Έτσι ξεκινά το κανάλι {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Δεν έχεις άδεια να δεις το ιστορικό μηνυμάτων του καναλιού **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Καλώς ήρθες στο {channelName}!",
   "BEGINNING_DM": "Αυτή είναι η αρχή του ιστορικού άμεσων μηνυμάτων σου με τον χρήστη **{username}**.",
   "BEGINNING_GROUP_DM": "Καλώς ήρθες στην αρχή της ομάδας **{name} **.",

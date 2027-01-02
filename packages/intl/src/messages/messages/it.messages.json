@@ -16,6 +16,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Descrizione (Testo ALTERNATIVO)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Caricati troppi file!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Questo è l'inizio del canale {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Non hai il permesso di vedere la cronologia dei messaggi di **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Ti diamo il benvenuto nel {channelName}!",
   "BEGINNING_DM": "Questo è l'inizio della cronologia dei tuoi messaggi diretti tra te e **{username}**.",
   "BEGINNING_GROUP_DM": "Benvenuto all'inizio del gruppo **{name}**.",

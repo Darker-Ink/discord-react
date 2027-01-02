@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Kuvaus (ALT-teksti)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Liian monta latausta!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Tämä on kanavan {channelName} alku. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Sinulla ei ole käyttöoikeuksia kanavan **#{channelName}** viestihistorian tarkastelemiseen.",
   "BEGINNING_CHANNEL_WELCOME": "Tervetuloa tasolle {channelName}!",
   "BEGINNING_DM": "Viestihistoriasi käyttäjän **{username}** kanssa alkaa tästä.",
   "BEGINNING_GROUP_DM": "Tervetuloa ryhmän **{name}** alkuun.",

@@ -16,6 +16,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Beschrijving (alt. tekst)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Te veel uploads!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Dit is het begin van het {channelName}-kanaal. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Je bent niet gemachtigd om de berichtgeschiedenis van **#{channelName}** te bekijken.",
   "BEGINNING_CHANNEL_WELCOME": "Welkom bij {channelName}!",
   "BEGINNING_DM": "Dit is het begin van je privéberichtgeschiedenis met **{username}**.",
   "BEGINNING_GROUP_DM": "Welkom bij het begin van de **{name}** groep.",

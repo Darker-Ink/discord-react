@@ -16,6 +16,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Beskrivelse (tekstopplesing)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "For mange opplastinger!",
   "BEGINNING_CHANNEL_DESCRIPTION": "Dette er begynnelsen av {channelName}-kanalen. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Du har ikke tillatelse til å se meldingshistorikken til **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Velkommen til {channelName}!",
   "BEGINNING_DM": "Dette er begynnelsen av meldingshistorikken mellom deg og **{username}**.",
   "BEGINNING_GROUP_DM": "Velkommen til begynnelsen av **{name}**-gruppen.",

@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "คำอธิบาย (ข้อความแสดงแทน)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "ไฟล์อัปโหลดมากเกินไป",
   "BEGINNING_CHANNEL_DESCRIPTION": "นี่คือจุดเริ่มต้นของช่อง {channelName} $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "คุณไม่ได้รับอนุญาตให้ดูประวัติการสนทนาของ **#{channelName}**",
   "BEGINNING_CHANNEL_WELCOME": "ยินดีต้อนรับสู่ {channelName}!",
   "BEGINNING_DM": "นี่คือการเริ่มต้นของประวัติการสนทนากับ **{username}**",
   "BEGINNING_GROUP_DM": "ยินดีต้อนรับสู่การเริ่มต้นในกลุ่ม **{name}**",

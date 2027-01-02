@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Opis (tekst alternatywny)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Zbyt wiele przesyłanych plików!",
   "BEGINNING_CHANNEL_DESCRIPTION": "To jest początek kanału {channelName}. $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "Nie masz uprawnień, aby przeglądać historię wiadomości w **#{channelName}**.",
   "BEGINNING_CHANNEL_WELCOME": "Witamy na: {channelName}!",
   "BEGINNING_DM": "To jest początek Twojej historii prywatnych wiadomości z użytkownikiem **{username}**.",
   "BEGINNING_GROUP_DM": "Witaj na początku grupy **{name}**.",

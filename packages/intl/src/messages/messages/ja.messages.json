@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "概要（代替テキスト）",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "アップロードするファイルが多すぎます！",
   "BEGINNING_CHANNEL_DESCRIPTION": "これはチャンネル「{channelName}」の始まりです。$[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "あなたには**#{channelName}**のメッセージ履歴を表示する権限がありません。",
   "BEGINNING_CHANNEL_WELCOME": "{channelName}へようこそ！",
   "BEGINNING_DM": "ここが、あなたと**{username}**のDM履歴の先頭です。",
   "BEGINNING_GROUP_DM": "**{name}**グループのメッセージ履歴の先頭へようこそ。",

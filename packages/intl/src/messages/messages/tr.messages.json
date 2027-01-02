@@ -18,6 +18,7 @@
   "ATTACHMENT_MODAL_IMAGE_DESCRIPTION_LABEL": "Açıklama (Alt. metin)",
   "ATTACHMENT_TOO_MANY_ERROR_TITLE": "Çok fazla yükleme var!",
   "BEGINNING_CHANNEL_DESCRIPTION": "{channelName} kanalının doğuşu! $[](topicHook)",
+  "BEGINNING_CHANNEL_NO_HISTORY": "**#{channelName}** kanalının mesaj geçmişini görüntüleme iznin yok.",
   "BEGINNING_CHANNEL_WELCOME": "{channelName} kanalına hoş geldin!",
   "BEGINNING_DM": "Bu **{username}** kullanıcısıyla olan direkt mesaj geçmişinin başlangıcıdır.",
   "BEGINNING_GROUP_DM": "**{name}** grubunun başlangıcına hoş geldin.",
