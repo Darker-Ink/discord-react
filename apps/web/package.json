@@ -20,6 +20,7 @@
     "clsx": "catalog:",
     "discord-api-types": "^0.38.65",
     "discord-mana": "workspace:*",
+    "fflate": "^0.8.4",
     "katex": "0.19.6",
     "markdown-it": "15.3.0",
     "react": "catalog:",

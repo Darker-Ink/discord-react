@@ -2,7 +2,7 @@ import type { PluginFile } from '@discord/core';
 import { t } from '@discord/i18n';
 import type { Plugin } from '@discord/plugin-api';
 import { forgetGroups, type PluginInfo } from '@discord/settings';
-import { getBlamed, getPatching, loadNames, setFailureHandler } from '@/features/plugins/patching';
+import { batchPatches, getBlamed, getPatching, loadNames, setFailureHandler } from '@/features/plugins/patching';
 import { browserFiles } from './browserFiles';
 import { loadAppParts } from './getPart';
 import { getSourceName, importPlugin } from './importPlugin';
@@ -19,6 +19,9 @@ const START_TIME = 3000;
 const files = window.desktop?.plugins ?? browserFiles;
 
 const running = new Map<string, RunningPlugin>();
+
+/** What was in the files of the ones that are on when they were last run. */
+const loadedCode = new Map<string, string>();
 
 /** One after the other, or a plugin could start twice. */
 let last: Promise<unknown> = Promise.resolve();
@@ -56,13 +59,8 @@ const isIdTaken = (id: string, file: string) => {
 };
 
 /** Gets a plugin ready to start, with its patches. Shows the error on the plugin when that fails. */
-const prepare = async (file: PluginFile, loaded?: Plugin) => {
-  const { name } = file;
-
-  stop(name);
-
+const prepare = (name: string, plugin: Plugin) => {
   try {
-    const plugin = loaded ?? (await importPlugin(file));
     const info = toInfo(plugin);
 
     savePlugin(name, { isOn: true, info });
@@ -72,11 +70,39 @@ const prepare = async (file: PluginFile, loaded?: Plugin) => {
       throw new PluginError(t.CLIENT_PLUGIN_ID_TAKEN);
     }
 
-    await loadNames();
     running.set(name, preparePlugin(plugin, { file: name, onError: (error) => fail(name, error) }));
   } catch (error) {
     fail(name, error);
   }
+};
+
+interface FileToStart {
+  file: PluginFile;
+
+  /** What's in the file, when that's known already. */
+  plugin?: Plugin;
+}
+
+/** Loads all of them first, so that the app only changes once. */
+const prepareAll = async (files: FileToStart[]) => {
+  const loaded = await Promise.allSettled(files.map(async ({ file, plugin }) => plugin ?? importPlugin(file)));
+
+  await loadNames();
+
+  batchPatches(() => {
+    files.forEach(({ file: { name, code } }, index) => {
+      const result = loaded[index]!;
+
+      stop(name);
+      loadedCode.set(name, code);
+
+      if (result.status === 'fulfilled') {
+        prepare(name, result.value);
+      } else {
+        fail(name, result.reason);
+      }
+    });
+  });
 };
 
 const startPrepared = (name: string) => {
@@ -90,11 +116,12 @@ const startPrepared = (name: string) => {
   }
 };
 
-/** Without a `plugin`, it's loaded from its file. */
-const start = async (file: PluginFile, loaded?: Plugin) => {
-  await prepare(file, loaded);
-  await loadAppParts();
-  startPrepared(file.name);
+const start = async (files: FileToStart[]) => {
+  if (files.length > 0) {
+    await prepareAll(files);
+    await loadAppParts();
+    files.forEach(({ file }) => startPrepared(file.name));
+  }
 };
 
 /** Looks up what's installed, and stops what isn't anymore. */
@@ -126,8 +153,6 @@ const readFiles = async () => {
   return found;
 };
 
-const findFile = async (name: string) => (await readFiles()).find((file) => file.name === name);
-
 const turnOff = (name: string) => {
   const saved = getSavedPlugins()[name];
 
@@ -156,9 +181,7 @@ export const preparePlugins = async () => {
 
     crashed.forEach((name) => updatePlugin(name, { error: new PluginError(t.CLIENT_PLUGIN_CRASHED) }));
 
-    for (const file of found.filter(({ name }) => isOn(name))) {
-      await prepare(file);
-    }
+    await prepareAll(found.filter(({ name }) => isOn(name)).map((file) => ({ file })));
 
     // What they patched is only used from here on.
     getPatching().forEach(markStarting);
@@ -233,14 +256,12 @@ setFailureHandler((name, error) => {
 export const refreshPlugins = () => inOrder(readFiles);
 
 /** Also loads it again when it's on already. */
-export const turnOnPlugin = (name: string) =>
+export const turnOnPlugins = (names: string[]) =>
   inOrder(async () => {
-    const file = await findFile(name);
+    const found = (await readFiles()).filter(({ name }) => names.includes(name));
 
-    if (file) {
-      updatePlugin(name, { isOn: true, error: null });
-      await start(file);
-    }
+    found.forEach(({ name }) => updatePlugin(name, { isOn: true, error: null }));
+    await start(found.map((file) => ({ file })));
   });
 
 export const turnOffPlugin = (name: string) =>
@@ -274,21 +295,115 @@ export const removePlugin = (name: string) =>
     await readFiles();
   });
 
-/** Runs the file and keeps it. One with the same id is replaced. Throws when it isn't a plugin. */
-export const installPlugin = (code: string, originalName: string) =>
+/** Changed files of the plugins that are on run again. Ones that are off get theirs when they're turned on. */
+const restartChanged = () =>
   inOrder(async () => {
-    const plugin = await importPlugin({ name: originalName, code });
-    const { id } = plugin.manifest;
-    const file = { name: `${id}.js`, code };
-    const plugins = pluginsStore.getState().plugins ?? [];
-    const old = plugins.filter(({ info, file: name }) => info?.id === id && name !== file.name);
+    const found = await readFiles();
+    const changed = found.filter(({ name, code }) => isOn(name) && loadedCode.get(name) !== code);
 
-    await files.save(file);
+    await start(changed.map((file) => ({ file })));
+  });
 
-    for (const { file: name } of old) {
-      await remove(name);
-    }
+/** Lets the user change files in the folder while the app is open. Browsers don't have one. */
+export const watchPluginFiles = () => window.desktop?.plugins.onChange(() => void restartChanged());
+
+export interface InstallResult {
+  /** What the plugin is called, or its file when nobody knows. */
+  name: string;
+
+  /** The file it's kept in. Missing when it was refused. */
+  file?: string;
+
+  outcome: 'installed' | 'updated' | 'unchanged' | 'refused';
+
+  /** Why it was refused, for `describePluginError`. */
+  reason?: unknown;
+}
+
+const toFileName = (id: string) => `${id}.js`;
+
+/** Files of the same plugin. Some systems don't tell big and small letters apart in the names of files. */
+const findInstalled = (id: string) => {
+  const name = toFileName(id).toLowerCase();
+
+  return (pluginsStore.getState().plugins ?? []).filter(({ info, file }) =>
+    info ? info.id === id : file.toLowerCase() === name,
+  );
+};
+
+/** Runs the file and keeps it. Throws when it isn't a plugin. The app's side of it starts later, with `toStart`. */
+const install = async (
+  { name: originalName, code }: PluginFile,
+  takenIds: Set<string>,
+  toStart: FileToStart[],
+): Promise<InstallResult> => {
+  const plugin = await importPlugin({ name: originalName, code });
+  const info = toInfo(plugin);
+
+  if (takenIds.has(info.id)) {
+    throw new PluginError(t.CLIENT_PLUGIN_ID_TWICE);
+  }
+
+  takenIds.add(info.id);
+
+  const old = findInstalled(info.id);
+  const file = { name: old[0]?.file ?? toFileName(info.id), code };
+  const wasOn = old.some((other) => other.isOn);
+
+  await files.save(file);
+
+  for (const other of old.slice(1)) {
+    await remove(other.file);
+  }
+
+  savePlugin(file.name, { isOn: wasOn, info });
+  await readFiles();
+  updatePlugin(file.name, { info, isOn: wasOn, error: null });
+
+  if (wasOn) {
+    toStart.push({ file, plugin });
+  }
+
+  return { name: info.name, file: file.name, outcome: old.length > 0 ? 'updated' : 'installed' };
+};
+
+/** Splits them into the ones that are installed like this already, and the others. */
+export const findUnchanged = (added: PluginFile[]) =>
+  inOrder(async () => {
+    const installed = new Map((await readFiles()).map(({ name, code }) => [code, name]));
+
+    return {
+      changed: added.filter(({ code }) => !installed.has(code)),
+
+      unchanged: added.flatMap(({ name, code }): InstallResult[] => {
+        const file = installed.get(code);
+
+        return file ? [{ name: findPlugin(file)?.info?.name ?? name, file, outcome: 'unchanged' }] : [];
+      }),
+    };
+  });
+
+/**
+ * Runs the files and keeps them. New plugins stay off. One with the same id is replaced, keeps its settings and runs
+ * again when it's on.
+ */
+export const installPlugins = (added: PluginFile[]) =>
+  inOrder(async () => {
+    const takenIds = new Set<string>();
+    const toStart: FileToStart[] = [];
+    const results: InstallResult[] = [];
 
     await readFiles();
-    await start(file, plugin);
+
+    for (const file of added) {
+      try {
+        results.push(await install(file, takenIds, toStart));
+      } catch (reason) {
+        results.push({ name: file.name, outcome: 'refused', reason });
+      }
+    }
+
+    await start(toStart);
+
+    return results;
   });

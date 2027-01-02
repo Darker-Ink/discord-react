@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, Menu, MenuItem, MoreHorizontalIcon, Popout } from 'discord-mana';
 import { useRef } from 'react';
-import { turnOnPlugin, type InstalledPlugin } from '@/features/plugins';
+import { turnOnPlugins, type InstalledPlugin } from '@/features/plugins';
 import { confirmRemove } from '@/features/settings/pages/client/lib/pluginModals';
 
 interface PluginMenuProps {
@@ -21,7 +21,11 @@ export const PluginMenu = ({ plugin: { file, info, isOn }, className }: PluginMe
       renderPopout={({ closePopout }) => (
         <Menu navId="plugin-menu" aria-label={name} onClose={closePopout} onSelect={undefined}>
           {isOn && (
-            <MenuItem id="reload" label={intl.string(t.CLIENT_PLUGIN_RELOAD)} action={() => void turnOnPlugin(file)} />
+            <MenuItem
+              id="reload"
+              label={intl.string(t.CLIENT_PLUGIN_RELOAD)}
+              action={() => void turnOnPlugins([file])}
+            />
           )}
 
           <MenuItem

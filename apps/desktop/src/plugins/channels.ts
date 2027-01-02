@@ -4,4 +4,5 @@ export const PLUGIN_CHANNELS = {
   save: 'plugins:save',
   remove: 'plugins:remove',
   openFolder: 'plugins:open-folder',
+  change: 'plugins:change',
 };

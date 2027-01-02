@@ -1,6 +1,7 @@
 export {
+  findUnchanged,
   finishStart,
-  installPlugin,
+  installPlugins,
   preparePlugins,
   refreshPlugins,
   reloadAfterCrash,
@@ -9,9 +10,12 @@ export {
   stopAfterCrash,
   stopAfterError,
   turnOffPlugin,
-  turnOnPlugin,
+  turnOnPlugins,
+  watchPluginFiles,
+  type InstallResult,
 } from './lib/manager';
 
 export { describePluginError } from './lib/PluginError';
 export { usePlugin, usePlugins, type InstalledPlugin } from './lib/pluginsStore';
+export { readPluginFiles, type PluginSource } from './lib/readPluginFiles';
 export { onPatchChange } from './patching';

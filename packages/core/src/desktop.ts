@@ -354,6 +354,9 @@ export interface PluginFiles {
 
 export interface DesktopPlugins extends PluginFiles {
   openFolder: () => void;
+
+  /** Something in the folder changed. */
+  onChange: (listener: () => void) => void;
 }
 
 /** The Spotify app on this computer. */

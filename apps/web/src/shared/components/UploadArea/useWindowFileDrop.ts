@@ -5,18 +5,25 @@ const LEAVE_DELAY = 1000;
 
 const hasFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false;
 
-/** Folders can't be uploaded. */
-const hasFolder = (event: DragEvent) => {
-  return [...(event.dataTransfer?.items ?? [])].some((item) => item.webkitGetAsEntry()?.isDirectory);
+const isFolder = (entry: FileSystemEntry | null): entry is FileSystemDirectoryEntry => entry?.isDirectory ?? false;
+
+/** Without the folders. Those can only be read while the event is handled. */
+const readDrop = ({ dataTransfer }: DragEvent) => {
+  const items = [...(dataTransfer?.items ?? [])].filter(({ kind }) => kind === 'file');
+  const entries = items.map((item) => ({ entry: item.webkitGetAsEntry(), file: item.getAsFile() }));
+
+  return {
+    files: entries.flatMap(({ entry, file }) => (file && !isFolder(entry) ? file : [])),
+    folders: entries.map(({ entry }) => entry).filter(isFolder),
+  };
 };
 
-interface FileDrop {
-  onDrop: (files: File[]) => void;
-  onFolder: () => void;
+export interface FileDrop {
+  onDrop: (files: File[], folders: FileSystemDirectoryEntry[]) => void;
 }
 
 /** Whether someone drags files over the window, and over the area itself. */
-export const useWindowFileDrop = (areaRef: RefObject<HTMLElement | null>, { onDrop, onFolder }: FileDrop) => {
+export const useWindowFileDrop = (areaRef: RefObject<HTMLElement | null>, { onDrop }: FileDrop) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isOver, setIsOver] = useState(false);
 
@@ -28,11 +35,9 @@ export const useWindowFileDrop = (areaRef: RefObject<HTMLElement | null>, { onDr
     event.preventDefault();
     event.stopPropagation();
 
-    if (hasFolder(event)) {
-      onFolder();
-    } else {
-      onDrop([...(event.dataTransfer?.files ?? [])]);
-    }
+    const { files, folders } = readDrop(event);
+
+    onDrop(files, folders);
   });
 
   useEffect(() => {

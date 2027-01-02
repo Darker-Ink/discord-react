@@ -1,5 +1,6 @@
 import type { Plugin } from '@discord/plugin-api';
 import type { SettingsGroup } from '@discord/settings';
+import { batchPatches } from '@/features/plugins/patching';
 import { createPluginContext } from './createPluginContext';
 import { markStarting, unmarkStarting } from './startMark';
 
@@ -34,7 +35,7 @@ export const preparePlugin = (plugin: Plugin, { file, onError }: PrepareOptions)
   };
 
   // The newest first, like they'd be undone by hand.
-  const cleanUp = () => cleanups.splice(0).reverse().forEach(attempt);
+  const cleanUp = () => batchPatches(() => cleanups.splice(0).reverse().forEach(attempt));
 
   const context = createPluginContext({
     file,
@@ -57,7 +58,7 @@ export const preparePlugin = (plugin: Plugin, { file, onError }: PrepareOptions)
     }
   };
 
-  run(() => plugin.patches?.(context));
+  run(() => batchPatches(() => plugin.patches?.(context)));
 
   return {
     id: plugin.manifest.id,

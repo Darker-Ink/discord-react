@@ -106,13 +106,56 @@ const declare = (target: Target) => {
   write(target, applyPatches(target.original, target.patches, target.place.name));
 };
 
+interface Change {
+  place: Place;
+  old: unknown;
+}
+
+/** By their place. Null while changes apply right away. */
+let waiting: Map<string, Change> | null = null;
+
+/** Looks through all modules, which takes a moment. */
+const finishChanges = (changes: Iterable<Change>) => {
+  const replaced = [...changes].map(({ place, old }) => [old, readPlace(place)] as const);
+
+  if (replaced.length > 0) {
+    replaceKept(replaced, readAll());
+    changeListeners.forEach((listener) => listener());
+  }
+};
+
+/** Adds or undoes many patches at once, which is a lot faster than one after the other. */
+export const batchPatches = (action: () => void) => {
+  if (waiting) {
+    action();
+
+    return;
+  }
+
+  const changes = new Map<string, Change>();
+
+  waiting = changes;
+
+  try {
+    action();
+  } finally {
+    waiting = null;
+    finishChanges(changes.values());
+  }
+};
+
 /** When the app may have used it already. */
 const update = (target: Target) => {
-  const old = target.current;
+  const { place, current: old } = target;
+  const key = `${place.id} ${place.name}`;
 
-  write(target, applyPatches(target.original, target.patches, target.place.name));
-  replaceKept(old, target.current, readAll());
-  changeListeners.forEach((listener) => listener());
+  write(target, applyPatches(target.original, target.patches, place.name));
+
+  if (!waiting) {
+    finishChanges([{ place, old }]);
+  } else if (!waiting.has(key)) {
+    waiting.set(key, { place, old });
+  }
 };
 
 /**

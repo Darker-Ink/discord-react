@@ -141,6 +141,8 @@ These don't need the name of anything, so they're the safest to use.
 
 ## Installing one
 
-Settings > Plugins > Install Plugin, or drop the file on that page. In the desktop app you can also put it in the plugins folder, which that page opens. It runs once you turn it on. After a change, pick Reload in its menu, or install the file again in the browser.
+Settings > Plugins > Install Plugins, or drop files, folders or a zip anywhere on that page. From folders and zips it takes the `.js` files in `dist`, or the ones at the top without one. A new plugin runs once you turn it on. One with the same id is replaced, keeps its settings and runs again right away.
+
+In the desktop app you can also put files in the plugins folder, which that page opens. Changes in there show up while the app is open, so you can build right into it.
 
 Only add plugins from people you trust. A plugin can read your messages and act as you.

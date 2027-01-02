@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Button } from 'discord-mana';
 import { useRef } from 'react';
-import { confirmInstall } from '@/features/settings/pages/client/lib/pluginModals';
+import { addPlugins } from '@/features/settings/pages/client/lib/addPlugins';
 import styles from './PluginButtons.module.css';
 
 /** To get more plugins. */
@@ -25,16 +25,13 @@ export const PluginButtons = () => {
       <input
         ref={inputRef}
         type="file"
-        accept=".js"
+        accept=".js,.zip"
+        multiple
         hidden
         onChange={({ target }) => {
-          const file = target.files?.[0];
+          void addPlugins([...(target.files ?? [])]);
 
-          if (file) {
-            void confirmInstall.open({ file });
-          }
-
-          // So that the same file can be picked again.
+          // So that the same files can be picked again.
           target.value = '';
         }}
       />

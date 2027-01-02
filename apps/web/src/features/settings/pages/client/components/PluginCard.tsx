@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, Heading, InlineNotice, SettingsIcon, SwitchControl, Text, Tooltip } from 'discord-mana';
 import { useId } from 'react';
-import { describePluginError, turnOffPlugin, turnOnPlugin, type InstalledPlugin } from '@/features/plugins';
+import { describePluginError, turnOffPlugin, turnOnPlugins, type InstalledPlugin } from '@/features/plugins';
 import { openPluginSettings } from '@/features/settings/pages/client/lib/openPlugin';
 import { confirmFirstRun } from '@/features/settings/pages/client/lib/pluginModals';
 import styles from './PluginCard.module.css';
@@ -20,7 +20,7 @@ export const PluginCard = ({ plugin }: PluginCardProps) => {
     if (!isTurnedOn) {
       void turnOffPlugin(file);
     } else if (info) {
-      void turnOnPlugin(file);
+      void turnOnPlugins([file]);
     } else {
       void confirmFirstRun.open({ file });
     }

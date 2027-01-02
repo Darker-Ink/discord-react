@@ -1,10 +1,10 @@
 import { intl, t } from '@discord/i18n';
-import { clsx } from 'clsx';
 import { SearchBar } from 'discord-mana';
 import { useState } from 'react';
 import { usePlugins, type InstalledPlugin } from '@/features/plugins';
-import { usePluginDrop } from '@/features/settings/pages/client/hooks/usePluginDrop';
+import { addPlugins } from '@/features/settings/pages/client/lib/addPlugins';
 import { SegmentedControl } from '@/shared/components/SegmentedControl';
+import { UploadArea } from '@/shared/components/UploadArea';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import { NoPlugins } from './NoPlugins';
 import { PluginCard } from './PluginCard';
@@ -21,12 +21,11 @@ const isFound = (plugin: InstalledPlugin, query: string, filter: Filter) => {
   return (filter === 'all' || isOn === (filter === 'on')) && texts.some((text) => isFuzzyMatch(query.trim(), text));
 };
 
-/** Every plugin on this device. Files can be dropped on it. */
+/** Every plugin on this device. More can be dropped anywhere while it shows. */
 export const PluginList = () => {
   const plugins = usePlugins();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
-  const { isDropping, dropProps } = usePluginDrop();
 
   if (!plugins) {
     return null;
@@ -37,7 +36,15 @@ export const PluginList = () => {
     .toSorted((a, b) => getName(a).localeCompare(getName(b)));
 
   return (
-    <div className={clsx(styles.list, isDropping && styles.dropping)} {...dropProps}>
+    <div className={styles.list}>
+      <UploadArea
+        className={styles.uploadArea}
+        title={intl.string(t.CLIENT_PLUGINS_DROP)}
+        description={intl.string(t.CLIENT_PLUGINS_DROP_BODY)}
+        acceptsFolders
+        onDrop={(files, folders) => void addPlugins([...files, ...folders])}
+      />
+
       {plugins.length === 0 ? (
         <NoPlugins title={intl.string(t.CLIENT_PLUGINS_EMPTY)} description={intl.string(t.CLIENT_PLUGINS_EMPTY_BODY)} />
       ) : (

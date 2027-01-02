@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
-import { defineAlert, defineConfirm } from '@/features/modals';
-import { describePluginError, installPlugin, removePlugin, turnOnPlugin } from '@/features/plugins';
+import { defineConfirm } from '@/features/modals';
+import { removePlugin, turnOnPlugins } from '@/features/plugins';
 
 /** What a plugin can do, before it runs for the first time. */
 const getWarning = (name: string, confirmText: string) => ({
@@ -9,30 +9,16 @@ const getWarning = (name: string, confirmText: string) => ({
   confirmText,
 });
 
-const installFailed = defineAlert<{ name: string; error: unknown }>(({ name, error }) => ({
-  title: intl.formatToPlainString(t.CLIENT_PLUGIN_INSTALL_FAILED, { name }),
-  subtitle: describePluginError(error),
-}));
-
-const install = async (file: File) => {
-  try {
-    await installPlugin(await file.text(), file.name);
-  } catch (error) {
-    void installFailed.open({ name: file.name, error });
-  }
-};
-
-export const confirmInstall = defineConfirm<{ file: File }>(({ file }) => ({
-  ...getWarning(file.name, intl.string(t.CLIENT_PLUGIN_INSTALL)),
-
-  // It closes first, or what went wrong would show on top of it.
-  onConfirm: () => void install(file),
+export const confirmInstall = defineConfirm<{ names: string[]; onConfirm: () => void }>(({ names, onConfirm }) => ({
+  ...getWarning(names[0]!, intl.string(t.CLIENT_PLUGIN_INSTALL)),
+  ...(names.length > 1 && { title: intl.formatToPlainString(t.CLIENT_PLUGINS_RUN_TITLE, { count: names.length }) }),
+  onConfirm,
 }));
 
 /** For a file that the user put in the folder themselves. */
 export const confirmFirstRun = defineConfirm<{ file: string }>(({ file }) => ({
   ...getWarning(file, intl.string(t.CLIENT_PLUGIN_TURN_ON)),
-  onConfirm: () => turnOnPlugin(file),
+  onConfirm: () => turnOnPlugins([file]),
 }));
 
 export const confirmRemove = defineConfirm<{ file: string; name: string }>(({ file, name }) => ({

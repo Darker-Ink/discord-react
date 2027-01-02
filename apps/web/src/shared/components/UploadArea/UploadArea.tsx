@@ -25,14 +25,27 @@ const wrongType = defineAlert(() => ({
 interface UploadAreaProps {
   title: string;
   description: string;
-  onDrop: (files: File[]) => void;
+  onDrop: (files: File[], folders: FileSystemDirectoryEntry[]) => void;
+
+  /** Without it, a drop with a folder in it only says that it's the wrong type. */
+  acceptsFolders?: boolean;
+
   className?: string;
 }
 
-/** Covers everything while someone drags images into the window. */
-export const UploadArea = ({ title, description, onDrop, className }: UploadAreaProps) => {
+/** Covers everything while someone drags files into the window. */
+export const UploadArea = ({ title, description, onDrop, acceptsFolders = false, className }: UploadAreaProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const { isDragging, isOver } = useWindowFileDrop(ref, { onDrop, onFolder: () => void wrongType.open() });
+
+  const { isDragging, isOver } = useWindowFileDrop(ref, {
+    onDrop: (files, folders) => {
+      if (folders.length > 0 && !acceptsFolders) {
+        void wrongType.open();
+      } else {
+        onDrop(files, folders);
+      }
+    },
+  });
 
   return (
     <div ref={ref} className={clsx(styles.area, { [styles.dragging]: isDragging, [styles.over]: isOver }, className)}>

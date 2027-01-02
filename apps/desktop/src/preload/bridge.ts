@@ -161,6 +161,11 @@ export const bridge: DesktopBridge = {
     save: (file) => ipcRenderer.invoke(PLUGIN_CHANNELS.save, file),
     remove: (name) => ipcRenderer.invoke(PLUGIN_CHANNELS.remove, name),
     openFolder: () => ipcRenderer.send(PLUGIN_CHANNELS.openFolder),
+
+    onChange: (listener) => {
+      ipcRenderer.removeAllListeners(PLUGIN_CHANNELS.change);
+      ipcRenderer.on(PLUGIN_CHANNELS.change, () => listener());
+    },
   },
 
   spotify: {
