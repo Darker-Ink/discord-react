@@ -132,6 +132,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Felhasználónév",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Szabály: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Felfüggesztés: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Problémák jelentése",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "A szerver funkciói korlátozottak",
   "GUILD_PROFILE_ROLES_GRANTED": "Megadott rangok",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "A(z) {roleName} rang törlése",

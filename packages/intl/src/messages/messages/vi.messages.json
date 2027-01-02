@@ -132,6 +132,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Tên người dùng",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Quy tắc: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Thời gian chờ: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Báo cáo sự cố",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Các tính năng của máy chủ này bị giới hạn",
   "GUILD_PROFILE_ROLES_GRANTED": "Vai Trò Được Cấp",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Bỏ vai trò {roleName}",

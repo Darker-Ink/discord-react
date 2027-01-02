@@ -153,6 +153,7 @@ export default defineMessages({
   GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME: 'Username',
   GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME: 'Rule: {ruleName}',
   GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION: 'Timeout: {duration}',
+  GUILD_AUTOMOD_REPORT_ISSUES: 'Report Issues',
   GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING: "This server's features are limited",
   GUILD_PROFILE_ROLES_GRANTED: 'Roles Granted',
   GUILD_SETTINGS_MEMBERS_REMOVE_ROLE: 'Remove role {roleName}',

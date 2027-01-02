@@ -129,6 +129,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Uživatelské jméno",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Pravidlo: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Časový limit: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Nahlásit problémy",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Funkce tohoto serveru jsou omezené",
   "GUILD_PROFILE_ROLES_GRANTED": "Udělené role",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Odstranit roli {roleName}",

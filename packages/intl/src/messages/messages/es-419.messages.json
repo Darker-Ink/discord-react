@@ -130,6 +130,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Nombre de usuario",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regla: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Tiempo de suspensión: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Informar problemas",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Las funciones de este servidor son limitadas",
   "GUILD_PROFILE_ROLES_GRANTED": "Roles otorgados",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Quitar el rol {roleName}",

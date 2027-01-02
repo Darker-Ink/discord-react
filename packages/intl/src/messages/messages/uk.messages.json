@@ -133,6 +133,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Ім'я користувача",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Правило: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Час очікування: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Повідомити про помилки",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Функції цього сервера обмежені",
   "GUILD_PROFILE_ROLES_GRANTED": "Ролі",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Видалити роль {roleName}",

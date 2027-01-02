@@ -2,6 +2,7 @@ import { AutomodAlertAction, Permissions, type Message } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuItem, ShieldIcon, TextButton } from 'discord-mana';
 import { useLocation } from 'wouter';
+import { messageModals } from '@/features/message-modals';
 import { ModerationMenu } from '@/features/user-menu';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import type { AutomodAlertInfo } from '@/features/messages/lib/readAutomodAlert';
@@ -78,6 +79,14 @@ export const AlertFooter = ({ alert, message }: AlertFooterProps) => {
           <div className={styles.action}>
             {renderButton(intl.string(t.GUILD_AUTOMOD_JUMP_TO_SURROUNDING), () => {
               navigate(getChannelPath(guildId, channelId, message.id));
+            })}
+          </div>
+        )}
+
+        {guildId && (
+          <div className={styles.action}>
+            {renderButton(intl.string(t.GUILD_AUTOMOD_REPORT_ISSUES), () => {
+              void messageModals.automodMistake.open({ guildId, alert: message });
             })}
           </div>
         )}

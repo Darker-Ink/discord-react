@@ -132,6 +132,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Kullanıcı Adı",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Kural: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Zamanaşımı: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Sorunları Bildir",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Bu sunucunun özellikleri sınırlıdır",
   "GUILD_PROFILE_ROLES_GRANTED": "Verilen Roller",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "{roleName} rolünü kaldır",

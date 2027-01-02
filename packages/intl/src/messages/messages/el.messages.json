@@ -132,6 +132,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Όνομα χρήστη",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Κανόνας: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Διάλειμμα: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Αναφορά προβλημάτων",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Οι λειτουργίες αυτού του διακομιστή είναι περιορισμένες",
   "GUILD_PROFILE_ROLES_GRANTED": "Ρόλοι που χορηγoύνται",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Αφαίρεση ρόλου {roleName}",

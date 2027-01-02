@@ -132,6 +132,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "यूज़रनेम",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "नियम: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "टाइमआउट: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "समस्या रिपोर्ट करें",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "इस सर्वर के फ़ीचर सीमित हैं",
   "GUILD_PROFILE_ROLES_GRANTED": "रोल्स दिए गए",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "भूमिका रिमूव करें{roleName}",

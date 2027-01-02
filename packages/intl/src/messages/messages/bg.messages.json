@@ -131,6 +131,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Потребителско име",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Правило: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Таймаут: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Докладване на проблеми",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Функциите на този сървър са ограничени",
   "GUILD_PROFILE_ROLES_GRANTED": "Предоставени роли",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Премахни роля {roleName}",

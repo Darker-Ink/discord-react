@@ -132,6 +132,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Slapyvardis",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Taisyklė: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Laikinai nutildyti: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Pranešti apie problemas",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Serverio funkcijos – ribotos",
   "GUILD_PROFILE_ROLES_GRANTED": "Suteikti vaidmenys",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Pašalinti vaidmenį {roleName}",

@@ -127,6 +127,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Nome utente",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regola: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Time out: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Segnala un problema",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Le funzionalità di questo server sono limitate",
   "GUILD_PROFILE_ROLES_GRANTED": "Ruoli conferiti",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Rimuovi ruolo {roleName}",

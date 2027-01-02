@@ -124,6 +124,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_GLOBAL_NAME": "Anzeigename",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Benutzername",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regel: {ruleName}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Probleme melden",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Dieser Server hat eingeschränkte Features",
   "GUILD_PROFILE_ROLES_GRANTED": "Gewährte Rollen",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Rolle {roleName} entfernen",

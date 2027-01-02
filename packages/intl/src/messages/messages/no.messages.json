@@ -128,6 +128,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_NICKNAME": "Kallenavn",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Brukernavn",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regel: {ruleName}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Rapporter problemer",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Denne serveren har begrensede funksjoner",
   "GUILD_PROFILE_ROLES_GRANTED": "Roller du får",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Fjern rollen {roleName}",

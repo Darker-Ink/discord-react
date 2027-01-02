@@ -132,6 +132,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "ชื่อผู้ใช้",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "กฎ: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "หมดเวลา: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "รายงานปัญหา",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "ฟีเจอร์ของเซิร์ฟเวอร์นี้ถูกจำกัด",
   "GUILD_PROFILE_ROLES_GRANTED": "บทบาทที่ได้รับ",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "ลบตำแหน่ง {roleName}",

@@ -128,6 +128,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Gebruikersnaam",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regel: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Time-out: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Problemen rapporteren",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "De functies van deze server zijn beperkt",
   "GUILD_PROFILE_ROLES_GRANTED": "Rollen verleend",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Rol {roleName} verwijderen",

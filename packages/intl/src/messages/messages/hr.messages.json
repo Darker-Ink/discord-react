@@ -128,6 +128,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Korisničko ime",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Pravilo: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Trajanje timeouta: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Prijavi probleme",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Značajke ovog servera su ograničene",
   "GUILD_PROFILE_ROLES_GRANTED": "Uloge su dodijeljene",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Ukloni ulogu {roleName}",

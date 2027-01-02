@@ -130,6 +130,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Nume de utilizator",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regulă: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Pauză: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Raportează probleme",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Funcțiile acestui server sunt limitate",
   "GUILD_PROFILE_ROLES_GRANTED": "Roluri acordate",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Elimină rolul {roleName}",

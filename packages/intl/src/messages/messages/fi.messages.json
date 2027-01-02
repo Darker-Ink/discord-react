@@ -133,6 +133,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Käyttäjänimi",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Sääntö: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Jäähy: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Ilmoita ongelmista",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Tämän palvelimen ominaisuuksia on rajoitettu",
   "GUILD_PROFILE_ROLES_GRANTED": "Myönnettävät roolit",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Poista rooli {roleName}",

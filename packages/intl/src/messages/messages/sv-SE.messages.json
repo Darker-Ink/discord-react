@@ -129,6 +129,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_NICKNAME": "Smeknamn",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Användarnamn",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regel: {ruleName}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Anmäl ärenden",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "Den här servern har begränsade funktioner",
   "GUILD_PROFILE_ROLES_GRANTED": "Roller som beviljas",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Ta bort roll {roleName}",

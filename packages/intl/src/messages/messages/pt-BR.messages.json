@@ -130,6 +130,7 @@
   "GUILD_AUTOMOD_POST_TO_CHANNEL_REASON_USERNAME": "Nome de usuário",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME": "Regra: {ruleName}",
   "GUILD_AUTOMOD_POST_TO_CHANNEL_TIMEOUT_DURATION": "Castigo: {duration}",
+  "GUILD_AUTOMOD_REPORT_ISSUES": "Denunciar erros",
   "GUILD_LIMITED_ACCESS_INFO_MODAL_HEADING": "As funcionalidades desse servidor são limitadas",
   "GUILD_PROFILE_ROLES_GRANTED": "Cargos concedidos",
   "GUILD_SETTINGS_MEMBERS_REMOVE_ROLE": "Remover cargo {roleName}",
