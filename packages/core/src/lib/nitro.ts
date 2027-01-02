@@ -39,6 +39,9 @@ const NITRO_FEATURES = {
   /** Banners and colors on the profile, and the order of the badges. */
   profileCustomization: FULL_NITRO,
 
+  /** More than three channels on the Favorites page. */
+  favoriteChannels: FULL_NITRO,
+
   /** Games that came with Nitro, until 2019. */
   nitroGames: FULL_NITRO,
 };

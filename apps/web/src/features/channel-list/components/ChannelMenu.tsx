@@ -10,9 +10,10 @@ import {
   type Guild,
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
 import { openChannelSettings } from '@/features/channel-settings';
 import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
+import { useFavoriteItems } from '@/features/favorites/hooks/useFavoriteItems';
 import { openInvite } from '@/features/invites';
 import { renderEndStageItem } from '@/features/stages';
 import { openVoiceChat } from '@/features/voice';
@@ -43,6 +44,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const isDeveloper = useDeveloperMode();
   const { categories, hasSiblings, isFirst, isLast } = useChannelSiblings(channel, guild.id);
 
+  const favorite = useFavoriteItems(channel);
   const isPinned = isFavorited(channel.id, settings);
   const hasHiddenNames = useHiddenNames()[channel.id] ?? false;
   const status = useClientStore('voiceChannels', ({ info }) => info[guild.id]?.[channel.id]?.status) ?? undefined;
@@ -82,9 +84,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
         />
       </MenuGroup>
 
-      <MenuGroup>
-        <MenuItem id="favorite" label={intl.string(t.FAVORITES_GUILD_ADD_TO_FAVORITES)} iconLeft={StarIcon} />
-      </MenuGroup>
+      <MenuGroup>{favorite.add}</MenuGroup>
 
       <MenuGroup>
         <MenuItem
@@ -204,6 +204,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
         )}
       </MenuGroup>
 
+      <MenuGroup>{favorite.remove}</MenuGroup>
       <MenuGroup>{isDeveloper && renderCopyItem(intl.string(t.COPY_ID_CHANNEL), channel.id)}</MenuGroup>
     </Menu>
   );

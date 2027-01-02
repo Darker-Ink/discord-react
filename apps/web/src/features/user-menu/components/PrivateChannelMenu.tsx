@@ -1,8 +1,9 @@
 import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { ApplicationCommandType, Menu, MenuGroup, MenuItem, PinIcon, StarIcon } from 'discord-mana';
+import { ApplicationCommandType, Menu, MenuGroup, MenuItem, PinIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
 import { useSpotifyItems } from '@/features/spotify';
+import { useFavoriteItems } from '@/features/favorites/hooks/useFavoriteItems';
 import { useCommandsItem } from '@/features/commands';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
@@ -29,6 +30,7 @@ const useConversationItems = (channel: Channel) => {
   });
 
   const name = useChannelName(channel);
+  const favorite = useFavoriteItems(channel);
 
   return {
     top: [
@@ -43,7 +45,7 @@ const useConversationItems = (channel: Channel) => {
 
       <MenuGroup key="lists">
         <MenuItem id="pin" label={intl.string(t.PIN)} iconLeft={PinIcon} />
-        <MenuItem id="favorite" label={intl.string(t.FAVORITES_GUILD_ADD_TO_FAVORITES)} iconLeft={StarIcon} />
+        {favorite.add}
       </MenuGroup>,
     ],
 
@@ -53,12 +55,14 @@ const useConversationItems = (channel: Channel) => {
       onChange: (muted, duration) => void client.guilds.setChannelMuted(DIRECT_MESSAGES, id, muted, duration),
     }),
 
+    removeFavorite: favorite.remove,
+
     copyId: useCopyIdItem(intl.string(t.COPY_ID_CHANNEL), id),
   };
 };
 
 const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User }) => {
-  const { top, mute, copyId } = useConversationItems(channel);
+  const { top, mute, removeFavorite, copyId } = useConversationItems(channel);
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const invite = useInviteItem(user, null);
@@ -95,6 +99,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
       </MenuGroup>
 
       <MenuGroup>{mute}</MenuGroup>
+      <MenuGroup>{removeFavorite}</MenuGroup>
 
       <MenuGroup>
         {copyUserId}
@@ -105,7 +110,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
 };
 
 const GroupMenu = ({ channel, onClose }: MenuProps) => {
-  const { top, mute, copyId } = useConversationItems(channel);
+  const { top, mute, removeFavorite, copyId } = useConversationItems(channel);
   const isOwner = useCurrentUser()?.id === channel.owner_id;
 
   return (
@@ -132,6 +137,8 @@ const GroupMenu = ({ channel, onClose }: MenuProps) => {
       <MenuGroup>{mute}</MenuGroup>
 
       <MenuGroup>
+        {removeFavorite}
+
         <MenuItem
           id="leave-channel"
           label={intl.string(t.LEAVE_GROUP_DM)}

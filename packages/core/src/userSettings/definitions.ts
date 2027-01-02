@@ -15,6 +15,7 @@ import {
   UIDensity,
 } from '@core/constants';
 import { idList, optionalToggle, plain, renamed, toggle, wrapped } from './defineSetting';
+import { hasFavoritesPage } from './favoriteChannels';
 import type { UserSettings } from './messages';
 
 const NO_SECTIONS: string[] = [];
@@ -208,8 +209,7 @@ export const settingDefinitions = {
   showFavoritesServer: {
     ...toggle('favorites', 'guildVisible', false),
 
-    get: (settings: UserSettings | null) =>
-      settings?.favorites?.guildVisible?.value ?? Object.keys(settings?.favorites?.favoriteChannels ?? {}).length > 0,
+    get: (settings: UserSettings | null) => hasFavoritesPage(settings?.favorites),
   },
 
   installShortcutDesktop: toggle('gameLibrary', 'installShortcutDesktop', false),

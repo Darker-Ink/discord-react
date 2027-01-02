@@ -52,6 +52,7 @@ export default defineMessages({
     'You must remove or replace the To Do in [Server Settings > Community > Onboarding](onClick) before this channel can be deleted.',
   DESIGNATE_OTHER_CHANNEL_WITH_REASON:
     '{reason} You must designate another inside [Server Settings > Community > Overview](onClick) before this channel can be deleted.',
+  FAVORITES_GUILD_ADD_TO_FAVORITES_DEFAULT_CATEGORY: 'Favorites',
   FAVORITES_GUILD_AUTO_ADD_JOINED_THREADS: 'Auto-add joined threads',
   FAVORITES_GUILD_AUTO_ADD_THREADS_NEVER: 'Never',
   FAVORITES_GUILD_AUTO_ADD_THREADS_OWN_CATEGORY: 'To their own category',
@@ -67,10 +68,12 @@ export default defineMessages({
   FAVORITES_GUILD_PRUNE_TIMING: 'Remove read threads',
   FAVORITES_GUILD_PRUNE_TIMING_DESCRIPTION: 'Threads with unread messages are never removed.',
   FAVORITES_GUILD_PRUNE_WHEN_ARCHIVED: 'When archived',
+  FAVORITES_GUILD_REMOVE_FROM_FAVORITES: 'Remove from Favorites',
   FAVORITES_GUILD_THREAD_SETTINGS: 'Thread Settings',
   FAVORITES_GUILD_THREAD_SETTINGS_ERROR: 'We couldn’t update your Favorites. Please try again.',
   FAVORITES_RENAME_CATEGORY: 'Rename Category',
   FAVORITES_SET_NICKNAME_DESCRIPTION: 'This name will only appear in your favorites.',
+  FAVORITE_ADDED: 'Added to Favorites!',
   FOLLOW: 'Follow',
   FOLLOW_MODAL_BODY:
     'Select where you want these updates to go. You can remove this at any time in Server Settings > Integrations > Channels Followed.',

@@ -1,6 +1,7 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuGroup, MenuItem, StarIcon } from 'discord-mana';
+import { Menu, MenuGroup, MenuItem } from 'discord-mana';
+import { useFavoriteItems } from '@/features/favorites/hooks/useFavoriteItems';
 import { useThreadItems } from '@/features/channel-list/hooks/useThreadItems';
 import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
 import { client } from '@/shared/lib/client';
@@ -13,6 +14,7 @@ interface ThreadMenuProps {
 /** What the user can do with a thread. Items without an action don't do anything yet. */
 export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
   const items = useThreadItems(thread);
+  const favorite = useFavoriteItems(thread);
   const isUnread = useIsUnread(thread);
 
   return (
@@ -33,9 +35,7 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
         />
       </MenuGroup>
 
-      <MenuGroup>
-        <MenuItem id="favorite" label={intl.string(t.FAVORITES_GUILD_ADD_TO_FAVORITES)} iconLeft={StarIcon} />
-      </MenuGroup>
+      <MenuGroup>{favorite.add}</MenuGroup>
 
       <MenuGroup>
         {items.invitable}
@@ -56,7 +56,11 @@ export const ThreadMenu = ({ thread, onClose }: ThreadMenuProps) => {
         {items.remove}
       </MenuGroup>
 
-      <MenuGroup>{items.leave}</MenuGroup>
+      <MenuGroup>
+        {items.leave}
+        {favorite.remove}
+      </MenuGroup>
+
       <MenuGroup>{items.copyId}</MenuGroup>
     </Menu>
   );
