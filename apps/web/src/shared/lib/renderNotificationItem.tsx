@@ -46,8 +46,11 @@ export interface NotificationItemOptions extends NotificationLevelOptions {
   onOpenSettings?: () => void;
 }
 
-const getInheritedName = (inheritedLevel: number | undefined) => {
-  return getLevels().find(({ level }) => level === inheritedLevel)?.label;
+const getInheritedName = ({ inheritedLevel, isStage }: NotificationLevelOptions) => {
+  const shownLevel =
+    isStage && inheritedLevel === NotificationLevel.AllMessages ? NotificationLevel.OnlyMentions : inheritedLevel;
+
+  return getLevels().find(({ level }) => level === shownLevel)?.label;
 };
 
 const getOptions = ({ inheritedLabel, isStage }: NotificationLevelOptions): NotificationOption[] => [
@@ -63,7 +66,7 @@ export const renderNotificationLevels = (options: NotificationLevelOptions) => {
       id={`notifications-${level}`}
       group="notifications"
       label={label}
-      subtext={level === NotificationLevel.Inherit ? getInheritedName(options.inheritedLevel) : undefined}
+      subtext={level === NotificationLevel.Inherit ? getInheritedName(options) : undefined}
       checked={level === options.level}
       action={() => options.onChange(level)}
     />
@@ -77,12 +80,11 @@ export const renderNotificationItem = ({
   onOpenSettings,
   ...options
 }: NotificationItemOptions) => {
-  const { level, inheritedLevel } = options;
+  const { level } = options;
   const isInherited = level === NotificationLevel.Inherit;
 
   const name =
-    (isInherited && getInheritedName(inheritedLevel)) ||
-    getOptions(options).find((option) => option.level === level)?.label;
+    (isInherited && getInheritedName(options)) || getOptions(options).find((option) => option.level === level)?.label;
 
   return (
     <MenuItem
