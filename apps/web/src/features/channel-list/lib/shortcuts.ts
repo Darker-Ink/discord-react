@@ -46,9 +46,6 @@ interface ShortcutsOptions {
   /** The server is about to lose something that it got for boosts. */
   isLosingPerks: boolean;
 
-  /** The user only looks around. */
-  isPreviewing: boolean;
-
   /** What the user can do in the whole server. */
   can: (permission: bigint) => boolean;
 }
@@ -59,7 +56,6 @@ export const getShortcuts = ({
   hasGuide,
   eventCount,
   isLosingPerks,
-  isPreviewing,
   can,
 }: ShortcutsOptions): Shortcut[] => {
   const isAsking = hasQuestions(guild);
@@ -106,8 +102,8 @@ export const getShortcuts = ({
     });
   }
 
-  // Only members can boost.
-  if (!isPreviewing) {
+  // Everyone else boosts from the server's menu.
+  if (can(Permissions.Administrator)) {
     shortcuts.push({
       id: 'boosts',
       label: intl.string(t.SKILL_TREES_CHANNEL_SIDBAR_HEADER),
