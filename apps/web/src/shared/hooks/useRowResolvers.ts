@@ -3,6 +3,7 @@ import { messages } from '@discord/settings';
 import type { APIMessage, MessageResolvers } from 'discord-mana';
 import { useMemo } from 'react';
 import { renderGifts } from '@/features/gifts';
+import { useSensitiveMedia } from '@/features/sensitive-media';
 import { createRowResolvers } from '@/shared/lib/createRowResolvers';
 import { getMentionedIds } from '@/shared/lib/getMentionedIds';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -20,6 +21,7 @@ export const useRowResolvers = (message: Message, guildId: string | null, canSen
   const members = useClientStore('members', (state) => ids.users.map((id) => state.members[guildId ?? '']?.[id]));
   const channelNames = useClientStore('channels', ({ channels }) => ids.channels.map((id) => channels[id]?.name));
 
+  const sensitiveMedia = useSensitiveMedia(message);
   const inviteResolvers = useMessageInvites(message);
   const latest = useClientStore('messagePreviews', (state) => state.latest[message.id]);
 
@@ -27,10 +29,11 @@ export const useRowResolvers = (message: Message, guildId: string | null, canSen
     () => ({
       ...createRowResolvers(guildId, parts, canWave),
       ...inviteResolvers,
+      ...sensitiveMedia,
       renderGifts: () => renderGifts(message),
       getThreadMostRecentMessage: () => latest as APIMessage | null | undefined,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the others are only reasons to look everything up again.
-    [message, guildId, parts, canWave, roles, users, members, channelNames, inviteResolvers, latest],
+    [message, guildId, parts, canWave, roles, users, members, channelNames, inviteResolvers, sensitiveMedia, latest],
   );
 };

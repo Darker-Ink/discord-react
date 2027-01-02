@@ -13,7 +13,9 @@ import { client } from '@/shared/lib/client';
 import type { MessageReference } from '@discord/core';
 import styles from './MarkAsNotSensitiveModal.module.css';
 
-type HiddenMedia = Pick<APIAttachment, 'id' | 'filename' | 'url' | 'description' | 'content_type'>;
+export interface HiddenMedia extends Pick<APIAttachment, 'id' | 'filename' | 'url' | 'description' | 'content_type'> {
+  isEmbed?: boolean;
+}
 
 interface MarkAsNotSensitiveModalProps extends ModalRenderProps {
   message: MessageReference;

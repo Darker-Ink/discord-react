@@ -85,6 +85,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Afwijzen",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Hebben we een fout gemaakt? [Laat het ons weten](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Waarom we sommige media verbergen",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Waarom we sommige media verbergen",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Markeren als niet-gevoelig",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Help onze filters voor gevoelige content te verbeteren door dit beeldmateriaal door te sturen naar Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Markeren als niet-gevoelig",

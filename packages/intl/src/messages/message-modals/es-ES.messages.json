@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Rechazar",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "¿Crees que nos hemos equivocado? [Contáctanos](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "¿Por qué ocultamos cierto contenido multimedia?",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "¿Por qué ocultamos cierto contenido multimedia?",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Marcar como no sensible",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Puedes ayudarnos a mejorar nuestro filtro de contenido sensible si reenvías este contenido multimedia a Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Marcar como no sensible",

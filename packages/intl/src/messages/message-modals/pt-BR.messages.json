@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Ignorar",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Cometemos um erro? [Avise-nos](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Por que ocultamos algumas mídias",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Por que ocultamos algumas mídias",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Marcar como não sensível",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Ajude a melhorar nossos filtros de conteúdo sensível encaminhando esta mídia para o Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Marcar como não sensível",

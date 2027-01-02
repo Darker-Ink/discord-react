@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "閉じる",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Discord側のミスだと思われる場合は、[ご連絡ください](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "メディアが非表示にされた理由",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "メディアが非表示にされた理由",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "「センシティブではない」としてマークする",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "このメディアをDiscordに転送して、センシティブなコンテンツに対するフィルターの改善に協力。",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "「センシティブではない」としてマークする",

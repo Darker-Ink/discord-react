@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Atmesti",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Padarėme klaidą? [Pranešk apie tai](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Kodėl tam tikras medijas slepiame",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Kodėl tam tikras medijas slepiame",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Pažymėti, kad tai nėra jautrus turinys",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Padėk mums patobulinti jautraus turinio filtrus, persiųsdamas (-a) šią mediją Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Pažymėk, kad tai nėra neskelbtinas turinys",

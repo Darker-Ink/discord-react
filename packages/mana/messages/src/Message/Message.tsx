@@ -263,6 +263,8 @@ const MessageAccessories = (props: AccessoriesProps) => {
   const attachments = message.attachments ?? [];
   const embeds: APIEmbed[] = message.embeds ?? [];
   const components = message.components ?? [];
+  const hasMedia = attachments.length > 0 || embeds.length > 0;
+  const sensitiveNotice = hasMedia || components.length > 0 ? resolvers.renderSensitiveNotice?.() : null;
   // The API drops embeds of messages with SUPPRESS_EMBEDS; system messages never show theirs.
   const renderEmbeds = !isSystemMessage(message) && !hasFlag(message.flags, MessageFlags.SuppressEmbeds);
   const isEphemeral = hasFlag(message.flags, MessageFlags.Ephemeral);
@@ -319,6 +321,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
           onSuppressEmbeds={isEphemeral ? undefined : onSuppressEmbeds}
         />
       ) : null}
+      {hasMedia ? sensitiveNotice : null}
       {accessories === undefined && components.length > 0 ? (
         <MessageComponents
           components={components}
@@ -327,6 +330,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
           shouldDisableInteractiveComponents={shouldDisableInteractiveComponents}
         />
       ) : null}
+      {hasMedia ? null : sensitiveNotice}
       <MessageEditedTag message={message} compact={compact} location={EDITED_LOCATION.AFTER_ACCESSORIES} />
       {(message.reactions?.length ?? 0) > 0 ? (
         <Reactions

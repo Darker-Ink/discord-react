@@ -86,6 +86,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Verwerfen",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Haben wir einen Fehler gemacht? [Gib uns Bescheid](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Warum wir manche Medien ausblenden",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Warum wir manche Medien ausblenden",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Als „Nicht sensibel“ markieren",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Leite diese Medien an Discord weiter, um dabei zu helfen, unseren Filter für sensible Inhalte zu verbessern.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Als „Nicht sensibel“ markieren",

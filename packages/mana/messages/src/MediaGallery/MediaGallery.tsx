@@ -21,6 +21,7 @@ import { preloadZoomedImage } from '../media/preload';
 import type { MediaViewerItem } from '../media/mediaViewerTypes';
 import { toFavoritableGif, useGifFavoriteButton } from '../media/useGifFavoriteButton';
 import { createMediaViewerHandlers, isImageContentType, isVideoContentType } from '../attachments/attachmentMedia';
+import { useMessageResolvers } from '../MessageComponents/resolvers';
 import styles from './MediaGalleryPlaceholder.module.css';
 
 export const UnfurledMediaItemLoadingState = {
@@ -47,6 +48,8 @@ export interface APIUnfurledMediaItem {
   loading_state?: number;
   flags?: number;
   attachment_id?: string;
+  /** What Discord's check for sensitive media found. */
+  content_scan_metadata?: { version: number; flags: number } | null;
 }
 
 export interface APIMediaGalleryItem {
@@ -67,6 +70,7 @@ export interface UnfurledMediaItem {
   originalContentType?: string;
   loadingState?: number;
   flags: number;
+  contentScanMetadata?: { version: number; flags: number } | null;
 }
 
 export interface MediaGalleryItem {
@@ -87,6 +91,7 @@ export const createUnfurledMediaItem = (media: APIUnfurledMediaItem): UnfurledMe
   originalContentType: media.original_content_type,
   loadingState: media.loading_state,
   flags: media.flags ?? 0,
+  contentScanMetadata: media.content_scan_metadata,
 });
 
 /** Gallery media renders as an image or video when the content type says so and it has a size. */
@@ -280,7 +285,7 @@ export interface MediaGalleryProps<M = unknown> {
   items: APIMediaGalleryItem[];
   /** The message the gallery belongs to; passed through to renderers and the media viewer. */
   message?: M;
-  /** Overrides why an item is hidden; defaults to the item's `spoiler`. */
+  /** Overrides why an item is hidden; defaults to the resolvers' `getSensitiveReason` and the item's `spoiler`. */
   getObscureReason?: (item: MediaMosaicItemData<MediaGalleryItem>) => ObscureReason | null;
   shouldHideMediaOptions?: boolean;
   onMediaItemContextMenu?: (event: MouseEvent<HTMLElement>, media: UnfurledMediaItem) => void;
@@ -289,20 +294,18 @@ export interface MediaGalleryProps<M = unknown> {
   ) => ReturnType<NonNullable<MediaMosaicItemProps['gifFavoriteButton']>>;
 }
 
-const getGalleryObscureReason = (item: MediaMosaicItemData<MediaGalleryItem>) =>
-  item.originalItem.spoiler ? ObscureReason.SPOILER : null;
-
 /** Components v2's Media Gallery: the attachment mosaic at Components v2 width (up to 600px). */
 export const MediaGallery = <M,>({
   items: apiItems,
   message,
-  getObscureReason = getGalleryObscureReason,
+  getObscureReason,
   shouldHideMediaOptions = false,
   onMediaItemContextMenu,
   renderGifFavoriteButton,
 }: MediaGalleryProps<M>) => {
   const { gifAutoPlay, openMediaViewer } = useMediaContext();
   const renderFavoriteButton = useGifFavoriteButton();
+  const { getSensitiveReason } = useMessageResolvers();
   const items = useMemo(() => {
     const galleryItems: MediaGalleryItem[] = apiItems.map((item) => ({
       media: createUnfurledMediaItem(item.media),
@@ -341,7 +344,11 @@ export const MediaGallery = <M,>({
         },
         onContextMenu: onMediaItemContextMenu != null ? (event) => onMediaItemContextMenu(event, media) : undefined,
         autoPlayGif: gifAutoPlay,
-        getObscureReason: (item) => getObscureReason(item),
+        getObscureReason: (item) => {
+          if (getObscureReason != null) return getObscureReason(item);
+          const sensitiveReason = getSensitiveReason?.({ kind: 'component', media });
+          return sensitiveReason ?? (item.originalItem.spoiler ? ObscureReason.SPOILER : null);
+        },
         renderImageComponent: renderGalleryImage as MediaMosaicItemProps<
           MediaGalleryItem,
           M | undefined
@@ -384,6 +391,7 @@ export const MediaGallery = <M,>({
     openMediaViewer,
     gifAutoPlay,
     getObscureReason,
+    getSensitiveReason,
     onMediaItemContextMenu,
     renderGifFavoriteButton,
   ]);

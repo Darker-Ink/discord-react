@@ -1,0 +1,15 @@
+.notice {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--space-4);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.notice:hover {
+  color: var(--interactive-text-hover);
+}
+
+.text {
+  color: inherit;
+}

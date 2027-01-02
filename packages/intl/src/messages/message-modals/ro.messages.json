@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Ignoră",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Am făcut o greșeală? [Dă-ne de știre](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "De ce ascundem unele fișiere media",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "De ce ascundem unele fișiere media",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Marchează ca nefiind sensibil",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Ajută-ne să ne îmbunătățim filtrele de conținut sensibil redirecționând acest fișier media către Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Marchează ca nefiind sensibil",

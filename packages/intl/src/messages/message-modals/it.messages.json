@@ -86,6 +86,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Chiudi",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Abbiamo commesso un errore? [Faccelo sapere](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Perché nascondiamo alcuni contenuti multimediali",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Perché nascondiamo alcuni contenuti multimediali",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Segna come non sensibile",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Aiuta a migliorare i nostri filtri dei contenuti sensibili inoltrando questi contenuti multimediali a Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Segna come non sensibile",

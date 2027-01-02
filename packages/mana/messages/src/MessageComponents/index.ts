@@ -61,6 +61,7 @@ export {
   type EmojiSprite,
   type EmojiURLOptions,
   type MessageResolvers,
+  type SensitiveMedia,
 } from './resolvers';
 export { PopoutSelect, useSingleSelect, type PopoutSelectOption } from './PopoutSelect';
 export {

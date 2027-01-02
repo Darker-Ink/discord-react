@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "खारिज कर दें",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "क्या हमसे कोई गलती हो गई है? [हमें बताएं](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "हम कुछ मीडिया को क्यों छिपाते हैं",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "हम कुछ मीडिया को क्यों छिपाते हैं",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "सेंसिटिव नहीं है के तौर पर मार्क करें",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "ये मीडिया Discord को फ़ॉरवर्ड करके हमारे संवेदनशील कॉन्टेंट फ़िल्टर्स को बेहतर बनाने में मदद करें.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "\"संवेदनशील नहीं\" मार्क करें",

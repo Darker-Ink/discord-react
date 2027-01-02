@@ -86,6 +86,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Odbaci",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Jesmo li pogriješili? [Javi nam](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Zašto sakrivamo neke medije",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Zašto sakrivamo neke medije",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Označi kao sadržaj koji nije osjetljiv",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Proslijedi ovaj medijski sadržaj Discordu kako bi poboljšao/la naše filtre za osjetljive sadržaje.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Označi kao sadržaj koji nije osjetljiv",

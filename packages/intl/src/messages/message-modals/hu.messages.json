@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Elvetés",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Tévedtünk? [Add a tudtunkra!](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Miért rejtünk el bizonyos médiatartalmakat?",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Miért rejtünk el bizonyos médiatartalmakat?",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Megjelölés nem kényesként",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Ha továbbítod ezt a médiatartalmat a Discordnak, segíthetsz a kényesmédiatartalom-szűrőink fejlesztésében.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Megjelölés nem érzékenyként",

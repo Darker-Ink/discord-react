@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Afvis",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Har vi taget fejl? [Fortæl os det](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Grunde til at vi skjuler noget media",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Grunde til at vi skjuler noget media",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Markér som ikke-følsomt",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Hjælp os med at forbedre vores filtre for følsomt indhold ved at videresende medier til Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Markér som ikke-følsomt",

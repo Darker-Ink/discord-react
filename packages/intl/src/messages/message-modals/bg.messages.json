@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Затваряне",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Може би сме допуснали грешка? [Кажи ни](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Защо скриваме някои видове мултимедийно съдържание",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Защо скриваме някои видове мултимедийно съдържание",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Отбележи като „нечувствително“",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Помогни за подобряване на филтъра ни за чувствително съдържание, като препратиш това мултимедийно съдържание към Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Отбележи като нечувствително",

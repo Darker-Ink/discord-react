@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Закрити",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Ми помилилися? [Дайте знати](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Чому ми ховаємо деякі матеріали",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Чому ми ховаємо деякі матеріали",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Позначити як «Прийнятне для всіх»",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Допоможіть вдосконалити фільтр небажаних матеріалів, передавши Discord ці матеріали.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Позначити як прийнятне для всіх",

@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Avvis",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Har vi gjort en feil? [Gi oss beskjed](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Årsaken til at vi skjuler noe medieinnhold",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Årsaken til at vi skjuler noe medieinnhold",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Merk som ikke støtende",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Du kan videresende medieinnholdet til Discord for å hjelpe oss med å forbedre filtrene for sensitivt innhold.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Merk som ikke støtende",

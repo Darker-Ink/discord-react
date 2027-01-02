@@ -6,6 +6,10 @@ import type { GuildProfileResolvers } from '../GuildProfile/resolvers';
 import type { LinkEmbedResolvers } from '../CodedLinks/types';
 import type { ForumPostResolvers } from '../ForumPost/resolvers';
 import type { APIAvatarDecorationData, APIUserCollectibles, APIUserPrimaryGuild } from '../UserProfile/types';
+import type { APIAttachment } from '../attachments/types';
+import type { MessageEmbed } from '../Embed/types';
+import type { UnfurledMediaItem } from '../MediaGallery/MediaGallery';
+import type { ObscureReason } from '../media/constants';
 import type { APIMessage } from '../Message/types';
 import type { RoleResolvers } from '../Roles/types';
 import type { NameplateResolvers } from '../Nameplate/assets';
@@ -119,6 +123,12 @@ export interface EmojiSprite {
   rows: number;
 }
 
+/** Media that Discord checks for sensitive content. */
+export type SensitiveMedia =
+  | { kind: 'attachment'; media: APIAttachment }
+  | { kind: 'embed'; media: MessageEmbed }
+  | { kind: 'component'; media: UnfurledMediaItem };
+
 export interface MessageResolvers
   extends
     UserProfileResolvers,
@@ -129,6 +139,10 @@ export interface MessageResolvers
     NameplateResolvers {
   /** The cards under a message for its gift links, or null when it has none. */
   renderGifts?: () => ReactNode;
+  /** Why media of the message, or of the one it forwards, is blurred. Null when the user wants to see it. */
+  getSensitiveReason?: (media: SensitiveMedia) => ObscureReason | null;
+  /** Says under the media why it's blurred, or null. */
+  renderSensitiveNotice?: () => ReactNode;
   resolveUser?: (id: string) => APIResolvedUser | null | undefined;
   /** The author's guild member (nickname, roles for the name color). */
   resolveMember?: (userId: string) => APIResolvedMember | null | undefined;

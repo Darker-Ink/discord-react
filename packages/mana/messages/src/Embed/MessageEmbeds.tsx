@@ -17,6 +17,7 @@ import type {
   RenderImageComponent,
   RenderVideoComponent,
 } from './renderProps';
+import { useMessageResolvers } from '../MessageComponents/resolvers';
 import type { MessageComponent } from '../MessageComponents/types';
 import { EmbedType, type APIEmbed, type EmbedMessage, type MessageEmbed } from './types';
 
@@ -82,7 +83,7 @@ export interface MessageEmbedsProps extends Partial<
   inlineEmbedMedia?: boolean;
   /** The message content spoilers a link, so its embeds are spoilered too. */
   hasSpoilerEmbeds?: boolean;
-  /** Overrides the obscure reason per embed (the client derives it from content scanning). */
+  /** Overrides the obscure reason per embed; defaults to the resolvers' `getSensitiveReason`. */
   getObscureReason?: (embed: MessageEmbed, index: number) => ObscureReason | null | undefined;
   /** Shows the "remove all embeds" button and handles it. */
   onSuppressEmbeds?: MouseEventHandler<HTMLElement>;
@@ -136,6 +137,7 @@ export const MessageEmbeds = ({
 }: MessageEmbedsProps) => {
   const media = useMediaContext();
   const renderFavoriteButton = useGifFavoriteButton();
+  const { getSensitiveReason } = useMessageResolvers();
   const embeds = useMemo(
     () => createEmbeds(apiEmbeds, message?.channel_id, message?.id),
     [apiEmbeds, message?.channel_id, message?.id],
@@ -156,7 +158,9 @@ export const MessageEmbeds = ({
 
   return embeds.map((embed, index) => {
     if (!isRenderableEmbed(embed)) return null;
-    const obscureReason = getObscureReason?.(embed, index) ?? (hasSpoilerEmbeds ? 'spoiler' : undefined);
+    const sensitiveReason =
+      getObscureReason != null ? getObscureReason(embed, index) : getSensitiveReason?.({ kind: 'embed', media: embed });
+    const obscureReason = sensitiveReason ?? (hasSpoilerEmbeds ? 'spoiler' : undefined);
     if (isComponentEmbed(embed)) {
       const renderComponentEmbed = (hiddenSpoiler = false) => (
         <ComponentEmbed

@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "닫기",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "착오라고 생각되시나요? [저희에게 문의해주세요](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "일부 미디어가 숨김으로 표시되는 이유",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "일부 미디어가 숨김으로 표시되는 이유",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "민감하지 않음으로 표시하기",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "이 미디어를 Discord에 전달하여 민감한 콘텐츠 필터를 개선하는 데 도움을 주세요.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "민감하지 않음으로 표시하기",

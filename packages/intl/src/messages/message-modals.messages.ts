@@ -104,6 +104,7 @@ export default defineMessages({
   OBSCURED_CONTENT_LEARN_MORE_DISMISS: 'Dismiss',
   OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE: 'Did we make a mistake? [Let us know](handleFalsePositiveHook)',
   OBSCURED_CONTENT_LEARN_MORE_HEADER: 'Why we hide some media',
+  OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL: 'Why we hide some media',
   OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA: 'Mark as Not Sensitive',
   OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2:
     'Help improve our sensitive content filters by forwarding this media to Discord.',

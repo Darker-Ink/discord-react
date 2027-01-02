@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Zrušit",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Zmýlili jsme se? [Ozvi se nám](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Proč některá média skrýváme",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Proč některá média skrýváme",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Označit jako necitlivé",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Přepošli tento obsah Discordu a pomoz nám tak vylepšit filtry citlivého obsahu.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Označit jako Není citlivé",

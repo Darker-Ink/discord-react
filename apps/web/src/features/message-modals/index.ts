@@ -18,5 +18,6 @@ export {
 
 export { pinOrExplain, unpinOrExplain } from './lib/pins';
 export { messageModals } from './modals';
+export type { HiddenMedia } from './components/MarkAsNotSensitiveModal';
 export { addBookmark, addReminder, removeBookmark, removeReminder } from './lib/reminders';
 export { renderReminderItems } from './lib/renderReminderItems';

@@ -86,6 +86,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Avvisa",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Har vi begått ett misstag? [Berätta för oss här](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Varför vi döljer visst medieinnehåll",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Varför vi döljer visst medieinnehåll",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Markera som inte känsligt",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Hjälp till att förbättra våra filter för känsligt innehåll genom att vidarebefordra detta medieinnehåll till Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Markera att det inte är känsligt",

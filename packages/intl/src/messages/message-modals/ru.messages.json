@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Закрыть",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Считаете, что мы ошиблись? [Свяжитесь с нами](handleFalsePositiveHook).",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Почему мы скрываем определенный медиаконтент",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Почему мы скрываем определенный медиаконтент",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Отметить как обычный контент",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Переадресуйте этот медиафайл в Discord, чтобы мы доработали фильтр откровенного контента.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Отметить как обычный контент",

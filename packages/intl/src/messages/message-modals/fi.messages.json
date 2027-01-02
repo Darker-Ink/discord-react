@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Sulje",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Olemmeko tehneet virheen? [Kerro meille](handleFalsePositiveHook).",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Miksi piilotamme osan mediasisällöstä",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Miksi piilotamme osan mediasisällöstä",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Merkitse vaarattomaksi",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Auta meitä parantamaan arkaluonteisen sisällön suodattimiamme välittämällä tämä mediasisältö Discordille.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Merkitse vaarattomaksi",

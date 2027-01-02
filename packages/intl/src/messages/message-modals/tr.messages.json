@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Kapat",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Hata yaptığımızı mı düşünüyorsun? [Bizimle iletişime geç](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Neden bazı medyaları gizliyoruz",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Neden bazı medyaları gizliyoruz",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Hassas Değil olarak işaretle",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Bu medyayı Discord'a göndererek hassas içerik filtrelerimizi geliştirmeye yardımcı ol.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Hassas değil olarak işaretle",

@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "ยกเลิก",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "หากเราตัดสินผิดพลาด โปรด[แจ้งให้เราทราบ](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "เหตุผลที่เราซ่อนสื่อบางอย่าง",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "เหตุผลที่เราซ่อนสื่อบางอย่าง",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "ทำเครื่องหมายว่าไม่ใช่เนื้อหาละเอียดอ่อน",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "ช่วยเราปรับปรุงตัวกรองเนื้อหาที่มีความละเอียดอ่อนโดยการส่งต่อสื่อนี้ให้กับ Discord",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "ทำเครื่องหมายว่าไม่ใช่เนื้อหาละเอียดอ่อน",

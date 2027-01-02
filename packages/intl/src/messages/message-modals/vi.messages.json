@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Bỏ qua",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Đây là lỗi ư? [Hãy cho chúng tôi biết](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Tại sao chúng tôi ẩn một số hình ảnh",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Tại sao chúng tôi ẩn một số hình ảnh",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Đánh dấu không phải nhạy cảm",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Giúp cải thiện bộ lọc nội dung nhạy cảm của bằng cách chuyển tiếp nội dung đa phương tiện này cho Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Đánh dấu không phải nhạy cảm",

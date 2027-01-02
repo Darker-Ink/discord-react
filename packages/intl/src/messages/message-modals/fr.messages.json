@@ -85,6 +85,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Ignorer",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Avons-nous commis une erreur ? [Fais-le-nous savoir](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Pourquoi nous masquons certains fichiers",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Pourquoi nous masquons certains fichiers",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Marquer comme non sensible",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Aide-nous à améliorer notre filtre de contenu sensible en transférant ce média à Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Marquer comme non sensible",

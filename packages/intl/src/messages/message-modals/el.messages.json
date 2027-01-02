@@ -87,6 +87,7 @@
   "OBSCURED_CONTENT_LEARN_MORE_DISMISS": "Απόρριψη",
   "OBSCURED_CONTENT_LEARN_MORE_FALSE_POSITIVE": "Κάναμε λάθος; [Ενημέρωσέ μας](handleFalsePositiveHook)",
   "OBSCURED_CONTENT_LEARN_MORE_HEADER": "Γιατί αποκρύπτουμε ορισμένα πολυμέσα",
+  "OBSCURED_CONTENT_LEARN_MORE_MESSAGE_LABEL": "Γιατί αποκρύπτουμε ορισμένα πολυμέσα",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_CTA": "Επισήμανση ως μη ευαίσθητο",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_DESCRIPTION_V2": "Βοήθησέ μας να βελτιώσουμε τα φίλτρα ευαίσθητου περιεχομένου μας προωθώντας αυτό το πολυμέσο στο Discord.",
   "OBSCURED_CONTENT_MARK_FALSE_POSITIVE_MODAL_HEADER": "Επισήμανση ως μη ευαίσθητο",

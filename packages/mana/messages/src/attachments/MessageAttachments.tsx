@@ -25,6 +25,7 @@ import {
   createMosaicItemFromAttachment,
   getAttachmentObscureReason,
 } from './attachmentMedia';
+import { useMessageResolvers } from '../MessageComponents/resolvers';
 import { AttachmentFlags, hasFlag, type APIAttachment, type APIMessageAttachmentContext } from './types';
 
 type AttachmentItem = MediaMosaicItemData<APIAttachment>;
@@ -226,7 +227,7 @@ export interface MessageAttachmentsProps extends Partial<MessageAttachmentsRende
   onEditAttachment?: (attachment: APIAttachment) => void;
   onMediaItemContextMenu?: (event: MouseEvent<HTMLElement>, attachment: APIAttachment) => void;
   onPlay?: (attachment: APIAttachment, autoPlayed: boolean, currentTimeMs: number, durationMs: number) => void;
-  /** Overrides why an attachment is hidden; defaults to the spoiler flag. */
+  /** Overrides why an attachment is hidden; defaults to the resolvers' `getSensitiveReason` and the spoiler flag. */
   getObscureReason?: (item: AttachmentItem, message: APIMessageAttachmentContext) => ObscureReason | null;
   allowFullScreen?: boolean;
   /** Hides download buttons (Discord does in forums that turned media downloads off). */
@@ -246,7 +247,7 @@ export const MessageAttachments = ({
   onEditAttachment,
   onMediaItemContextMenu,
   onPlay,
-  getObscureReason = getAttachmentObscureReason,
+  getObscureReason,
   allowFullScreen = true,
   shouldHideMediaOptions = false,
   renderGifFavoriteButton,
@@ -258,6 +259,7 @@ export const MessageAttachments = ({
 }: MessageAttachmentsProps) => {
   const { gifAutoPlay, inlineAttachmentMedia, openMediaViewer } = useMediaContext();
   const renderFavoriteButton = useGifFavoriteButton();
+  const { getSensitiveReason } = useMessageResolvers();
 
   const items = useMemo(() => {
     const visible = attachments.filter((attachment) => !hasFlag(attachment.flags, AttachmentFlags.IsThumbnail));
@@ -286,7 +288,10 @@ export const MessageAttachments = ({
         onRemoveItem: (item) => onRemoveAttachment?.(item.originalItem),
         canEditItem: canDeleteAttachments,
         onEditItem: (item) => onEditAttachment?.(item.originalItem),
-        getObscureReason,
+        getObscureReason: (item, itemMessage) =>
+          getObscureReason != null
+            ? getObscureReason(item, itemMessage)
+            : (getSensitiveReason?.({ kind: 'attachment', media: attachment }) ?? getAttachmentObscureReason(item)),
         onContextMenu:
           onMediaItemContextMenu != null
             ? (event) => {
@@ -337,6 +342,7 @@ export const MessageAttachments = ({
     onRemoveAttachment,
     onEditAttachment,
     getObscureReason,
+    getSensitiveReason,
     onMediaItemContextMenu,
     renderAudioComponent,
     renderImageComponent,
