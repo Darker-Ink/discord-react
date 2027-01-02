@@ -1,6 +1,7 @@
 import type { Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { MenuItem, WindowLaunchIcon } from 'discord-mana';
+import { openApps } from '@/features/discovery';
 import { openServerSettings } from '@/features/server-settings';
 import {
   canOpenPage,
@@ -41,6 +42,7 @@ export const renderGuildSettingsItem = (guild: Guild, canAny: (...permissions: b
         id="settings-app-directory"
         label={intl.string(t.APP_DIRECTORY)}
         trailingIndicator={{ type: 'icon', icon: WindowLaunchIcon }}
+        action={openApps}
       />
 
       {keys.filter((key) => SERVER_PAGE_KEYS.indexOf(key) > end).map(renderPage)}

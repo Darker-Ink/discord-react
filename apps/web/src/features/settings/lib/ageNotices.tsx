@@ -2,10 +2,10 @@ import { AgeGatedFeature, hasAgeGroup, isAgeGated } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Anchor } from 'discord-mana';
 import type { ReactNode } from 'react';
+import { ageCheckModals } from '@/features/age-checks';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import type { NoticeContent } from './nodes/types';
 
 const AGE_CHECK_ARTICLE = '42178056096663#h_01M0XEC24HG29RFJ4C04NM3SXM';
@@ -27,7 +27,7 @@ const explainAgeChecks = () => {
 };
 
 /** The screen with the ways to do an age check. */
-export const openAgeCheck = notBuiltYet;
+export const openAgeCheck = () => void ageCheckModals.ageCheck.open();
 
 /** For someone who didn't show yet that they're an adult. */
 export const createUnconfirmedNotice = (): NoticeContent => ({

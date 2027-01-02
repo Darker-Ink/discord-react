@@ -1,10 +1,11 @@
 import { GuildMFALevel } from 'discord-api-types/v10';
 import type { Guild } from '@discord/core';
 import { intl, t, type PlainMessage } from '@discord/i18n';
-import { TrashIcon, WindowLaunchIcon } from 'discord-mana';
+import { AppsIcon, TrashIcon, WindowLaunchIcon } from 'discord-mana';
 import { hasMembersPage, openMembers } from '@/features/members/lib/membersPage';
 import { closeLayer, type LayerPage, type LayerPageGroup } from '@/features/settings';
 import { OnboardingBadge } from '@/features/server-settings/components/OnboardingBadge';
+import { goToAppDirectory } from '@/features/server-settings/lib/goToAppDirectory';
 import { openDeleteServer } from '@/features/server-settings/lib/openDeleteServer';
 import { canOpenPage, getPageLabel, SERVER_PAGES, type ServerPageKey } from '@/features/server-settings/lib/pageList';
 import { PAGE_CONTENTS } from '@/features/server-settings/lib/pages';
@@ -22,6 +23,9 @@ const GROUPS: { key: string; label?: PlainMessage; pages: ServerPageKey[] }[] = 
   { key: 'moderation', label: t.MODERATION, pages: ['safety', 'audit-log', 'bans', 'automod'] },
   { key: 'community', pages: ['community', 'onboarding', 'insights'] },
 ];
+
+/** For what leaves the settings. */
+const LINK_MARK = <WindowLaunchIcon className={styles.link} size="xs" color="var(--interactive-text-default)" />;
 
 /** The pages of a server that the user can open, in their groups. Empty when they can't open any. */
 export const useServerPages = (guild: Guild): LayerPageGroup[] => {
@@ -42,12 +46,20 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
     key: 'members',
     label: intl.string(SERVER_PAGES.members.label),
     icon: SERVER_PAGES.members.icon,
-    badge: <WindowLaunchIcon className={styles.link} size="xs" color="var(--interactive-text-default)" />,
+    badge: LINK_MARK,
 
     onClick: () => {
       closeLayer();
       openMembers(guild.id);
     },
+  };
+
+  const appDirectoryLink: LayerPage = {
+    key: 'app-directory',
+    label: intl.string(t.APP_DIRECTORY),
+    icon: AppsIcon,
+    badge: LINK_MARK,
+    onClick: goToAppDirectory,
   };
 
   const toPages = (keys: ServerPageKey[]): LayerPage[] => {
@@ -94,7 +106,7 @@ export const useServerPages = (guild: Guild): LayerPageGroup[] => {
     ...GROUPS.map(({ key, label, pages }) => ({
       key,
       label: label && intl.string(label),
-      pages: toPages(pages),
+      pages: [...toPages(pages), ...(key === 'apps' ? [appDirectoryLink] : [])],
     })),
 
     {

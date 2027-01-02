@@ -19,6 +19,7 @@ import { UserFlags } from 'discord-api-types/v10';
 import magnifyingGlass from '@/features/server-settings/assets/magnifying-glass.svg';
 import noMatchDark from '@/features/server-settings/pages/integrations/assets/no-match-dark.svg';
 import noMatchLight from '@/features/server-settings/pages/integrations/assets/no-match-light.svg';
+import { goToAppDirectory } from '@/features/server-settings/lib/goToAppDirectory';
 import { useAppsWithCommands } from '@/features/server-settings/pages/integrations/hooks/useAppsWithCommands';
 import { hasBot, hasCommandsScope } from '@/features/server-settings/pages/integrations/lib/groupIntegrations';
 import type { AppIntegration } from '@/features/server-settings/pages/integrations/lib/groupIntegrations';
@@ -26,7 +27,6 @@ import { openSection } from '@/features/server-settings/pages/integrations/lib/i
 import { getAppIconURL } from '@/shared/lib/cdn';
 import { isFuzzyMatch } from '@/shared/lib/isFuzzyMatch';
 import { getUserTag } from '@/shared/lib/names';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { IntegrationRow } from './IntegrationRow';
 import styles from './Overview.module.css';
 
@@ -77,7 +77,7 @@ const NoApps = () => (
 
       <Text variant="body-sm/normal" color="text-default">
         {intl.format(t.INTEGRATIONS_OVERVIEW_NO_APPLICATIONS_APP_DIRECTORY_CTA, {
-          handleGoToAppDirectory: notBuiltYet,
+          handleGoToAppDirectory: goToAppDirectory,
         })}
       </Text>
     </div>

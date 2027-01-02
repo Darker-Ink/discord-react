@@ -1,8 +1,9 @@
+import { openNameStyles } from '@/features/profile-form/lib/pickers';
+import { openSettings } from '@/features/settings/lib/openSettings';
 import { intl, t } from '@discord/i18n';
 import { accessibility, FONT_SIZES } from '@discord/settings';
 import { category, slider, toggle } from '@/features/settings/lib/nodes/define';
 import { deviceSetting } from '@/features/settings/lib/values';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
 import { formatPixels } from './formatPixels';
 
 const fontSize = deviceSetting(accessibility, 'fontSize');
@@ -29,10 +30,16 @@ const underlineLinks = toggle({
   ...deviceSetting(accessibility, 'alwaysUnderlineLinks'),
 });
 
+/** The styles are picked for the profile, and saved there. */
+const openStyles = () => {
+  openSettings('profile_panel');
+  void openNameStyles(null);
+};
+
 const displayNameStyles = toggle({
   key: 'display_name_styles',
   title: t.DISPLAY_NAME_STYLES_SETTING_TITLE,
-  useDescription: () => intl.format(t.DISPLAY_NAME_STYLES_SETTING_SUBTITLE, { onClickOpenModal: notBuiltYet }),
+  useDescription: () => intl.format(t.DISPLAY_NAME_STYLES_SETTING_SUBTITLE, { onClickOpenModal: openStyles }),
   ...deviceSetting(accessibility, 'displayNameStyles'),
 });
 

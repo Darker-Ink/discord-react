@@ -18,6 +18,7 @@ import {
   ShieldIcon,
 } from 'discord-mana';
 import { renderCreateChannelItems } from '@/features/channels';
+import { openApps } from '@/features/discovery';
 import { openCreateEvent } from '@/features/events';
 import {
   guildModals,
@@ -122,7 +123,7 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
           />
         )}
 
-        <MenuItem id="app-directory" label={intl.string(t.APP_DIRECTORY)} icon={AppsIcon} />
+        <MenuItem id="app-directory" label={intl.string(t.APP_DIRECTORY)} icon={AppsIcon} action={openApps} />
       </MenuGroup>
 
       <MenuGroup>
