@@ -10,6 +10,7 @@ import { getBotTagType, getMessageAuthor, getMessageReplyContextId, hasFlag, Mes
 import { useMessageI18n } from './messageI18n';
 import { MessageUserPopout, useHasUserPopout } from './MessageUserPopout';
 import { useCompactTimestampWidthClass } from './MessageTimestamp';
+import { MessageGuildTagChip, UserGuildTag } from '../UserProfile/GuildTag';
 import { MessageFlags, MessageType, type APIMessage, type APIUser } from './types';
 import markupStyles from '../markup/markup.module.css';
 import styles from './Message.module.css';
@@ -163,6 +164,14 @@ export const RepliedMessage = ({
             popoutProps={hasPopout ? triggerProps : undefined}
             showPopout={isShown}
             onClick={hasPopout ? onClick : undefined}
+            guildTag={
+              <UserGuildTag
+                primaryGuild={repliedUser?.primary_guild ?? referenced.author.primary_guild}
+                Component={MessageGuildTagChip}
+                badgeSize={12}
+                className={styles.clanTagChiplet}
+              />
+            }
             systemTag={
               tagType != null ? (
                 <BotTag className={clsx(styles.botTagCompact, styles.botTag)} type={tagType} useRemSizes />
