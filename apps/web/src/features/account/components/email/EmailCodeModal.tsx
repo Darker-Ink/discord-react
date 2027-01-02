@@ -41,6 +41,7 @@ export const EmailCodeModal = ({
       title={title}
       subtitle={intl.string(t.USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CONFIRM_SUBTITLE)}
       submitText={submitText}
+      disablesCancelWhilePending
     >
       <Stack gap={8}>
         <TextInput
