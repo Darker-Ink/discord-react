@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Med ett personligt smeknamn kan du hitta en vän snabbare. Det kommer bara att synas för dig, och då bara i dina direktmeddelanden.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Det här kan vara någon du inte känner. Ni har inga gemensamma vänner och du delar inga små gemensamma servrar med hen.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Godkänna vänförfrågan?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Godkänn förfrågan",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignorera förfrågning",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Blockerade",
   "IAR_UPSELLS_BLOCK_BUTTON": "Blockera",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Sluta se hens meddelanden",

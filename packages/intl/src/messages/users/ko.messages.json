@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "별명을 사용하면 친구를 더 빠르게 찾을 수 있어요. 별명은 내 다이렉트 메시지에서만 나타날 거예요.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "모르는 사람일 수도 있어요. 해당 사용자와 같이 아는 친구나 서버를 공유하지 않아요.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "친구 요청을 수락할까요?",
+  "FRIEND_REQUEST_ACCEPT_V2": "요청 수락하기",
+  "FRIEND_REQUEST_IGNORE_V2": "요청 무시하기",
   "IAR_UPSELLS_BLOCKED_BUTTON": "차단 목록",
   "IAR_UPSELLS_BLOCK_BUTTON": "차단하기",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "해당 사용자의 메시지를 보지 않습니다",

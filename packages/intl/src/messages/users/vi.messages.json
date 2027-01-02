@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Tìm bạn nhanh hơn với biệt danh cá nhân. Nó chỉ hiện với bạn trong mục tin nhắn trực tiếp của bạn.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Đây có thể là người mà bạn không quen. Bạn không có bạn bè chung hoặc không ở trong máy chủ chung quy mô nhỏ nào với họ.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Đồng ý yêu cầu kết bạn?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Chấp nhận yêu cầu",
+  "FRIEND_REQUEST_IGNORE_V2": "Bỏ qua yêu cầu",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Đã chặn",
   "IAR_UPSELLS_BLOCK_BUTTON": "Chặn",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Dừng hiển thị tin nhắn của họ",

@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Trouver un ami est plus facile s'il dispose d'un pseudo personnel. Il ne sera visible que par toi dans les messages privés.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Il s'agit peut-être de quelqu'un que tu ne connais pas. Vous n'avez aucun ami ni de petit serveur en commun.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Accepter la demande d'ami ?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Accepter la demande",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignorer la demande",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Bloqué",
   "IAR_UPSELLS_BLOCK_BUTTON": "Bloquer",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Tu ne verras plus ses messages",

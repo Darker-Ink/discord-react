@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Encontre um amigo mais facilmente com apelidos personalizados. Ele só ficará visível nas suas mensagens diretas.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Pode ser alguém que você não conhece. Vocês não compartilham amigos em comum nem servidores menores em comum.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Aceitar pedido de amizade?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Aceitar pedido",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignorar solicitação",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Bloqueado",
   "IAR_UPSELLS_BLOCK_BUTTON": "Bloquear",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Parar de ver as mensagens deles",

@@ -11,6 +11,7 @@ import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useRecipients } from '@/shared/hooks/useRecipients';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
+import { getUserTag } from '@/shared/lib/names';
 import { GroupStart } from './GroupStart';
 import styles from './PrivateChannelStart.module.css';
 import { RecipientActions } from './RecipientActions';
@@ -35,7 +36,7 @@ export const PrivateChannelStart = ({ channel }: { channel: Channel }) => {
 
       {recipient && !recipient.system && (
         <Heading variant="heading-xl/medium" className={styles.username}>
-          {recipient.username}
+          {getUserTag(recipient)}
         </Heading>
       )}
 

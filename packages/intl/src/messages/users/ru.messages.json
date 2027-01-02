@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Находите друга быстрее благодаря личному никнейму. Он будет отображаться только в ваших личных сообщениях.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Возможно, вы не знаете этого пользователя. У вас нет общих друзей или небольших общих серверов.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Принять запрос дружбы?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Принять запрос",
+  "FRIEND_REQUEST_IGNORE_V2": "Игнорировать запрос",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Заблокированные",
   "IAR_UPSELLS_BLOCK_BUTTON": "Заблокировать",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Вы перестанете видеть сообщения от этого пользователя",

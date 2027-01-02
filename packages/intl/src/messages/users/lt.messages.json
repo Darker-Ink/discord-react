@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Rask draugą greičiau pagal savo sugalvotą slapyvardį. Jį matysi tik tu savo asmeninėse žinutėse.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Gali būti, kad šio žmogaus nepažįsti. Neturite jokių bendrų draugų ar mažų serverių.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Priimti prašymą draugauti?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Priimti prašymą",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignoruoti prašymą",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Užblokuota",
   "IAR_UPSELLS_BLOCK_BUTTON": "Užblokuoti",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Nebematyk jo (-s) žinučių",

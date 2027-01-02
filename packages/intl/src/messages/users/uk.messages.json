@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Швидше знайди друга за особистим ніком. Він відображатиметься лише у твоїх приватних повідомленнях.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Це може бути хтось незнайомий вам. У вас немає спільних друзів або невеликих спільних серверів.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Прийняти запит на дружбу?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Прийняти запит",
+  "FRIEND_REQUEST_IGNORE_V2": "Ігнорувати запит",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Заблоковані",
   "IAR_UPSELLS_BLOCK_BUTTON": "Заблокувати",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Не бачити повідомлення від цього користувача",

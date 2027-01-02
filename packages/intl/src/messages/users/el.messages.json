@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Βρες έναν φίλο σου πιο γρήγορα με ένα προσωπικό ψευδώνυμο. Θα φαίνεται μόνο σε εσένα στα άμεσα μηνύματά σου.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Μπορεί να είναι κάποιος που δεν γνωρίζεις. Δεν έχετε κοινούς φίλους ή δεν είστε μέλη σε κάποιον κοινό μικρό διακομιστή.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Αποδοχή αιτήματος φιλίας;",
+  "FRIEND_REQUEST_ACCEPT_V2": "Αποδοχή αιτήματος",
+  "FRIEND_REQUEST_IGNORE_V2": "Αγνόηση αιτήματος",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Αποκλείστηκε",
   "IAR_UPSELLS_BLOCK_BUTTON": "Αποκλεισμός",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Σταμάτα να βλέπεις τα μηνύματα αυτού του χρήστη",

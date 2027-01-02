@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Encuentra a un amigo más rápido con un apodo personal. Solo tú verás su apodo en tus mensajes directos.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Puede que no conozcas a esta persona. No tienes amigos mutuos ni servidores pequeños en común con esa persona.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "¿Quieres aceptar esta solicitud de amistad?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Aceptar la solicitud",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignorar solicitud",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Bloqueado\ns",
   "IAR_UPSELLS_BLOCK_BUTTON": "Bloquear",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Dejar de ver sus mensajes",

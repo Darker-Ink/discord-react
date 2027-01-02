@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Pomocí vlastních přezdívek najdeš kamarády rychleji. Budou viditelné jenom pro tebe ve tvých přímých zprávách.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Tohle může být někdo, koho neznáš. Nemáte žádné společné přátele ani společné malé servery.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Přijmout žádost o přátelství?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Přijmout žádost",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignorovat žádost",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Blokováno",
   "IAR_UPSELLS_BLOCK_BUTTON": "Zablokovat",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Zprávy od tohoto uživatele už nechci vidět",

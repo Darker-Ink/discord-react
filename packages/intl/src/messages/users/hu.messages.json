@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Gyorsabban megtalálod a barátaidat személyes becenévvel. Ez csak számodra lesz látható a közvetlen üzeneteidben.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Lehetséges, hogy olyan személy, akit nem ismersz. Nincsenek közös barátaitok vagy kisebb közös szervereitek.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Elfogadod a barátkérelmet?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Kérelem elfogadása",
+  "FRIEND_REQUEST_IGNORE_V2": "Kérés mellőzése",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Tiltva",
   "IAR_UPSELLS_BLOCK_BUTTON": "Tiltás",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Nem látod a továbbiakban az üzeneteit",

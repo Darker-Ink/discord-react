@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Kişisel takma adıyla arkadaşını daha hızlı bul. Direkt mesajlarında sadece sana görünecek.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Bu, tanımadığın biri olabilir. Onunla hiç ortak arkadaşın ya da küçük ortak sunucun yok.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Arkadaşlık isteğini kabul edilsin mi?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Talebi Kabul Et",
+  "FRIEND_REQUEST_IGNORE_V2": "İsteği Yok Say",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Engellenen",
   "IAR_UPSELLS_BLOCK_BUTTON": "Engelle",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Mesajlarını görmeyi durdur",

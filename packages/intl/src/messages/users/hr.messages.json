@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "S osobnim nadimkom prijatelje nađeš brže. Nadimak će biti vidljiv samo u tvojim direktnim porukama.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Ovo je možda netko koga ne poznaješ. S tom osobom nemaš zajedničke prijatelje ili male zajedničke servere.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Želiš li prihvatiti zahtjev za prijateljstvom?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Prihvati zahtjev",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignoriraj zahtjev",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Blokiran",
   "IAR_UPSELLS_BLOCK_BUTTON": "Blokiraj",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Prestat će ti se prikazivati poruke tog korisnika",

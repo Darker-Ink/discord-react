@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Găsește-ți mai rapid prietenii cu ajutorul poreclelor. Le vei vedea doar tu, în cadrul mesajelor directe.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "S-ar putea să fie o persoană necunoscută. Nu aveți în comun nici prieteni, nici servere mici.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Accepți cererea de prietenie?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Acceptă cererea",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignoră cererea",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Blocați",
   "IAR_UPSELLS_BLOCK_BUTTON": "Blochează",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Nu-i vei mai vedea mesajele",

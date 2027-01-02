@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Trova gli amici più velocemente usando i nickname personalizzati. Saranno visibili solo a te nei tuoi messaggi diretti.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Potrebbe essere qualcuno che non conosci. Non avete amici o piccoli server in comune.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Accettare la richiesta di amicizia?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Accetta la richiesta",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignora richiesta",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Bloccati",
   "IAR_UPSELLS_BLOCK_BUTTON": "Blocca",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Smetti di vedere i suoi messaggi",

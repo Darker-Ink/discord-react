@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Vind je vriend(inn)en sneller met een persoonlijke bijnaam. Deze naam is alleen voor jou zichtbaar in je privéberichten.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Dit kan iemand zijn die je niet kent. Jullie hebben geen gemeenschappelijke vrienden of kleine gemeenschappelijke servers.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Vriendschapsverzoek accepteren?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Verzoek accepteren",
+  "FRIEND_REQUEST_IGNORE_V2": "Verzoek negeren",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Geblokkeerd",
   "IAR_UPSELLS_BLOCK_BUTTON": "Blokkeren",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Zorg dat je diens berichten niet meer ziet",

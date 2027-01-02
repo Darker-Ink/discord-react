@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Med egne kallenavn finner du vennene dine raskere. Kallenavnet er kun synlig for deg i direktemeldinger.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Dette kan være noen du ikke kjenner. Dere har ingen felles venner eller felles små servere.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Godta venneforespørselen?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Godta forespørsel",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignorer forespørsel",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Blokkert",
   "IAR_UPSELLS_BLOCK_BUTTON": "Blokker",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Skjul brukerens meldinger",

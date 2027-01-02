@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Znajdź znajomego szybciej dzięki prywatnym pseudonimom. Widzisz je tylko Ty w swoich prywatnych wiadomościach.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "To może być ktoś, kogo nie znasz. Nie macie żadnych wspólnych znajomych ani wspólnych małych serwerów.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Chcesz zaakceptować zaproszenie do znajomych?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Zaakceptuj prośbę",
+  "FRIEND_REQUEST_IGNORE_V2": "Zignoruj prośbę",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Zablokowano",
   "IAR_UPSELLS_BLOCK_BUTTON": "Zablokuj",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Nie pokazuj wiadomości tego użytkownika",

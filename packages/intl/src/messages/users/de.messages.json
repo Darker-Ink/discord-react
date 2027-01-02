@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Finde Freunde schneller mit persönlichen Nicknames. Sie sind nur in deinen Direktnachrichten zu sehen.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Es könnte sein, dass du diese Person nicht kennst. Du teilst keine gemeinsamen Freunde oder kleinen gemeinsamen Server mit ihr.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Freundschaftsanfrage annehmen?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Anfrage annehmen",
+  "FRIEND_REQUEST_IGNORE_V2": "Anfrage ignorieren",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Blockiert",
   "IAR_UPSELLS_BLOCK_BUTTON": "Blockieren",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Zeigt keine Nachrichten dieses Nutzers mehr an",

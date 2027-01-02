@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "ค้นหาเพื่อนได้รวดเร็วขึ้นด้วยชื่อเล่นแบบส่วนตัว ซึ่งมีเพียงคุณเท่านั้นที่จะเห็นได้ในข้อความส่วนตัว",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "นี่อาจเป็นคนที่คุณไม่รู้จัก คุณไม่มีเพื่อนร่วมกันหรือเซิร์ฟเวอร์ร่วมกันขนาดเล็กกับพวกเขา",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "ตอบรับคำขอเป็นเพื่อนหรือไม่",
+  "FRIEND_REQUEST_ACCEPT_V2": "ยอมรับคำขอ",
+  "FRIEND_REQUEST_IGNORE_V2": "ลบคำขอ",
   "IAR_UPSELLS_BLOCKED_BUTTON": "บล็อกแล้ว",
   "IAR_UPSELLS_BLOCK_BUTTON": "บล็อก",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "ไม่ต้องเห็นข้อความจากผู้ใช้รายนี้",

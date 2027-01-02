@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "オリジナルのニックネームをつけると、フレンドを探しやすくなります。ニックネームはDMページで、あなたにのみ表示されます。",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "知らない人物の可能性があります。あなたと相手には共通のフレンドや共通の小規模サーバーが存在しません。",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "フレンド申請を受諾しますか？",
+  "FRIEND_REQUEST_ACCEPT_V2": "申請を受け入れ",
+  "FRIEND_REQUEST_IGNORE_V2": "申請を無視",
   "IAR_UPSELLS_BLOCKED_BUTTON": "ブロック中",
   "IAR_UPSELLS_BLOCK_BUTTON": "ブロック",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "対象者のメッセージの表示を停止します",

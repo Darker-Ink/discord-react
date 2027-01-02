@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Намери даден приятел по-бързо с личен псевдоним. Той ще бъде видим само за теб при директните съобщения между вас.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Това може да е някой, когото не познаваш. С този човек нямате общи приятели, нито малки общи сървъри.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Приемане на поканата за приятелство?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Приемане на заявка",
+  "FRIEND_REQUEST_IGNORE_V2": "Игнориране на заявка",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Блокиран",
   "IAR_UPSELLS_BLOCK_BUTTON": "Блокиране",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Спри да виждаш съобщения от този потребител",

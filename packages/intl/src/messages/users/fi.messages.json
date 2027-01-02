@@ -51,6 +51,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Löydä kaverisi nopeammin määrittämällä hänelle nimimerkki. Se näkyy vain omissa yksityisviesteissäsi.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Tämä voi olla joku sinulle tuntematon. Teillä ei ole yhteisiä kavereita tai pieniä yhteisiä palvelimia.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Hyväksytäänkö kaveripyyntö?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Hyväksy pyyntö",
+  "FRIEND_REQUEST_IGNORE_V2": "Ohita pyyntö",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Estetty",
   "IAR_UPSELLS_BLOCK_BUTTON": "Estä",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Et näe enää käyttäjän viestejä",

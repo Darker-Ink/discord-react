@@ -50,6 +50,8 @@
   "FRIEND_NICKNAME_DESCRIPTION": "Find en ven hurtigere med et personligt kaldenavn. Det vil kun være synligt for dig i dine direkte beskeder.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY": "Det kan være én, du ikke kender. I har ingen fælles venner eller små fælles servere.",
   "FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER": "Acceptér venneanmodning?",
+  "FRIEND_REQUEST_ACCEPT_V2": "Acceptér anmodning",
+  "FRIEND_REQUEST_IGNORE_V2": "Ignorer anmodning",
   "IAR_UPSELLS_BLOCKED_BUTTON": "Blokeret",
   "IAR_UPSELLS_BLOCK_BUTTON": "Bloker",
   "IAR_UPSELLS_BLOCK_DESCRIPTION": "Stop med at se deres beskeder",

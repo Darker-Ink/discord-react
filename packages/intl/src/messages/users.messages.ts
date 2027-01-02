@@ -67,6 +67,8 @@ export default defineMessages({
   FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_BODY:
     "This may be someone you don't know. You don't share any mutual friends or small mutual servers with them.",
   FRIEND_REQUEST_ACCEPT_CONFIRMATION_MODAL_HEADER: 'Accept friend request?',
+  FRIEND_REQUEST_ACCEPT_V2: 'Accept Request',
+  FRIEND_REQUEST_IGNORE_V2: 'Ignore Request',
   IAR_UPSELLS_BLOCKED_BUTTON: 'Blocked',
   IAR_UPSELLS_BLOCK_BUTTON: 'Block',
   IAR_UPSELLS_BLOCK_DESCRIPTION: 'Stop seeing their messages',
