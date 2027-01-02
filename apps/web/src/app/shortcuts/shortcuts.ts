@@ -2,15 +2,20 @@ import { messages } from '@discord/settings';
 import { hasAnyModalOpen } from 'discord-mana';
 import { openHelp } from '@/app/openHelp';
 import { toggleKeyboardShortcuts, toggleQuickSwitcher } from '@/features/account';
+import { openNewMessage } from '@/features/dms';
+import { openCreateServer } from '@/features/guilds';
 import { readTopUnread } from '@/features/inbox';
 import { focusSearch } from '@/features/search';
 import { hasLayer } from '@/features/settings';
 import { client } from '@/shared/lib/client';
 import { toggleInbox } from '@/shared/lib/inbox';
+import { getOpenGuildId } from '@/shared/lib/routes';
 import type { ShortcutId } from '@/shared/lib/shortcutKeys';
 import { runShortcutTarget } from '@/shared/lib/shortcutTargets';
 import type { Shortcut } from './lib/types';
-import { jumpToServer, stepServer, togglePreviousPlace } from './navigation/servers';
+import { openPlace } from './navigation/openPlace';
+import { jumpToServer, stepServer, toggleCategories, togglePreviousPlace } from './navigation/servers';
+import { stepUnread } from './navigation/unreads';
 
 const isCovered = () => hasLayer() || hasAnyModalOpen();
 
@@ -40,10 +45,44 @@ export const SHORTCUTS: Partial<Record<ShortcutId, Shortcut>> = {
   previousServer: { canRepeat: true, run: () => stepServer(-1) },
   nextServer: { canRepeat: true, run: () => stepServer(1) },
   jumpToServer: { run: (_event, keys) => jumpToServer(Number(keys.at(-1))) },
+  toggleCategories: { run: toggleCategories },
+  createServer: { run: () => void openCreateServer() },
+
+  readServer: {
+    run: (event) => {
+      const guildId = getOpenGuildId();
+
+      if (guildId && client.stores.guildUnreads.getState().unreads[guildId]?.isUnread) {
+        void client.readStates.markGuildsRead([guildId]);
+        runShortcutTarget('readServer', event);
+      }
+    },
+  },
+
+  createMessage: {
+    run: () => {
+      if (getOpenGuildId()) {
+        openPlace(null);
+      }
+
+      void openNewMessage();
+    },
+  },
+
+  // The settings and modals scroll by themselves.
+  scrollUp: { canRepeat: true, run: whenVisible((event) => runShortcutTarget('scrollUp', event)) },
+  scrollDown: { canRepeat: true, run: whenVisible((event) => runShortcutTarget('scrollDown', event)) },
+  jumpToFirstUnread: createTargetShortcut('jumpToFirstUnread'),
+
   previousPlace: { run: togglePreviousPlace },
 
   previousChannel: createTargetShortcut('previousChannel', { canRepeat: true }),
   nextChannel: createTargetShortcut('nextChannel', { canRepeat: true }),
+  previousUnread: { canRepeat: true, run: () => stepUnread(-1, { isForMentions: false }) },
+  nextUnread: { canRepeat: true, run: () => stepUnread(1, { isForMentions: false }) },
+  previousMention: { canRepeat: true, run: () => stepUnread(-1, { isForMentions: true }) },
+  nextMention: { canRepeat: true, run: () => stepUnread(1, { isForMentions: true }) },
+
   goBack: { run: () => history.back() },
   goForward: { run: () => history.forward() },
 

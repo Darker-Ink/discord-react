@@ -46,8 +46,8 @@ import { useIsPost } from '@/shared/hooks/useIsPost';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useEmojiPicker } from '@/shared/hooks/useEmojiPicker';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
-import { useShakeApp } from '@/shared/hooks/useShakeApp';
 import { client } from '@/shared/lib/client';
+import { shakeApp } from '@/shared/lib/shakeApp';
 import { startTyping } from '@/shared/lib/startTyping';
 import { AttachedSticker } from './AttachedSticker';
 import { AttachMenu } from './AttachMenu';
@@ -101,8 +101,6 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
   const { askAboutWarning, warningPopout } = useContentWarning(containerRef);
 
   useComposerFocus(id, editorRef);
-
-  const shakeApp = useShakeApp();
 
   useEffect(() => (editorRef.current ? registerEditor(id, editorRef.current) : undefined), [id]);
 

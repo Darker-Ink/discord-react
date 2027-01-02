@@ -1,3 +1,6 @@
+import { getOverride } from '@discord/core';
+import { getChannelGroups } from '@/shared/lib/channelGroups';
+import { client } from '@/shared/lib/client';
 import { getOpenGuildId } from '@/shared/lib/routes';
 import { getLastGuildId } from '@/shared/lib/lastChannels';
 import { getOrderedGuildIds } from '@/shared/lib/orderedGuilds';
@@ -28,4 +31,19 @@ export const jumpToServer = (number: number) => {
 /** From a server to the direct messages, and from there back to the server. */
 export const togglePreviousPlace = () => {
   openPlace(getOpenGuildId() ? null : getLastGuildId());
+};
+
+/** Closes all categories of the server, or opens them when they're all closed. */
+export const toggleCategories = () => {
+  const guildId = getOpenGuildId();
+
+  if (!guildId) {
+    return;
+  }
+
+  const settings = client.stores.guildSettings.getState().settings[guildId];
+  const ids = getChannelGroups(guildId).flatMap(({ category }) => (category ? [category.id] : []));
+  const isAnyOpen = ids.some((id) => !getOverride(settings, id)?.collapsed);
+
+  void client.guilds.setCategoriesCollapsed(guildId, ids, isAnyOpen);
 };

@@ -9,6 +9,7 @@ import { findKeptMessages } from '@/features/messages/lib/findKeptMessages';
 import { getMessageElement, getMessageId } from '@/features/messages/lib/messageElements';
 import { getThreadStart, type ThreadStart } from '@/features/messages/lib/getThreadStart';
 import { getSavedPosition, savePosition, type SavedPosition } from '@/features/messages/lib/savedPositions';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { client } from '@/shared/lib/client';
 import type { HistoryLoader } from './useHistory';
 import type { Jump } from './useJump';
@@ -78,6 +79,14 @@ export const useMessageScroll = ({ channelId, isPost, history, loader, jump, fir
       onArrive: pages.loadIfNeeded,
     });
   });
+
+  const scrollPage = (direction: 'scrollPageUp' | 'scrollPageDown') => {
+    keeper.stop();
+    elements.scroller?.[direction]({ animate: !reducedMotion.enabled });
+  };
+
+  useShortcutTarget('scrollUp', () => scrollPage('scrollPageUp'));
+  useShortcutTarget('scrollDown', () => scrollPage('scrollPageDown'));
 
   useScrollGestures({ elements, onStart: keeper.stop, onDragChange: pages.setDragging });
 

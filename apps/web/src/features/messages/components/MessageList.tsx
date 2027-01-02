@@ -20,6 +20,7 @@ import { useUnread } from '@/features/messages/hooks/useUnread';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useIsPost } from '@/shared/hooks/useIsPost';
 import { useChannel, useCurrentUser, useGuildSettings, useMember } from '@/shared/hooks/useEntities';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 import { HistoryBar } from './HistoryBar';
@@ -101,6 +102,17 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   }, [readEverything, goToPresent]);
 
   useEscapeKey(channelId, onEscape);
+
+  useShortcutTarget('readServer', () => goToEnd(true));
+
+  useShortcutTarget('jumpToFirstUnread', () => {
+    const { lastReadId, unreadCount } = client.stores.readStates.getState().readStates.get(channelId) ?? {};
+
+    if (lastReadId && unreadCount) {
+      jumpTo(lastReadId, { kind: 'after' });
+    }
+  });
+
   useQuickReplies({ channelId, messages: history.messages, abilities: channelAbilities, viewerId: userId, jumpTo });
 
   const context = useMemo(
