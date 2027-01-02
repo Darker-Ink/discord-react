@@ -16,6 +16,15 @@ export const registerEditor = (channelId: string, editor: ChannelTextAreaHandle)
 
 export const focusEditor = (channelId: string) => editors.get(channelId)?.focus();
 
+/** Between a channel and the thread next to it. */
+export const focusOtherEditor = ({ ownerDocument }: Element, channelId: string) => {
+  const ids = [...ownerDocument.querySelectorAll<HTMLElement>('[data-composer]')].map(
+    ({ dataset }) => dataset.composer,
+  );
+
+  focusEditor(ids.find((id) => id !== channelId) ?? '');
+};
+
 export const canInsertInto = (channelId: string | null | undefined) => editors.has(channelId ?? '');
 
 /** What's written there is gone. */

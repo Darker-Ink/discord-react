@@ -1,45 +1,45 @@
 import type { ChannelTextAreaHandle } from 'discord-mana';
-import { hasAnyModalOpen, useRenderWindow } from 'discord-mana';
-import { useEffect, type RefObject } from 'react';
-
-const TYPING_TARGETS = 'input, textarea, select, [contenteditable="true"]';
-
-/** Space presses these. */
-const BUTTONS = 'button, a, [role="button"], [role="switch"], [role="menuitem"]';
-
-const isPaste = ({ key, ctrlKey, metaKey }: KeyboardEvent) => (ctrlKey || metaKey) && key.toLowerCase() === 'v';
-
-const isText = ({ key, ctrlKey, metaKey, altKey }: KeyboardEvent) => {
-  return [...key].length === 1 && !ctrlKey && !metaKey && !altKey;
-};
-
-const isForInput = (event: KeyboardEvent) => {
-  const target = event.target as Element;
-
-  if (event.defaultPrevented || hasAnyModalOpen() || target.closest(TYPING_TARGETS)) {
-    return false;
-  }
-
-  return isPaste(event) || (isText(event) && !(event.key === ' ' && target.closest(BUTTONS)));
-};
+import { AccessibilityPreferencesContext, hasAnyModalOpen, useRenderWindow } from 'discord-mana';
+import { useContext, useEffect, useEffectEvent, type RefObject } from 'react';
+import { canFocusEditor, isForEditor } from '@/features/composer/lib/typingKeys';
 
 /** Typing anywhere goes to the input. The key that was pressed still gets there, since the focus moves first. */
 export const useFocusOnType = (editorRef: RefObject<ChannelTextAreaHandle | null>, isEnabled = true) => {
   const view = useRenderWindow();
+  const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
+
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    const editor = editorRef.current;
+
+    if (!editor || event.defaultPrevented || hasAnyModalOpen() || !canFocusEditor(view.document)) {
+      return;
+    }
+
+    if (!isForEditor(event, view.document, keyboardModeEnabled)) {
+      return;
+    }
+
+    editor.focus();
+
+    // Tab would go on to what's after it.
+    if (event.key === 'Tab') {
+      event.preventDefault();
+    }
+
+    if (event.key === 'Enter' && !event.shiftKey && !event.altKey) {
+      editor.submit(event);
+    }
+  });
 
   useEffect(() => {
     if (!isEnabled) {
       return;
     }
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (isForInput(event)) {
-        editorRef.current?.focus();
-      }
-    };
+    const listener = (event: KeyboardEvent) => onKeyDown(event);
 
-    view.addEventListener('keydown', onKeyDown);
+    view.addEventListener('keydown', listener);
 
-    return () => view.removeEventListener('keydown', onKeyDown);
-  }, [view, editorRef, isEnabled]);
+    return () => view.removeEventListener('keydown', listener);
+  }, [view, isEnabled]);
 };

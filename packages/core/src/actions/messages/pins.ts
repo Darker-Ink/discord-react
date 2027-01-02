@@ -4,7 +4,7 @@ import { hasExpiredMedia } from '@core/lib';
 import type { MessagePin, MessageReference } from '@core/types';
 import { createUnarchiver } from './unarchive';
 
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 25;
 
 export const createPinActions = (context: ActionContext) => {
   const { rest, dispatcher, stores } = context;

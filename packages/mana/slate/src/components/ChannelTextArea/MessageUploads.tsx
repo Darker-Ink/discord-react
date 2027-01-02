@@ -1,4 +1,4 @@
-import { useContext, type RefObject } from 'react';
+import { useContext, useImperativeHandle, type Ref, type RefObject } from 'react';
 import clsx from 'clsx';
 import {
   AccessibilityPreferencesContext,
@@ -14,7 +14,13 @@ import styles from './ChannelAttachmentArea.module.css';
 
 const resolved = () => Promise.resolve();
 
+export interface MessageUploadsHandle {
+  /** For the arrow keys, which go on from there. */
+  focusFirst: () => void;
+}
+
 export interface MessageUploadsProps {
+  ref?: Ref<MessageUploadsHandle>;
   /** Their ids are only for telling them apart. */
   uploads: CommandOptionUpload[];
   onToggleSpoiler?: (id: string) => void;
@@ -24,7 +30,14 @@ export interface MessageUploadsProps {
 }
 
 /** The files that go with the message, above the input. */
-export const MessageUploads = ({ uploads, onToggleSpoiler, onModify, onRemove, onClear }: MessageUploadsProps) => {
+export const MessageUploads = ({
+  ref: handleRef,
+  uploads,
+  onToggleSpoiler,
+  onModify,
+  onRemove,
+  onClear,
+}: MessageUploadsProps) => {
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
   const navigator = useListNavigator({
     id: 'attachments',
@@ -33,6 +46,7 @@ export const MessageUploads = ({ uploads, onToggleSpoiler, onModify, onRemove, o
     scrollToStart: resolved,
     scrollToEnd: resolved,
   });
+  useImperativeHandle(handleRef, () => ({ focusFirst: () => void navigator.focusFirstVisibleItem() }), [navigator]);
   if (uploads.length === 0) return null;
   return (
     <ListNavigatorProvider navigator={navigator}>

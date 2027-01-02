@@ -5,6 +5,7 @@ import {
   ChannelTextArea,
   SetKeyboardModeContext,
   type ChannelTextAreaHandle,
+  type MessageUploadsHandle,
   type SubmitCommand,
 } from 'discord-mana';
 import { useContext, useEffect, useMemo, useRef, type ClipboardEvent, type KeyboardEvent } from 'react';
@@ -37,7 +38,7 @@ import { focusMessages } from '@/features/composer/lib/focusMessages';
 import { getPlaceholder } from '@/features/composer/lib/getPlaceholder';
 import { MESSAGE_INPUT, PANEL_INPUT } from '@/features/composer/lib/inputType';
 import { offerPostMedia } from '@/features/composer/lib/offerPostMedia';
-import { registerEditor } from '@/features/composer/lib/openEditors';
+import { focusOtherEditor, registerEditor } from '@/features/composer/lib/openEditors';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { runTextCommand } from '@/features/composer/lib/textCommands';
 import { addUploads, explainUploadProblem, getOutgoingFiles } from '@/features/composer/lib/uploads';
@@ -78,6 +79,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
   const { id } = channel;
   const containerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<ChannelTextAreaHandle>(null);
+  const uploadsRef = useRef<MessageUploadsHandle>(null);
   const [draft, setDraft] = useDraft(id);
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
   const setKeyboardMode = useContext(SetKeyboardModeContext);
@@ -242,6 +244,11 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
+    // From a button or a field inside it.
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+
     const hasModifier = event.shiftKey || event.altKey || event.ctrlKey || event.metaKey;
 
     if (event.key === 'Escape' && keyboardModeEnabled && !hasModifier) {
@@ -257,14 +264,27 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
       client.uploads.clear(id);
     }
 
-    if (event.key !== 'ArrowUp' || draft !== '' || hasModifier) {
+    if (draft !== '' || hasModifier) {
+      return;
+    }
+
+    if (keyboardModeEnabled && event.key === (isInPanel ? 'ArrowLeft' : 'ArrowRight')) {
+      focusOtherEditor(event.currentTarget, id);
+    }
+
+    if (event.key !== 'ArrowUp') {
       return;
     }
 
     // With the keyboard the messages are a list to go through, and E edits one.
     if (keyboardModeEnabled) {
       event.preventDefault();
-      focusMessages(id);
+
+      if (hasFiles) {
+        uploadsRef.current?.focusFirst();
+      } else {
+        focusMessages(id);
+      }
     } else if (editLastMessage(id)) {
       event.preventDefault();
     }
@@ -315,7 +335,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
         attachedBar={reply && <ReplyBar channel={channel} {...reply} />}
         attachments={
           <>
-            <Uploads channelId={id} />
+            <Uploads ref={uploadsRef} channelId={id} />
             <AttachedSticker listId={id} />
           </>
         }
