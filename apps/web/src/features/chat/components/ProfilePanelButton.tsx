@@ -1,6 +1,7 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { HeaderBar, UserCircleStatusIcon } from 'discord-mana';
+import { useHasProfileRoom } from '@/features/chat/hooks/useHasProfileRoom';
 import { useOpenSearch } from '@/features/search';
 import { setProfilePanelShown, useProfilePanelShown } from '@/features/user-profile';
 import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
@@ -9,10 +10,11 @@ interface ProfilePanelButtonProps {
   channel: Channel;
 
   /** There's no room for the profile next to a call. */
-  isUnavailable: boolean;
+  isInCall: boolean;
 }
 
-export const ProfilePanelButton = ({ channel, isUnavailable }: ProfilePanelButtonProps) => {
+export const ProfilePanelButton = ({ channel, isInCall }: ProfilePanelButtonProps) => {
+  const isUnavailable = !useHasProfileRoom() || isInCall;
   const isOpen = useProfilePanelShown();
   const { isSearchOpen, closeSearch } = useOpenSearch(channel);
   const isShown = isOpen && !isUnavailable && !isSearchOpen;
