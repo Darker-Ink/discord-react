@@ -69,6 +69,7 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
           position="bottom"
           align="center"
           spacing={MENU_SPACING}
+          autoInvert={false}
           shouldShow={isMenuOpen}
           onRequestOpen={() => setServerMenuOpen(true)}
           onRequestClose={() => setServerMenuOpen(false)}
