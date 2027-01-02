@@ -41,7 +41,7 @@ export const ModalActionBar = ({
       <div className={clsx(styles.actionBarTrailing, { [styles.actionBarTrailingFullWidth]: actionsFullWidth })}>
         <ButtonGroup fullWidth={actionsFullWidth}>
           {actions?.map((action, index) => (
-            <Button key={index} autoFocus={action.autoFocus ?? autoFocusIndex === index} {...action} />
+            <Button key={index} {...action} autoFocus={action.autoFocus ?? autoFocusIndex === index} />
           ))}
         </ButtonGroup>
       </div>

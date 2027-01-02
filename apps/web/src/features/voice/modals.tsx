@@ -28,6 +28,7 @@ export const voiceModals = {
     confirmText: intl.string(t.CONFIRM),
     variant: 'primary',
     setting: 'switchVoiceChannel',
+    autoFocusConfirm: false,
     onConfirm,
   })),
 

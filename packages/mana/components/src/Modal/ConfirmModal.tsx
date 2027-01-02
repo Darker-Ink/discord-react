@@ -18,6 +18,8 @@ export interface ConfirmModalProps extends Omit<ModalProps, 'actions' | 'actionB
   // Called when the modal unmounts, however it was closed.
   onCloseCallback?: () => void;
   variant?: ButtonVariant | 'critical';
+  // False leaves the focus on the close button, for a question that Enter shouldn't answer by accident.
+  autoFocusConfirm?: boolean;
   children?: ReactNode;
 }
 
@@ -31,6 +33,7 @@ export const ConfirmModal = ({
   onCancel,
   onCloseCallback,
   variant = 'critical',
+  autoFocusConfirm,
   children,
   ...props
 }: ConfirmModalProps) => {
@@ -83,6 +86,7 @@ export const ConfirmModal = ({
           },
           // Keeps the focus on the button, which `disabled` would take away.
           'aria-disabled': pending,
+          autoFocus: autoFocusConfirm,
           loading: pending,
         },
       ]}

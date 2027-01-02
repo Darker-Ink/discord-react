@@ -39,7 +39,7 @@ export const BlockedInGroupModal = ({ blockedIds, ignoredIds, onLeave, ...props 
       subtitle={getWarning(blockedIds.length, ignoredIds.length)}
       actions={[
         { text: intl.string(t.GDM_BLOCKED_USER_WARNING_STAY_V2), variant: 'secondary', onClick: onClose },
-        { text: intl.string(t.LEAVE), variant: 'primary', onClick: leave },
+        { text: intl.string(t.LEAVE), onClick: leave },
       ]}
     >
       <UnwantedPeople

@@ -47,7 +47,7 @@ export const BlockedPeopleModal = ({
       subtitle={getWarning(blockedIds.length, ignoredIds.length)}
       actions={[
         { text: intl.string(t.JOIN), variant: 'secondary', onClick: join },
-        { text: intl.string(t.VOICE_CHANNEL_BLOCKED_USER_WARNING_DONT_JOIN_V2), variant: 'primary', onClick: onClose },
+        { text: intl.string(t.VOICE_CHANNEL_BLOCKED_USER_WARNING_DONT_JOIN_V2), onClick: onClose },
       ]}
     >
       <UnwantedPeople
