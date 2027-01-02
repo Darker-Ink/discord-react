@@ -1,9 +1,10 @@
-import { GuildFeature, hasGuildFeature, isForum, isThread, type Channel } from '@discord/core';
+import { GuildFeature, hasGuildFeature, isForum, isThread, Permissions, type Channel } from '@discord/core';
 import { closeModal } from 'discord-mana';
 import { channelModals } from '@/features/channels/modals';
 import { openServerSettings } from '@/features/server-settings';
 import { client } from '@/shared/lib/client';
 import { getChannel, getGuild } from '@/shared/lib/guildData';
+import { getPermissions } from '@/shared/lib/getPermissions';
 import { findGuideUse } from './findGuideUse';
 import type { DeletionBlocker } from './deleteConfirms';
 
@@ -35,7 +36,14 @@ export const openDeleteChannel = async (channel: Channel) => {
   const parent = getChannel(channel.parent_id);
 
   if (isThread(channel) && parent && isForum(parent)) {
-    void channelModals.deletePost.open({ post: channel, canDeletePost: true, hasReplies: true });
+    const isModerator = getPermissions(channel.id).can(Permissions.ManageThreads);
+    const hasReplies = (client.stores.messagePreviews.getState().counts[channel.id] ?? 0) > 0;
+
+    void channelModals.deletePost.open({
+      post: channel,
+      canDeletePost: isModerator || !hasReplies,
+      hasReplies: isModerator || hasReplies,
+    });
 
     return;
   }

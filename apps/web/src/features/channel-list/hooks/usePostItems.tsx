@@ -1,6 +1,15 @@
-import { isActiveThread, isPinnedPost, MaxCount, Permissions, type Channel, type ForumTag } from '@discord/core';
+import {
+  findMessage,
+  isActiveThread,
+  isPinnedPost,
+  MaxCount,
+  Permissions,
+  type Channel,
+  type ForumTag,
+} from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Emoji, MenuCheckboxItem, MenuItem } from 'discord-mana';
+import { openDeleteChannel } from '@/features/channels';
 import { channelModals } from '@/features/channels/modals';
 import { toggleItem } from '@/features/forums/lib/toggleItem';
 import { useUsableTags } from '@/features/forums/hooks/useUsableTags';
@@ -32,18 +41,36 @@ export const usePostItems = (post: Channel) => {
   const isModerator = usePermissions(id).can(Permissions.ManageThreads);
   const isOwner = useCurrentUser()?.id === ownerId;
   const isPinned = isPinnedPost(post);
+  const hasReplies = useClientStore('messagePreviews', ({ counts }) => (counts[id] ?? 0) > 0);
+
+  const hasMessage = useClientStore('messagePreviews', ({ first }) => Boolean(first[id]));
+  const hasLoadedMessage = useClientStore('messages', ({ histories }) => Boolean(findMessage(histories[id], id)));
 
   if (!isPost) {
-    return { pin: null, tags: null };
+    return { remove: null, pin: null, tags: null };
   }
 
   const canEditTags = isModerator || (isOwner && !metadata?.locked);
   const tagIds = (post.applied_tags ?? []).filter((tagId) => forum?.available_tags?.some((tag) => tag.id === tagId));
   const isFull = tagIds.length >= MaxCount.PostTags;
 
+  const canDelete = isModerator || (isOwner && !hasReplies);
+
+  // Once others have replied, only the message itself can go.
+  const canDeleteMessage = isOwner && !canDelete && (hasMessage || hasLoadedMessage);
+
   const pin = () => void client.threads.pinPost(id);
 
   return {
+    remove: (canDelete || canDeleteMessage) && (
+      <MenuItem
+        id="delete"
+        label={intl.string(canDelete ? t.DELETE_FORUM_POST : t.DELETE_MESSAGE)}
+        color="danger"
+        action={() => void openDeleteChannel(post)}
+      />
+    ),
+
     pin: isModerator && (
       <MenuItem
         id="pin"

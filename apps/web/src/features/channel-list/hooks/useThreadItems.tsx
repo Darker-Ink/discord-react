@@ -39,7 +39,6 @@ const THREAD_LABELS = {
   lock: t.LOCK_THREAD,
   unlock: t.UNLOCK_THREAD,
   edit: t.EDIT_THREAD,
-  remove: t.DELETE_THREAD,
 };
 
 const POST_LABELS: typeof THREAD_LABELS = {
@@ -50,7 +49,6 @@ const POST_LABELS: typeof THREAD_LABELS = {
   lock: t.LOCK_FORUM_POST,
   unlock: t.UNLOCK_FORUM_POST,
   edit: t.EDIT_FORUM_POST,
-  remove: t.DELETE_FORUM_POST,
 };
 
 /** What makes a sound in a thread, as one of its flags. People who aren't in it hear nothing. */
@@ -153,14 +151,16 @@ export const useThreadItems = (thread: Channel) => {
     edit: canEdit && <MenuItem id="edit" label={intl.string(labels.edit)} action={() => openChannelSettings(id)} />,
     copyLink: renderCopyItem(intl.string(t.COPY_LINK), getChannelLink(guildId, id)),
 
-    remove: isModerator && (
-      <MenuItem
-        id="delete"
-        label={intl.string(labels.remove)}
-        color="danger"
-        action={() => void channelModals.deleteChannel.open({ channel: thread })}
-      />
-    ),
+    remove: isPost
+      ? postItems.remove
+      : isModerator && (
+          <MenuItem
+            id="delete"
+            label={intl.string(t.DELETE_THREAD)}
+            color="danger"
+            action={() => void channelModals.deleteChannel.open({ channel: thread })}
+          />
+        ),
 
     copyId: isDeveloper && renderCopyItem(intl.string(t.COPY_ID_THREAD), id),
   };
