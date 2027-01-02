@@ -2,7 +2,9 @@ import type { Channel, Message, OutgoingFile } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   ForumPost,
+  MessageMarkdownRendererContext,
   Modal,
+  renderMessageMarkdown,
   TextButton,
   type APIForumChannel,
   type APIForumPostThread,
@@ -79,25 +81,27 @@ export const AddPostMediaModal = ({
     >
       <div inert>
         <ResolversProvider resolvers={resolvers}>
-          <ForumPost
-            className={styles.post}
-            thread={post as unknown as APIForumPostThread}
-            parentChannel={forum as unknown as APIForumChannel}
-            firstMessage={firstMessage as unknown as APIMessage}
-            overrideMedia={
-              url
-                ? {
-                    type: 'attachment',
-                    src: url,
-                    width: SIZE,
-                    height: SIZE,
-                    spoiler: isSpoiler,
-                    isVideo: file.type.startsWith('video/'),
-                    srcIsAnimated: false,
-                  }
-                : undefined
-            }
-          />
+          <MessageMarkdownRendererContext.Provider value={renderMessageMarkdown}>
+            <ForumPost
+              className={styles.post}
+              thread={post as unknown as APIForumPostThread}
+              parentChannel={forum as unknown as APIForumChannel}
+              firstMessage={firstMessage as unknown as APIMessage}
+              overrideMedia={
+                url
+                  ? {
+                      type: 'attachment',
+                      src: url,
+                      width: SIZE,
+                      height: SIZE,
+                      spoiler: isSpoiler,
+                      isVideo: file.type.startsWith('video/'),
+                      srcIsAnimated: false,
+                    }
+                  : undefined
+              }
+            />
+          </MessageMarkdownRendererContext.Provider>
         </ResolversProvider>
       </div>
     </Modal>
