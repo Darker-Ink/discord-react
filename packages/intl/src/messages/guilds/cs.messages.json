@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Než se budeš moct přidat ke klanu **{guildName}**, odpověz prosím na pár otázek",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Důvod:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Tvá žádost o připojení k serveru {guildName} byla zamítnuta.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Vše je připraveno. Tak naskoč a pozdrav.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Vítej na serveru {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Určitě to chceš udělat?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Pokud ji zrušíš, můžeš ze zvacího odkazu začít novu žádost.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-mail odeslán!",

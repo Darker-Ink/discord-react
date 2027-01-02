@@ -198,6 +198,8 @@ export default defineMessages({
   MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON: 'Reason:',
   MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME:
     'Your application to join {guildName} has been denied.',
+  MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY: "You're all set. Jump in and say hi.",
+  MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE: 'Welcome to {guildName}!',
   MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE: 'Are you sure?',
   MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION:
     'If you discard, you can start a new application from an invite link.',

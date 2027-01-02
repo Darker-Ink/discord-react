@@ -166,6 +166,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Trả lời một vài câu hỏi để tham gia **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Lý do:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Đơn đăng ký tham gia {guildName} của bạn đã bị từ chối.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Bạn đã sẵn sàng. Hãy tham gia và nói xin chào.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Chào mừng bạn đến với {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Bạn chắc chứ?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Nếu từ bỏ, bạn có thể bắt đầu một đơn đăng ký mới từ liên kết mời.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "Email đã được gửi!",

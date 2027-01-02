@@ -164,6 +164,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Svar på et par spørgsmål for at deltage i **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Årsag:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Din ansøgning om at joine serveren {guildName} er blevet afvist.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Du er helt klar. Hop ind, og sig hej.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Velkommen til {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Er du sikker?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Hvis du kasserer den, kan du starte en ny ansøgning fra et invitationslink.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-mail afsendt!",

@@ -163,6 +163,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Réponds à quelques questions pour rejoindre **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Raison :",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Ta candidature pour rejoindre {guildName} a été refusée.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Tout est prêt. Lance-toi et dis bonjour.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Bienvenue sur {guildName} !",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Tu es sûr(e) ?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Si tu la supprimes, tu peux commencer à faire une nouvelle candidature depuis un lien d'invitation.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-mail envoyé !",

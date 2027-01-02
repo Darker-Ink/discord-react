@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Отговори на няколко въпроса, за да се присъединиш към **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Причина:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Кандидатурата ти за присъединяване към {guildName} бе отхвърлена",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Готово е. Включи се и кажи „здрасти“.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Добре дошъл(ла) в(ъв) {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Сигурен(на) ли си?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Ако отхвърлиш това, можеш да започнеш ново приложение от връзка за покана.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "Имейлът е изпратен!",

@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "**{guildName}** को जॉइन करने के लिए कुछ सवालों का जवाब दें",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "वजह:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "सर्वर {guildName} को जॉइन करने की आपकी एप्लीकेशन को मना कर दिया गया है.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "आप पूरी तरह तैयार हैं. शामिल हों और हैलो कहें.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "{guildName} में आपका स्वागत है!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "क्या आपको यकीन है?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "आपके इसे छोड़ने पर, आप इनवाइट लिंक से नई ऐप्लिकेशन को शुरू कर सकते हैं.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "ईमेल भेजा गया!",

@@ -164,6 +164,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Odgovori na nekoliko pitanja prije nego se pridružiš **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Razlog:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Odbijen ti je zahtjev za pridruživanje u {guildName}.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Spreman/na si. Ubaci se i pozdravi prisutne.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Želimo ti dobrodošlicu u {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Sigurno to želiš?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Ako odbaciš, možeš pokrenuti novu prijavu s linka s pozivnicom.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-pošta je poslana!",

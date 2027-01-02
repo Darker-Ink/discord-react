@@ -18,6 +18,7 @@
   "INVITE_ACCEPT_UNDER_MINIMUM_AGE_DESCRIPTION": "You can’t join this server because of your age group.",
   "JOIN_RULES_DISCOVERABLE_RULES_BODY_WITH_LINKS": "Before you can list your server on Discovery, you must agree to the rules to help keep Server Discovery safe for everyone. See Discord’s [Community Guidelines](onCommunityGuidelinesClick) and [Discovery Guidelines](onDiscoveryGuidelinesClick) for more information.",
   "LEAVE_SERVER_BODY": "Are you sure you want to leave **{name}**? You won’t be able to re-join this server unless you are re-invited.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "You’re all set. Jump in and say hi.",
   "MEMBER_VERIFICATION_MODAL_SUBTITLE": "You'll need to complete the required steps below.",
   "MEMBER_VERIFICATION_RULE_BE_RESPECTFUL_FULL": "Treat everyone with respect. Absolutely no harassment, witch hunting, sexism, racism or hate speech will be tolerated.",
   "MEMBER_VERIFICATION_RULE_NO_NSFW_FULL": "No age-restricted or obscene content. This includes text, images or links featuring nudity, sex, hard violence or other disturbing graphic content.",

@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Liity palvelimelle **{guildName}** vastaamalla muutamaan kysymykseen",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Syy:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Hakemuksesi palvelimelle {guildName} liittymisestä on hylätty.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Kaikki on valmista. Hyppää mukaan ja tervehdi muita.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "{guildName} toivottaa sinut tervetulleeksi!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Oletko varma?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Jos hylkäät, voit aloittaa hakemuksen täyttämisen uudelleen kutsulinkin kautta.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "Sähköposti lähetetty!",

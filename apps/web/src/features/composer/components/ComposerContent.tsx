@@ -8,7 +8,7 @@ import {
   type Channel,
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { JoinedPopout, JoinSteps, useIsPreviewing, WriteToJoin } from '@/features/previews';
+import { JoinedPopout, JoinSteps, useIsPreviewing, useWelcome, WriteToJoin } from '@/features/previews';
 import { useCanFollow } from '@/shared/hooks/useCanFollow';
 import { useCanSend } from '@/shared/hooks/useCanSend';
 import { useEmphasis } from '@/shared/hooks/useEmphasis';
@@ -37,6 +37,8 @@ export const ComposerContent = ({ channel, isInPanel }: ComposerContentProps) =>
   const guild = useGuild(channel.guild_id);
   const isPreviewing = useIsPreviewing(channel.guild_id);
   const canFollow = useCanFollow(channel);
+
+  useWelcome(guild);
 
   const recipientId = channel.type === ChannelType.DM ? (channel.recipient_ids?.[0] ?? '') : '';
   const recipient = useUser(recipientId);

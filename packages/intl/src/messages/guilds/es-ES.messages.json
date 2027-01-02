@@ -166,6 +166,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Responde a unas pocas preguntas para unirte a **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Razón:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Han rechazado tu solicitud para unirte al servidor {guildName}.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Todo listo. Entra y saluda.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "¡Te damos la bienvenida a {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "¿Seguro?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Al descartar, podrás empezar una nueva solicitud desde un enlace de invitación.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "¡Correo electrónico enviado!",

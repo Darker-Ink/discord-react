@@ -164,6 +164,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Beantworte ein paar Fragen, um **{guildName}** beizutreten",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Begründung:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Deine Bewerbung für {guildName} wurde abgelehnt.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Du bist startklar. Schau vorbei und sag Hallo.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Willkommen bei {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Bist du sicher?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Wenn du verwirfst, kannst du eine neue Beitrittsanfrage über einen Einladungslink starten.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-Mail verschickt!",

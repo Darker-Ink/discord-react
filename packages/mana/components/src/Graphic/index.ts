@@ -3,6 +3,7 @@ export {
   isAnimatedGraphic,
   isAnimatedImageUrl,
   isStaticImageUrl,
+  type CustomGraphic,
   type DynamicGraphic,
   type GraphicAspectRatio,
   type GraphicAsset,

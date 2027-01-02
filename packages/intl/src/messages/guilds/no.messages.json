@@ -164,6 +164,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Svar på noen spørsmål for å bli med i **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Årsak:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Din søknad om å bli med i {guildName} ble avslått.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Alt er klart. Bli med og si hei.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Velkommen til {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Er du sikker?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Hvis du forkaster, kan du starte en ny søknad fra en invitasjonslenke.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-post sendt!",

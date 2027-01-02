@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Чтобы присоединиться к гильдии **{guildName}**, нужно ответить на несколько вопросов",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Причина:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Ваша заявка на подключение к серверу {guildName} была отклонена.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Всё готово. Заходите и поздоровайтесь!",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Добро пожаловать на сервер {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Вы уверены?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Если вы отмените создание заявки, то сможете приступить к созданию новой из ссылки-приглашения.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "Письмо отправлено!",

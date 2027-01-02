@@ -166,6 +166,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Απάντησε σε μερικές ερωτήσεις για να γίνεις μέλος του **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Αιτία:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Η αίτησή σου για συμμετοχή στον διακομιστή {guildName} απορρίφθηκε.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Όλα είναι έτοιμα. Μπες και πες γεια.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Καλώς ήρθες στο {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Σίγουρα;",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Εάν την απορρίψεις, μπορείς να ξεκινήσεις μια νέα αίτηση από έναν σύνδεσμο πρόσκλησης.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "Το email σου στάλθηκε!",

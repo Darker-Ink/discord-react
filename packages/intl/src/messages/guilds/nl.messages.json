@@ -163,6 +163,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Beantwoord een paar vragen om mee te doen met **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Reden:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Je verzoek voor deelname aan {guildName} is geweigerd.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Je bent helemaal klaar. Spring erin en zeg gedag.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Welkom bij {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Weet je het zeker?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Als je stopt met je aanvraag, kun je altijd een nieuwe starten via een uitnodigingslink.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-mail verstuurd!",

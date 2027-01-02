@@ -163,6 +163,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Răspunde la câteva întrebări pentru a te alătura la **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Motiv:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Cererea ta de a te alătura server-ului {guildName} a fost respinsă.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Ești gata. Intră și salută lumea.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Bine ai venit în {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Sigur?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Dacă renunți, poți crea o nouă cerere pornind de la un link de invitație.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-mail trimis!",

@@ -5,3 +5,4 @@ export { PreviewBar } from './components/PreviewBar';
 export { WriteToJoin } from './components/WriteToJoin';
 export { useIsPreviewing } from './hooks/useIsPreviewing';
 export { useLeavingPreviews } from './hooks/useLeavingPreviews';
+export { useWelcome } from './hooks/useWelcome';

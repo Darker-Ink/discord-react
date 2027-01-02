@@ -163,6 +163,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Svara på några frågor för att gå med i **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Anledning:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Din ansökan om att gå med i {guildName} fick avslag.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Du är klar. Hoppa in och säg hej.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Välkommen till {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Är du säker?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Om du slänger den kan du påbörja en ny ansökan från en inbjudningslänk.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-postmeddelande skickat!",

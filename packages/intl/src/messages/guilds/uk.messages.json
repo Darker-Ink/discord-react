@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Дайте кілька відповідей, щоб приєднатися до **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Причина:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Твою заявку на приєднання до сервера {guildName} відхилено.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Усе готово. Долучайтеся й вітайтесь.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Ласкаво просимо на {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Ви впевнені?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Якщо вашу заявку було відхиллено, ви можете створити нову за посиланням на запрошення.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "Електронний лист надіслано!",

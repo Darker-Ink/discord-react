@@ -1,4 +1,13 @@
-import { Suspense, useContext, useEffect, useImperativeHandle, useRef, type ComponentType, type Ref } from 'react';
+import {
+  Suspense,
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  type ComponentType,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import clsx from 'clsx';
 import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import { useManaContext } from '../ManaContext';
@@ -45,7 +54,12 @@ export interface DynamicGraphic {
   props?: Record<string, unknown>;
 }
 
-export type GraphicAsset = ImageGraphic | LottieGraphic | RiveGraphic | VideoGraphic | DynamicGraphic;
+export interface CustomGraphic {
+  type: 'custom';
+  content: ReactNode;
+}
+
+export type GraphicAsset = ImageGraphic | LottieGraphic | RiveGraphic | VideoGraphic | DynamicGraphic | CustomGraphic;
 
 export type GraphicProps = GraphicAsset & { aspectRatio?: GraphicAspectRatio };
 
@@ -74,6 +88,7 @@ const isRive = (graphic: GraphicAsset): graphic is RiveGraphic =>
   'type' in graphic && graphic.type === 'rive' && typeof graphic.rive === 'function';
 const isDynamic = (graphic: GraphicAsset): graphic is DynamicGraphic =>
   'type' in graphic && graphic.type === 'dynamic' && 'component' in graphic;
+const isCustom = (graphic: GraphicAsset): graphic is CustomGraphic => 'type' in graphic && graphic.type === 'custom';
 
 // Whether the graphic moves (an animated image format, a video or an animation).
 export const isAnimatedGraphic = (graphic: GraphicAsset | null | undefined) =>
@@ -170,6 +185,7 @@ export const Graphic = ({ aspectRatio = '16/9', ...graphic }: GraphicProps) => {
     if (isLottie(graphic)) return <GraphicLottie {...graphic} />;
     if (isRive(graphic)) return <GraphicRive {...graphic} />;
     if (isVideo(graphic)) return <GraphicVideo {...graphic} isWindowFocused={isWindowFocused} />;
+    if (isCustom(graphic)) return graphic.content;
     if (isDynamic(graphic)) {
       const components = manaContext.dynamicGraphicComponents as
         Record<string, ComponentType<Record<string, unknown>>> | undefined;

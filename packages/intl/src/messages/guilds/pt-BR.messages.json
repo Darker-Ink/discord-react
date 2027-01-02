@@ -165,6 +165,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Responda a algumas perguntas para entrar em **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Motivo:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Sua inscrição para entrar no servidor {guildName} foi negada.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Tudo pronto. Entre e diga olá.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Bem-vindo(a) a {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Você tem certeza?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Se você descartar, pode iniciar uma solicitação a partir de um link de convite.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-mail enviado!",

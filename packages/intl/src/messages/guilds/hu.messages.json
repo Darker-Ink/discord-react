@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "Válaszolj néhány kérdésre, ha csatlakozni szeretnél a következőhöz: **{guildName}**",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Indok:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "Elutasították a jelentkezésedet a következő szerverre: {guildName}.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Kész is vagy. Vesd bele magad, és köszönj az embereknek.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "Üdvözöl a(z) {guildName}!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Biztos vagy benne?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Ha elveted, meghívó linkből tudsz új jelentkezést indítani.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-mail elküldve!",

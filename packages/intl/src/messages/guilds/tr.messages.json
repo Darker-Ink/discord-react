@@ -168,6 +168,8 @@
   "MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE": "**{guildName}** sunucusuna katılmak için birkaç soru yanıtla",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_REASON": "Neden:",
   "MEMBER_VERIFICATION_APPLICATION_REJECTED_TITLE_WITH_GUILD_NAME": "{guildName} sunucusuna katılma başvurun reddedildi.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_BODY": "Hazırsın. Katıl ve selam ver.",
+  "MEMBER_VERIFICATION_APPROVED_APPLICATION_MODAL_WELCOME_TITLE": "{guildName} sunucusuna hoş geldin!",
   "MEMBER_VERIFICATION_CONFIRM_LEAVE_TITLE": "Emin misin?",
   "MEMBER_VERIFICATION_DISCARD_APPLICATION_CONFIRMATION": "Yok sayarsan bir davet bağlantısından yeni bir başvuru başlatabilirsin.",
   "MEMBER_VERIFICATION_EMAIL_VERIFICATION_EMAIL_SENT": "E-posta gönderildi!",
