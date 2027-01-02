@@ -1,0 +1,180 @@
+.container {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+  max-width: 100%;
+  max-height: inherit;
+  padding: 12px;
+  border-radius: 24px;
+  background-color: var(--background-mod-subtle);
+}
+
+/* Fills the player with color from the play button on. */
+.ripple {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.ripple::before {
+  position: absolute;
+  top: 50%;
+  width: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: hsl(234.388 calc(var(--saturation-factor, 1) * 65.877%) 58.627%);
+  content: '';
+  inset-inline-start: 24px;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease-in-out;
+}
+
+.playing .ripple::before {
+  width: 200%;
+}
+
+.playButton {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-block: -4px;
+  border-radius: 50%;
+  background: linear-gradient(151.11deg, var(--blurple-45) 16.55%, var(--brand-560) 104.36%);
+  color: var(--white);
+  cursor: pointer;
+  margin-inline-start: -4px;
+  user-select: none;
+}
+
+.playButton:hover {
+  background: linear-gradient(151.11deg, var(--brand-400) 17.78%, var(--blurple-45) 82.22%);
+}
+
+.playButton:active {
+  background:
+    linear-gradient(0deg, rgb(0 0 0 / 20%), rgb(0 0 0 / 20%)),
+    linear-gradient(151.11deg, var(--blurple-45) 16.55%, var(--brand-560) 104.36%);
+  color: var(--brand-360);
+  transform: scale(0.875);
+}
+
+:global(.theme-light) .playButton {
+  background: linear-gradient(151.11deg, var(--brand-400) 0, var(--brand-500) 100%);
+}
+
+:global(.theme-light) .playButton:hover {
+  background: linear-gradient(135deg, var(--brand-360) 0, var(--brand-400) 100%);
+}
+
+.container.playing .playButton {
+  background: var(--white);
+  color: var(--brand-500);
+}
+
+.container.playing .playButton:active {
+  background: var(--brand-360);
+}
+
+.playIcon {
+  color: inherit;
+}
+
+.audio {
+  display: none;
+}
+
+.waveform {
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin-block: -4px;
+  cursor: pointer;
+}
+
+.time {
+  z-index: 1;
+  flex-shrink: 0;
+  color: var(--interactive-text-default);
+  transition: color 0.2s ease-in-out;
+  user-select: none;
+}
+
+.playing .time {
+  color: var(--white);
+}
+
+.rateButton {
+  z-index: 1;
+  padding-block: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.rate {
+  width: 32px;
+  border-radius: 4px;
+  background-color: var(--background-mod-subtle);
+  color: var(--interactive-text-default);
+  text-align: center;
+  transition:
+    background-color 0.2s ease-in,
+    color 0.2s ease-in;
+}
+
+.playing .rate {
+  background-color: var(--interactive-background-active);
+  color: var(--brand-200);
+}
+
+.rateButton:hover .rate {
+  background-color: var(--interactive-background-hover);
+  color: var(--interactive-text-active);
+  transition: none;
+}
+
+.playing .rateButton:hover .rate {
+  color: var(--white);
+}
+
+.volumeButton {
+  flex-shrink: 0;
+}
+
+.volumeIcon {
+  color: var(--interactive-text-default);
+  transition: color 0.2s ease-in-out;
+}
+
+.volumeIcon:hover {
+  color: var(--interactive-text-hover);
+  transition: none;
+}
+
+.volumeIcon:active {
+  color: var(--interactive-text-active);
+}
+
+.playing .volumeIcon {
+  color: var(--brand-200);
+}
+
+.playing .volumeIcon:hover {
+  color: var(--white);
+}
+
+.volumeSlider {
+  z-index: 2;
+  margin-bottom: 4px;
+  margin-inline-start: -8px;
+}

@@ -27,6 +27,11 @@ export const createMediaText = (): MediaI18n => ({
   ENTER_FULL_SCREEN: intl.string(t.FULL_SCREEN),
   EXIT_FULL_SCREEN: intl.string(t.EXIT_FULL_SCREEN),
   CONTROL_VOLUME: intl.string(t.CONTROL_VOLUME),
+  VOICE_MESSAGE: intl.string(t.VOICE_MESSAGES_A11Y_LABEL),
+  PLAY_VOICE_MESSAGE: intl.string(t.PLAY_VOICE_MESSAGE_A11Y_LABEL),
+  PAUSE_VOICE_MESSAGE: intl.string(t.PAUSE_VOICE_MESSAGE_A11Y_LABEL),
+  PLAYBACK_RATE: (playbackRate: number) =>
+    intl.formatToPlainString(t.VOICE_MESSAGES_PLAYBACK_RATE_LABEL, { playbackRate }),
 
   PREVIOUS: intl.string(t.PAGINATION_PREVIOUS),
   NEXT: intl.string(t.PAGINATION_NEXT),

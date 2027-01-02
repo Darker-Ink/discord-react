@@ -13,6 +13,7 @@ import { getAttachmentSrc, isImageLoaded, loadImage, toURLSafe } from '../media/
 import { hasDimensions } from '../media/sizing';
 import { preloadZoomedImage } from '../media/preload';
 import { MediaImage, MediaVideoWithAltText } from '../media/MediaRenderers/MediaRenderers';
+import { VoiceMessage } from '../VoiceMessage';
 import { MediaPlayer } from '../media/MediaPlayer/MediaPlayer';
 import { formatFileSize, getAttachmentFileName } from '../media/utils/filesize';
 import { isKnownSensitive, type ObscureReason } from '../media/constants';
@@ -123,6 +124,17 @@ export const renderAttachmentAudio = (
   props: MediaMosaicAudioRenderProps<APIAttachment, APIMessageAttachmentContext>,
 ) => {
   const attachment = props.item.originalItem;
+
+  if (attachment.waveform != null && attachment.duration_secs != null)
+    return (
+      <VoiceMessage
+        src={attachment.url}
+        waveform={attachment.waveform}
+        durationSecs={attachment.duration_secs}
+        onPlay={props.onPlay}
+      />
+    );
+
   return (
     <>
       <MediaPlayer
