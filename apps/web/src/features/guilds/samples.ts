@@ -1,5 +1,5 @@
 import { GuildFeature, GuildPremiumTier } from 'discord-api-types/v10';
-import { sampleChannels, sampleGuild, sampleRoles, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
 import type { GuildNotificationSettings } from './lib/notificationSettings';
 import type { VerificationForm } from './lib/verificationForm';
 import { guildModals } from './modals';

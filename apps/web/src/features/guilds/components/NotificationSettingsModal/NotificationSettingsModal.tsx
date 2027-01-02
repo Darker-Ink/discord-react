@@ -1,3 +1,4 @@
+import type { RaidAlertSettings } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
 import { Divider, Modal, type ModalRenderProps } from 'discord-mana';
@@ -9,7 +10,7 @@ import { LevelSection } from './LevelSection';
 import { MuteSection } from './MuteSection';
 import styles from './NotificationSettingsModal.module.css';
 import { OtherSection } from './OtherSection';
-import { RaidAlertSection, type RaidAlertSettings } from './RaidAlertSection';
+import { RaidAlertSection } from './RaidAlertSection';
 
 interface NotificationSettingsModalProps extends ModalRenderProps {
   guild: Pick<APIGuild, 'id' | 'name'>;

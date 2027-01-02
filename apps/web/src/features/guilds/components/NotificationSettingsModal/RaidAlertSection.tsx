@@ -1,11 +1,7 @@
+import type { RaidAlertSettings } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Field, Stack, Switch } from 'discord-mana';
-
-export interface RaidAlertSettings {
-  inApp: boolean;
-  push: boolean;
-}
 
 interface RaidAlertSectionProps {
   settings: RaidAlertSettings;

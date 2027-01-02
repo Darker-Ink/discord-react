@@ -15,6 +15,7 @@ import { createEntranceSoundActions } from './entranceSounds';
 import { createFavoriteChannelActions } from './favoriteChannels';
 import { createFavoriteActions } from './favorites';
 import { createFavoriteThreadActions } from './favoriteThreads';
+import { createRaidAlertActions } from './raidAlerts';
 import { createStatusActions } from './status';
 import { createSuggestedChannelActions } from './suggestedChannels';
 
@@ -56,6 +57,7 @@ export const createSettingsActions = (context: ActionContext) => {
     ...createFavoriteThreadActions(context, favoriteChannels),
     ...createSuggestedChannelActions(editor),
     ...createEntranceSoundActions(editor),
+    ...createRaidAlertActions(editor),
     recordUse: createUseRecorder(context, editor),
     get,
     set,
