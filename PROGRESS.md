@@ -8,7 +8,7 @@ Tick something once it works like it does in Discord. There are 20 items, so eac
 - [ ] Reading messages
 - [ ] Sending messages and files
 - [x] Reactions, emoji and stickers
-- [ ] DMs and group DMs
+- [x] DMs and group DMs
 - [ ] Threads and forums
 - [x] Member list
 - [ ] Profiles and statuses
