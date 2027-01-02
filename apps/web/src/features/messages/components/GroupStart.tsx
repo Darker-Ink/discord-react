@@ -5,9 +5,12 @@ import {
   ChannelWelcomeContainer,
   ChannelWelcomeDescription,
   ChannelWelcomeHeader,
+  Clickable,
   GroupPlusIcon,
   PencilIcon,
+  Tooltip,
 } from 'discord-mana';
+import { changeGroupIcon, openAddPeople, openEditGroup } from '@/features/dms';
 import { GroupAvatar } from '@/shared/components/GroupAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import styles from './GroupStart.module.css';
@@ -18,14 +21,30 @@ export const GroupStart = ({ channel }: { channel: Channel }) => {
 
   return (
     <ChannelWelcomeContainer channelId={channel.id}>
-      <GroupAvatar channel={channel} size={80} />
+      <Tooltip text={intl.string(t.EDIT_GDM_ICON)} position="bottom">
+        <Clickable className={styles.icon} onClick={() => changeGroupIcon(channel.id)}>
+          <div className={styles.avatar}>
+            <GroupAvatar channel={channel} size={80} />
+          </div>
+
+          <div className={styles.pencil}>
+            <PencilIcon size="xs" color="currentColor" />
+          </div>
+        </Clickable>
+      </Tooltip>
+
       <ChannelWelcomeHeader>{name}</ChannelWelcomeHeader>
       <ChannelWelcomeDescription>{intl.format(t.BEGINNING_GROUP_DM, { name })}</ChannelWelcomeDescription>
 
-      {/* They don't do anything yet. */}
       <div className={styles.buttons}>
-        <Button text={intl.string(t.INVITE_TO_GROUP_DM)} icon={GroupPlusIcon} />
-        <Button text={intl.string(t.EDIT_GDM)} icon={PencilIcon} variant="secondary" />
+        <Button text={intl.string(t.INVITE_TO_GROUP_DM)} icon={GroupPlusIcon} onClick={() => openAddPeople(channel)} />
+
+        <Button
+          text={intl.string(t.EDIT_GDM)}
+          icon={PencilIcon}
+          variant="secondary"
+          onClick={() => openEditGroup(channel)}
+        />
       </div>
     </ChannelWelcomeContainer>
   );
