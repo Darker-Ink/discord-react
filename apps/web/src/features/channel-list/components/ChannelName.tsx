@@ -10,15 +10,23 @@ interface ChannelNameProps {
 }
 
 /** Shows the whole name in a tooltip when it doesn't fit. */
-export const ChannelName = ({ name, isThread = false }: ChannelNameProps) => (
-  <Tooltip text={name} delay={500} overflowOnly ariaHidden>
-    <Text
-      tag="span"
-      className={clsx(styles.name, isThread && styles.threadName)}
-      variant={isThread ? 'body-sm/medium' : 'body-md/medium'}
-      color="none"
+export const ChannelName = ({ name, isThread = false }: ChannelNameProps) => {
+  const variant = isThread ? 'body-sm/medium' : 'body-md/medium';
+
+  return (
+    <Tooltip
+      delay={500}
+      overflowOnly
+      ariaHidden
+      __unsupportedReactNodeAsText={
+        <Text className={styles.wholeName} variant={variant}>
+          {name}
+        </Text>
+      }
     >
-      {name}
-    </Text>
-  </Tooltip>
-);
+      <Text tag="span" className={clsx(styles.name, isThread && styles.threadName)} variant={variant} color="none">
+        {name}
+      </Text>
+    </Tooltip>
+  );
+};
