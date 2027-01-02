@@ -46,6 +46,6 @@
   opacity: 0.5;
 }
 
-.icon.live {
+:is(.icon, .name).live {
   color: var(--text-feedback-positive);
 }

@@ -129,7 +129,7 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
               <Icon className={clsx(styles.icon, isLive && styles.live)} size="custom" color="currentColor" />
             </Tooltip>
 
-            <ChannelName name={channel.name ?? ''} />
+            <ChannelName name={channel.name ?? ''} hasEvent={hasEvent} />
           </ListRow>
         )}
       </Popout>
