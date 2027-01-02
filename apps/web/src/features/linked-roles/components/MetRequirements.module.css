@@ -1,0 +1,28 @@
+.account {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 20px;
+  height: 20px;
+  margin-inline-end: var(--space-8);
+}
+
+.tag {
+  margin-top: -1px;
+  margin-inline-start: var(--space-8);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-8);
+  margin-inline-start: 28px;
+  padding-inline-end: 20px;
+}
+
+.check {
+  margin-inline-end: var(--space-8);
+  color: var(--text-feedback-positive);
+}

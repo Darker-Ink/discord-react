@@ -1,27 +1,13 @@
 import { Permissions, type Channel } from '@discord/core';
-import { ChannelType } from 'discord-api-types/v10';
+import { opensChannel } from '@/features/linked-roles/lib/getChannelLinkedRole';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { getPermissions } from '@/shared/lib/getPermissions';
-
-const TYPES: ReadonlySet<ChannelType> = new Set([
-  ChannelType.GuildText,
-  ChannelType.GuildVoice,
-  ChannelType.GuildAnnouncement,
-  ChannelType.GuildForum,
-]);
 
 const ACCESS = Permissions.ViewChannel | Permissions.SendMessages;
 
 /** Whether a channel names this role, and the user can write in it. */
-const isOpenedBy = ({ id, type, permission_overwrites: overwrites }: Channel, roleId: string) => {
-  const overwrite = overwrites?.find((entry) => entry.id === roleId);
-
-  return (
-    TYPES.has(type) &&
-    overwrite !== undefined &&
-    (BigInt(overwrite.deny) & ACCESS) === 0n &&
-    getPermissions(id).can(ACCESS)
-  );
+const isOpenedBy = (channel: Channel, roleId: string) => {
+  return opensChannel(channel, roleId) && getPermissions(channel.id).can(ACCESS);
 };
 
 /** What a linked role is good for. */

@@ -70,15 +70,40 @@ const VALUES: Partial<Record<string, Partial<Record<string, DescribeValue>>>> = 
   },
 };
 
-const SENTENCES: Partial<Record<number, typeof t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_BE>> = {
-  [LinkOperator.Equal]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_BE,
-  [LinkOperator.NotEqual]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_NOT_BE,
-  [LinkOperator.LessThan]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_HAVE_AT_MOST,
-  [LinkOperator.GreaterThan]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_HAVE_AT_LEAST,
+type Sentence = typeof t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_BE;
+
+interface Sentences {
+  byOperator: Partial<Record<number, Sentence>>;
+
+  /** For a verified PayPal account, which isn't something that the user is. */
+  has: Sentence;
+}
+
+/** What the user still has to have, like "Must have at least 5 followers". */
+const DEMANDS: Sentences = {
+  byOperator: {
+    [LinkOperator.Equal]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_BE,
+    [LinkOperator.NotEqual]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_NOT_BE,
+    [LinkOperator.LessThan]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_HAVE_AT_MOST,
+    [LinkOperator.GreaterThan]: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_HAVE_AT_LEAST,
+  },
+
+  has: t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_HAVE_A,
 };
 
-/** Like "Must have at least 5 followers". */
-export const describeRequirement = (requirement: CheckedRequirement): ReactNode => {
+/** What someone with the role has, like "At least 5 followers". */
+const FACTS: Sentences = {
+  byOperator: {
+    [LinkOperator.Equal]: t.CONNECTIONS_ROLE_POPOUT_MUST_BE,
+    [LinkOperator.NotEqual]: t.CONNECTIONS_ROLE_POPOUT_MUST_NOT_BE,
+    [LinkOperator.LessThan]: t.CONNECTIONS_ROLE_POPOUT_MUST_HAVE_AT_MOST,
+    [LinkOperator.GreaterThan]: t.CONNECTIONS_ROLE_POPOUT_MUST_HAVE_AT_LEAST,
+  },
+
+  has: t.CONNECTIONS_ROLE_POPOUT_MUST_HAVE_A,
+};
+
+const describe = (requirement: CheckedRequirement, { byOperator, has }: Sentences): ReactNode => {
   const { connection_type: type, connection_metadata_field: field, operator, value, description } = requirement;
 
   if (!field || !operator) {
@@ -96,8 +121,11 @@ export const describeRequirement = (requirement: CheckedRequirement): ReactNode 
 
   const describeValue = VALUES[type]?.[field];
 
-  const sentence =
-    type === 'paypal' && field === 'verified' ? t.CONNECTIONS_CONNECT_ACCOUNTS_MODAL_MUST_HAVE_A : SENTENCES[operator];
+  const isPayPal = type === 'paypal' && field === 'verified' && operator === LinkOperator.Equal;
+  const sentence = isPayPal ? has : byOperator[operator];
 
   return describeValue && sentence ? intl.format(sentence, { platformQuantityHook: () => describeValue(count) }) : null;
 };
+
+export const describeRequirement = (requirement: CheckedRequirement) => describe(requirement, DEMANDS);
+export const describeMetRequirement = (requirement: CheckedRequirement) => describe(requirement, FACTS);

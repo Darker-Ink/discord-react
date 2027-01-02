@@ -1,0 +1,26 @@
+.badge {
+  position: relative;
+  top: 1px;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.25rem;
+  padding-block: 2px;
+  padding-inline: var(--space-4) var(--space-8);
+  border-radius: 12px;
+  background-color: var(--background-mod-normal);
+  text-indent: 0;
+  vertical-align: top;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.icon {
+  margin-inline-end: var(--space-4);
+}
+
+.name {
+  max-width: 150px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}

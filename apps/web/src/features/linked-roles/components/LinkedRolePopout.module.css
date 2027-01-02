@@ -1,0 +1,29 @@
+.popout {
+  border-radius: 4px;
+  background-color: var(--background-surface-high);
+  box-shadow: var(--shadow-border), var(--shadow-high);
+  overflow: hidden;
+}
+
+.header {
+  padding: 10px;
+  background-color: var(--background-base-lowest);
+}
+
+.heading strong {
+  color: var(--text-strong);
+}
+
+.accounts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-12);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}

@@ -41,6 +41,7 @@ import { LobbyName } from './LobbyName';
 import { MessageMenu } from './MessageMenu';
 import styles from './MessageRow.module.css';
 import { MessageToolbar, UnsentToolbar } from './MessageToolbar';
+import { LinkedRoleBadge } from '@/features/linked-roles';
 import { NewMemberBadge } from './NewMemberBadge';
 import { ReactionPill } from './ReactionPill';
 import { UploadProgress } from './UploadProgress';
@@ -212,6 +213,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
             <>
               {message.lobby_member && <LobbyName message={message} />}
               <NewMemberBadge user={message.author} guildId={guildId ?? null} />
+              <LinkedRoleBadge user={message.author} channelId={channelId} />
             </>
           }
           selected={isEditing || contextMenu !== null}
