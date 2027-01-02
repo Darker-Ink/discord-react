@@ -50,6 +50,12 @@ export const accessibility = defineSettings({
     switchIcons: flag(false),
     reducedMotion: choice(['auto', 'reduce', 'no-preference'], 'auto'),
 
+    /** Settings that someone changed after reduced motion had turned them off, which count again since then. */
+    motionExceptions: data<string[]>({
+      default: [],
+      isValid: (value): value is string[] => Array.isArray(value) && value.every((name) => typeof name === 'string'),
+    }),
+
     /** In seconds. */
     minToastDuration: data<number>({ default: 3, isValid: isBetween(TOAST_DURATION.min, TOAST_DURATION.max) }),
 

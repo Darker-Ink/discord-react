@@ -1,7 +1,5 @@
-import { useContext, useSyncExternalStore } from 'react';
-import { getUserSetting } from '@discord/core';
-import { AccessibilityPreferencesContext } from 'discord-mana';
-import { useClientStore } from './useClientStore';
+import { useSyncExternalStore } from 'react';
+import { useAnimationSetting } from './useAnimationSetting';
 
 const subscribeToFocus = (onChange: () => void) => {
   window.addEventListener('focus', onChange);
@@ -15,9 +13,8 @@ const subscribeToFocus = (onChange: () => void) => {
 
 /** GIFs play by themselves when the setting for it is on, and otherwise while the mouse is on them. */
 export const usePlaysGifs = (isHovered: boolean) => {
-  const { reducedMotion } = useContext(AccessibilityPreferencesContext);
   const isWindowFocused = useSyncExternalStore(subscribeToFocus, () => document.hasFocus());
-  const autoPlays = useClientStore('userSettings', ({ settings }) => getUserSetting(settings, 'gifAutoPlay'));
+  const autoPlays = useAnimationSetting('gifAutoPlay');
 
-  return isWindowFocused && (isHovered || (autoPlays && !reducedMotion.enabled));
+  return isWindowFocused && (isHovered || autoPlays);
 };

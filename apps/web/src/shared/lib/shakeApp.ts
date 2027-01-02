@@ -1,11 +1,5 @@
-import { accessibility } from '@discord/settings';
+import { isMotionReduced } from '@/shared/hooks/useReducedMotion';
 import { shakeElement } from './shake';
-
-const isMotionReduced = () => {
-  const chosen = accessibility.get('reducedMotion');
-
-  return chosen === 'auto' ? matchMedia('(prefers-reduced-motion: reduce)').matches : chosen === 'reduce';
-};
 
 let stop: (() => void) | undefined;
 
