@@ -112,7 +112,15 @@ export const getMessageAuthor = (
   };
 };
 
-export const getBotTagType = (message: Pick<APIMessage, 'author'>) => {
+export const getBotTagType = (message: Pick<APIMessage, 'author' | 'webhook_id' | 'flags' | 'message_reference'>) => {
+  // Followed from an announcement channel of another server.
+  if (
+    message.webhook_id != null &&
+    message.message_reference?.guild_id != null &&
+    hasFlag(message.flags, MessageFlags.IsCrosspost)
+  )
+    return BotTagTypes.SERVER;
+
   if (message.author.system) return BotTagTypes.SYSTEM_DM;
   if (message.author.bot) return BotTagTypes.BOT;
   return null;
