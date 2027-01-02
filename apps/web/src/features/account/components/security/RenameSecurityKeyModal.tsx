@@ -23,6 +23,7 @@ export const RenameSecurityKeyModal = ({ securityKey, ...props }: RenameSecurity
       input={
         <TextInput
           label={intl.string(t.TWO_FA_WEBAUTHN_RENAME_FORM_NEW_KEY)}
+          aria-label={intl.string(t.TWO_FA_WEBAUTHN_RENAME_FORM_NEW_KEY)}
           required
           autoFocus
           placeholder={securityKey.name}
