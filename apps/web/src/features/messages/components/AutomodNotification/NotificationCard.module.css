@@ -1,0 +1,35 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  margin-block: 4px 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--background-base-lower);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background-color: var(--background-mod-normal);
+}

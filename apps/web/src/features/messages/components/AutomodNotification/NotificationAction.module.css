@@ -1,0 +1,8 @@
+.action {
+  display: flex;
+  padding: 8px;
+}
+
+.action > svg {
+  margin-inline-end: 4px;
+}

@@ -113,6 +113,10 @@ export default defineMessages({
   GUEST_INVITE_EMBED_TITLE_SENDER: 'You sent a guest invite to join a voice channel',
   GUEST_MEMBERSHIP_EXPLANATION:
     'Guests are automatically kicked when they leave the voice channel. They cannot see other channels in the server.',
+  GUILD_ANTIRAID_EMBED_RESOLVE_REASON_DM_SPAM: 'Resolved: DM spam',
+  GUILD_ANTIRAID_EMBED_RESOLVE_REASON_JOIN_RAID: 'Resolved: Join raid',
+  GUILD_ANTIRAID_EMBED_RESOLVE_REASON_NO_ACTION: 'Resolved: No action',
+  GUILD_ANTIRAID_EMBED_RESOLVE_REASON_OTHER: 'Resolved: Other',
   GUILD_AUTOMOD_ALERT_ACTION_ICON_TOOLTIP_DELETE_MESSAGE: '{userName} deleted message {timestamp}',
   GUILD_AUTOMOD_ALERT_ACTION_ICON_TOOLTIP_SET_COMPLETED: '{userName} marked complete {timestamp}',
   GUILD_AUTOMOD_ALERT_ACTION_ICON_TOOLTIP_SUBMIT_FEEDBACK: '{userName} reported issues {timestamp}',
@@ -126,6 +130,26 @@ export default defineMessages({
   GUILD_AUTOMOD_BLOCKED_MESSAGE_SEND_NOTICE:
     "This message can't be posted because it contains content blocked by this community. The message may also be viewed by the community owners.",
   GUILD_AUTOMOD_JUMP_TO_SURROUNDING: 'Jump to Surrounding',
+  GUILD_AUTOMOD_MENTION_SPAM_NOTICE_CONFIGURE_SETTINGS: 'Configure Settings',
+  GUILD_AUTOMOD_MENTION_SPAM_NOTICE_REMOVE_RESTRICTION: 'Remove Restrictions',
+  GUILD_AUTOMOD_NOTFICATION_ALERT_TITLE: 'safety alert!',
+  GUILD_AUTOMOD_NOTFICATION_APP_INTERACTION_BLOCKED_DESCRIPTION:
+    "The application's response contained content blocked by this server.",
+  GUILD_AUTOMOD_NOTFICATION_APP_INTERACTION_BLOCKED_TITLE: 'App Action Blocked',
+  GUILD_AUTOMOD_NOTFICATION_UNSUPPORTED_DESCRIPTION:
+    'Your Discord client doesn’t support this message type. Please update it to see this message.',
+  GUILD_AUTOMOD_NOTFICATION_UNSUPPORTED_TITLE: 'Unsupported Message',
+  GUILD_AUTOMOD_NOTIFICATION_ACTIVITY_ALERTS_ENABLED_BY_PREFIX: 'Enabled by',
+  GUILD_AUTOMOD_NOTIFICATION_ACTIVITY_ALERTS_ENABLED_DESCRIPTION:
+    'New and improved Activity Alerts are monitoring your server safety. AutoMod will send a message here if there is any DM or join activity that exceed what is normal for your server.',
+  GUILD_AUTOMOD_NOTIFICATION_ACTIVITY_ALERTS_ENABLED_TITLE: 'Activity Alerts Enabled',
+  GUILD_AUTOMOD_NOTIFICATION_DM_RAID_TITLE: 'Unusual DM Activity Detected',
+  GUILD_AUTOMOD_NOTIFICATION_MENTION_RAID_DESCRIPTION:
+    "We're restricting some messages due to a potential mention raid.",
+  GUILD_AUTOMOD_NOTIFICATION_MENTION_RAID_TITLE: 'Unusual Mention Activity Detected',
+  GUILD_AUTOMOD_NOTIFICATION_RAID_DMS: '~{dmsSent, number} DMs Detected',
+  GUILD_AUTOMOD_NOTIFICATION_RAID_JOINS: '~{joinCount, number} Joins Actioned',
+  GUILD_AUTOMOD_NOTIFICATION_RAID_TITLE: 'Unusual Join Activity Detected',
   GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_APP_BLOCKED_HOOK:
     "has blocked **{applicationName}**'s message in $[**{channelName}**](channelHook), sent by $[](integrationOwnerHook)",
   GUILD_AUTOMOD_POST_TO_CHANNEL_HEADER_ACTION_APP_FLAGGED_HOOK:

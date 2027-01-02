@@ -23,6 +23,7 @@ import { askBeforeJump } from '@/features/messages/lib/askBeforeJump';
 import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { isAutomodAlert } from '@/features/messages/lib/readAutomodAlert';
+import { isAutomodNotification } from '@/features/messages/lib/readAutomodNotification';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
 import { vote } from '@/features/messages/lib/pollVotes';
 import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
@@ -33,6 +34,7 @@ import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { client } from '@/shared/lib/client';
 import { AddReactionButton } from './AddReactionButton';
 import { AutomodAlert } from './AutomodAlert';
+import { AutomodNotification } from './AutomodNotification';
 import { AutomodNotice } from './AutomodNotice';
 import { LobbyName } from './LobbyName';
 import { MessageMenu } from './MessageMenu';
@@ -78,6 +80,10 @@ const renderAccessories = (message: Message) => {
 const renderBody = (message: Message, isEditing: boolean) => {
   if (isEditing) {
     return <MessageEditor message={message} />;
+  }
+
+  if (isAutomodNotification(message)) {
+    return <AutomodNotification message={message} />;
   }
 
   return isAutomodAlert(message) ? <AutomodAlert message={message} /> : undefined;
@@ -157,8 +163,8 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
       onJoinCall,
       onDismissMessage: () => client.messages.discard(message),
       onWave: ({ id: stickerId }) => client.messages.greet(channelId, stickerId, message),
-      
-onPollVote: (_shown, answerIds) => {
+
+      onPollVote: (_shown, answerIds) => {
         return isVisitor
           ? openJoinForPoll(guildId, answerIds.length > 0 ? 'vote' : 'unvote')
           : vote(message, answerIds);

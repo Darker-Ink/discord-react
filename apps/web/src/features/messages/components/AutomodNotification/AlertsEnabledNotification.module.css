@@ -1,0 +1,11 @@
+.actor {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
