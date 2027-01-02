@@ -1742,6 +1742,11 @@ export const ELEVATED_PERMISSIONS = /* @__PURE__ */ [
 /** Discord's own bot, which writes messages that only the user sees. */
 export const CLYDE_ID = '1';
 
+/** Why Discord warns about the other person in a DM. The ones for teenagers are left out. */
+export const SafetyWarningType = {
+  StolenAccount: 4,
+} as const;
+
 export const RelationshipType = {
   None: 0,
   Friend: 1,

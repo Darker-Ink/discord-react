@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { MessageActionsContext, MessagesWrapper, NewMessagesBar } from 'discord-mana';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
+import { StolenAccountBanner } from '@/features/dms';
 import { useChannelAbilities } from '@/features/messages/hooks/useChannelAbilities';
 import { useHistory } from '@/features/messages/hooks/useHistory';
 import { useJump } from '@/features/messages/hooks/useJump';
@@ -124,6 +125,8 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
     <MessageContext.Provider value={context}>
       <MessageActionsContext.Provider value={actions}>
         <>
+          <StolenAccountBanner channel={channel} />
+
           <MessagesWrapper
             messageGroupSpacing={messageGroupSpacing}
             newMessagesBar={

@@ -2,11 +2,20 @@
   "CLEAN_UP_INACTIVE_GDMS_ERROR_TOAST": "Couldn’t leave those Group DMs. Please try again.",
   "DISCARD_CHANGES_DESCRIPTION": "You have unsaved changes. Are you sure you want to discard them?",
   "FRIEND_REQUESTS_OTHER_MODAL_DESCRIPTION": "These requests are from accounts you’ve ignored or that appear to be spam",
+  "GDM_BLOCKED_AND_IGNORED_USER_WARNING_V2": "People you’ve blocked or ignored are here. If you leave, they will still be blocked or ignored.",
+  "GDM_BLOCKED_USER_WARNING_NO_NOTIFY": "If you leave, we won’t notify anyone",
+  "GDM_BLOCKED_USER_WARNING_STAY_V2": "Don’t leave",
+  "GDM_BLOCKED_USER_WARNING_V2": "{n, plural, one {Someone you’ve blocked is} other {People you’ve blocked are}} here. If you leave, they will still be blocked.",
+  "GDM_IGNORED_USER_WARNING_V2": "{n, plural, one {Someone you’ve ignored is} other {People you’ve ignored are}} here. If you leave, they will still be ignored.",
   "GROUP_DM_INVITE_EMPTY_SUBTITLE_GROUP_DM": "Can’t find them? Try sending an invite link.",
   "GROUP_DM_INVITE_FULL_SUB2": "This group has a limit of {number} members.",
   "GROUP_DM_INVITE_LINK": "Or send an invite link",
   "GROUP_DM_INVITE_SEND_ERROR_TO_USERS": "{inviteCount, plural, =1 {Couldn’t send an invite to {username1}} =2 {Couldn’t send invites to {username1} and {username2}} other {Couldn’t send invites to {username1}, {username2} and {remaining, plural, one {# other} other {# others}}}}",
   "INVITE_SENT_TO_USERS": "{inviteCount, plural, =1 {Invite sent to {username1}} =2 {Invite sent to {username1} and {username2}} other {Invite sent to {username1}, {username2} and {remaining, plural, one {# other} other {# others}}}}",
   "LEAVE_GROUP_DM_BODY": "Are you sure you want to leave **{name}**? You won’t be able to re-join this group unless you are re-invited.",
-  "LEAVE_GROUP_DM_MANAGED_BODY": "Are you sure you want to leave? You won’t be able to re-join this group unless\n**{name}** adds you again."
+  "LEAVE_GROUP_DM_MANAGED_BODY": "Are you sure you want to leave? You won’t be able to re-join this group unless\n**{name}** adds you again.",
+  "LIKELY_ATO_TIPS_1": "‘I reported you by accident’",
+  "LIKELY_ATO_TIPS_1_DESCRIPTION": "Scammers will try to scare you into messaging a fake ‘employee’ to steal your account.",
+  "LIKELY_ATO_TIPS_2": "‘Temporarily change your email to validate or unban your account’",
+  "LIKELY_ATO_TIPS_3": "‘Try my game’"
 }

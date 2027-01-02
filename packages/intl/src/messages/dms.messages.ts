@@ -47,6 +47,16 @@ export default defineMessages({
   FRIEND_REQUESTS_OTHER_MODAL_TITLE: 'Other requests',
   FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_IGNORED: 'Ignored',
   FRIEND_REQUESTS_SPAM_AND_IGNORED_MODAL_SPAM: 'Potential spam',
+  GDM_BLOCKED_AND_IGNORED_USER_WARNING_V2:
+    'People you blocked or ignored are here. If you leave, they will still be blocked or ignored.',
+  GDM_BLOCKED_USER_WARNING_INVITE_NEEDED: 'To join this group again, ask a friend to add you',
+  GDM_BLOCKED_USER_WARNING_LEAVE_GROUP_MODAL: 'Leave group?',
+  GDM_BLOCKED_USER_WARNING_NO_NOTIFY: "If you leave we won't notify anyone",
+  GDM_BLOCKED_USER_WARNING_STAY_V2: "Don't leave",
+  GDM_BLOCKED_USER_WARNING_V2:
+    '{n, plural, one {Someone you blocked is} other {People you blocked are}} here. If you leave, they will still be blocked.',
+  GDM_IGNORED_USER_WARNING_V2:
+    '{n, plural, one {Someone you ignored is} other {People you ignored are}} here. If you leave, they will still be ignored.',
   GDM_NAME_INPUT_LABEL: 'Group Name (optional)',
   GROUP_DM_ADD_FRIENDS: 'Add Friends to DM',
   GROUP_DM_INVITE_CONFIRM: 'Confirm New Group',
@@ -89,8 +99,26 @@ export default defineMessages({
   LEAVE_GROUP_DM_MANAGED_TITLE: 'Leave {name} Group',
   LEAVE_GROUP_DM_SILENTLY: 'Leave without notifying other members',
   LEAVE_GROUP_DM_TITLE: "Leave '{name}'",
+  LIKELY_ATO_TIPS_1: '“I reported you by accident”',
+  LIKELY_ATO_TIPS_1_DESCRIPTION:
+    'Scammers will try to scare you into messaging a fake “employee” to steal your account.',
+  LIKELY_ATO_TIPS_2: '“Temporarily change your email to validate or unban your account”',
+  LIKELY_ATO_TIPS_2_DESCRIPTION: 'Do not change the email on your account. Discord will never ask you to do this!',
+  LIKELY_ATO_TIPS_3: '“Try my game”',
+  LIKELY_ATO_TIPS_3_DESCRIPTION: 'Be careful! These files might be dangerous to you or your computer.',
+  LIKELY_ATO_WARNING_DESCRIPTION:
+    'Unexpected asks with unusual urgency may be a sign of a stolen account. Stay vigilant!',
+  LIKELY_ATO_WARNING_HEADER: 'Watch out for stolen accounts',
+  LIKELY_ATO_WARNING_LEARN_MORE: '[Learn more about common scams]({learnMoreLink})',
+  LIKELY_ATO_WARNING_MORE_MUTE: 'Mute',
+  LIKELY_ATO_WARNING_MORE_MUTE_DESCRIPTION: 'Turn off notifications for this chat.',
+  LIKELY_ATO_WARNING_MORE_TIPS: 'More tips',
+  LIKELY_ATO_WARNING_TIPS_DESCRIPTION: 'Keep an eye out for common scams',
+  MUTED_USER_SUCCESS_TOAST: '{username} muted',
   MUTUAL_GUILDS_COUNT: '{count, plural, one {# Mutual Server} other {# Mutual Servers}}',
   NEW_MESSAGE: 'New Message',
   RATE_LIMITED_TRY_AGAIN_IN: 'Try again in {duration}',
   REMOVE_ICON: 'Remove Icon',
+  STRANGER_DANGER_MORE_HEADER: 'More you can do',
+  STRANGER_DANGER_TIPS_HEADER: 'Safety Tips',
 });

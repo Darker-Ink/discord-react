@@ -19,4 +19,8 @@ export const dmModals = {
   cleanUpGroups: defineModal(() =>
     import('./components/CleanUpGroupsModal').then((module) => module.CleanUpGroupsModal),
   ),
+
+  stolenAccount: defineModal(() =>
+    import('./components/StolenAccountModal').then((module) => module.StolenAccountModal),
+  ),
 };

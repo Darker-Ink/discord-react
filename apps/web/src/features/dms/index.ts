@@ -1,3 +1,4 @@
+export { StolenAccountBanner } from './components/StolenAccountBanner';
 export { closeConversation } from './lib/closeConversation';
 export { leaveConversation } from './lib/leaveConversation';
 export { openConversation } from './lib/openConversation';
