@@ -23,7 +23,7 @@ export interface MessagePollProps {
   /** "Now", for the time left (defaults to the current time). */
   now?: Date;
   className?: string;
-  /** Votes for these answers; none takes the vote back. */
+  /** Votes for these answers; none takes the vote back. What's selected stays when it gives back `false`. */
   onVote?: (answerIds: number[]) => void | Promise<unknown>;
   /** Shows who voted, starting with an answer if one was clicked. */
   onShowVotes?: (answerId?: number) => void;
@@ -99,8 +99,7 @@ export const MessagePoll = ({
   const vote = async (ids: number[]) => {
     setSubmitting(true);
     try {
-      await onVote?.(ids);
-      setSelected([]);
+      if ((await onVote?.(ids)) !== false) setSelected([]);
     } finally {
       setSubmitting(false);
     }

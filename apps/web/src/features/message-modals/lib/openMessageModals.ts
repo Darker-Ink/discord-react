@@ -5,6 +5,7 @@ import { openReport } from '@/features/users/lib/report/openReport';
 import { client } from '@/shared/lib/client';
 import { getPermissions } from '@/shared/lib/getPermissions';
 import type { ForwardSelection } from './forward';
+import type { PollAction } from './pollModals';
 import { toModalMessage } from './toModalMessage';
 
 const getChannel = ({ channel_id: channelId }: Message) => client.stores.channels.getState().channels[channelId];
@@ -72,6 +73,15 @@ export const openReactions = (message: Message, initialReaction?: Pick<MessageRe
 };
 
 export const openEndPoll = (message: Message) => messageModals.endPoll.open({ message });
+
+/** Resolves to false, since nothing was voted. */
+export const openJoinForPoll = async (guildId: string | null, wanted: PollAction) => {
+  if (guildId) {
+    await messageModals.joinForPoll.open({ guildId, wanted });
+  }
+
+  return false;
+};
 
 export const openPollVotes = (message: APIMessage, initialAnswerId?: number) => {
   if (!message.poll) {

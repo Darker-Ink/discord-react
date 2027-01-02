@@ -1,1 +1,5 @@
-{}
+{
+  "POLL_LURKING_SEE_VOTES_TITLE": "You can’t see votes on this poll yet!",
+  "POLL_LURKING_UNVOTE_TITLE": "You can’t remove your vote unless you’re a member.",
+  "POLL_LURKING_VOTE_TITLE": "You can’t vote in this poll yet!"
+}

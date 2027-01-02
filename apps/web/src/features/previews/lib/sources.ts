@@ -4,4 +4,6 @@ export const JOIN_SOURCES = {
   bar: 'Notice - Lurker Mode',
   // eslint-disable-next-line text/no-hardcoded-text
   composer: 'Chat Input Blocker - Lurker Mode',
+  // eslint-disable-next-line text/no-hardcoded-text
+  poll: 'Poll Alert',
 };

@@ -3,6 +3,7 @@ export {
   openEndPoll,
   openEditPublished,
   openForward,
+  openJoinForPoll,
   openPinMessage,
   openPollVotes,
   openPublish,

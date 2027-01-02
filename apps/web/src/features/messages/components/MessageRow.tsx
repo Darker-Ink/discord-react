@@ -13,7 +13,7 @@ import { memo, useMemo, useState, type MouseEvent } from 'react';
 import { useStore } from 'zustand';
 import { composerStore, MessageEditor } from '@/features/composer';
 import { UserError } from '@/features/modals';
-import { openPollVotes } from '@/features/message-modals';
+import { openJoinForPoll, openPollVotes } from '@/features/message-modals';
 import { useMessageKeys } from '@/features/messages/hooks/useMessageKeys';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
@@ -24,6 +24,7 @@ import { getAbilities } from '@/features/messages/lib/getAbilities';
 import { getMenuTarget, type MenuTarget } from '@/features/messages/lib/getMenuTarget';
 import { isAutomodAlert } from '@/features/messages/lib/readAutomodAlert';
 import { suppressEmbeds, toggleReaction } from '@/features/messages/lib/messageActions';
+import { vote } from '@/features/messages/lib/pollVotes';
 import { ReactionLocation } from '@/features/messages/lib/reactionLocations';
 import { ListenInvite } from '@/features/spotify';
 import { UserMenu } from '@/features/user-menu';
@@ -85,6 +86,7 @@ const renderBody = (message: Message, isEditing: boolean) => {
 /** One message in the list, with everything that can be done with it. */
 export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowProps) => {
   const { guildId, viewer, posterId, channelAbilities, isPage, jumpTo } = useMessageContext();
+  const { isVisitor } = channelAbilities;
   const { id, channel_id: channelId, sendState, message_reference: reference } = message;
 
   // Its reactions are below it, next to what can be done with the post.
@@ -155,10 +157,18 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
       onJoinCall,
       onDismissMessage: () => client.messages.discard(message),
       onWave: ({ id: stickerId }) => client.messages.greet(channelId, stickerId, message),
-      onPollVote: (_shown, answerIds) => client.messages.vote(message, answerIds),
-      onShowPollVotes: (shown, answerId) => void openPollVotes(shown, answerId),
+      
+onPollVote: (_shown, answerIds) => {
+        return isVisitor
+          ? openJoinForPoll(guildId, answerIds.length > 0 ? 'vote' : 'unvote')
+          : vote(message, answerIds);
+      },
+
+      onShowPollVotes: (shown, answerId) => {
+        void (isVisitor ? openJoinForPoll(guildId, 'votes') : openPollVotes(shown, answerId));
+      },
     }),
-    [channelId, message, onJoinCall],
+    [channelId, guildId, isVisitor, message, onJoinCall],
   );
 
   return (
@@ -193,7 +203,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           onReactionClick={(emoji, { burst }) => {
             toggleReaction(message, emoji, { isBurst: burst, location: ReactionLocation.Inline });
           }}
-          areReactionsReadOnly={!channelAbilities.canUseReactions}
+          areReactionsReadOnly={!channelAbilities.canUseReactions && !isVisitor}
           renderReaction={(reaction, pill) => (
             <ReactionPill message={message} reaction={reaction}>
               {pill}
