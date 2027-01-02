@@ -48,6 +48,8 @@ export default defineMessages({
   DISCONNECT_SELF: 'Disconnect',
   E2EE_CALL_VERIFICATION_FOOTER_TEXT:
     'A new code is generated when people join or leave this call. [Learn more about end-to-end encryption.]({helpArticle})',
+  E2EE_CALL_VERIFIED_A11Y: 'End-to-end encryption verified for all users in call',
+  E2EE_CALL_VERIFIED_TOOLTIP: 'All Participants Verified',
   E2EE_CONNECTION: 'Connection',
   E2EE_END_TO_END_ENCRYPTED: 'End-to-end encrypted',
   E2EE_INCONSISTENT_KEY_MISMATCH_SUBTITLE:
@@ -62,6 +64,8 @@ export default defineMessages({
     'A new code is generated when people join or leave this stream. [Learn more about end-to-end encryption.]({helpArticle})',
   E2EE_STREAM_VERIFICATION_SUBTITLE:
     'Compare the numbers below with your friends. If they match, this stream is end-to-end encrypted.',
+  E2EE_USER_VERIFIED_A11Y: 'End-to-end encryption verified',
+  E2EE_USER_VERIFIED_TOOLTIP: 'Code Verified',
   E2EE_VIDEO_DETAILS: 'Video Details',
   E2EE_VIEW_STREAM_PRIVACY_CODE: 'View Stream Privacy Code',
   E2EE_VIEW_VERIFICATION_CODE: 'View Verification Code',

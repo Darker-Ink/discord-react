@@ -41,3 +41,8 @@
   height: 12px;
   margin: 2px;
 }
+
+.verified {
+  flex: none;
+  pointer-events: auto;
+}

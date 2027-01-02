@@ -1,6 +1,7 @@
 import type { Channel, User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { AvatarSizes, HeaderBar, HiddenVisually, Tooltip } from 'discord-mana';
+import { CallVerifiedIcon } from '@/features/voice';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -37,6 +38,8 @@ export const DirectMessageTitle = ({ channel }: { channel: Channel }) => {
         <Tooltip text={user && getUserTag(user)} position="bottom">
           <span>{name}</span>
         </Tooltip>
+
+        <CallVerifiedIcon channel={channel} />
       </HeaderBar.Title>
 
       {user && <DirectMessageStatus user={user} />}

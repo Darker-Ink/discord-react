@@ -2,6 +2,7 @@ import { ChannelType, isPrivateChannel, type CallStream, type Channel } from '@d
 import { intl, t } from '@discord/i18n';
 import { AtIcon, HeaderBar, type HeaderBarIconProps } from 'discord-mana';
 import type { ReactNode } from 'react';
+import { CallVerifiedIcon } from '@/features/voice';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { getChannelIcon } from '@/shared/lib/channelIcon';
@@ -50,6 +51,7 @@ export const CallHeader = ({ channel, isInCall, stream, toolbar }: CallHeaderPro
         )}
 
         {name}
+        <CallVerifiedIcon channel={channel} />
       </HeaderBar.Title>
 
       {stream ? <FocusedStreamer stream={stream} channel={channel} /> : <CallEvent channelId={channel.id} />}

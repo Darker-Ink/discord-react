@@ -1,7 +1,8 @@
 import type { CallStream, CallUser, Channel } from '@discord/core';
 import { MemberFlags } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { DenyIcon, EyeSlashIcon, ScreenIcon, Text } from 'discord-mana';
+import { DenyIcon, EyeSlashIcon, ScreenIcon, ShieldLockIcon, Text, tokens, Tooltip } from 'discord-mana';
+import { useIsVerified } from '@/features/voice';
 import { useUserVolume } from '@/shared/hooks/useUserVolume';
 import { useIsIdle } from '@/features/call/lib/idle';
 import { getSoundProblem } from '@/features/call/lib/soundIcon';
@@ -27,11 +28,12 @@ export const TileName = ({ participant, channel, width, isBlocked, isIgnored }: 
   const local = useUserVolume(participant.userId);
   const member = useMember(channel.guild_id, participant.userId);
   const state = participant.kind === 'user' ? participant.participant?.state : undefined;
+  const isVerified = useIsVerified(channel, participant.userId);
   const problem = state ? getSoundProblem(state, local) : null;
   const isGuest = ((member?.flags ?? 0) & MemberFlags.IsGuest) !== 0;
   const name = isGuest ? `${participant.name} ${intl.string(t.GUEST_NAME_SUFFIX)}` : participant.name;
 
-  if (isIdle && !problem && !isBlocked && !isIgnored) {
+  if (isIdle && !problem && !isBlocked && !isIgnored && !isVerified) {
     return null;
   }
 
@@ -56,6 +58,17 @@ export const TileName = ({ participant, channel, width, isBlocked, isIgnored }: 
           {participant.kind === 'stream' && <ScreenIcon className={styles.icon} size="md" color="currentColor" />}
           <span className={styles.text}>{name}</span>
         </>
+      )}
+
+      {isVerified && (
+        <Tooltip text={intl.string(t.E2EE_USER_VERIFIED_TOOLTIP)}>
+          <ShieldLockIcon
+            className={styles.verified}
+            size="xs"
+            color={tokens.colors.TEXT_STRONG}
+            aria-label={intl.string(t.E2EE_USER_VERIFIED_A11Y)}
+          />
+        </Tooltip>
       )}
     </Text>
   );

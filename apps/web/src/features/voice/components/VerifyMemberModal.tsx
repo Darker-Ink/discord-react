@@ -6,8 +6,8 @@ import { getMemberCode } from '@/features/voice/lib/verification/memberCode';
 import { openMemberVerification } from '@/features/voice/lib/verification/openMemberVerification';
 import {
   clearVerifiedKey,
-  useIsKeyVerified,
   useVerifiedDeviceCount,
+  useVerifiedKeys,
   verifyKey,
 } from '@/features/voice/lib/verification/verifiedMembers';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -36,7 +36,8 @@ export const VerifyMemberModal = ({ user, ...props }: ModalRenderProps & { user:
   const hasConflict = useClientStore('rtcConnections', (state) => hasKeyConflict(state, userId));
   const hasKeys = Boolean(keys?.[userId] && keys[ownId]);
   const key = verification?.key ?? null;
-  const isVerified = useIsKeyVerified(userId, key);
+  const isKeyVerified = useVerifiedKeys();
+  const isVerified = key !== null && isKeyVerified(userId, key);
   const verifiedDeviceCount = useVerifiedDeviceCount(userId, key);
 
   const load = useEffectEvent(async () => {

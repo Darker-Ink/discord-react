@@ -13,12 +13,12 @@ const verifiedOnce = createStore<VerifiedOnceState>(() => ({ keys: {} }));
 
 clearOnLogout(verifiedOnce);
 
-/** Whether the user compared codes with the one who has this key. */
-export const useIsKeyVerified = (userId: string, key: string | null) => {
-  const saved = voiceEncryption.use('verifiedDevices')[userId];
-  const keyOfCall = useStore(verifiedOnce, ({ keys }) => keys[userId]);
+/** Gives a function that says whether the user compared codes with the one who has a key. */
+export const useVerifiedKeys = () => {
+  const saved = voiceEncryption.use('verifiedDevices');
+  const keysOfCall = useStore(verifiedOnce, ({ keys }) => keys);
 
-  return key !== null && (keyOfCall === key || saved?.[key] !== undefined);
+  return (userId: string, key: string) => keysOfCall[userId] === key || saved[userId]?.[key] !== undefined;
 };
 
 /** How many other devices of theirs were verified. */
