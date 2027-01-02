@@ -45,6 +45,10 @@
   background: var(--interactive-background-hover);
 }
 
+.row.selected td {
+  background: var(--interactive-background-selected);
+}
+
 .row.open td {
   background: var(--message-highlight-background-default);
 }

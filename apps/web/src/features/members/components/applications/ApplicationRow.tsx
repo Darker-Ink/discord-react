@@ -50,7 +50,7 @@ export const ApplicationRow = ({ guild, request }: ApplicationRowProps) => {
 
   return (
     <tr
-      className={clsx(rowStyles.row, (isOpen || isInModView) && rowStyles.open)}
+      className={clsx(rowStyles.row, isOpen && rowStyles.selected, isInModView && rowStyles.open)}
       onClick={() => openApplication(request)}
     >
       <td>

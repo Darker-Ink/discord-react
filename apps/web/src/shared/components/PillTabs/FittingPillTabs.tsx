@@ -72,7 +72,7 @@ interface FittingPillTabsProps<Id extends string> extends PillTabsProps<Id> {
 /** Tabs that go into a menu when the window gets too narrow for them. */
 export const FittingPillTabs = <Id extends string>({ menuId, ...props }: FittingPillTabsProps<Id>) => {
   const { panelId, label, tabs, selectedId, onSelect } = props;
-  const { rowRef, measureRef, count } = useFittingCount({ gap: GAP, reserved: RESERVED, items: tabs });
+  const { rowRef, measureRef, count } = useFittingCount({ gap: GAP, reserved: RESERVED, min: 1, items: tabs });
 
   const renderTab = (tab: (typeof tabs)[number]) => (
     <PillTabItem

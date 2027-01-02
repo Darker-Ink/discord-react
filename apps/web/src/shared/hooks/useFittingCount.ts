@@ -6,6 +6,9 @@ interface FittingCountOptions {
   /** What's kept free at the end. */
   reserved?: number;
 
+  /** How many show even without room. */
+  min?: number;
+
   /** What's in the row. It's measured again when this changes. */
   items: unknown;
 
@@ -30,7 +33,7 @@ const countFitting = (widths: number[], moreWidth: number, room: number, gap: nu
  * How many items of a row have room in it. `rowRef` goes on the row, `measureRef` on a hidden row with all of the items
  * and, as the last one, the button that opens the others.
  */
-export const useFittingCount = ({ gap, reserved = 0, items, onRoomChange }: FittingCountOptions) => {
+export const useFittingCount = ({ gap, reserved = 0, min = 0, items, onRoomChange }: FittingCountOptions) => {
   const rowRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(0);
@@ -40,9 +43,9 @@ export const useFittingCount = ({ gap, reserved = 0, items, onRoomChange }: Fitt
     const moreWidth = widths.pop() ?? 0;
     const room = rowRef.current!.clientWidth - reserved;
 
-    setCount(countFitting(widths, moreWidth, room, gap));
+    setCount(Math.max(countFitting(widths, moreWidth, room, gap), min));
     onRoomChange?.(room - sumWidths(widths, gap));
-  }, [gap, reserved, onRoomChange]);
+  }, [gap, reserved, min, onRoomChange]);
 
   useLayoutEffect(() => {
     measure();

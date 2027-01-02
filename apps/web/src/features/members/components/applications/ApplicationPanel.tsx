@@ -33,9 +33,11 @@ const OpenApplication = ({ request, user }: { request: GuildJoinRequest; user: U
           </div>
 
           <div className={clsx(styles.card, styles.answers)}>
-            {fields?.map((field, index) => (
-              <AnswerField key={index} field={field} />
-            ))}
+            <div>
+              {fields?.map((field, index) => (
+                <AnswerField key={index} field={field} />
+              ))}
+            </div>
 
             <DateList user={user} request={request} />
             <OtherApplications request={request} />
