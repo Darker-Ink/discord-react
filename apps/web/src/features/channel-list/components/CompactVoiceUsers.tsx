@@ -1,6 +1,8 @@
+import clsx from 'clsx';
 import { HeadphonesIcon, Text } from 'discord-mana';
 import { AvatarPile } from '@/shared/components/AvatarPile';
 import { SMALL_AVATAR_SIZE } from '@/shared/hooks/useSmallAvatar';
+import { useChannelRow } from '@/features/channel-list/hooks/useChannelRow';
 import { useUserDrop } from '@/features/channel-list/hooks/useUserDrop';
 import type { VoiceUsersItem } from '@/features/channel-list/lib/listItems';
 import styles from './CompactVoiceUsers.module.css';
@@ -15,6 +17,7 @@ interface CompactVoiceUsersProps extends VoiceUsersItem {
 /** Who is in a voice channel, in one line. */
 export const CompactVoiceUsers = ({ channel, states, audienceCount, height }: CompactVoiceUsersProps) => {
   const { isOver, dropProps } = useUserDrop(channel);
+  const { dragProps, dragClassName } = useChannelRow(channel, { part: 'people' });
 
   // One more fits in the place of "+1".
   const shown = states.length > MAX_AVATARS + 1 ? states.slice(0, MAX_AVATARS) : states;
@@ -22,7 +25,7 @@ export const CompactVoiceUsers = ({ channel, states, audienceCount, height }: Co
   const hasAudience = audienceCount > 0;
 
   return (
-    <li className={styles.row} style={{ height }} {...dropProps}>
+    <li className={clsx(styles.row, dragClassName)} style={{ height }} {...dragProps} {...dropProps}>
       {isOver && <DropHighlight part="people" />}
 
       <AvatarPile

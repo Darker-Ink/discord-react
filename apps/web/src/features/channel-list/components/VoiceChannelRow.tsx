@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Popout, Tooltip } from 'discord-mana';
 import { memo, useRef, useState } from 'react';
+import { useChannelRow } from '@/features/channel-list/hooks/useChannelRow';
 import { useUserDrop } from '@/features/channel-list/hooks/useUserDrop';
 import type { ChannelItem } from '@/features/channel-list/lib/listItems';
 import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
@@ -41,6 +42,7 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
   const gate = useVerificationGate(guild.id);
   const { can } = usePermissions(id);
   const { isOver, dropProps } = useUserDrop(channel);
+  const { dragProps, dragClassName } = useChannelRow(channel, { part: states.length > 0 ? 'name' : 'all' });
 
   const isConnected = useClientStore('ownVoice', ({ channelId }) => channelId === id);
   const startedAt = useClientStore('voiceChannels', ({ info }) => info[guild.id]?.[id]?.startedAt ?? null);
@@ -80,11 +82,12 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
               isConnected && styles.connected,
               isSelected && styles.selected,
               isMuted && !isSelected && !isConnected && styles.muted,
+              dragClassName,
             )}
             href={null}
             onClick={isLocked ? undefined : click}
             tooltip={isFull ? intl.string(t.UNABLE_TO_JOIN_CHANNEL_FULL) : null}
-            dropProps={dropProps}
+            dragProps={{ ...dragProps, ...dropProps }}
             label={getRowLabel({ channel, isUnread, mentionCount })}
             height={height}
             isSelected={isSelected}

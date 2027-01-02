@@ -1,4 +1,5 @@
-export { moveChannel } from './lib/moveChannel';
+export type { MovePlace } from './lib/channelMoves';
+export { canMoveIn, moveChannel } from './lib/moveChannel';
 export { openCreateChannel, openDuplicateChannel } from './lib/openCreateChannel';
 export { openDeleteChannel } from './lib/openDeleteChannel';
 export { openFollowChannel } from './lib/openFollowChannel';

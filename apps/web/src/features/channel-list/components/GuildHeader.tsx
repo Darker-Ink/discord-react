@@ -13,6 +13,7 @@ import {
 } from 'discord-mana';
 import { useRef, useState, type Ref } from 'react';
 import { useShownMemberCount } from '@/features/channel-list/hooks/useShownMemberCount';
+import { setServerMenuOpen, useIsServerMenuOpen } from '@/features/channel-list/lib/serverMenu';
 import { openInvite } from '@/features/invites';
 import { getBadgeGuild } from '@/shared/lib/getBadgeGuild';
 import { getGuildBannerURL } from '@/shared/lib/cdn';
@@ -36,6 +37,7 @@ interface GuildHeaderProps {
 export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const isMenuOpen = useIsServerMenuOpen();
   const memberCount = useShownMemberCount(guild.id);
   const banner = isBannerShown && getGuildBannerURL(guild, BANNER_SIZE, isHovered);
 
@@ -57,7 +59,10 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
           position="bottom"
           align="center"
           spacing={MENU_SPACING}
-          renderPopout={({ closePopout }) => <HeaderMenu guild={guild} onClose={closePopout} />}
+          shouldShow={isMenuOpen}
+          onRequestOpen={() => setServerMenuOpen(true)}
+          onRequestClose={() => setServerMenuOpen(false)}
+          renderPopout={() => <HeaderMenu guild={guild} onClose={() => setServerMenuOpen(false)} />}
         >
           {(popoutProps, { isShown }) => {
             const Arrow = isShown ? ChevronSmallUpIcon : ChevronSmallDownIcon;

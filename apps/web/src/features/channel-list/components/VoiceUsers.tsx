@@ -1,5 +1,7 @@
 import { intl, t } from '@discord/i18n';
+import clsx from 'clsx';
 import { HeadphonesIcon, Text } from 'discord-mana';
+import { useChannelRow } from '@/features/channel-list/hooks/useChannelRow';
 import { useUserDrop } from '@/features/channel-list/hooks/useUserDrop';
 import type { VoiceUsersItem } from '@/features/channel-list/lib/listItems';
 import { CompactVoiceUsers } from './CompactVoiceUsers';
@@ -15,9 +17,10 @@ interface VoiceUsersProps extends VoiceUsersItem {
 /** In a stage, people who only listen are counted. */
 const VoiceUserList = ({ guildId, channel, states, audienceCount, height }: VoiceUsersProps) => {
   const { isOver, dropProps } = useUserDrop(channel);
+  const { dragProps, dragClassName } = useChannelRow(channel, { part: 'people' });
 
   return (
-    <li className={styles.list} style={{ height }} {...dropProps}>
+    <li className={clsx(styles.list, dragClassName)} style={{ height }} {...dragProps} {...dropProps}>
       {isOver && <DropHighlight part="people" />}
 
       {states.map((state) => (

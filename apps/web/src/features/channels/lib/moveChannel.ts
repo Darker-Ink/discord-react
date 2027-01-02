@@ -36,10 +36,21 @@ const shouldAskToSync = (channel: Channel, category: Channel) => {
   return canEdit && !hasSamePermissions(channel, category) && (!parent || hasSamePermissions(channel, parent));
 };
 
-/** Moves a channel or category to the start or end of a category, or of the list. */
+/** The order of a category's channels belongs to the category. Categories and what's above them belong to the server. */
+export const canMoveIn = (guildId: string, parentId: string | null | undefined) => {
+  const guild = getGuild(guildId);
+
+  return guild !== undefined && canInGuild(guild, Permissions.ManageChannels, getChannel(parentId));
+};
+
+/** Moves a channel or category inside its category or the list, or to another one. */
 export const moveChannel = (channel: Channel, place: MovePlace, parentId = channel.parent_id ?? null) => {
   const guildId = channel.guild_id ?? '';
-  const moves = createMoves(getGuildChannelGroups(guildId), channel, { parentId, place });
+
+  const moves = createMoves(getGuildChannelGroups(guildId), channel, { parentId, place }).filter(({ id }) => {
+    return canMoveIn(guildId, getChannel(id)?.parent_id);
+  });
+
   const category = parentId === (channel.parent_id ?? null) ? undefined : getChannel(parentId);
 
   if (moves.length === 0) {

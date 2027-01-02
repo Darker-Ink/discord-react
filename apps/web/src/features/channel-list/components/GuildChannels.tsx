@@ -17,6 +17,7 @@ import { TaskProgress } from '@/features/server-guide/components/tasks/TaskProgr
 import { hasServerGuide } from '@/features/server-guide/lib/guideAccess';
 import { SERVER_GUIDE_PAGE } from '@/features/server-guide/lib/guidePage';
 import { BROWSER_PAGE } from '@/features/channel-browser/lib/pages';
+import { useChannelDrag } from '@/features/channel-list/hooks/useChannelDrag';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
 import { getBottomPadding, getItemHeight } from '@/features/channel-list/lib/rowHeights';
@@ -78,6 +79,15 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   const scrollToRow = (row: number, animate: boolean) => {
     listRef.current?.scrollToIndex({ section: 0, row, animate, padding: SCROLL_PADDING });
   };
+
+  const dragProps = useChannelDrag(items, (focusedId) => {
+    scrollToRow(
+      items.findIndex(({ id }) => id === focusedId),
+      false,
+    );
+
+    requestAnimationFrame(() => navigator.setFocus(focusedId));
+  });
 
   const showUnread = () => {
     if (hiddenUnread) {
@@ -195,7 +205,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
 
   return (
     <>
-      <div className={styles.container} onContextMenu={openContextMenu}>
+      <div className={styles.container} onContextMenu={openContextMenu} {...dragProps}>
         <UnreadBar
           position="top"
           isShown={hiddenUnread?.position === 'top'}

@@ -12,6 +12,7 @@ import type { ChannelItem } from '@/features/channel-list/lib/listItems';
 import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
 import { useHoverDelay } from '@/shared/hooks/useHoverDelay';
 import { usePostCounts } from '@/features/channel-list/hooks/usePostCounts';
+import { useChannelRow } from '@/features/channel-list/hooks/useChannelRow';
 import { ChannelActions } from './ChannelActions';
 import { ChannelMenu } from './ChannelMenu';
 import { ChannelName } from './ChannelName';
@@ -43,6 +44,7 @@ export const ChannelRow = memo(
     const iconLabel =
       hasThreads && channel.type === ChannelType.GuildText ? intl.string(t.CHANNEL_TOOLTIP_TEXT_ACTIVE_THREADS) : label;
 
+    const { dragProps, dragClassName } = useChannelRow(channel);
     const name = channel.name ?? '';
 
     const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
@@ -67,7 +69,9 @@ export const ChannelRow = memo(
             isSelected && styles.selected,
             isUnread && !isMuted && styles.unread,
             isMuted && !isSelected && styles.muted,
+            dragClassName,
           )}
+          dragProps={dragProps}
           href={getChannelPath(guild.id, channel.id)}
           label={getRowLabel({ channel, isUnread, mentionCount })}
           height={height}

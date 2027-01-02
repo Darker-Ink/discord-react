@@ -1,9 +1,18 @@
 import { isCategory, isVocal, type Channel, type ChannelGroup, type ChannelMove } from '@discord/core';
 
-export type MovePlace = 'first' | 'last';
+/** At an end of the list, or next to another channel in it. */
+export type MovePlace = 'first' | 'last' | { side: 'before' | 'after'; id: string };
 
-const insert = <Item>(items: Item[], item: Item, place: MovePlace) => {
-  return place === 'first' ? [item, ...items] : [...items, item];
+const insert = <Item>(items: Item[], item: Item, place: MovePlace, getId: (item: Item) => string | undefined) => {
+  if (place === 'first') {
+    return [item, ...items];
+  }
+
+  const index = place === 'last' ? -1 : items.findIndex((other) => getId(other) === place.id);
+
+  return index === -1 || place === 'last'
+    ? [...items, item]
+    : items.toSpliced(place.side === 'before' ? index : index + 1, 0, item);
 };
 
 /** Voice channels and all others are counted separately, each through the whole server. */
@@ -20,7 +29,7 @@ const moveCategory = (groups: ChannelGroup[], category: Channel, place: MovePlac
   }
 
   const rest = others.filter((group) => group !== moved);
-  const ordered = insert(rest, moved, place);
+  const ordered = insert(rest, moved, place, ({ category: other }) => other?.id);
   const channels = [withoutCategory, ...ordered].flatMap((group) => group.channels);
 
   return [
@@ -37,7 +46,7 @@ interface MoveTarget {
   place: MovePlace;
 }
 
-/** The changes to send to move a channel or category to the start or end of a list. */
+/** The changes to send to move a channel or category to another place. */
 export const createMoves = (groups: ChannelGroup[], channel: Channel, { parentId, place }: MoveTarget) => {
   if (isCategory(channel)) {
     return moveCategory(groups, channel, place);
@@ -46,7 +55,7 @@ export const createMoves = (groups: ChannelGroup[], channel: Channel, { parentId
   const ordered = groups.flatMap(({ category, channels }) => {
     const others = channels.filter((other) => other.id !== channel.id && isVocal(other) === isVocal(channel));
 
-    return (category?.id ?? null) === parentId ? insert(others, channel, place) : others;
+    return (category?.id ?? null) === parentId ? insert(others, channel, place, ({ id }) => id) : others;
   });
 
   const moves = getPositionChanges(ordered);

@@ -10,6 +10,7 @@ import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import type { CategoryItem } from '@/features/channel-list/lib/listItems';
+import { useChannelRow } from '@/features/channel-list/hooks/useChannelRow';
 import { CategoryMenu } from './CategoryMenu';
 import styles from './CategoryRow.module.css';
 
@@ -23,6 +24,7 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
     <CategoryMenu category={channel} guildId={guildId} onClose={onClose} />
   ));
 
+  const { dragProps, dragClassName } = useChannelRow(channel);
   const focusProps = useRovingFocus(channel.id);
   const { can } = usePermissions(channel.id);
   const toggle = () => void client.guilds.setCategoryCollapsed(guildId, channel.id, !isCollapsed);
@@ -30,8 +32,9 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
   return (
     <>
       <li
-        className={clsx(styles.row, isCollapsed && styles.collapsed, isMuted && styles.muted)}
+        className={clsx(styles.row, isCollapsed && styles.collapsed, isMuted && styles.muted, dragClassName)}
         style={{ height }}
+        {...dragProps}
         onContextMenu={openContextMenu}
       >
         <Clickable

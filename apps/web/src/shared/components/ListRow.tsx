@@ -23,8 +23,8 @@ export interface ListRowProps {
 
   rowRef?: Ref<HTMLLIElement>;
 
-  /** For things that are dragged here. */
-  dropProps?: Pick<HTMLAttributes<HTMLElement>, 'onDragOver' | 'onDragLeave' | 'onDrop'>;
+  /** For rows that are dragged, and for things that are dragged here. */
+  dragProps?: Pick<HTMLAttributes<HTMLElement>, 'draggable' | 'onDragOver' | 'onDragLeave' | 'onDrop'>;
 
   /** What screen readers say. */
   label: string;
@@ -65,7 +65,7 @@ export const ListRow = ({
   onClick,
   tooltip = null,
   rowRef,
-  dropProps,
+  dragProps,
   label,
   height,
   isSelected = false,
@@ -137,7 +137,7 @@ export const ListRow = ({
       onContextMenu={onContextMenu}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
-      {...dropProps}
+      {...dragProps}
     >
       <UnreadPill size="small" isUnread={isHighlighted || hasQuietUnread} isDimmed={isMuted} isQuiet={hasQuietUnread} />
       {leading}
