@@ -12,6 +12,7 @@ import { RequiredActionHost } from '@/features/account';
 import { FloatingCall, SoundGate } from '@/features/call';
 import { DiscoveryScreen } from '@/features/discovery';
 import { IncomingCalls } from '@/features/direct-calls';
+import { useUrgentMessage } from '@/features/message-modals';
 import { MessageRequestsScreen } from '@/features/message-requests';
 import { PendingServerScreen } from '@/features/pending-servers';
 import { PageMenuHost } from '@/features/page-menus';
@@ -43,6 +44,7 @@ const LoggedInScreens = () => {
   const isReady = useClientStore('session', (session) => session.isReady);
 
   useBadge();
+  useUrgentMessage();
 
   return (
     <>

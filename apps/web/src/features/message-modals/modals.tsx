@@ -30,8 +30,9 @@ export const messageModals = {
     import('./components/AddToFavoritesModal').then((module) => module.AddToFavoritesModal),
   ),
 
-  /** For the system DM that Discord marks as urgent. */
-  urgentMessage: defineModal(() =>
-    import('./components/UrgentMessageModal').then((module) => module.UrgentMessageModal),
+  /** For the system DM that Discord marks as urgent. Only its button closes it. */
+  urgentMessage: defineModal(
+    () => import('./components/UrgentMessageModal').then((module) => module.UrgentMessageModal),
+    { onCloseRequest: () => {} },
   ),
 };

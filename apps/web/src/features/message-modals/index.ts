@@ -22,3 +22,4 @@ export type { HiddenMedia } from './components/MarkAsNotSensitiveModal';
 export type { MediaAccess } from './components/WhyMediaIsHiddenModal';
 export { addBookmark, addReminder, removeBookmark, removeReminder } from './lib/reminders';
 export { renderReminderItems } from './lib/renderReminderItems';
+export { useUrgentMessage } from './hooks/useUrgentMessage';
