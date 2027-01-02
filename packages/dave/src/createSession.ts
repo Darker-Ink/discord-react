@@ -67,13 +67,13 @@ export const createSession = (dave: Dave, { version, groupId, userId }: SessionO
         return 'ignored';
       }
 
-      return rosterUpdate ? 'applied' : 'failed';
+      return rosterUpdate;
     },
 
     processWelcome: (data, userIds) => {
       recognize(userIds);
 
-      return session.ProcessWelcome(data) ? 'applied' : 'failed';
+      return session.ProcessWelcome(data);
     },
 
     getKeys: (id): Keys => ({ ratchet: session.GetKeyRatchet(id) }),

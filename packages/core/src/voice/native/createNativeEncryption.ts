@@ -1,7 +1,8 @@
 import { VoiceOpcode } from '@core/constants';
+import { createMemberKeys } from '@core/voice/e2ee/createMemberKeys';
 import { createEncryptionRules } from '@core/voice/e2ee/createRules';
 import { readEncryptionMessage } from '@core/voice/e2ee/readMessage';
-import type { Encryption, EncryptionSetup } from '@core/voice/e2ee/types';
+import type { Encryption, EncryptionSetup, MemberKeyChanges } from '@core/voice/e2ee/types';
 import { createGuard } from './createGuard';
 import type { NativeConnection } from './types';
 
@@ -16,6 +17,11 @@ export const createNativeEncryption = (connection: NativeConnection, setup: Encr
   const { groupId, send, sendBinary, onFail, onChange } = setup;
   const { isAllowed, reportInvalid, resetInvalid } = createEncryptionRules(setup);
   const { guard, stop } = createGuard();
+
+  const memberKeys = createMemberKeys();
+  let state = { version: 0, epochAuthenticator: '' };
+
+  const report = () => onChange({ ...state, memberKeys: memberKeys.get() });
 
   const execute = (transitionId: number) => connection.executeSecureFramesTransition(transitionId, () => undefined);
 
@@ -55,9 +61,11 @@ export const createNativeEncryption = (connection: NativeConnection, setup: Encr
 
   /** `retry` is for when the module couldn't use what the server sent. */
   const handleProcessed = (transitionId: number, retry: (version: number) => void) => {
-    return guard((isApplied: boolean, version: number) => {
+    return guard((isApplied: boolean, version: number, roster?: { changes: MemberKeyChanges }) => {
       if (isApplied) {
         resetInvalid();
+        memberKeys.change(roster?.changes ?? {});
+        report();
         sendReady(transitionId);
       } else if (reportInvalid(transitionId)) {
         retry(version);
@@ -66,7 +74,10 @@ export const createNativeEncryption = (connection: NativeConnection, setup: Encr
   };
 
   connection.setSecureFramesStateUpdateCallback(
-    guard(({ version, epochAuthenticator }) => onChange({ version, epochAuthenticator })),
+    guard(({ version, epochAuthenticator }) => {
+      state = { version, epochAuthenticator };
+      report();
+    }),
   );
 
   return {

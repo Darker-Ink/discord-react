@@ -1,6 +1,7 @@
 import type { ScreenSourceKind } from '@core/desktop';
 import type { LevelListener } from '@core/types';
 import type { VoiceDevice } from '@core/voice/browser';
+import type { MemberKeyChanges } from '@core/voice/e2ee/types';
 
 /**
  * Discord's own voice module, the way the desktop app gives it to the page. Names and values are the module's.
@@ -139,8 +140,8 @@ export interface NativeDesktopSource {
 /** What the user picked with `pickSource`. */
 export const PICKED_SOURCE: NativeDesktopSource = { type: 'prepicked', sourceId: '0' };
 
-/** What the module says about a commit or welcome: whether it worked, and the version of the group. */
-type ProcessedListener = (isApplied: boolean, version: number) => void;
+/** What the module says about a commit or welcome: whether it worked, the version of the group and who's in it now. */
+type ProcessedListener = (isApplied: boolean, version: number, roster?: { changes: MemberKeyChanges }) => void;
 
 export interface NativeConnection {
   destroy: () => void;

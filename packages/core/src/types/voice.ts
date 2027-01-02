@@ -59,6 +59,9 @@ export interface EncryptionState {
 
   /** Everyone in the call has the same one, so they can compare it. Empty without encryption. */
   epochAuthenticator: string;
+
+  /** The public keys of everyone in the group in base64, by user id. */
+  memberKeys: Record<string, string>;
 }
 
 /** A connection to a voice server. */

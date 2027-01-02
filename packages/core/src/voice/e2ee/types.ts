@@ -30,6 +30,9 @@ export interface FrameCryptor {
   destroy: () => void;
 }
 
+/** The public keys that changed, by user id. Null or an empty one is for someone who left the group. */
+export type MemberKeyChanges = Record<string, ArrayBuffer | Uint8Array | null>;
+
 /** The user's place in the group of everyone in a call. All of them have to agree on who's in it. */
 export interface EncryptionSession {
   /** For a new version of the protocol within the same group. */
@@ -44,11 +47,11 @@ export interface EncryptionSession {
   /** Returns what to answer, or null when there's nothing to. `userIds` are the ones that may be in the group. */
   processProposals: (data: Uint8Array, userIds: string[]) => Uint8Array | null;
 
-  /** `ignored` is for one of another group. */
-  processCommit: (data: Uint8Array) => 'applied' | 'ignored' | 'failed';
+  /** `ignored` is for one of another group, null for one that failed. */
+  processCommit: (data: Uint8Array) => MemberKeyChanges | 'ignored' | null;
 
-  /** The user was added to a group. */
-  processWelcome: (data: Uint8Array, userIds: string[]) => 'applied' | 'failed';
+  /** The user was added to a group. Null when that failed. */
+  processWelcome: (data: Uint8Array, userIds: string[]) => MemberKeyChanges | null;
 
   /** From the newest epoch. */
   getKeys: (userId: string) => FrameKeys;

@@ -1,5 +1,6 @@
 import { VoiceOpcode } from '@core/constants';
 import { toBase64 } from '@core/lib';
+import { createMemberKeys } from './createMemberKeys';
 import { createEncryptionRules } from './createRules';
 import { readEncryptionMessage, type EpochPayload, type TransitionPayload } from './readMessage';
 import type { Encryption, EncryptionLibrary, EncryptionSession, EncryptionSetup, FrameCryptor } from './types';
@@ -24,6 +25,7 @@ export const createEncryption = (options: EncryptionOptions): Encryption => {
   const { isAllowed, reportInvalid, resetInvalid } = createEncryptionRules(options);
 
   let session: EncryptionSession | null = null;
+  let memberKeys = createMemberKeys();
 
   /** Of the group. */
   let version = 0;
@@ -46,6 +48,7 @@ export const createEncryption = (options: EncryptionOptions): Encryption => {
     onChange({
       version: next,
       epochAuthenticator: next > 0 && session ? toBase64(session.getEpochAuthenticator()) : '',
+      memberKeys: next > 0 && session ? memberKeys.get() : {},
     });
   };
 
@@ -71,6 +74,7 @@ export const createEncryption = (options: EncryptionOptions): Encryption => {
   const startGroup = (next: number) => {
     version = next;
     session?.destroy();
+    memberKeys = createMemberKeys();
     session = library.createSession({ version: next, groupId, userId });
 
     // It's only sent once, and later groups have the same one.
@@ -97,18 +101,26 @@ export const createEncryption = (options: EncryptionOptions): Encryption => {
   };
 
   const handleCommit = (transitionId: number, data: Uint8Array) => {
-    const result = session?.processCommit(data) ?? 'failed';
+    const changes = session?.processCommit(data);
 
-    if (result === 'applied') {
+    if (changes === 'ignored') {
+      return;
+    }
+
+    if (changes) {
+      memberKeys.change(changes);
       resetInvalid();
       prepare(transitionId, version);
-    } else if (result === 'failed' && reportInvalid(transitionId)) {
+    } else if (reportInvalid(transitionId)) {
       start(version);
     }
   };
 
   const handleWelcome = (transitionId: number, data: Uint8Array) => {
-    if (session?.processWelcome(data, getUserIds()) === 'applied') {
+    const changes = session?.processWelcome(data, getUserIds());
+
+    if (changes) {
+      memberKeys.change(changes);
       resetInvalid();
       prepare(transitionId, version);
     } else if (reportInvalid(transitionId) && session) {
