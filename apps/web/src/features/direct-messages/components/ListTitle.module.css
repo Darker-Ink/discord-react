@@ -30,6 +30,7 @@
   opacity: 0;
 }
 
-.title:is(:hover, :focus-within) .more {
+.title:is(:hover, :focus-within) .more,
+.actions .selected {
   opacity: 1;
 }

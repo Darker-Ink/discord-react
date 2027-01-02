@@ -1,11 +1,11 @@
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Heading, MoreHorizontalIcon, PlusMediumIcon } from 'discord-mana';
+import { Heading, PlusMediumIcon } from 'discord-mana';
 import { openNewMessage } from '@/features/dms';
 import { RowAction } from '@/shared/components/RowAction';
+import { ListOptions } from './ListOptions';
 import styles from './ListTitle.module.css';
 
-/** What's behind "More" doesn't exist yet. */
 export const ListTitle = () => (
   <div className={styles.title}>
     <Heading className={styles.label} variant="body-sm/medium" color="none">
@@ -13,11 +13,7 @@ export const ListTitle = () => (
     </Heading>
 
     <div className={styles.actions}>
-      <RowAction
-        className={clsx(styles.action, styles.more)}
-        icon={MoreHorizontalIcon}
-        label={intl.string(t.CLEAN_UP_INACTIVE_GDMS_MORE_TOOLTIP)}
-      />
+      <ListOptions className={clsx(styles.action, styles.more)} selectedClassName={styles.selected} />
 
       <RowAction
         className={styles.action}

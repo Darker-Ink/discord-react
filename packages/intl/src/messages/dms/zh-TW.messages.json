@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "悄悄退出 {count, number} 個群組訊息",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "悄悄退出群組訊息",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "已離開 {count, number} 個群組訊息",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "清理群組訊息...",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "私人訊息選項",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "清理群組訊息的速度太快了，請稍後再試一次。",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "清理群組訊息的速度太快了，請 {seconds, number} 秒後再試一次。",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "全選",

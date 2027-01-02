@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Непомітно вийти з # групового чату} few {Непомітно вийти з # групових чатів} many {Непомітно вийти з # групових чатів} other {Непомітно вийти з # групового чату}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Непомітно вийти з групових чатів",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Ви вийшли з # групового чату} few {Ви вийшли з # групових чатів} many {Ви вийшли з # групових чатів} other {Ви вийшли з # групового чату}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Прибрати групові чати…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Параметри приватних повідомлень",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Ви прибираєте групові чати надто швидко. Зачекайте трохи та спробуйте ще раз.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Ви прибираєте групові чати надто швидко. Спробуйте ще раз через {seconds, plural, one {# секунду} few {# секунди} many {# секунд} other {# секунди}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Вибрати все",

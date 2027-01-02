@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, number}Abandonar MD en grupo en silencio",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Abandonar los MD en grupo en silencio",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, number}Has abandonado MD en grupo",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Limpia los MD en grupo...",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Opciones de mensajes directos",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Estás limpiando los MD en grupo demasiado rápido. Espera un momento y vuelve a intentarlo.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Estás limpiando los MD en grupo demasiado rápido. Vuelve a intentarlo dentro de {seconds, plural, one {# segundo} other {# segundos}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Seleccionar todo",

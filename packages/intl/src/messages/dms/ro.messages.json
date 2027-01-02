@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Părăsește discret # DM de grup} other {Părăsește discret # DM-uri de grup}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Părăsește discret DM-urile de grup",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Ai părăsit # DM de grup} other {Ai părăsit # DM-uri de grup}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Curăță DM-urile de grup…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Opțiuni pentru mesaje directe",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Cureți DM-urile de grup prea repede. Așteaptă puțin și încearcă din nou.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Cureți DM-urile de grup prea repede. Încearcă din nou peste {seconds, plural, one {# secundă} other {# secunde}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Selectează tot",

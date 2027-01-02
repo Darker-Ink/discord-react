@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Lämna # grupp-DM tyst} other {Lämna # grupp-DM:er tyst}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Lämna grupp-DM:er tyst",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Lämnade # grupp-DM} other {Lämnade # grupp-DM:er}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Rensa upp grupp-DM:er …",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Alternativ för direktmeddelanden",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Du rensar grupp-DM:er för snabbt. Vänta en stund och försök igen.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Du rensar grupp-DM:er för snabbt. Försök igen om {seconds, plural, one {# sekund} other {# sekunder}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Välj alla",

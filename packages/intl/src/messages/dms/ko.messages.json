@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, number}개 그룹 DM에서 조용히 나가기",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "그룹 DM에서 조용히 나가기",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, number}개 그룹 DM에서 나갔습니다",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "그룹 DM 정리 중…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "DM 옵션",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "그룹 DM을 너무 빨리 정리하고 있어요. 잠시 후 다시 시도해 주세요.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "그룹 DM을 너무 빨리 정리하고 있습니다. {seconds, number}초 후에 다시 시도해 주세요.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "모두 선택",

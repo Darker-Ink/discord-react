@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "悄然退出 {count, number} 个群组私信",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "悄然退出群组私信",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "已悄然退出 {count, number} 个群组私信",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "清理群组私信……",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "私信选项",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "您清理群组私信操作过快，请稍后重试。",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "清理群组私信操作过快，请在 {seconds, number} 秒后重试。",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "全选",

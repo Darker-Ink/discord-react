@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, number}件のグループDMから通知せずに退出",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "グループDMを通知せずに退出",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, number}件のグループDMから退出しました",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "グループDMをクリーンアップ…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "ダイレクトメッセージのオプション",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "グループDMのクリーンアップが早すぎます。少し待ってからもう一度お試しください。",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "グループDMのクリーンアップが早すぎます。{seconds, number}秒後にもう一度お試しください。",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "すべて選択",

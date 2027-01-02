@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {# Gruppenchat still verlassen} other {# Gruppenchats still verlassen}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Gruppenchats still verlassen",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {# Gruppenchat verlassen} other {# Gruppenchats verlassen}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Räume Gruppenchats auf …",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Optionen für Direktnachrichten",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Du räumst Gruppenchats zu schnell auf. Bitte warte einen Moment und versuch es erneut.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Du räumst Gruppenchats zu schnell auf. Versuche es in {seconds, plural, one {# Sekunde} other {# Sekunden}} erneut.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Alles auswählen",

@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "Покинуть {count, plural, one {# групповой чат} few {# групповых чата} other {# групповых чатов}} без уведомления",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Покинуть групповые чаты без уведомления",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "Вы покинули {count, plural, one {# групповой чат} few {# групповых чата} other {# групповых чатов}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Почистить групповые чаты...",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Настройки личных сообщений",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Вы слишком быстро выходите из групповых чатов. Немного подождите и попробуйте ещё раз.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Вы слишком быстро выходите из групповых чатов. Попробуйте ещё раз через {seconds, plural, one {# секунду} few {# секунды} many {# секунд} other {# секунды}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Выбрать все",

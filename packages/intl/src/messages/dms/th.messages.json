@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "ออกจาก DM กลุ่ม {count, number} กลุ่มแบบเงียบๆ",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "ออกจาก DM กลุ่ม แบบเงียบๆ",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "ออกจากกลุ่มข้อความส่วนตัว {count, number} กลุ่มแล้ว",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "ล้าง DM กลุ่ม…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "ตัวเลือกข้อความส่วนตัว",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "คุณกำลังล้าง DM กลุ่มเร็วเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "คุณกำลังล้าง DM กลุ่มเร็วเกินไป โปรดลองอีกครั้งใน {seconds, number} วินาที",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "เลือกทั้งหมด",

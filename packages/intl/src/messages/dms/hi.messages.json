@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, number} ग्रुप DM से चुपचाप बाहर निकलें",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "ग्रुप DM से चुपचाप बाहर निकलें",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, number} ग्रुप DM से बाहर निकल गए",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "ग्रुप DMs साफ़ करें…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "डायरेक्ट मैसेज के ऑप्शन",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "आप बहुत तेज़ी से ग्रुप DM साफ़ कर रहे हैं. कृपया थोड़ा इंतज़ार करें और दोबारा कोशिश करें.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "आप बहुत तेज़ी से ग्रुप DMs साफ़ कर रहे हैं. {seconds, number} सेकंड में दोबारा कोशिश करें.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "सभी को सलेक्ट करें",

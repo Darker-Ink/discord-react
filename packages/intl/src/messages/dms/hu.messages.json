@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, number} csoportos DM néma elhagyása",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Csoportos DM-ek néma elhagyása",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, number} elhagyott csoportos DM",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Csoportos DM-ek megtisztítása…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Közvetlen üzenetek beállításai",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Túl gyorsan tisztítod meg a csoportos DM-eket. Várj egy kicsit, majd próbáld újra.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Túl gyorsan tisztítod meg a csoportos DM-eket. Próbáld újra {seconds, number} másodperc múlva.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Összes kiválasztása",

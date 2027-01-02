@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Напусни # директно съобщение към група без известие} other {Напусни # директни съобщения към група без известие}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Напусни група за директни съобщения без известие",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Напусна # директно съобщение към група} other {Напусна # директни съобщения към група}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Изчистване на директни съобщения към група…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Опции за директни съобщения",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Изтриваш директни съобщения към група твърде бързо. Моля, изчакай малко и опитай отново.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Изтриваш директни съобщения към група твърде бързо. Опитай отново след {seconds, plural, one {# секунда} other {# секунди}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Избери всичко",

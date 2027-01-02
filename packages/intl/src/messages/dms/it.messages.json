@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "Esci silenziosamente da {count, number} chat di gruppo",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Esci silenziosamente dalle chat di gruppo",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {# chat di gruppo lasciata} other {# chat di gruppo lasciate}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Pulisci le chat di gruppo...",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Opzioni dei messaggi diretti",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Stai pulendo le chat di gruppo troppo velocemente. Attendi un attimo e riprova.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Stai pulendo le chat di gruppo troppo velocemente. Riprova tra {seconds, plural, one {# secondo} other {# secondi}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Seleziona tutto",

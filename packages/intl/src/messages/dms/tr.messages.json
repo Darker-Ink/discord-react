@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, number} Grup DM'sinden Sessizce Ayrıl",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Grup DM'lerinden Sessizce Ayrıl",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, number} Grup DM'sinden ayrıldın",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Grup DM'lerini temizle…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Direkt Mesajlar Seçenekleri",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Grup DM'lerini çok hızlı temizliyorsun. Lütfen biraz bekle ve tekrar dene.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Grup DM'lerini çok hızlı temizliyorsun. {seconds, number} saniye sonra tekrar dene.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Hepsini Seç",

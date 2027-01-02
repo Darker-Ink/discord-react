@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Forlad # gruppe-DM lydløst} other {Forlad # gruppe-DM'er lydløst}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Forlad gruppe-DM'er lydløst",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Forlod # gruppe-DM} other {Forlod # gruppe-DM'er}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Ryd op i gruppe-DM'er …",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Valgmuligheder for direkte beskeder",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Du rydder for hurtigt op i gruppe-DM'er. Vent et øjeblik, og prøv igen.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Du rydder for hurtigt op i gruppe-DM'er. Prøv igen om {seconds, plural, one {# sekund} other {# sekunder}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Vælg alle",

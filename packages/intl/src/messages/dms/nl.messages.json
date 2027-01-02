@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {# groeps-pb in stilte verlaten} other {# groeps-pb's in stilte verlaten}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Groeps-pb's stil verlaten",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {# groeps-pb verlaten} other {# groeps-pb's verlaten}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Groeps-pb's opschonen…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Opties voor privéberichten",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Je schoont groeps-pb's te snel op. Wacht even en probeer het opnieuw.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Je schoont groeps-pb's te snel op. Probeer het over {seconds, plural, one {# seconde} other {# seconden}} opnieuw.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Alles selecteren",

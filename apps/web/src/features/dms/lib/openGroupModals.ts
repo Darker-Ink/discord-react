@@ -46,3 +46,6 @@ export const openLeaveGroup = (channel: Channel, options?: { isSilent?: boolean 
 };
 
 export const openInviteList = (channel: Channel) => inviteModals.inviteList.open({ channelId: channel.id });
+
+/** Leaves several groups at once that have been quiet for long. */
+export const openCleanUpGroups = () => dmModals.cleanUpGroups.open({ groups: getGroups() });

@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Potichu opustit # skupinovou PZ} few {Potichu opustit # skupinové PZ} other {Potichu opustit # skupinových PZ}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Opustit skupinové PZ potichu",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Opuštěna # skupinová PZ} few {Opuštěny # skupinové PZ} other {Opuštěno # skupinových PZ}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Vyčistit skupinové PZ…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Možnosti přímých zpráv",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Skupinové PZ čistíš příliš rychle. Chvíli počkej a zkus to znovu.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Skupinové PZ čistíš příliš rychle. Zkus to znovu za {seconds, number} s.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Vybrat vše",

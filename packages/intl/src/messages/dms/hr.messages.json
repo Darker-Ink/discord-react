@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Tiho napusti # grupnu direktnu poruku} few {Tiho napusti # grupne direktne poruke} other {Tiho napusti # grupnih direktnih poruka}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Tiho napusti grupne direktne poruke",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Napustio/la si # grupnu direktnu poruku} few {Napustio/la si # grupne direktne poruke} other {Napustio/la si # grupnih direktnih poruka}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Obriši grupne direktne poruke…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Opcije za direktne poruke",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Prebrzo brišeš grupne direktne poruke. Pričekaj trenutak i pokušaj ponovno.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Prebrzo brišeš grupne direktne poruke. Pokušaj ponovno za {seconds, plural, one {# sekundu} few {# sekunde} other {# sekundi}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Odaberi sve",

@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Salir del grupo de MD # sin avisar} other {Salir de los grupos de MD # sin avisar}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Salir del grupo de MD sin avisar",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Saliste del grupo de MD #} other {Saliste de los grupos de MD #}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Organizar grupos de MD…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Opciones de mensajes directos",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Estás organizando los grupos de MD demasiado rápido. Espera un momento e inténtalo de nuevo.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Estás organizando los grupos de MD demasiado rápido. Inténtalo de nuevo en {seconds, plural, one {# segundo} other {# segundos}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Seleccionar todo",

@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "Rời {count, number} DM Nhóm trong im lặng",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Rời DM Nhóm trong im lặng",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "Đã rời {count, number} DM Nhóm",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Dọn dẹp DM Nhóm…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Tùy chọn tin nhắn trực tiếp",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Bạn đang dọn dẹp DM Nhóm quá nhanh. Vui lòng chờ một lát rồi thử lại.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Bạn đang dọn dẹp DM Nhóm quá nhanh. Hãy thử lại sau {seconds, number} giây.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Chọn Tất Cả",

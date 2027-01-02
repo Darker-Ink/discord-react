@@ -20,6 +20,8 @@ export default defineMessages({
     '{count, plural, one {Leave # Group DM Silently} other {Leave # Group DMs Silently}}',
   CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY: 'Leave Group DMs Silently',
   CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST: '{count, plural, one {Left # Group DM} other {Left # Group DMs}}',
+  CLEAN_UP_INACTIVE_GDMS_MENU_ITEM: 'Clean up Group DMs…',
+  CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL: 'Direct Messages options',
   CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST:
     'You’re cleaning up Group DMs too quickly. Please wait a moment and try again.',
   CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST:

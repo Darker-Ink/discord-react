@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "Poistu {count, number} ryhmäkeskustelusta hiljaisesti",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Poistu ryhmäkeskusteluista hiljaisesti",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "Poistuttu {count, number} ryhmäkeskustelusta",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Tyhjennä ryhmäkeskustelut…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Yksityisviestiasetukset",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Tyhjennät ryhmäkeskusteluja liian nopeasti. Odota hetki ja yritä uudelleen.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Tyhjennät ryhmäkeskusteluja liian nopeasti. Yritä uudelleen {seconds, number} sekunnin kuluttua.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Valitse kaikki",

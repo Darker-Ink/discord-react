@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "Tyliai išeiti iš {count, plural, one {# grupinės AŽ} other {# grupinių AŽ}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Tyliai išeiti iš grupinės AŽ",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "Išėjai iš {count, plural, one {# grupinės AŽ} other {# grupinių AŽ}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Išvalyti grupines AŽ…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Asmeninių žinučių parinktys",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Grupines AŽ valai per greitai. Šiek tiek palauk ir pabandyk dar kartą.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Grupines AŽ valai per greitai. Pabandyk dar kartą po {seconds, number} sek.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Pasirinkti viską",

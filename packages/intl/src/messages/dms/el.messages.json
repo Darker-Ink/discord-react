@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Αποχώρησε σιωπηλά από # Ομαδικό ΑΜ} other {Αποχώρησε σιωπηλά από # Ομαδικά ΑΜ}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Αποχώρησε σιωπηλά από τα Ομαδικά ΑΜ",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Αποχώρησες από # Ομαδικό ΑΜ} other {Αποχώρησες από # Ομαδικά ΑΜ}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Εκκαθάριση Ομαδικών ΑΜ…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Επιλογές άμεσων μηνυμάτων",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Κάνεις εκκαθάριση στα Ομαδικά ΑΜ πολύ γρήγορα. Περίμενε λίγο και προσπάθησε ξανά.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Κάνεις εκκαθάριση στα Ομαδικά ΑΜ πολύ γρήγορα. Προσπάθησε ξανά σε {seconds, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Επιλογή όλων",

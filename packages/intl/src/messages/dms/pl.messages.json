@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Opuść # prywatną rozmowę grupową po cichu} few {Opuść # prywatne rozmowy grupowe po cichu} many {Opuść # prywatnych rozmów grupowych po cichu} other {Opuść # prywatnej rozmowy grupowej po cichu}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Opuść prywatne rozmowy grupowe po cichu",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {Opuszczono # prywatną rozmowę grupową} few {Opuszczono # prywatne rozmowy grupowe} many {Opuszczono # prywatnych rozmów grupowych} other {Opuszczono # prywatnej rozmowy grupowej}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Uporządkuj prywatne rozmowy grupowe…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Opcje prywatnych wiadomości",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Porządkujesz prywatne rozmowy grupowe zbyt szybko. Odczekaj chwilę i spróbuj ponownie.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Porządkujesz prywatne rozmowy grupowe zbyt szybko. Spróbuj ponownie za {seconds, plural, one {# sekundę} few {# sekundy} many {# sekund} other {# sekundy}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Wybierz wszystko",

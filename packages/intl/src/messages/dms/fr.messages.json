@@ -13,6 +13,8 @@
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA": "{count, plural, one {Quitter # Groupe privé silencieusement} other {Quitter # Groupes privés silencieusement}}",
   "CLEAN_UP_INACTIVE_GDMS_LEAVE_CTA_EMPTY": "Quitter les groupes privés silencieusement",
   "CLEAN_UP_INACTIVE_GDMS_LEAVING_TOAST": "{count, plural, one {# groupe privé quitté} other {# groupes privés quittés}}",
+  "CLEAN_UP_INACTIVE_GDMS_MENU_ITEM": "Nettoyage des Groupes privés…",
+  "CLEAN_UP_INACTIVE_GDMS_MORE_A11Y_LABEL": "Options des Messages privés",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_FALLBACK_TOAST": "Tu supprimes les Groupes privés trop rapidement. Merci d'attendre un instant et de réessayer.",
   "CLEAN_UP_INACTIVE_GDMS_RATE_LIMITED_TOAST": "Tu supprimes les Groupes privés trop rapidement. Réessaie dans {seconds, plural, one {# seconde} other {# secondes}}.",
   "CLEAN_UP_INACTIVE_GDMS_SELECT_ALL": "Tout sélectionner",
