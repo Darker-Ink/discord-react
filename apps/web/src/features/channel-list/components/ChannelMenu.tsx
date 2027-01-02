@@ -4,6 +4,7 @@ import {
   getOverride,
   isVocal,
   Permissions,
+  STAGE_MODERATOR_PERMISSIONS,
   type Channel,
   type Guild,
 } from '@discord/core';
@@ -12,6 +13,7 @@ import { Menu, MenuCheckboxItem, MenuGroup, MenuItem, StarIcon } from 'discord-m
 import { openChannelSettings } from '@/features/channel-settings';
 import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
 import { openInvite } from '@/features/invites';
+import { renderEndStageItem } from '@/features/stages';
 import { openVoiceChat } from '@/features/voice';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
@@ -44,7 +46,13 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const status = useClientStore('voiceChannels', ({ info }) => info[guild.id]?.[channel.id]?.status) ?? undefined;
   const isConnected = useClientStore('ownVoice', ({ channelId }) => channelId === channel.id);
 
+  // An event has its own way to end it.
+  const hasStage = useClientStore('stageInstances', ({ stageInstances: { [channel.id]: stage } }) => {
+    return stage !== undefined && !stage.guild_scheduled_event_id;
+  });
+
   const isVoice = isVocal(channel);
+  const canEndStage = hasStage && can(STAGE_MODERATOR_PERMISSIONS);
   const canManage = can(Permissions.ManageChannels);
   const canCreateSame = isVoice || channel.type === ChannelType.GuildText;
 
@@ -61,6 +69,8 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
       onClose={onClose}
       onSelect={onClose}
     >
+      <MenuGroup>{canEndStage && renderEndStageItem(channel)}</MenuGroup>
+
       <MenuGroup>
         <MenuItem
           id="mark-read"

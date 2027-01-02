@@ -1,6 +1,7 @@
 import { ChannelType, getJoinProblem, isBlocked, isBlockedOrIgnored, type Channel } from '@discord/core';
 import { navigate } from 'wouter/use-browser-location';
 import { channelModals } from '@/features/channels';
+import { openStageFull } from '@/features/stages';
 import { voiceModals } from '@/features/voice/modals';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -78,7 +79,7 @@ const connect = (channel: Channel) => {
 
   const problem = getJoinProblem(client.stores, client.permissions, channel);
 
-  if (problem === 'full') {
+  if (problem === 'full' && !(channel.type === ChannelType.GuildStageVoice && openStageFull(channel))) {
     void channelModals.voiceChannelFull.open();
   }
 

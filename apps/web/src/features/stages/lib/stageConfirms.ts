@@ -16,19 +16,24 @@ export const endStageOnLeave = defineConfirm(({ channelId, onLeave }: { channelI
   },
 }));
 
-/** Asked when the last speaker moves to the audience. */
-export const endStageWithoutSpeakers = defineConfirm(({ channelId }: { channelId: string }) => ({
+/** Asked when a moderator ends it from the list of channels. */
+export const endStage = defineConfirm(({ channelId }: { channelId: string }) => ({
   title: intl.string(t.END_STAGE_TITLE),
   subtitle: intl.string(t.EXPLICIT_END_STAGE_SUBTITLE),
   confirmText: intl.string(t.END_STAGE),
   onConfirm: () => client.stages.end(channelId),
 }));
 
+/** Asked when a moderator ends it from inside, which also disconnects them. */
 export const endStageForEveryone = defineConfirm(({ channelId }: { channelId: string }) => ({
   title: intl.string(t.END_EVENT_STAGE_CONFIRMATION_TITLE),
   subtitle: intl.string(t.END_EVENT_STAGE_CONFIRMATION_SUBTITLE),
   confirmText: intl.string(t.END_STAGE),
-  onConfirm: () => client.stages.end(channelId),
+
+  onConfirm: async () => {
+    await client.stages.end(channelId);
+    client.voice.leave();
+  },
 }));
 
 /** Discord shows its boost artwork here, which only makes sense next to an offer to boost. */

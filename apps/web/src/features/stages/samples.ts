@@ -11,7 +11,7 @@ export const samples: ModalSamples = {
     'Edit stage': () => stageModals.topic.open({ channelId: stage.id, topic: 'Ask the team anything' }),
 
     'End stage when leaving': () => stageModals.endStageOnLeave.open({ channelId: stage.id, onLeave: () => {} }),
-    'End stage without speakers': () => stageModals.endStageWithoutSpeakers.open({ channelId: stage.id }),
+    'End stage without speakers': () => stageModals.endStage.open({ channelId: stage.id }),
     'End stage for everyone': () => stageModals.endStageForEveryone.open({ channelId: stage.id }),
     'Invited to speak': () => stageModals.speakInvite.open({ channel: stage }),
     'Welcome to stages': () => stageModals.welcome.open(),
