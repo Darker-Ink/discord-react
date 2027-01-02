@@ -27,3 +27,4 @@ export { renderCameraPreviewItem } from './lib/renderCameraPreviewItem';
 export { startSuggestingDevices } from './lib/suggestDevices';
 export { startWatchingFullStreams } from './lib/watchFullStreams';
 export { startWatchingDeniedDevices } from './lib/watchDeniedDevices';
+export { renderVerificationItem } from './lib/verification/renderVerificationItem';

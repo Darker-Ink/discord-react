@@ -28,6 +28,7 @@ export const useVoiceItems = (user: User, guildId: string | null, channelId: str
   const { volume, isMuted, isSoundboardMuted } = useUserVolume(userId);
   const isVideoDisabled = useClientStore('callVideos', ({ disabledUserIds }) => disabledUserIds.has(userId));
   const { can } = usePermissions(channel?.id);
+  const isEncrypted = useClientStore('rtcConnections', ({ voice }) => (voice?.encryption?.version ?? 0) > 0);
 
   if (!state || !channel) {
     return {};
@@ -38,33 +39,37 @@ export const useVoiceItems = (user: User, guildId: string | null, channelId: str
   const isHere = channel.id === channelId;
   const canModerate = guildId !== null && can(Permissions.ViewChannel);
 
-  const ownSound = [
+  const ownMute = (
     <MenuCheckboxItem
       key="mute"
       id="mute"
       label={intl.string(t.SOUND_MUTE)}
       checked={isOwnMuted}
       action={client.voice.toggleSelfMute}
-    />,
+    />
+  );
 
+  const ownDeafen = (
     <MenuCheckboxItem
       key="deafen"
       id="deafen"
       label={intl.string(t.DEAFEN)}
       checked={own.selfDeaf}
       action={client.voice.toggleSelfDeaf}
-    />,
-  ];
+    />
+  );
 
-  const theirSound = [
+  const theirMute = (
     <MenuCheckboxItem
       key="mute"
       id="mute"
       label={intl.string(t.SOUND_MUTE)}
       checked={isMuted}
       action={() => client.voice.setMuted(userId, !isMuted)}
-    />,
+    />
+  );
 
+  const theirSound = [
     <MenuCheckboxItem
       key="soundboard-sound-mute"
       id="soundboard-sound-mute"
@@ -127,7 +132,12 @@ export const useVoiceItems = (user: User, guildId: string | null, channelId: str
         onChange: (next) => client.voice.setVolume(userId, next),
       }),
 
-    sound: isHere && (isSelf ? ownSound : theirSound),
+    mute: isHere && (isSelf ? ownMute : theirMute),
+
+    /** Whether there's a code to compare with them. */
+    isVerifiable: isHere && !isSelf && !isStage && isEncrypted && own.channelId === channelId,
+
+    sound: isHere && (isSelf ? ownDeafen : theirSound),
     move: guildId !== null && renderMoveItem(guildId, channel, userId),
 
     serverMute: canModerate && !isInAudience && can(Permissions.MuteMembers) && (

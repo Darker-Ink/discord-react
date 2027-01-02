@@ -10,6 +10,7 @@ import { useModerationItems } from '@/features/user-menu/hooks/useModerationItem
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
 import { useVoiceItems } from '@/features/user-menu/hooks/useVoiceItems';
+import { renderVerificationItem } from '@/features/voice';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { useChannel } from '@/shared/hooks/useEntities';
 
@@ -65,6 +66,8 @@ export const GuildUserMenu = ({ user, guildId, channelId, callItems, onClose }: 
       <MenuGroup>{spotify.music}</MenuGroup>
 
       <MenuGroup>
+        {voice.mute}
+        {voice.isVerifiable && renderVerificationItem(user)}
         {voice.sound}
         {callItems?.focus}
         {moderation.nickname}

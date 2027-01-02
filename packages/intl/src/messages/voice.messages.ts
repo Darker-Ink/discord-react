@@ -50,6 +50,9 @@ export default defineMessages({
     'A new code is generated when people join or leave this call. [Learn more about end-to-end encryption.]({helpArticle})',
   E2EE_CONNECTION: 'Connection',
   E2EE_END_TO_END_ENCRYPTED: 'End-to-end encrypted',
+  E2EE_INCONSISTENT_KEY_MISMATCH_SUBTITLE:
+    'Found multiple verification codes for **{username}**. Someone could be attempting to intercept or listen in on your conversation. You should disconnect from the call and try again.',
+  E2EE_INCONSISTENT_KEY_MISMATCH_TITLE: 'Unable to display verification code',
   E2EE_PRIVACY: 'Privacy',
   E2EE_PRIVACY_CODE: 'Privacy Code',
   E2EE_RTC_PANEL_CALL_VERIFICATION_SUBTITLE:
@@ -61,6 +64,7 @@ export default defineMessages({
     'Compare the numbers below with your friends. If they match, this stream is end-to-end encrypted.',
   E2EE_VIDEO_DETAILS: 'Video Details',
   E2EE_VIEW_STREAM_PRIVACY_CODE: 'View Stream Privacy Code',
+  E2EE_VIEW_VERIFICATION_CODE: 'View Verification Code',
   E2EE_VOICE_DETAILS: 'Voice Details',
   E2EE_VOICE_PRIVACY_CODE: 'Voice Privacy Code',
   FORM_LABEL_INPUT_LEVEL: 'Input Level',

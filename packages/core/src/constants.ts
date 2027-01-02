@@ -930,6 +930,9 @@ export const Routes = {
   /** Where voice servers are, for calls. */
   voiceRegions: '/voice/regions',
 
+  /** Whether it's a key that someone keeps between calls. */
+  matchVoiceKey: (userId: string) => route`/voice/${userId}/match-public-key`,
+
   streams: {
     /** Only to change the region. */
     root: (streamKey: string) => route`/streams/${streamKey}/stream`,

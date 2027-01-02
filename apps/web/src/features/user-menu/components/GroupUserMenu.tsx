@@ -10,6 +10,7 @@ import { useMentionItem } from '@/features/user-menu/hooks/useMentionItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
 import { useRelationshipItems } from '@/features/user-menu/hooks/useRelationshipItems';
 import { useVoiceItems } from '@/features/user-menu/hooks/useVoiceItems';
+import { renderVerificationItem } from '@/features/voice';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { client } from '@/shared/lib/client';
@@ -83,6 +84,8 @@ export const GroupUserMenu = ({ user, channel, callItems, onClose }: GroupUserMe
       <MenuGroup>{spotify.music}</MenuGroup>
 
       <MenuGroup>
+        {voice.mute}
+        {voice.isVerifiable && renderVerificationItem(user)}
         {voice.sound}
         {callItems?.focus}
         {apps}

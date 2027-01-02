@@ -23,6 +23,8 @@ export interface OutgoingVoiceEffect {
 /** Discord doesn't take more emojis than this. */
 const EFFECT_LIMIT = { count: 20, time: 10 * SECOND };
 
+const PUBLIC_KEY_VERSION = 1;
+
 interface SentVoice extends OwnVoice {
   flags: number;
 }
@@ -145,6 +147,15 @@ export const createVoiceActions = (
     },
 
     leave: () => dispatcher.dispatch('VOICE_CHANNEL_SELECT', { guildId: null, channelId: null }),
+
+    /** Whether someone keeps a public key, in base64, for more than one call. */
+    isKeyPublished: async (userId: string, key: string) => {
+      const { is_match: isMatch } = await rest.post<{ is_match: boolean }>(Routes.matchVoiceKey(userId), {
+        body: { public_key: `data:application/octet-stream;base64,${key}`, key_version: PUBLIC_KEY_VERSION },
+      });
+
+      return isMatch;
+    },
 
     toggleSelfMute: () => {
       const { selfMute, selfDeaf } = stores.ownVoice.getState();

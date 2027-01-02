@@ -6,6 +6,7 @@ import { renderVoiceSettingsItem } from '@/features/call/lib/renderVoiceSettings
 import { openConversation } from '@/features/dms';
 import { useModerationItems, useRelationshipItems, useVoiceItems } from '@/features/user-menu';
 import { openFullProfile } from '@/features/user-profile';
+import { renderVerificationItem } from '@/features/voice';
 import { useCopyIdItem } from '@/shared/hooks/useCopyIdItem';
 import { useCurrentUser } from '@/shared/hooks/useEntities';
 import styles from './TileMenu.module.css';
@@ -59,6 +60,7 @@ export const PersonMenu = ({ user, channel, onClose }: PersonMenuProps) => {
 
       <MenuGroup>
         {voice.volume}
+        {voice.mute}
         {voice.sound}
         {isSelf && view.ownCamera}
         {isSelf && view.cameraPreview}
@@ -86,7 +88,10 @@ export const PersonMenu = ({ user, channel, onClose }: PersonMenuProps) => {
               {moderation.ban}
             </MenuGroup>
 
-            <MenuGroup>{copyId}</MenuGroup>
+            <MenuGroup>
+              {voice.isVerifiable && renderVerificationItem(user, { hasIcon: true })}
+              {copyId}
+            </MenuGroup>
           </MenuItem>
         </MenuGroup>
       )}

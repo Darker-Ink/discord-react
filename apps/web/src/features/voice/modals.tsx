@@ -35,6 +35,13 @@ export const voiceModals = {
     import('./components/BlockedPeopleModal').then((module) => module.BlockedPeopleModal),
   ),
 
+  verifyMember: defineModal(() => import('./components/VerifyMemberModal').then((module) => module.VerifyMemberModal)),
+
+  keyConflict: defineAlert(({ username }: { username: string }) => ({
+    title: intl.string(t.E2EE_INCONSISTENT_KEY_MISMATCH_TITLE),
+    subtitle: intl.format(t.E2EE_INCONSISTENT_KEY_MISMATCH_SUBTITLE, { username }),
+  })),
+
   cameraPreview: defineModal(() =>
     import('./components/CameraPreviewModal').then((module) => module.CameraPreviewModal),
   ),
