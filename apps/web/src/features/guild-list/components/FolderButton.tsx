@@ -4,7 +4,7 @@ import { BlobMask, FocusRing } from 'discord-mana';
 import type { KeyboardEvent, Ref } from 'react';
 import { useGuildsUnread } from '@/features/guild-list/hooks/useGuildsUnread';
 import { useHover } from '@/features/guild-list/hooks/useHover';
-import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { useDropPlace } from '@/features/guild-list/lib/dragStore';
 import { getFolderName } from '@/features/guild-list/lib/folderNames';
 import { getFolderLabel } from '@/features/guild-list/lib/labels';

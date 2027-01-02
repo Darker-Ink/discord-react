@@ -74,6 +74,7 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
       >
         {() => (
           <ListRow
+            id={channel.id}
             rowRef={rowRef}
             className={clsx(
               isConnected && styles.connected,

@@ -4,6 +4,7 @@ import { AccessibilityPreferencesContext } from '../AccessibilityPreferences';
 import type { ClientTheme } from '../ClientTheme';
 import { useRenderWindow } from '../Popout/windowDispatch';
 import { RootElementContext } from '../RootElementContext';
+import { useJumpSectionKeys } from '../Dialog/jumpSection';
 import { useKeyboardModeKeys, useMouseMode, type KeyboardMode } from './inputModes';
 import { useRootClasses, type Platform, type UIDensity } from './useRootClasses';
 
@@ -34,6 +35,7 @@ export const RootElement = ({ look, children }: RootElementProps) => {
   const { document } = useRenderWindow();
 
   useKeyboardModeKeys(keyboardMode);
+  useJumpSectionKeys();
 
   const { reducedMotion, keyboardModeEnabled, highContrastModeEnabled, alwaysShowLinkDecorations } = useContext(
     AccessibilityPreferencesContext,

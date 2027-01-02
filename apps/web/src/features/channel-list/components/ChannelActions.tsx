@@ -8,6 +8,7 @@ import { openInvite } from '@/features/invites';
 import { openVoiceChat } from '@/features/voice';
 import { RowAction } from '@/shared/components/RowAction';
 import { usePermissions } from '@/shared/hooks/usePermissions';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import styles from './ChannelActions.module.css';
 
 /** Any of these is enough to have something to edit. */
@@ -38,6 +39,8 @@ export const ChannelActions = ({
   const { can } = usePermissions(channel.id);
   const isVoice = isVocal(channel);
   const isHighlighted = isSelected || isConnected;
+  const { tabIndex } = useRovingFocus(channel.id);
+  const actionTabIndex = isHighlighted ? 0 : tabIndex;
 
   if (isLocked) {
     return info && <div className={styles.info}>{info}</div>;
@@ -54,6 +57,7 @@ export const ChannelActions = ({
       >
         {isVoice && (
           <RowAction
+            tabIndex={actionTabIndex}
             className={clsx(styles.action, !isConnected && styles.onlyOnHover)}
             icon={ChatIcon}
             label={intl.string(t.OPEN_CHAT)}
@@ -63,6 +67,7 @@ export const ChannelActions = ({
 
         {can(Permissions.CreateInstantInvite) && (
           <RowAction
+            tabIndex={actionTabIndex}
             className={styles.action}
             icon={UserPlusIcon}
             label={intl.string(channel.type === ChannelType.GuildVoice ? t.INVITE_TO_VOICE : t.INVITE_TO_CHANNEL)}
@@ -72,6 +77,7 @@ export const ChannelActions = ({
 
         {EDITING.some(can) && (
           <RowAction
+            tabIndex={actionTabIndex}
             className={styles.action}
             icon={SettingsIcon}
             label={intl.string(t.EDIT_CHANNEL)}

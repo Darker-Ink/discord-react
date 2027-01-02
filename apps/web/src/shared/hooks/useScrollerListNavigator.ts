@@ -1,6 +1,8 @@
-import { useCallback, useContext, useRef } from 'react';
+import { useCallback, useContext, useEffect, useRef } from 'react';
 import {
   AccessibilityPreferencesContext,
+  getListContainerProps,
+  useJumpSectionProps,
   useListNavigator,
   useMergeRefs,
   type AdvancedScrollerHandle,
@@ -13,6 +15,9 @@ const FOCUSED_ITEM_PADDING = 80;
 interface Options extends Pick<UseListNavigatorOptions, 'preserveFocusPosition' | 'onNavigateNextAtEnd'> {
   isEnabled?: boolean;
 
+  /** Where the arrow keys start, like the row that's open. */
+  startId?: string | null;
+
   /** Kept between the item and the edge of the list, in pixels. */
   padding?: number;
 }
@@ -22,7 +27,7 @@ export const useScrollerListNavigator = <
   Handle extends ListScrollerHandle | AdvancedScrollerHandle = ListScrollerHandle,
 >(
   id: string,
-  { isEnabled = true, padding = FOCUSED_ITEM_PADDING, ...options }: Options = {},
+  { isEnabled = true, startId = null, padding = FOCUSED_ITEM_PADDING, ...options }: Options = {},
 ) => {
   const listRef = useRef<Handle>(null);
   const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
@@ -63,7 +68,17 @@ export const useScrollerListNavigator = <
     scrollToEnd,
   });
 
-  const setContainer = useMergeRefs(navigator.containerProps.ref);
+  const { setFocus: setStart } = navigator;
+
+  useEffect(() => {
+    if (startId !== null) {
+      setStart(startId);
+    }
+  }, [startId, setStart]);
+
+  const jumpSectionProps = useJumpSectionProps();
+  const { role: _role, ref: containerRef, ...containerProps } = getListContainerProps(navigator);
+  const setContainer = useMergeRefs(containerRef);
 
   const setList = useCallback(
     (list: Handle | null) => {
@@ -73,5 +88,8 @@ export const useScrollerListNavigator = <
     [setContainer],
   );
 
-  return { navigator, listRef, setList };
+  // F6 goes to it. Give these to the list too, or use `ListNavigatorContainer`.
+  const scrollerProps = { ...containerProps, ...jumpSectionProps };
+
+  return { navigator, listRef, setList, scrollerProps };
 };

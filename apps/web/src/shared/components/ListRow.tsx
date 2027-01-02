@@ -3,11 +3,15 @@ import { Clickable, FocusRing, Tooltip } from 'discord-mana';
 import type { HTMLAttributes, MouseEventHandler, ReactNode, Ref } from 'react';
 import { Link } from 'wouter';
 import styles from './ListRow.module.css';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { UnreadPill } from './UnreadPill';
 
 const FOCUS_OFFSET = { top: 2, bottom: 2, right: 4 };
 
 export interface ListRowProps {
+  /** For the arrow keys, in a list that has them. */
+  id: string;
+
   /** Null when it can't be opened, or does something else. */
   href: string | null;
 
@@ -56,6 +60,7 @@ export interface ListRowProps {
 
 /** A row of the channel list or the DM list. */
 export const ListRow = ({
+  id,
   href,
   onClick,
   tooltip = null,
@@ -76,6 +81,7 @@ export const ListRow = ({
   subtitle,
   trailing,
 }: ListRowProps) => {
+  const focusProps = useRovingFocus(id);
   const isHighlighted = isUnread && !isMuted && !isSelected;
 
   const renderLink = () => {
@@ -83,6 +89,7 @@ export const ListRow = ({
       return (
         <FocusRing offset={FOCUS_OFFSET}>
           <Link
+            {...focusProps}
             className={styles.link}
             href={href}
             draggable={false}
@@ -98,6 +105,7 @@ export const ListRow = ({
     return onClick ? (
       <Tooltip text={tooltip}>
         <Clickable
+          {...focusProps}
           className={styles.link}
           focusProps={{ offset: FOCUS_OFFSET }}
           aria-label={label}

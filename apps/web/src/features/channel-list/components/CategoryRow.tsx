@@ -6,6 +6,7 @@ import { memo } from 'react';
 import { openCreateChannel } from '@/features/channels';
 import { RowAction } from '@/shared/components/RowAction';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import type { CategoryItem } from '@/features/channel-list/lib/listItems';
@@ -22,6 +23,7 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
     <CategoryMenu category={channel} guildId={guildId} onClose={onClose} />
   ));
 
+  const focusProps = useRovingFocus(channel.id);
   const { can } = usePermissions(channel.id);
   const toggle = () => void client.guilds.setCategoryCollapsed(guildId, channel.id, !isCollapsed);
 
@@ -33,6 +35,7 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
         onContextMenu={openContextMenu}
       >
         <Clickable
+          {...focusProps}
           className={styles.button}
           onClick={toggle}
           aria-expanded={!isCollapsed}
@@ -50,6 +53,7 @@ export const CategoryRow = memo(({ channel, guildId, isCollapsed, isMuted, heigh
         {can(Permissions.ManageChannels) && (
           <RowAction
             className={styles.add}
+            tabIndex={focusProps.tabIndex}
             icon={PlusMediumIcon}
             label={intl.string(t.CREATE_CHANNEL)}
             onClick={() => openCreateChannel(guildId, { categoryId: channel.id })}

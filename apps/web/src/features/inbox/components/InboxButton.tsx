@@ -35,6 +35,7 @@ export const InboxButton = () => {
         >
           {() => (
             <TitleBarButton
+              isJumpSection
               ref={buttonRef}
               icon={InboxIcon}
               label={intl.string(t.INBOX)}

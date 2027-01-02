@@ -78,6 +78,7 @@ export const PrivateChannelRow = ({
   return (
     <>
       <ListRow
+        id={channel.id}
         className={clsx(styles.row, isUnread && !isMuted && styles.unread, isMuted && !isActive && styles.muted)}
         href={getChannelPath(null, channel.id)}
         label={getLabel({ isUnread, isMuted: isChannelItselfMuted, callLabel })}

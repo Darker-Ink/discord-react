@@ -3,6 +3,7 @@ export {
   JUMP_SECTION_ATTRIBUTE,
   JumpSection,
   JumpSectionContext,
+  useJumpSectionKeys,
   useJumpSectionProps,
   type JumpSectionProps,
 } from './jumpSection';

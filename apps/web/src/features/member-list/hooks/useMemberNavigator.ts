@@ -1,4 +1,4 @@
-import { getListContainerProps, useListNavigator, type ListScrollerHandle } from 'discord-mana';
+import { getListContainerProps, useJumpSectionProps, useListNavigator, type ListScrollerHandle } from 'discord-mana';
 import { useCallback, useRef } from 'react';
 
 type ScrollerHandle = Pick<ListScrollerHandle, 'getScrollerNode'>;
@@ -11,6 +11,7 @@ const waitForRows = () => {
 /** Lets the arrow keys go through a scroller with `MemberRow`s. Turn it on once the scroller is there. */
 export const useMemberNavigator = <Handle extends ScrollerHandle>(channelId: string, isEnabled: boolean) => {
   const scrollerRef = useRef<Handle>(null);
+  const jumpSectionProps = useJumpSectionProps();
 
   const scrollTo = (getTop: (scroller: HTMLElement) => number) => {
     const scroller = scrollerRef.current?.getScrollerNode();
@@ -37,5 +38,5 @@ export const useMemberNavigator = <Handle extends ScrollerHandle>(channelId: str
     [containerRef],
   );
 
-  return { navigator, scrollerRef, scrollerProps: { ...containerProps, ref: setScroller } };
+  return { navigator, scrollerRef, scrollerProps: { ...containerProps, ...jumpSectionProps, ref: setScroller } };
 };

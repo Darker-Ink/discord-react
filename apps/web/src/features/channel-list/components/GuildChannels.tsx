@@ -1,7 +1,7 @@
 import { isVocal, Permissions, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { ListThin, type ListScrollerHandle } from 'discord-mana';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { ListNavigatorProvider, ListThin } from 'discord-mana';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { useDensity } from '@/shared/hooks/useDensity';
 import { UnreadBar } from '@/shared/components/UnreadBar';
@@ -10,6 +10,7 @@ import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { usePageShortcuts } from '@/shared/hooks/usePageShortcuts';
+import { useScrollerListNavigator } from '@/shared/hooks/useScrollerListNavigator';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 import { TaskProgress } from '@/features/server-guide/components/tasks/TaskProgress';
@@ -54,7 +55,8 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   const connectedId = useClientStore('ownVoice', (state) => state.channelId);
   const density = useDensity();
   const { can } = useGuildPermissions(guild.id);
-  const listRef = useRef<ListScrollerHandle>(null);
+
+  const { navigator, listRef, setList, scrollerProps } = useScrollerListNavigator('channels', { startId: channelId });
 
   const getHeight = useCallback(
     (row: number) => (items[row] ? getItemHeight(items[row], density) : 0),
@@ -201,24 +203,27 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
           onClick={showUnread}
         />
 
-        <ListThin
-          ref={listRef}
-          className={styles.scroller}
-          fade
-          innerTag="ul"
-          innerAriaLabel={intl.string(t.CHANNELS)}
-          sections={[items.length]}
-          sectionHeight={0}
-          rowHeight={(_section, row) => getHeight(row ?? 0)}
-          renderRow={renderRow}
-          paddingTop={bannerHeight}
-          paddingBottom={getBottomPadding(density, can(Permissions.ManageChannels))}
-          onResize={update}
-          onScroll={({ currentTarget }) => {
-            update();
-            onScroll(currentTarget.scrollTop);
-          }}
-        />
+        <ListNavigatorProvider navigator={navigator}>
+          <ListThin
+            {...scrollerProps}
+            ref={setList}
+            className={styles.scroller}
+            fade
+            innerTag="ul"
+            innerAriaLabel={intl.string(t.CHANNELS)}
+            sections={[items.length]}
+            sectionHeight={0}
+            rowHeight={(_section, row) => getHeight(row ?? 0)}
+            renderRow={renderRow}
+            paddingTop={bannerHeight}
+            paddingBottom={getBottomPadding(density, can(Permissions.ManageChannels))}
+            onResize={update}
+            onScroll={({ currentTarget }) => {
+              update();
+              onScroll(currentTarget.scrollTop);
+            }}
+          />
+        </ListNavigatorProvider>
 
         <UnreadBar
           position="bottom"

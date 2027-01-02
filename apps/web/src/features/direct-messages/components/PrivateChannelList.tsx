@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
-import { Button, ListThin, type ListScrollerHandle } from 'discord-mana';
-import { Fragment, useEffect, useRef } from 'react';
+import { Button, ListNavigatorProvider, ListThin } from 'discord-mana';
+import { Fragment, useEffect } from 'react';
 import { useRoute } from 'wouter';
 import { useDensity } from '@/shared/hooks/useDensity';
 import { openQuickSwitcher } from '@/features/account';
@@ -8,6 +8,7 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { usePrivateChannels } from '@/features/direct-messages/hooks/usePrivateChannels';
 import { usePageShortcuts } from '@/shared/hooks/usePageShortcuts';
+import { useScrollerListNavigator } from '@/shared/hooks/useScrollerListNavigator';
 import { getChannelPath, MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
 import { FriendsRow } from './FriendsRow';
 import { ListDivider } from './ListDivider';
@@ -41,7 +42,9 @@ export const PrivateChannelList = () => {
     return requestIds.length > 0 || spamIds.length > 0;
   });
 
-  const listRef = useRef<ListScrollerHandle>(null);
+  const { navigator, listRef, setList, scrollerProps } = useScrollerListNavigator('private-channels', {
+    startId: isRequestsOpen ? MESSAGE_REQUESTS_PATH : (channelId ?? getChannelPath(null)),
+  });
 
   useEffect(() => {
     const row = channels.findIndex(({ id }) => id === channelId);
@@ -109,20 +112,23 @@ export const PrivateChannelList = () => {
         />
       </div>
 
-      <ListThin
-        ref={listRef}
-        className={styles.scroller}
-        fade
-        innerTag="ul"
-        innerAriaLabel={intl.string(t.DIRECT_MESSAGES)}
-        sections={[topRows.length, Math.max(1, channels.length)]}
-        sectionHeight={(section) => (section === CHANNELS_SECTION ? TITLE_HEIGHT : 0)}
-        rowHeight={getRowHeight}
-        paddingTop={PADDING_TOP}
-        paddingBottom={PADDING_BOTTOM}
-        renderSection={({ section }) => section === CHANNELS_SECTION && <ListTitle key="title" />}
-        renderRow={({ section, row }) => (section === CHANNELS_SECTION ? renderChannelRow(row) : topRows[row])}
-      />
+      <ListNavigatorProvider navigator={navigator}>
+        <ListThin
+          {...scrollerProps}
+          ref={setList}
+          className={styles.scroller}
+          fade
+          innerTag="ul"
+          innerAriaLabel={intl.string(t.DIRECT_MESSAGES)}
+          sections={[topRows.length, Math.max(1, channels.length)]}
+          sectionHeight={(section) => (section === CHANNELS_SECTION ? TITLE_HEIGHT : 0)}
+          rowHeight={getRowHeight}
+          paddingTop={PADDING_TOP}
+          paddingBottom={PADDING_BOTTOM}
+          renderSection={({ section }) => section === CHANNELS_SECTION && <ListTitle key="title" />}
+          renderRow={({ section, row }) => (section === CHANNELS_SECTION ? renderChannelRow(row) : topRows[row])}
+        />
+      </ListNavigatorProvider>
     </nav>
   );
 };

@@ -3,7 +3,7 @@ import { memo, type KeyboardEvent } from 'react';
 import { Link } from 'wouter';
 import { useGuildsUnread } from '@/features/guild-list/hooks/useGuildsUnread';
 import { useHover } from '@/features/guild-list/hooks/useHover';
-import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { useDropPlace } from '@/features/guild-list/lib/dragStore';
 import { getGuildLabel } from '@/features/guild-list/lib/labels';
 import { useVoiceBadge } from '@/features/guild-list/hooks/useVoiceBadge';

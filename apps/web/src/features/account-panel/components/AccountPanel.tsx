@@ -5,6 +5,7 @@ import {
   Clickable,
   DisplayNameEffectDisplayTypes,
   getNameplate,
+  useJumpSectionProps,
   useStatusName,
   Nameplate,
   NameplatePlacements,
@@ -28,6 +29,7 @@ import { PanelButtons } from './PanelButtons';
 
 const Account = ({ user }: { user: User }) => {
   const buttonRef = useRef<HTMLElement>(null);
+  const jumpSectionProps = useJumpSectionProps();
   const [isHovered, setIsHovered] = useState(false);
   const visibleUser = useVisibleUser(user);
   const { status, activities } = useOwnPresence();
@@ -64,6 +66,7 @@ const Account = ({ user }: { user: User }) => {
         {(popoutProps) => (
           <Clickable
             {...popoutProps}
+            {...jumpSectionProps}
             innerRef={buttonRef}
             className={styles.account}
             aria-label={intl.string(t.USER_PROFILE_ACCOUNT_POPOUT_BUTTON_A11Y_LABEL)}

@@ -3,7 +3,7 @@ import { BlobMask, getDefaultAvatarURL, NavItem } from 'discord-mana';
 import { Link } from 'wouter';
 import { useCallLabel, useCallState } from '@/features/direct-calls';
 import { useHover } from '@/features/guild-list/hooks/useHover';
-import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { getPrivateChannelLabel } from '@/features/guild-list/lib/labels';
 import { getCallBadge } from '@/features/guild-list/lib/callBadge';
 import { getMentionBadge } from '@/features/guild-list/lib/mentionBadge';

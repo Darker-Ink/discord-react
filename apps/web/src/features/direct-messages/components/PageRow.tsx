@@ -20,6 +20,7 @@ interface PageRowProps {
 /** A row above the conversations that leads to a page. */
 export const PageRow = ({ href, icon: Icon, name, count, isSelected, height }: PageRowProps) => (
   <ListRow
+    id={href}
     className={clsx(styles.row, isSelected && styles.selected)}
     href={href}
     label={count > 0 ? `${name} ${intl.data.formatNumber(count)}` : name}

@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { Clickable, Mask, MaskIDs, Tooltip, type IconProps } from 'discord-mana';
+import { Clickable, Mask, MaskIDs, Tooltip, useJumpSectionProps, type IconProps } from 'discord-mana';
 import type { ComponentType, ReactNode, Ref } from 'react';
 import styles from './TitleBarButton.module.css';
 
@@ -18,6 +18,9 @@ interface TitleBarButtonProps {
   hasBadge?: boolean;
 
   isDisabled?: boolean;
+
+  /** F6 goes to it. */
+  isJumpSection?: boolean;
 
   /** For the icon, which goes with the button's state otherwise. */
   iconClassName?: string;
@@ -41,13 +44,16 @@ export const TitleBarButton = ({
   isSelected = false,
   hasBadge = false,
   isDisabled = false,
+  isJumpSection = false,
   iconClassName,
 }: TitleBarButtonProps) => {
+  const jumpSectionProps = useJumpSectionProps();
   const icon = <Icon size="sm" color="currentColor" className={iconClassName} />;
 
   return (
     <Tooltip text={label} position="bottom" ariaHidden>
       <Clickable
+        {...(isJumpSection && jumpSectionProps)}
         innerRef={ref}
         className={clsx(styles.button, isSelected && styles.selected, isDisabled && styles.disabled)}
         aria-label={label}

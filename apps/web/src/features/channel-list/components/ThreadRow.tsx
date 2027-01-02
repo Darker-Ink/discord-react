@@ -39,6 +39,7 @@ export const ThreadRow = memo(
     return (
       <>
         <ListRow
+          id={channel.id}
           className={clsx(
             rowStyles.row,
             isSelected && styles.selected,

@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import { CircleErrorIcon, Clickable, Text } from 'discord-mana';
 import type { MouseEvent } from 'react';
 import type { ShortcutItem } from '@/features/channel-list/lib/listItems';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import styles from './ShortcutRow.module.css';
 
 interface ShortcutRowProps extends ShortcutItem {
@@ -12,6 +13,7 @@ interface ShortcutRowProps extends ShortcutItem {
 
 /** Opens something of the server that isn't a channel. */
 export const ShortcutRow = ({
+  id,
   label,
   Icon,
   onClick,
@@ -22,6 +24,7 @@ export const ShortcutRow = ({
 }: ShortcutRowProps) => (
   <li className={styles.row} style={{ height }} onContextMenu={onContextMenu}>
     <Clickable
+      {...useRovingFocus(id)}
       className={clsx(styles.button, isSelected && styles.selected)}
       aria-current={isSelected ? 'page' : undefined}
       onClick={onClick}

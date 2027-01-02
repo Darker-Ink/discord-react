@@ -3,7 +3,7 @@ import { BlobMask, NavItem } from 'discord-mana';
 import { Link } from 'wouter';
 import { HomeIcon } from '@/features/app-icons';
 import { useHover } from '@/features/guild-list/hooks/useHover';
-import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useFriendRequestCount } from '@/shared/hooks/useFriendRequestCount';
 import { useChannel } from '@/shared/hooks/useEntities';

@@ -5,6 +5,7 @@ import {
   getListContainerProps,
   ListNavigatorProvider,
   MessageDisplayCompactContext,
+  useJumpSectionProps,
 } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { useIsMessageDisplayCompact } from '@/shared/hooks/useIsMessageDisplayCompact';
@@ -58,6 +59,7 @@ export const MessageScroller = ({
   const { scroller, content, list, topPlaceholder, bottomPlaceholder } = attach;
   const { navigator, setScroller } = useMessageNavigator({ channelId: channel.id, hasMoreAfter, scroller });
   const { ref: _, ...listProps } = getListContainerProps(navigator);
+  const jumpSectionProps = useJumpSectionProps();
   const isCompact = useIsMessageDisplayCompact() && !isPage;
   const hasNothing = !isLoaded && messages.length === 0;
   const fade = getBottomFade({ hasStatus: useHasStatus(channel), isAtEnd });
@@ -67,6 +69,7 @@ export const MessageScroller = ({
   return (
     <ListNavigatorProvider navigator={navigator}>
       <AdvancedScrollerAuto
+        {...jumpSectionProps}
         ref={setScroller}
         className={clsx(styles.scroller, fade.scroller)}
         fade

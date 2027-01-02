@@ -1,7 +1,7 @@
 import { BlobMask, NavItem, type IconProps } from 'discord-mana';
 import type { ComponentType, MouseEventHandler } from 'react';
 import { useHover } from '@/features/guild-list/hooks/useHover';
-import { useRovingFocus } from '@/features/guild-list/hooks/useRovingFocus';
+import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
 import { ListItem } from './ListItem';
 
 interface ListButtonProps {

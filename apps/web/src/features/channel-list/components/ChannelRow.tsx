@@ -62,6 +62,7 @@ export const ChannelRow = memo(
     return (
       <>
         <ListRow
+          id={channel.id}
           className={clsx(
             isSelected && styles.selected,
             isUnread && !isMuted && styles.unread,

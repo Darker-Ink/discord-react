@@ -1,5 +1,5 @@
 import { intl, t } from '@discord/i18n';
-import { ListNavigatorProvider, ScrollerNone } from 'discord-mana';
+import { ListNavigatorProvider, ScrollerNone, useJumpSectionProps } from 'discord-mana';
 import { useRef } from 'react';
 import { useRoute } from 'wouter';
 import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
@@ -31,7 +31,12 @@ export const GuildList = () => {
 
   return (
     <ListNavigatorProvider navigator={navigator}>
-      <nav aria-label={intl.string(t.GUILDS_BAR_A11Y_LABEL)} className={styles.list} {...navigator.containerProps}>
+      <nav
+        aria-label={intl.string(t.GUILDS_BAR_A11Y_LABEL)}
+        className={styles.list}
+        {...navigator.containerProps}
+        {...useJumpSectionProps()}
+      >
         <ScrollerNone ref={scrollerRef} className={styles.scroller}>
           <div className={styles.items} {...dragHandlers}>
             <HomeButton isSelected={guildId === null && !isDiscovering} />
