@@ -1,6 +1,6 @@
 import type { Message } from '@discord/core';
 import type { KeyboardEvent } from 'react';
-import { startEditing } from '@/features/composer';
+import { focusEditor, startEditing } from '@/features/composer';
 import { openDeleteMessage, openForward } from '@/features/message-modals';
 import { getAbilities, type MessageAbilities } from '@/features/messages/lib/getAbilities';
 import { copy, reply, togglePin } from '@/features/messages/lib/messageActions';
@@ -24,6 +24,9 @@ const handleKey = (event: KeyboardEvent, message: Message, abilities: MessageAbi
   switch (event.key.toLowerCase()) {
     case '+':
       return isPlainOrShift && abilities.canReact && (openReactionPicker(message.id), true);
+
+    case 'escape':
+      return isPlain && (focusEditor(message.channel_id), true);
 
     case 'backspace':
       return isPlain && abilities.canDelete && (void openDeleteMessage(message, { showShiftTip: false }), true);

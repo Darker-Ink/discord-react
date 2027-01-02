@@ -42,7 +42,7 @@ const createReplyShortcut = (id: ShortcutId): Shortcut => ({
 
 const createPickerShortcut = (id: ShortcutId): Shortcut => ({
   isForPopouts: true,
-  run: (event) => !hasLayer() && runShortcutTarget(id, event),
+  run: whenVisible((event) => runShortcutTarget(id, event)),
 });
 
 export const SHORTCUTS: Partial<Record<ShortcutId, Shortcut>> = {

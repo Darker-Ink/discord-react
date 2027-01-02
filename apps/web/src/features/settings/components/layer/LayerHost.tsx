@@ -45,7 +45,13 @@ export const LayerHost = ({ children }: LayerHostProps) => {
 
     // Before anything closes, because after that it's too late to know.
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || event.isComposing || hasAnyModalOpen() || document.querySelector(OVERLAYS)) {
+      if (
+        event.key !== 'Escape' ||
+        event.shiftKey ||
+        event.isComposing ||
+        hasAnyModalOpen() ||
+        document.querySelector(OVERLAYS)
+      ) {
         return;
       }
 

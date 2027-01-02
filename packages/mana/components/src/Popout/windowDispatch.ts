@@ -53,12 +53,15 @@ const ESCAPE_ACTIONS = [
   ComponentActions.POPOUT_CLOSE_AFTER_MODALS,
 ] as const;
 
+const isCloseKey = ({ key, altKey, ctrlKey, metaKey, shiftKey }: KeyboardEvent) =>
+  !altKey && !ctrlKey && !metaKey && key === (shiftKey ? 'PageDown' : 'Escape');
+
 // Like the client's key binding library, which listens on the window (bubble phase) and doesn't care
 // whether the event's default was prevented.
 export const createWindowDispatch = (view?: Window) => {
   const dispatcher = new ComponentDispatcher();
   view?.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
+    if (!isCloseKey(event)) return;
     const action = ESCAPE_ACTIONS.find((name) => dispatcher.hasSubscribers(name));
     if (action == null) return;
     dispatcher.dispatch(action, event);
