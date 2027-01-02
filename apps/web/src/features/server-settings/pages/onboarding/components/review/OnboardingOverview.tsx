@@ -2,6 +2,7 @@ import { DiscordURL } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Anchor, Heading, Switch, Text } from 'discord-mana';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
+import { viewAsNewMember } from '@/features/server-settings/lib/viewAsNewMember';
 import { useSavedOnboarding } from '@/features/server-settings/pages/onboarding/hooks/useSavedOnboarding';
 import { switchOnboarding } from '@/features/server-settings/pages/onboarding/lib/switchOnboarding';
 import { ModeSwitch } from '@/features/server-settings/pages/onboarding/components/channels/ModeSwitch';
@@ -27,6 +28,14 @@ export const OnboardingOverview = () => {
         <Anchor href={DiscordURL.OnboardingExamples} target="_blank">
           <Text variant="body-sm/medium" color="text-link">
             {intl.string(t.GUILD_ONBOARDING_OVERVIEW_SEE_EXAMPLES)}
+          </Text>
+        </Anchor>
+
+        <div className={styles.dot} />
+
+        <Anchor onClick={() => void viewAsNewMember(guild.id)}>
+          <Text variant="body-sm/medium" color="text-link">
+            {intl.string(t.GUILD_ONBOARDING_SETUP_PREVIEW)}
           </Text>
         </Anchor>
 

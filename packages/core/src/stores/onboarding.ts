@@ -30,6 +30,9 @@ export interface OnboardingState {
   /** By server id. */
   onboarding: Record<string, GuildOnboarding>;
 
+  /** The user's own state in servers that they look at as a new member. */
+  hidden: Record<string, GuildOnboarding | undefined>;
+
   /** The server guides, by server id. */
   welcomes: Record<string, Loadable<NewMemberWelcome>>;
 
@@ -37,7 +40,7 @@ export interface OnboardingState {
   completedActions: Record<string, Record<string, boolean>>;
 }
 
-const EMPTY: OnboardingState = { onboarding: {}, welcomes: {}, completedActions: {} };
+const EMPTY: OnboardingState = { onboarding: {}, hidden: {}, welcomes: {}, completedActions: {} };
 const NEW: GuildOnboarding = { isLoading: false, step: 'cover', responses: [], unsaved: {} };
 
 const update = ({ onboarding }: OnboardingState, guildId: string, change: Partial<GuildOnboarding>) => ({
@@ -70,7 +73,7 @@ export const createOnboardingStore = createEventStore<OnboardingState>({
         return update(state, guildId, {
           ...onboarding,
           status: isAsked ? 'ready' : 'notNeeded',
-          responses: value.responses ?? [],
+          responses: guildId in state.hidden ? [] : (value.responses ?? []),
           unsaved: {},
         });
       }
@@ -79,6 +82,22 @@ export const createOnboardingStore = createEventStore<OnboardingState>({
     },
 
     ONBOARDING_START: (state, { guildId }) => update(state, guildId, { status: 'started', step: 'cover' }),
+
+    // Like for a new member, nothing is picked yet.
+    NEW_MEMBER_VIEW_START: (state, { guildId }) => ({
+      ...update({ ...state, onboarding: omit(state.onboarding, guildId) }, guildId, { status: 'started' }),
+      hidden: { ...state.hidden, [guildId]: state.onboarding[guildId] },
+    }),
+
+    NEW_MEMBER_VIEW_STOP: ({ onboarding, hidden }, { guildId }) => {
+      const own = hidden[guildId];
+
+      return {
+        onboarding: own ? { ...onboarding, [guildId]: own } : omit(onboarding, guildId),
+        hidden: omit(hidden, guildId),
+      };
+    },
+
     ONBOARDING_STEP: (state, { guildId, step }) => update(state, guildId, { step }),
     ONBOARDING_COMPLETE: (state, { guildId }) => update(state, guildId, { status: 'completed' }),
 
@@ -135,6 +154,7 @@ export const createOnboardingStore = createEventStore<OnboardingState>({
         ? state
         : {
             onboarding: omit(state.onboarding, id),
+            hidden: omit(state.hidden, id),
             welcomes: omit(state.welcomes, id),
             completedActions: omit(state.completedActions, id),
           };

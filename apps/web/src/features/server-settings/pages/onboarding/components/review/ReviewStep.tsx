@@ -2,6 +2,7 @@ import { intl, t } from '@discord/i18n';
 import { GuildVerificationLevel } from 'discord-api-types/v10';
 import { Button, CircleErrorIcon, Heading, Text } from 'discord-mana';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
+import { viewAsNewMember } from '@/features/server-settings/lib/viewAsNewMember';
 import { useSavedGuide } from '@/features/server-settings/pages/onboarding/hooks/useSavedOnboarding';
 import { isGuideValid, switchGuide } from '@/features/server-settings/pages/onboarding/lib/guideDraft';
 import { switchOnboarding } from '@/features/server-settings/pages/onboarding/lib/switchOnboarding';
@@ -30,11 +31,20 @@ export const ReviewStep = () => {
             <Text variant="body-xs/normal">{intl.string(t.GUILD_ONBOARDING_SETUP_REVIEW_DESCRIPTION)}</Text>
           </div>
 
-          <Button
-            size="sm"
-            text={intl.string(t.GUILD_ONBOARDING_SETUP_REVIEW_ENABLE_ONBOARDING)}
-            onClick={() => void enable()}
-          />
+          <div className={styles.headerActions}>
+            <Button
+              size="sm"
+              variant="secondary"
+              text={intl.string(t.GUILD_ONBOARDING_SETUP_PREVIEW)}
+              onClick={() => void viewAsNewMember(guild.id)}
+            />
+
+            <Button
+              size="sm"
+              text={intl.string(t.GUILD_ONBOARDING_SETUP_REVIEW_ENABLE_ONBOARDING)}
+              onClick={() => void enable()}
+            />
+          </div>
         </div>
 
         <PartList guild={guild} showsGood />

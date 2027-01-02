@@ -1,8 +1,15 @@
-import { ChannelOverrideFlags, ClientGuildFeature, HOUR, MemberFlags, Routes } from '@core/constants';
+import {
+  ChannelOverrideFlags,
+  ClientGuildFeature,
+  GuildSettingsFlags,
+  HOUR,
+  MemberFlags,
+  Routes,
+} from '@core/constants';
 import { hasGuildFeature } from '@core/guilds';
 import { getOverride } from '@core/unreads';
 import type { OnboardingStep } from '@core/stores';
-import type { NewMemberWelcome, Onboarding, OnboardingOption, OnboardingPrompt } from '@core/types';
+import type { GuildSettings, NewMemberWelcome, Onboarding, OnboardingOption, OnboardingPrompt } from '@core/types';
 import type { ActionContext } from './context';
 import { applyChanges, createDefaultSettings } from './guildSettings/createSettingsSaver';
 import { createLoader } from './createLoader';
@@ -32,6 +39,9 @@ export const createOnboardingActions = (context: ActionContext) => {
 
   const getOnboarding = (guildId: string) => stores.onboarding.getState().onboarding[guildId];
 
+  /** While the user only looks at what new members see, nothing is sent. */
+  const isOnlyLooking = (guildId: string) => Boolean(stores.viewedRoles.getState().newMembers[guildId]);
+
   const load = createLoader<Onboarding>(context, {
     get: getOnboarding,
     set: (guildId, onboarding) => dispatcher.dispatch('ONBOARDING_CHANGE', { guildId, onboarding }),
@@ -46,7 +56,7 @@ export const createOnboardingActions = (context: ActionContext) => {
     clearTimeout(saveTimers.get(guildId));
     saveTimers.delete(guildId);
 
-    if (!onboarding?.value) {
+    if (!onboarding?.value || isOnlyLooking(guildId)) {
       return;
     }
 
@@ -109,6 +119,14 @@ export const createOnboardingActions = (context: ActionContext) => {
 
   const without = (ids: string[], others: string[]) => ids.filter((id) => !others.includes(id));
 
+  const showSettings = (guildId: string, settings: GuildSettings) => {
+    if (isOnlyLooking(guildId)) {
+      dispatcher.dispatch('NEW_MEMBER_SETTINGS_CHANGE', { guildId, settings });
+    } else {
+      dispatcher.dispatch('USER_GUILD_SETTINGS_UPDATE', settings);
+    }
+  };
+
   /** Discord gives these itself once the answers are saved. The user sees them right away. */
   const showChanges = (guildId: string, before: OnboardingOption[], after: OnboardingOption[]) => {
     const added = after.filter((option) => !before.includes(option));
@@ -121,12 +139,23 @@ export const createOnboardingActions = (context: ActionContext) => {
       options.flatMap((option) => option.channel_ids),
     );
 
-    dispatcher.dispatch('MEMBER_ROLES_CHANGE', {
-      guildId,
-      userId: stores.currentUser.getState().user?.id ?? '',
-      addedIds: newRoles,
-      removedIds: without(oldRoles, keptRoles),
-    });
+    const removedRoles = without(oldRoles, keptRoles);
+
+    if (isOnlyLooking(guildId)) {
+      const roleIds = stores.viewedRoles.getState().roleIds[guildId] ?? [];
+
+      dispatcher.dispatch('VIEWED_ROLES_CHANGE', {
+        guildId,
+        roleIds: [...new Set([...without(roleIds, removedRoles), ...newRoles])],
+      });
+    } else {
+      dispatcher.dispatch('MEMBER_ROLES_CHANGE', {
+        guildId,
+        userId: stores.currentUser.getState().user?.id ?? '',
+        addedIds: newRoles,
+        removedIds: removedRoles,
+      });
+    }
 
     const settings = stores.guildSettings.getState().settings[guildId] ?? createDefaultSettings(guildId);
     const { OptInEnabled } = ChannelOverrideFlags;
@@ -137,7 +166,35 @@ export const createOnboardingActions = (context: ActionContext) => {
       ...without(oldChannels, keptChannels).map((id) => [id, { flags: getFlags(id) & ~OptInEnabled }]),
     ]);
 
-    dispatcher.dispatch('USER_GUILD_SETTINGS_UPDATE', applyChanges(settings, { own: {}, overrides }));
+    showSettings(guildId, applyChanges(settings, { own: {}, overrides }));
+  };
+
+  /** What Discord does when a new member sent the answers, for someone who only looks at it. */
+  const pretendToComplete = (guildId: string) => {
+    const { value } = getOnboarding(guildId) ?? {};
+
+    const answers = (value?.prompts ?? [])
+      .filter((prompt) => prompt.in_onboarding)
+      .flatMap((prompt) => getAnswers(guildId, prompt));
+
+    const defaultIds = value?.enabled ? value.default_channel_ids : [];
+    const channelIds = [...answers.flatMap((option) => option.channel_ids), ...defaultIds];
+    const settings = stores.guildSettings.getState().settings[guildId] ?? createDefaultSettings(guildId);
+
+    dispatcher.dispatch('VIEWED_ROLES_CHANGE', {
+      guildId,
+      roleIds: [...new Set(answers.flatMap((option) => option.role_ids))],
+    });
+
+    showSettings(
+      guildId,
+      applyChanges(settings, {
+        own: { flags: defaultIds.length > 0 ? GuildSettingsFlags.OptInChannelsOn : 0 },
+        overrides: Object.fromEntries(channelIds.map((id) => [id, { flags: ChannelOverrideFlags.OptInEnabled }])),
+      }),
+    );
+
+    dispatcher.dispatch('ONBOARDING_COMPLETE', { guildId });
   };
 
   return {
@@ -184,6 +241,11 @@ export const createOnboardingActions = (context: ActionContext) => {
       }
 
       showChanges(guildId, before, getAnswers(guildId, prompt));
+
+      if (isOnlyLooking(guildId)) {
+        return;
+      }
+
       clearTimeout(saveTimers.get(guildId));
 
       // What wasn't saved stays in the store, so the next change sends it too.
@@ -196,7 +258,19 @@ export const createOnboardingActions = (context: ActionContext) => {
     save,
 
     /** Sends the answers. Discord gives the roles and channels then, and says so in the user's member flags. */
-    complete: (guildId: string) => save(guildId, { isJoining: true }),
+    complete: async (guildId: string) => {
+      if (isOnlyLooking(guildId)) {
+        pretendToComplete(guildId);
+      } else {
+        await save(guildId, { isJoining: true });
+      }
+    },
+
+    /** Shows the server as if the user just joined, with its questions. Stop it with `views.viewAsRoles`. */
+    startLooking: async (guildId: string) => {
+      dispatcher.dispatch('NEW_MEMBER_VIEW_START', { guildId });
+      await load(guildId, { force: true });
+    },
 
     /** Ends the questions. */
     finish: (guildId: string) => dispatcher.dispatch('ONBOARDING_COMPLETE', { guildId }),
@@ -229,6 +303,10 @@ export const createOnboardingActions = (context: ActionContext) => {
     },
 
     completeAction: async (guildId: string, channelId: string) => {
+      if (isOnlyLooking(guildId)) {
+        return;
+      }
+
       completeAction(guildId, channelId);
       await rest.post(Routes.guilds.completeNewMemberAction(guildId, channelId));
     },

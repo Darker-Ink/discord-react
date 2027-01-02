@@ -57,6 +57,11 @@
   margin-inline-start: 8px;
 }
 
+.warning {
+  display: block;
+  margin-inline-start: 8px;
+}
+
 /* Over the settings, where it's also what the window is dragged with. */
 .overLayer {
   position: fixed;

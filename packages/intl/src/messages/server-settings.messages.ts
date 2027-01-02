@@ -1335,8 +1335,13 @@ export default defineMessages({
   VANITY_URL_SETTING_DESCRIPTION:
     "Bring others to your server easily with your own customized invite link.  Heads up though, anyone with the link can join and you'll need at least one text channel that is open to all server members. [Learn more.]({helpCenterArticle})",
   VANITY_URL_USES: '{uses, plural, one {# use} other {# uses}}',
+  VIEWING_AS_ONBOARDING_MEMBER_BACK: 'Back to Onboarding Settings',
   VIEWING_AS_ROLES: 'You are viewing this server as {numRoles, plural, =0 {@everyone} one {# role} other {# roles}}.',
   VIEWING_AS_ROLES_BACK: 'Back to Roles Settings',
+  VIEW_AS_MEMBER_DESCRIPTION: 'You are viewing the server as a new member.',
+  VIEW_AS_MEMBER_DESCRIPTION_WITH_ROLES:
+    'You are viewing the server as a new member. {numRoles, plural, =0 {You have no roles} =1 {You have 1 role} other {You have # roles}}.',
+  VIEW_AS_MEMBER_ROLES_WARNING: 'Changing roles manually may not reflect the new member experience.',
   VIEW_AS_ROLE: 'View Server As Role',
   VIEW_AS_ROLES_NO_ACCESS: 'You do not have permissions to use this feature',
   VIEW_AS_ROLE_DESCRIPTION:

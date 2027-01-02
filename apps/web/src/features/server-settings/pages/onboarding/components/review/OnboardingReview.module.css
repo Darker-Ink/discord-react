@@ -17,6 +17,11 @@
   gap: 2px;
 }
 
+.headerActions {
+  display: flex;
+  gap: 8px;
+}
+
 .note {
   display: flex;
   gap: 8px;

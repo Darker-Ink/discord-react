@@ -1,7 +1,7 @@
 import type { ActionContext } from './context';
 
 /** The app says here what the user is looking at. That's what makes messages read, and what doesn't have to notify. */
-export const createViewActions = ({ dispatcher }: ActionContext) => ({
+export const createViewActions = ({ dispatcher, stores }: ActionContext) => ({
   /** Whether the window is in front and the user is there. Report it from the start, or nothing gets read. */
   setFocused: (isFocused: boolean) => dispatcher.dispatch('WINDOW_FOCUS_CHANGE', { isFocused }),
 
@@ -21,6 +21,11 @@ export const createViewActions = ({ dispatcher }: ActionContext) => ({
   },
 
   /** Shows a server the way someone with these roles sees it. Null goes back to what the user really can do. */
-  viewAsRoles: (guildId: string, roleIds: string[] | null) =>
-    dispatcher.dispatch('VIEWED_ROLES_CHANGE', { guildId, roleIds }),
+  viewAsRoles: (guildId: string, roleIds: string[] | null) => {
+    if (!roleIds && stores.viewedRoles.getState().newMembers[guildId]) {
+      dispatcher.dispatch('NEW_MEMBER_VIEW_STOP', { guildId });
+    } else {
+      dispatcher.dispatch('VIEWED_ROLES_CHANGE', { guildId, roleIds });
+    }
+  },
 });

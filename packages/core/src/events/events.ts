@@ -1,4 +1,5 @@
 import type { ConnectionState } from '@core/gateway';
+import type { GuildSettings } from '@core/types';
 import type { ExpressionClientEvents } from './client/expressions';
 import type { GameClientEvents } from './client/games';
 import type { GiftClientEvents } from './client/gifts';
@@ -61,6 +62,14 @@ export interface ClientEvents
 
   /** Shows a server the way someone with only these roles sees it. Null goes back to the user's own. */
   VIEWED_ROLES_CHANGE: { guildId: string; roleIds: string[] | null };
+
+  /** The user sees a server as if they just joined. What they do there then stays on this device. */
+  NEW_MEMBER_VIEW_START: { guildId: string };
+
+  NEW_MEMBER_VIEW_STOP: { guildId: string };
+
+  /** In place of `USER_GUILD_SETTINGS_UPDATE` during that. */
+  NEW_MEMBER_SETTINGS_CHANGE: { guildId: string; settings: GuildSettings };
 }
 
 export type AppEvents = GatewayEvents & ClientEvents;

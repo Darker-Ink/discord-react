@@ -76,9 +76,21 @@ export const viewAsRole = (guildId: string, role: Role) => {
   changeViewedRoles(guildId, [role.id]);
 };
 
-export const stopViewing = (guildId: string) => client.views.viewAsRoles(guildId, null);
+export const stopViewing = (guildId: string) => {
+  const isNewMember = client.stores.viewedRoles.getState().newMembers[guildId];
 
-export const goBackToRoles = (guildId: string) => {
+  client.views.viewAsRoles(guildId, null);
+
+  // The questions or the guide that it showed may not be there for the user.
+  if (isNewMember && getOpenGuildId() === guildId) {
+    navigate(getChannelPath(guildId));
+  }
+};
+
+/** To where it was started. */
+export const goBackToSettings = (guildId: string) => {
+  const isNewMember = client.stores.viewedRoles.getState().newMembers[guildId];
+
   stopViewing(guildId);
-  openServerSettings(guildId, 'roles');
+  openServerSettings(guildId, isNewMember ? 'onboarding' : 'roles');
 };

@@ -119,6 +119,15 @@ export const createSettingsSaver = ({ rest, dispatcher, stores }: ActionContext)
   return {
     /** With a delay, it goes out with the next change of the server if that comes earlier. */
     save: async (guildId: string, change: Partial<Changes>, delay = 0) => {
+      // It's only to look at the server.
+      if (stores.viewedRoles.getState().newMembers[guildId]) {
+        const settings = applyChanges(getSettings(guildId), { ...NOTHING, ...change });
+
+        dispatcher.dispatch('NEW_MEMBER_SETTINGS_CHANGE', { guildId, settings });
+
+        return;
+      }
+
       const changes = mergeChanges(takeWaiting(guildId), { ...NOTHING, ...change });
       const undo = getUndo(getSettings(guildId), { ...NOTHING, ...change });
 
