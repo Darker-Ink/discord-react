@@ -19,6 +19,7 @@ import {
   unpinOrExplain,
 } from '@/features/message-modals';
 import { client } from '@/shared/lib/client';
+import { shakeApp } from '@/shared/lib/shakeApp';
 import { recordEmojis } from '@/shared/lib/emojiUsage';
 import { getEmojiColors } from './getEmojiColors';
 
@@ -90,13 +91,24 @@ export const toReactionEmoji = ({ id, name, surrogates, animated }: HoverBarEmoj
 
 /** Only too many of them get an explanation. The others disappear again. */
 const explainReactionError = (error: unknown) => {
-  if (error instanceof APIError && error.code === ErrorCode.TooManyReactions) {
+  const code = error instanceof APIError ? error.code : undefined;
+
+  if (code === ErrorCode.TooManyReactions) {
     void messageModals.tooManyReactions.open();
+  } else if (code === ErrorCode.ReactionBlocked) {
+    shakeApp();
   }
 };
 
 export const react = async (message: Message, emoji: ReactionEmoji, options: ReactionOptions = {}) => {
   if (isReacted(message, emoji, options.isBurst)) {
+    return;
+  }
+
+  // A normal and a super reaction with the same emoji don't go together.
+  if (isReacted(message, emoji, !options.isBurst)) {
+    void messageModals.alreadyReacted.open();
+
     return;
   }
 
