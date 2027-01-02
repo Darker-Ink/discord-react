@@ -55,6 +55,7 @@
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL_WITH_MENTIONS": "{mentionCount, plural, one {# omtale} other {# omtaler}}, {channelName} (kunngjøringskanal)",
   "GUILD_SIDEBAR_ANNOUNCEMENT_CHANNEL_A11Y_LABEL_WITH_UNREADS": "ulest, {channelName} (kunngjøringskanal)",
   "GUILD_SIDEBAR_CHANNEL_A11Y_LABEL_AGE_RESTRICTED": "aldersgrense",
+  "GUILD_SIDEBAR_CHANNEL_A11Y_LABEL_LOCKED": "Privat kanal (låst)",
   "GUILD_SIDEBAR_CHANNEL_A11Y_LABEL_MENTIONS": "{mentionCount, plural, one {# omtale} other {# omtaler}}",
   "GUILD_SIDEBAR_CHANNEL_A11Y_LABEL_UNREAD": "uleste",
   "GUILD_SIDEBAR_DEFAULT_CHANNEL_A11Y_LABEL": "{channelName} (tekstkanal)",

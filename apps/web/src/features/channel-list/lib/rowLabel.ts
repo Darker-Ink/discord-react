@@ -1,5 +1,6 @@
 import { ChannelType, type Channel, type ChannelUnread } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { isPrivateChannel } from '@/shared/lib/channels';
 
 const TEXT_LABELS = {
   normal: t.GUILD_SIDEBAR_DEFAULT_CHANNEL_A11Y_LABEL,
@@ -72,7 +73,11 @@ const getLabel = (channelName: string, options: RowLabelOptions) => {
 export const getRowLabel = (options: RowLabelOptions) => {
   const { name, nsfw } = options.channel;
 
-  return [...getLabel(name ?? '', options), nsfw && intl.string(t.GUILD_SIDEBAR_CHANNEL_A11Y_LABEL_AGE_RESTRICTED)]
+  return [
+    ...getLabel(name ?? '', options),
+    isPrivateChannel(options.channel) && intl.string(t.GUILD_SIDEBAR_CHANNEL_A11Y_LABEL_LOCKED),
+    nsfw && intl.string(t.GUILD_SIDEBAR_CHANNEL_A11Y_LABEL_AGE_RESTRICTED),
+  ]
     .filter(Boolean)
     .join(', ');
 };
