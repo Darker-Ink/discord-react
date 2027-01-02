@@ -65,3 +65,31 @@
     transition: none;
   }
 }
+
+.fitting {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.measures {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  visibility: hidden;
+}
+
+.more {
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.moreSelected,
+:global(.theme-light) .more {
+  color: var(--text-strong);
+}
+
+.moreSelected {
+  background-color: var(--interactive-background-hover);
+}

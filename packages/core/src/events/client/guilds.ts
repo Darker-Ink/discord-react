@@ -7,11 +7,18 @@ import type {
   GuildProfile,
   GuildSummary,
   Invite,
+  JoinRequestStatus,
   ManagedInvite,
   NewMemberWelcome,
   Onboarding,
   VerificationForm,
 } from '@core/types';
+
+/** The people who asked to join a server the user moderates. */
+interface ApplicantList {
+  guildId: string;
+  status: JoinRequestStatus;
+}
 
 /** About servers and getting into them. */
 export interface GuildClientEvents {
@@ -29,6 +36,16 @@ export interface GuildClientEvents {
   JOIN_REQUEST_CHANGE: { guildId: string; request: GuildJoinRequest | null };
 
   JOIN_REQUEST_GUILDS_LOADED: { guilds: GuildSummary[] };
+
+  APPLICANTS_LOADING: ApplicantList;
+
+  /** Without `requests` and `total` when it failed. */
+  APPLICANTS_LOADED: ApplicantList & { requests?: GuildJoinRequest[]; total?: number };
+
+  /** The list is loaded anew, from its other end. */
+  APPLICANTS_RESET: ApplicantList;
+
+  APPLICANT_HISTORY_LOADED: { guildId: string; userId: string; requests: GuildJoinRequest[] };
 
   ONBOARDING_CHANGE: { guildId: string; onboarding: Loadable<Onboarding> };
   ONBOARDING_START: { guildId: string };

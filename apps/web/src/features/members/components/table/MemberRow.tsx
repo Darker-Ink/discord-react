@@ -2,11 +2,11 @@ import { getSnowflakeTime, MemberSort, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { Checkbox, Clickable, MoreVerticalIcon, Tooltip } from 'discord-mana';
-import type { MouseEvent } from 'react';
 import { useMemberSearch } from '@/features/members/hooks/useMemberSearch';
 import { canPickMember } from '@/features/members/hooks/useSelectPage';
 import { useTableRights } from '@/features/members/hooks/useTableRights';
 import { selectMembers, unselectMember, useSelection } from '@/features/members/lib/selection';
+import { stop } from '@/features/members/lib/stop';
 import { getJoinedText, getRegisteredText } from '@/features/members/lib/timeSince';
 import { openModView, useModView } from '@/features/mod-view';
 import { ModerationMenu } from '@/features/user-menu';
@@ -35,16 +35,6 @@ interface MemberRowProps {
 
   hasLongDates: boolean;
 }
-
-const stop = (action: () => void) => (event: MouseEvent<HTMLElement>) => {
-  event.preventDefault();
-  event.stopPropagation();
-
-  // Clicks in a menu of the row arrive here too.
-  if (event.currentTarget.contains(event.target as Node)) {
-    action();
-  }
-};
 
 export const MemberRow = ({ guild, userId, isCompact, hasLongDates }: MemberRowProps) => {
   const user = useUser(userId);

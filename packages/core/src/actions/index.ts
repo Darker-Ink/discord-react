@@ -11,6 +11,7 @@ import { createCallActions } from './calls';
 import { createChannelManagementActions } from './channelManagement';
 import { createCollectibleActions } from './collectibles';
 import { createCommandActions } from './commands';
+import { createApplicantActions } from './applicants';
 import { createCommunityActions } from './community';
 import { createConnectionActions } from './connections';
 import type { ActionContext } from './context';
@@ -168,6 +169,7 @@ export const createActions = (context: ActionContext) => {
       builtInTools: { messages, moderation, privateChannels, threads },
     }),
 
+    applicants: createApplicantActions(context),
     community: createCommunityActions(context),
     connections: createConnectionActions(context),
     discovery: createDiscoveryActions(context),

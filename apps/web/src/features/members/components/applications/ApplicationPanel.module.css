@@ -1,0 +1,32 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 25vw;
+  min-width: 400px;
+  height: 100%;
+  margin-inline-start: 8px;
+  background-color: var(--background-base-lower);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+  padding-inline: var(--space-8) 1px;
+}
+
+.card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background-mod-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--elevation-low);
+}
+
+.answers {
+  padding: var(--space-16) var(--space-16) var(--space-20);
+}

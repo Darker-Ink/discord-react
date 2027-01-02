@@ -33,6 +33,7 @@ import { createIncomingCallsStore } from './incomingCalls';
 import { createInteractionsStore } from './interactions';
 import { createGiftsStore } from './gifts';
 import { createInvitesStore } from './invites';
+import { createApplicantsStore } from './applicants';
 import { createJoinRequestsStore } from './joinRequests';
 import { createLibraryStore } from './library';
 import { createMemberVerificationStore } from './memberVerification';
@@ -177,6 +178,7 @@ export const createStores = (dispatcher: AppDispatcher) => {
     gameOrganizations: createGameOrganizationsStore(dispatcher),
     welcomeScreens: createWelcomeScreensStore(dispatcher),
     memberVerification: createMemberVerificationStore(dispatcher),
+    applicants: createApplicantsStore(dispatcher),
     joinRequests: createJoinRequestsStore(dispatcher),
     onboarding: createOnboardingStore(dispatcher),
     gifts: createGiftsStore(dispatcher),

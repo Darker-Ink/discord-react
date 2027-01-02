@@ -9,9 +9,9 @@ export const countWaiting = async (guild: Guild) => {
   }
 
   try {
-    const { total } = await client.community.getJoinRequests(guild.id, { status: 'SUBMITTED' });
+    await client.applicants.load(guild.id, 'SUBMITTED');
 
-    return total;
+    return client.stores.applicants.getState().pendingCounts[guild.id] ?? 0;
   } catch {
     return 0;
   }

@@ -2,7 +2,7 @@ import { MaxLength } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { ConfirmModal, TextArea, type ModalRenderProps } from 'discord-mana';
-import { client } from '@/shared/lib/client';
+import { answerApplication } from '@/features/guilds/lib/answerApplication';
 
 interface RejectApplicationModalProps extends ModalRenderProps {
   guildId: string;
@@ -18,7 +18,7 @@ export const RejectApplicationModal = ({ guildId, requestId, onError, ...modalPr
 
   const reject = async () => {
     try {
-      await client.community.answerJoinRequest(guildId, requestId, 'REJECTED', reason);
+      await answerApplication(guildId, requestId, 'REJECTED', reason);
     } catch {
       onError?.();
     }

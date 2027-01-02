@@ -53,6 +53,9 @@ export interface GuildJoinRequest {
   application_status: JoinRequestStatus;
   created_at?: string | null;
 
+  /** A snowflake with the time of the answer. */
+  actioned_at?: string | null;
+
   /** When the one who asked saw the answer. */
   last_seen?: string | null;
 

@@ -92,6 +92,7 @@ export type { WishlistsState } from './wishlists';
 export type { WidgetConfigsState } from './widgetConfigs';
 export * from './guildTemplates';
 export * from './invites';
+export * from './applicants';
 export * from './joinRequests';
 export * from './memberVerification';
 export * from './onboarding';

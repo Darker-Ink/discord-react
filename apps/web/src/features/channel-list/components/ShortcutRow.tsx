@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { CircleErrorIcon, Clickable, Text } from 'discord-mana';
+import { CircleErrorIcon, Clickable, NumberBadge, Text } from 'discord-mana';
 import type { MouseEvent } from 'react';
 import type { ShortcutItem } from '@/features/channel-list/lib/listItems';
 import { useRovingFocus } from '@/shared/hooks/useRovingFocus';
@@ -19,6 +19,7 @@ export const ShortcutRow = ({
   onClick,
   onContextMenu,
   hasWarning,
+  count = 0,
   isSelected,
   height,
 }: ShortcutRowProps) => (
@@ -37,6 +38,7 @@ export const ShortcutRow = ({
       </Text>
 
       {hasWarning && <CircleErrorIcon size="sm" color="var(--status-warning)" />}
+      {count > 0 && <NumberBadge count={count} />}
     </Clickable>
   </li>
 );

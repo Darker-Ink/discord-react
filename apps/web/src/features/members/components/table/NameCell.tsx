@@ -1,37 +1,51 @@
 import { getMemberDisplay, type Guild, type Member, type User } from '@discord/core';
-import { NameWithRole, Text, UserGuildTag, type APIProfileUser } from 'discord-mana';
+import { Clickable, NameWithRole, Text, UserGuildTag, type APIProfileUser } from 'discord-mana';
+import type { MouseEvent } from 'react';
 import { UserAvatar } from '@/shared/components/UserAvatar';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
-import { getUserTag } from '@/shared/lib/names';
+import { getDisplayName, getUserTag } from '@/shared/lib/names';
 import styles from './NameCell.module.css';
 
 interface NameCellProps {
-  guild: Guild;
   user: User;
-  member: Member;
+
+  /** They have a name and a color there. */
+  guild?: Guild;
+
+  member?: Member;
+
+  onOpen?: (event: MouseEvent<HTMLElement>) => void;
 }
 
 /** Someone with the color and tag they have in the server. */
-export const NameCell = ({ guild, user, member }: NameCellProps) => {
+export const NameCell = ({ guild, user, member, onOpen }: NameCellProps) => {
   const visibleUser = useVisibleUser(user as APIProfileUser);
-  const { name, colorString, colorStrings } = getMemberDisplay(guild, user, member);
+
+  const { name, colorString, colorStrings } =
+    guild && member
+      ? getMemberDisplay(guild, user, member)
+      : { name: getDisplayName(user), colorString: undefined, colorStrings: undefined };
 
   return (
     <div className={styles.person}>
-      <UserAvatar className={styles.avatar} user={visibleUser} />
+      <Clickable className={styles.avatar} onClick={onOpen}>
+        <UserAvatar user={visibleUser} />
+      </Clickable>
 
       <div className={styles.name}>
         <Text variant="body-sm/medium">
-          <span className={styles.nameLine}>
+          <Clickable tag="span" className={styles.nameLine} onClick={onOpen}>
             <NameWithRole className={styles.text} name={name} colorString={colorString} colorStrings={colorStrings} />
             <UserGuildTag primaryGuild={visibleUser.primary_guild} className={styles.tag} />
-          </span>
+          </Clickable>
         </Text>
       </div>
 
       <div className={styles.text}>
         <Text variant="body-xs/normal" color="text-default" tag="span">
-          {getUserTag(user)}
+          <Clickable tag="span" onClick={onOpen}>
+            {getUserTag(user)}
+          </Clickable>
         </Text>
       </div>
     </div>

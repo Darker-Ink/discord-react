@@ -1040,6 +1040,9 @@ export const ErrorCode = {
   /** An important request needs another two-factor check. */
   MfaRequired: 60003,
 
+  /** They can't join, for example because they were banned or left Discord. */
+  ApplicantNotEligible: 150023,
+
   PhoneVerificationRequired: 70007,
 
   /** The author of the message blocked the user. */

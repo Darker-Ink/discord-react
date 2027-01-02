@@ -35,6 +35,9 @@ export interface Shortcut {
 
   /** Something in it needs to be looked at. */
   hasWarning?: boolean;
+
+  /** How many things wait in it. */
+  count?: number;
 }
 
 interface ShortcutsOptions {
@@ -42,6 +45,9 @@ interface ShortcutsOptions {
   settings: GuildSettings | undefined;
   hasGuide: boolean;
   eventCount: number;
+
+  /** How many people wait to get in. */
+  applicantCount: number;
 
   /** The server is about to lose something that it got for boosts. */
   isLosingPerks: boolean;
@@ -55,6 +61,7 @@ export const getShortcuts = ({
   settings,
   hasGuide,
   eventCount,
+  applicantCount,
   isLosingPerks,
   can,
 }: ShortcutsOptions): Shortcut[] => {
@@ -98,6 +105,7 @@ export const getShortcuts = ({
       label: intl.string(t.MEMBER_SAFETY_CHANNEL_TITLE),
       Icon: GroupIcon,
       pages: [MEMBERS_PAGE],
+      count: applicantCount,
       onClick: () => openMembers(guild.id),
     });
   }

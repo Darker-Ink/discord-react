@@ -1,4 +1,6 @@
 {
+  "GUILD_SETTINGS_MEMBER_VERIFICATION_REQUIREMENTS": "Member requirements",
+  "MEMBER_VERIFICATION_MEMBER_APPLICATIONS": "Member applications",
   "PREMIUM_GUILD_SUBSCRIPTION_TOOLTIP": "Server Boosting since {date, date, medium}",
   "RATE_LIMITED_TRY_AGAIN": "Too fast! Wait a mo’ and try again.",
   "ROLE_EVERYONE_LABEL": "Default permissions",

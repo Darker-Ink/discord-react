@@ -1,17 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import {
-  ChevronSmallDownIcon,
-  ChevronSmallUpIcon,
-  CircleCheckIcon,
-  Clickable,
-  Menu,
-  MenuGroup,
-  MenuItem,
-  Popout,
-  Text,
-} from 'discord-mana';
+import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, Popout, Text } from 'discord-mana';
 import { useRef } from 'react';
+import { TabsMenu } from '@/shared/components/TabsMenu';
 import type { DiscoveryTab } from './DiscoveryTabs';
 import styles from './DiscoveryTabs.module.css';
 
@@ -33,25 +24,14 @@ export const MoreTabs = <Id extends string>({ tabs, selectedId, onSelect }: More
       position="bottom"
       align="left"
       renderPopout={({ closePopout }) => (
-        <Menu
+        <TabsMenu
           navId="global-discovery-tabs-overflow-menu"
-          aria-label={label}
-          hideScroller
+          label={label}
+          tabs={tabs}
+          selectedId={selectedId}
+          onSelect={onSelect}
           onClose={closePopout}
-          onSelect={closePopout}
-        >
-          <MenuGroup>
-            {tabs.map((tab) => (
-              <MenuItem
-                key={tab.id}
-                id={tab.id}
-                label={tab.label}
-                leadingAccessory={tab.id === selectedId ? { type: 'icon', icon: CircleCheckIcon } : undefined}
-                action={() => onSelect(tab.id)}
-              />
-            ))}
-          </MenuGroup>
-        </Menu>
+        />
       )}
     >
       {(props, { isShown }) => {

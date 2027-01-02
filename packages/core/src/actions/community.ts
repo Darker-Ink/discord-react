@@ -2,8 +2,6 @@ import type { APIGuildWelcomeScreen } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
 import { toLoaded } from '@core/lib';
 import type {
-  GuildJoinRequest,
-  JoinRequestStatus,
   NewMemberAction,
   NewMemberWelcome,
   Onboarding,
@@ -11,7 +9,6 @@ import type {
   VerificationField,
   VerificationForm,
 } from '@core/types';
-import type { RawChannel } from '@core/gateway/normalize';
 import type { ActionContext } from './context';
 
 export interface WelcomeScreenChanges extends Partial<APIGuildWelcomeScreen> {
@@ -26,15 +23,6 @@ export interface VerificationFormChanges {
   /** What happens to the requests that wait when it's turned off. */
   bulk_action?: 'APPROVED' | 'REJECTED';
 }
-
-export interface JoinRequestPage {
-  status: JoinRequestStatus;
-  limit?: number;
-  before?: string;
-  after?: string;
-}
-
-const REQUESTS_PER_PAGE = 25;
 
 const replaceItem = <Item extends { channel_id: string }>(items: Item[], changed: Item) => {
   return items.map((item) => (item.channel_id === changed.channel_id ? { ...item, ...changed } : item));
@@ -103,41 +91,6 @@ export const createCommunityActions = ({ rest, dispatcher, stores }: ActionConte
       const form = await rest.patch<VerificationForm>(Routes.guilds.memberVerification(guildId), { body: changes });
 
       dispatcher.dispatch('MEMBER_VERIFICATION_CHANGE', { guildId, form: toLoaded(form) });
-    },
-
-    /** People who ask to join. `total` is how many there are with that status. */
-    getJoinRequests: async (guildId: string, { limit = REQUESTS_PER_PAGE, ...page }: JoinRequestPage) => {
-      const { guild_join_requests: requests = [], total } = await rest.get<{
-        guild_join_requests?: GuildJoinRequest[];
-        total: number;
-      }>(Routes.members.joinRequests(guildId), { query: { limit, ...page } });
-
-      return { requests, total };
-    },
-
-    /** All requests of one person, with the old ones. */
-    getJoinRequestsOf: (guildId: string, userId: string) => {
-      return rest.get<GuildJoinRequest[]>(Routes.members.userJoinRequests(guildId, userId));
-    },
-
-    answerJoinRequest: (
-      guildId: string,
-      requestId: string,
-      action: Extract<JoinRequestStatus, 'APPROVED' | 'REJECTED'>,
-      reason?: string,
-    ) => {
-      return rest.patch<GuildJoinRequest>(Routes.members.joinRequest(guildId, requestId), {
-        body: { action, rejection_reason: reason },
-      });
-    },
-
-    /** Opens a group DM with the person to talk about it. Resolves with the id of the channel. */
-    interviewJoinRequest: async (requestId: string) => {
-      const channel = await rest.post<RawChannel>(Routes.members.joinRequestChannel(requestId));
-
-      dispatcher.dispatch('CHANNEL_CREATE', channel);
-
-      return channel.id;
     },
   };
 };

@@ -1,0 +1,28 @@
+.title {
+  margin-top: var(--space-20);
+  margin-bottom: var(--space-8);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--background-mod-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-12);
+}
+
+.item:not(:last-child) {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.openable {
+  cursor: pointer;
+}

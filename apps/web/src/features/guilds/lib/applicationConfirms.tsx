@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import type { APIGuild } from 'discord-api-types/v10';
-import { defineConfirm } from '@/features/modals';
+import { defineAlert, defineConfirm } from '@/features/modals';
 import { client } from '@/shared/lib/client';
 
 export const confirmLosingProgress = defineConfirm(({ onConfirm }: { onConfirm: () => void }) => ({
@@ -24,5 +24,11 @@ export const applicationConfirms = {
     cancelText: intl.string(t.NEVERMIND),
     confirmText: intl.string(t.YES_TEXT),
     onConfirm: () => client.joining.withdrawRequest(guildId),
+  })),
+
+  /** Shown to moderators who answer someone that can't join anymore. */
+  applicantNotEligible: defineAlert(() => ({
+    title: intl.string(t.GUILD_JOIN_REQUEST_USER_NOT_ELIGIBLE_TITLE),
+    subtitle: intl.string(t.GUILD_JOIN_REQUEST_USER_NOT_ELIGIBLE_DESCRIPTION),
   })),
 };

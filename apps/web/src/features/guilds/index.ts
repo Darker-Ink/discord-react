@@ -1,5 +1,6 @@
 import './lib/limitedGuilds';
 
+export { answerApplication } from './lib/answerApplication';
 export { openCreateServer } from './lib/openCreateServer';
 export { openLeaveServer } from './lib/openLeaveServer';
 export { openNotificationSettings } from './lib/openNotificationSettings';

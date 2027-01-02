@@ -8,40 +8,5 @@
 }
 
 .person {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-12) var(--space-8);
   background-color: color-mix(in oklab, var(--background-base-lower), transparent 20%);
-}
-
-.who,
-.name {
-  display: flex;
-  gap: var(--space-8);
-}
-
-.who {
-  min-width: 0;
-}
-
-.names {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.tag {
-  padding: var(--space-4);
-}
-
-.tagBox {
-  flex-shrink: 0;
-}
-
-.close {
-  line-height: 20px;
-  padding: var(--space-4);
-  color: var(--text-default);
-  cursor: pointer;
 }
