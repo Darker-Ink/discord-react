@@ -1,6 +1,6 @@
 import { startCallSounds } from '@/features/call-sounds';
 import { startGames } from '@/features/games';
-import { startBuiltInShortcuts, startKeybinds, startPushToTalk } from '@/features/keybinds';
+import { startKeybinds, startPushToTalk } from '@/features/keybinds';
 import { startSpelling } from '@/features/page-menus';
 import { startOpeningOutsideLinks } from '@/features/links';
 import { startPrograms } from '@/features/programs';
@@ -13,6 +13,7 @@ import { startSuggestingDevices, startWatchingDeniedDevices, startWatchingFullSt
 import { client } from '@/shared/lib/client';
 import { startDesktopBranding } from './desktopBranding';
 import { startKeepingScreenOn } from './keepScreenOn';
+import { startShortcuts } from '@/app/shortcuts/startShortcuts';
 import { startTray } from '@/app/tray/startTray';
 import { startKeepingOnTop } from './keepOnTop';
 import { startMutingNewServers } from './muteNewServers';
@@ -34,7 +35,7 @@ export const startBackground = () => {
   startSavingBeforeClose();
   startAwayReports();
   startKeybinds();
-  startBuiltInShortcuts();
+  startShortcuts();
   startPushToTalk();
   startCallSounds();
   startSoundboard();

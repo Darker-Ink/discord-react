@@ -1,12 +1,12 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Popout } from 'discord-mana';
-import { useEffect, useEffectEvent, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { registerToggle } from '@/features/soundboard/lib/toggle';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { useOwnAudio } from '@/features/voice/hooks/useOwnAudio';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useHoverIcon } from '@/shared/hooks/useAnimatedIcon';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { SOUNDBOARD } from '@/shared/lib/iconAnimations';
 import { QuickSounds } from './QuickSounds';
 import { SoundboardMenu } from './SoundboardMenu';
@@ -85,9 +85,8 @@ export const SoundboardPopout = ({
     }
   };
 
-  const handleToggle = useEffectEvent(toggle);
+  useShortcutTarget('toggleSoundboard', toggle);
 
-  useEffect(() => registerToggle(() => handleToggle()), []);
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const getLabel = () => {

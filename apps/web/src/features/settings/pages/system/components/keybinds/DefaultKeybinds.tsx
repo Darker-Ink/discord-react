@@ -1,12 +1,12 @@
 import { intl, t } from '@discord/i18n';
 import { Divider, FieldSet, KeyCombo, Stack, Text } from 'discord-mana';
 import { Fragment } from 'react';
-import { SHORTCUT_GROUPS, SHORTCUTS_LIST_KEYS, type ShortcutGroup } from '@/shared/lib/keyboardShortcuts';
+import { firstKeys, SHORTCUT_GROUPS, type ShortcutGroup } from '@/shared/lib/keyboardShortcuts';
 import styles from './DefaultKeybinds.module.css';
 
 const { messages, navigation, dragAndDrop, chat, voiceAndVideo, miscellaneous } = SHORTCUT_GROUPS;
 
-const LIST_OF_ALL = { description: t.USER_SETTINGS_KEYBINDS_SHOW_LIST_TITLE, keys: [SHORTCUTS_LIST_KEYS] };
+const LIST_OF_ALL = { description: t.USER_SETTINGS_KEYBINDS_SHOW_LIST_TITLE, keys: firstKeys('toggleShortcuts') };
 
 const GROUPS: Partial<ShortcutGroup>[] = [
   { shortcuts: [LIST_OF_ALL] },

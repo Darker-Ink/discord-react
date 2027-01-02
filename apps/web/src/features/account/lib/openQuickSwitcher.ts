@@ -62,8 +62,10 @@ export const openQuickSwitcher = () => {
   });
 };
 
+export const isQuickSwitcherOpen = () => isModalOpen(QUICK_SWITCHER_KEY);
+
 export const toggleQuickSwitcher = () => {
-  if (isModalOpen(QUICK_SWITCHER_KEY)) {
+  if (isQuickSwitcherOpen()) {
     closeModal(QUICK_SWITCHER_KEY);
   } else {
     void openQuickSwitcher();

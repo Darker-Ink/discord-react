@@ -8,7 +8,8 @@ import {
   Text,
   type ModalRenderProps,
 } from 'discord-mana';
-import { SHORTCUT_GROUPS, SHORTCUTS_LIST_KEYS, type ShortcutGroup } from '@/shared/lib/keyboardShortcuts';
+import { SHORTCUT_GROUPS, type ShortcutGroup } from '@/shared/lib/keyboardShortcuts';
+import { SHORTCUT_KEYS } from '@/shared/lib/shortcutKeys';
 import { DanceArrows } from './DanceArrows';
 import styles from './KeyboardShortcutsModal.module.css';
 
@@ -46,7 +47,7 @@ export const KeyboardShortcutsModal = ({ transitionState }: ModalRenderProps) =>
   <ModalRoot transitionState={transitionState} size={ModalSize.DYNAMIC} aria-label={intl.string(t.KEYBINDS)}>
     <div className={styles.modal}>
       <Heading className={styles.title} variant="heading-xxl/medium" color="text-strong">
-        {intl.string(t.KEYBIND_DESCRIPTION_MODAL_TITLE)} <KeyCombo shortcut={SHORTCUTS_LIST_KEYS} />
+        {intl.string(t.KEYBIND_DESCRIPTION_MODAL_TITLE)} <KeyCombo shortcut={SHORTCUT_KEYS.toggleShortcuts[0]} />
       </Heading>
 
       <div className={styles.subtitle}>{intl.string(t.KEYBIND_DESCRIPTION_MODAL_SUBTITLE)}</div>

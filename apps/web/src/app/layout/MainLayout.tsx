@@ -1,7 +1,6 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { useRoute } from 'wouter';
-import { useQuickSwitcherShortcut } from '@/features/account';
 import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
 import { DiscoverySidebar } from '@/features/discovery';
@@ -30,7 +29,6 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
 
   const panelsRef = usePanelsHeight();
 
-  useQuickSwitcherShortcut();
   useLeavingPreviews(guildId);
 
   return (

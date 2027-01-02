@@ -1,5 +1,5 @@
 import { isMac } from 'discord-mana';
-import { SHORTCUT_GROUPS } from '@/shared/lib/keyboardShortcuts';
+import { SHORTCUT_KEYS } from '@/shared/lib/shortcutKeys';
 
 const NAVIGATION_KEYS = new Set(['tab', 'shift+tab', 'down', 'up', 'left', 'right', 'home', 'end']);
 
@@ -20,13 +20,10 @@ const toId = (keys: string[]) =>
     .toSorted()
     .join('+');
 
-const { navigation, chat, voiceAndVideo, miscellaneous } = SHORTCUT_GROUPS;
-
-/** The ones that work everywhere, and not only on a message or while dragging. */
 const BUILT_IN = new Set(
-  [navigation, chat, voiceAndVideo, miscellaneous].flatMap(({ shortcuts }) =>
-    shortcuts.flatMap(({ keys }) => keys.map((key) => toId(key.split('+')))),
-  ),
+  Object.values(SHORTCUT_KEYS)
+    .flat()
+    .map((keys) => toId(keys.split('+'))),
 );
 
 /** The client itself has something for these keys. */

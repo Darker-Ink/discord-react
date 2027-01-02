@@ -6,7 +6,7 @@ import { attachSticker } from '@/features/composer/lib/composerStore';
 import { pickerWidthStore, setPickerWidth } from '@/features/composer/lib/pickerWidth';
 import { GifPicker } from '@/features/gifs';
 import { StickerPicker } from '@/features/stickers';
-import { usePickerShortcuts } from './usePickerShortcuts';
+import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { useStickerPackOpener } from './useStickerPackOpener';
 
 interface ExpressionPickersOptions {
@@ -42,7 +42,10 @@ export const useExpressionPickers = ({
 }: ExpressionPickersOptions): PickerProps => {
   const pickerRef = useRef<ExpressionPickerHandle>(null);
 
-  usePickerShortcuts(pickerRef);
+  useShortcutTarget('toggleEmojis', () => pickerRef.current?.toggle('emoji'));
+  useShortcutTarget('toggleGifs', () => pickerRef.current?.toggle('gif'));
+  useShortcutTarget('toggleStickers', () => pickerRef.current?.toggle('sticker'));
+
   useStickerPackOpener(pickerRef, channel.id);
 
   return {

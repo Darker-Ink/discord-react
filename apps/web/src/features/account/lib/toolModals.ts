@@ -11,12 +11,14 @@ export const quickSwitcher = defineModal(
   { modalKey: QUICK_SWITCHER_KEY, instant: true },
 );
 
+export const KEYBOARD_SHORTCUTS_KEY = 'keyboard-shortcuts';
+
 export const keyboardShortcuts = defineModal(
   () =>
     import('@/features/account/components/shortcuts/KeyboardShortcutsModal').then(
       (module) => module.KeyboardShortcutsModal,
     ),
-  { modalKey: 'keyboard-shortcuts' },
+  { modalKey: KEYBOARD_SHORTCUTS_KEY },
 );
 
 export const keyboardNavigation = defineModal(() =>
