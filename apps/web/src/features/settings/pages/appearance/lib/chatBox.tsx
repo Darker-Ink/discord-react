@@ -4,16 +4,18 @@ import { Emoji } from 'discord-mana';
 import { category, toggle } from '@/features/settings/lib/nodes/define';
 import { accountSetting, deviceSetting } from '@/features/settings/lib/values';
 
+export const markdownPreview = toggle({
+  key: 'chat_text_box_previews',
+  title: t.PREVIEW_MARKDOWN_DESCRIPTION,
+  ...accountSetting('previewMarkdown'),
+});
+
 export const chatBoxCategory = category({
   key: 'appearance_chat_box_category',
   title: t.USER_SETTINGS_DISPLAY_CHAT_BOX,
   getSearchTerms: () => [intl.string(t.FORM_LABEL_ACCESSIBILITY_CHAT_INPUT)],
   items: [
-    toggle({
-      key: 'chat_text_box_previews',
-      title: t.PREVIEW_MARKDOWN_DESCRIPTION,
-      ...accountSetting('previewMarkdown'),
-    }),
+    markdownPreview,
     toggle({
       key: 'chat_emoji_convert_emoticons',
       title: t.CONVERT_EMOTICONS,

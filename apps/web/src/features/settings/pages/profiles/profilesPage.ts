@@ -3,6 +3,7 @@ import { category, custom, page } from '@/features/settings/lib/nodes/define';
 import { ProfileBar } from './components/ProfileBar';
 import { Profiles } from './components/Profiles';
 import { EditProfilesItem } from './components/sidebar/EditProfilesItem';
+import { OwnAvatarIcon } from './components/sidebar/OwnAvatarIcon';
 import { useHasProfileChanges } from '@/features/profile-form/hooks/useHasProfileChanges';
 import { discardProfileChanges, profileStore } from '@/features/profile-form/lib/profileStore';
 import { windowStore } from '@/features/settings/lib/navigation/windowStore';
@@ -28,6 +29,7 @@ const SEARCH_TERMS = [
 export const profilesPage = page({
   key: 'profile_panel',
   title: t.USER_SETTINGS_PROFILES,
+  icon: OwnAvatarIcon,
   SidebarContent: EditProfilesItem,
   unsavedChanges: { useHasChanges: useHasProfileChanges, Bar: ProfileBar },
   onShow: () => discardProfileChanges,

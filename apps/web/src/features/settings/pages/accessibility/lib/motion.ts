@@ -19,7 +19,7 @@ const isReducedBySystem = () => matchMedia('(prefers-reduced-motion: reduce)').m
 
 const useIsReduced = () => useContext(AccessibilityPreferencesContext).reducedMotion.enabled;
 
-const reducedMotion = toggle({
+export const reducedMotion = toggle({
   key: 'reduced_motion',
   title: t.ACCESSIBILITY_PREFERS_REDUCED_MOTION_ENABLE,
 

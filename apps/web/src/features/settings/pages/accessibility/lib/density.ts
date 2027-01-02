@@ -9,7 +9,7 @@ import { formatPixels } from './formatPixels';
 const isCompact = accountSetting('messageDisplayCompact');
 const zoom = deviceSetting(accessibility, 'zoom');
 
-const uiDensity = radio({
+export const uiDensity = radio({
   key: 'appearance_ui_density',
   title: t.USER_SETTINGS_APPEARANCE_SPACING_TITLE,
   description: t.USER_SETTINGS_APPEARANCE_SPACING_DESCRIPTION,
@@ -25,7 +25,7 @@ const uiDensity = radio({
   ],
 });
 
-const messageDisplay = radio<'cozy' | 'compact'>({
+export const messageDisplay = radio<'cozy' | 'compact'>({
   key: 'appearance_message_display_mode',
   title: t.USER_SETTINGS_APPEARANCE_MESSAGE_DISPLAY_TITLE,
   description: t.USER_SETTINGS_APPEARANCE_MESSAGE_DISPLAY_DESCRIPTION,

@@ -199,6 +199,9 @@ export interface PageInput extends GroupInput {
   /** Next to the title in the sidebar. */
   useSidebarBadge?: (isActive: boolean) => ReactNode;
 
+  /** Settings to change from the right-click menu of the gear, as groups of menu items. */
+  useMenu?: () => ReactNode[];
+
   /** For an item in the sidebar that isn't a page, like "Log Out". */
   onSelect?: () => void;
 }

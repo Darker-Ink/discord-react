@@ -6,6 +6,7 @@ export { ThemeEditor } from './components/ThemeEditor';
 export { useClientTheme } from './hooks/useClientTheme';
 export { useShownThemes } from './hooks/useShownThemes';
 export { useSidebarTheme } from './hooks/useSidebarTheme';
+export { useThemeItems } from './hooks/useThemeItems';
 export { setFollowsWithOwnThemes, useHasOwnDeviceThemes } from './lib/deviceTheme';
 export { setThemeSync, startThemeSync } from './lib/syncTheme';
 export { openColorThemesPanel } from './lib/themePreview';

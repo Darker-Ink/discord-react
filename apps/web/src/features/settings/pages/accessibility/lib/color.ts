@@ -31,7 +31,7 @@ const desaturateUserColors = toggle({
   ...deviceSetting(accessibility, 'desaturateUserColors'),
 });
 
-const highContrast = toggle({
+export const highContrast = toggle({
   key: 'high_contrast_mode',
   title: t.ACCESSIBILITY_HIGH_CONTRAST_MODE_ENABLE,
   description: t.ACCESSIBILITY_HIGH_CONTRAST_MODE_DESCRIPTION,
@@ -99,7 +99,7 @@ const officialMessageStyle = select({
   ],
 });
 
-const switchIcons = toggle({
+export const switchIcons = toggle({
   key: 'enable_switch_icons',
   title: t.ACCESSIBILITY_SWITCH_ICONS_ENABLE,
   description: t.ACCESSIBILITY_SWITCH_ICONS_DESCRIPTION,

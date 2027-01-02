@@ -16,7 +16,7 @@ const MAX_RELEASE_DELAY = 2000;
 const SECOND = 1000;
 
 /** Browsers only tell about keys while their tab is in front. */
-const IS_LIMITED = window.desktop === undefined;
+export const IS_LIMITED = window.desktop === undefined;
 
 const inputProfile = voiceSetting('inputProfile');
 
@@ -90,7 +90,7 @@ const echoCancellation = toggle({
 
 const openDownload = () => void accountModals.downloadApps.open();
 
-const pushToTalk = toggle({
+export const pushToTalk = toggle({
   key: 'voice_push_to_talk_setting',
   title: IS_LIMITED ? t.USER_SETTINGS_INPUT_MODE_PTT_LIMITED_LABEL : t.USER_SETTINGS_INPUT_MODE_PTT_LABEL,
   getSearchTerms: getModeTerms,

@@ -36,7 +36,7 @@ const openStyles = () => {
   void openNameStyles(null);
 };
 
-const displayNameStyles = toggle({
+export const displayNameStyles = toggle({
   key: 'display_name_styles',
   title: t.DISPLAY_NAME_STYLES_SETTING_TITLE,
   useDescription: () => intl.format(t.DISPLAY_NAME_STYLES_SETTING_SUBTITLE, { onClickOpenModal: openStyles }),

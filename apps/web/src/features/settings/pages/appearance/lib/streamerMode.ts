@@ -8,16 +8,18 @@ const isDesktop = () => window.desktop !== undefined;
 /** The system only lets apps hide their windows on Windows and macOS. */
 const canHideWindow = () => window.desktop !== undefined && window.desktop.platform !== 'linux';
 
+export const streamerModeSwitch = toggle({
+  key: 'streaming_enable_streamer_mode',
+  title: t.USER_SETTINGS_ENABLE_STREAMER_MODE,
+  description: t.USER_SETTINGS_ENABLE_STREAMER_MODE_DESCRIPTION,
+  ...deviceSetting(streamerMode, 'isOn'),
+});
+
 export const streamerModeCategory = category({
   key: 'streamer_mode_category',
   title: t.STREAMER_MODE,
   items: [
-    toggle({
-      key: 'streaming_enable_streamer_mode',
-      title: t.USER_SETTINGS_ENABLE_STREAMER_MODE,
-      description: t.USER_SETTINGS_ENABLE_STREAMER_MODE_DESCRIPTION,
-      ...deviceSetting(streamerMode, 'isOn'),
-    }),
+    streamerModeSwitch,
     toggle({
       key: 'streaming_auto_streamer_mode',
       title: t.USER_SETTINGS_AUTO_STREAMER_MODE_LABEL,
