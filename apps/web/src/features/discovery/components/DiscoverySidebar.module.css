@@ -1,0 +1,45 @@
+.sidebar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: var(--custom-channel-header-height);
+  padding: 16px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--app-frame-border);
+}
+
+.pages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+}
+
+.page {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-sm) var(--space-xs);
+  border-radius: var(--radius-sm);
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.page:is(:hover, :focus-within) {
+  background: var(--interactive-background-hover);
+  color: var(--interactive-text-hover);
+}
+
+.page:is(:active, .selected) {
+  background: var(--interactive-background-active);
+  color: var(--interactive-text-active);
+}

@@ -1,0 +1,20 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background-color: var(--background-scrim);
+  color: var(--interactive-text-default);
+  box-sizing: content-box;
+  padding: 4px;
+}
+
+:global(.theme-light) .button {
+  background-color: var(--background-base-lower);
+}
+
+.button:hover {
+  color: var(--interactive-text-active);
+}

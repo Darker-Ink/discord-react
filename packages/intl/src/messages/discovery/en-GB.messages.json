@@ -1,0 +1,16 @@
+{
+  "GLOBAL_DISCOVERY_SERVERS_EDUCATION_DESCRIPTION": "Connect with students, teachers and learning centres.",
+  "GLOBAL_DISCOVERY_SERVERS_ENTERTAINMENT_DESCRIPTION": "Connect with your favourite creators and their fans.",
+  "GLOBAL_DISCOVERY_SERVERS_GAMING_DESCRIPTION": "Get updates, connect with developers and chat with other players.",
+  "GLOBAL_DISCOVERY_SERVERS_HUB_DESCRIPTION": "Meet classmates from your school, discover communities and share your servers.",
+  "GLOBAL_DISCOVERY_SERVERS_MUSIC_DESCRIPTION": "Get updates, connect with artists and chat with other music fans.",
+  "GLOBAL_DISCOVERY_SERVERS_SEARCH_RESULTS_HEADER": "Search results for ‘{query}’",
+  "GLOBAL_DISCOVERY_SERVERS_TECH_DESCRIPTION": "Connect with developers, aficionados and technology brands.",
+  "HUB_EMAIL_CONNECTION_ADD_DESCRIPTION": "Join the Student Hub for any school you're attending.",
+  "HUB_EMAIL_CONNECTION_ADD_HEADER": "Attend multiple schools/unis?",
+  "HUB_EMAIL_CONNECTION_JOIN_CARD_DESCRIPTION": "Meet classmates from your school, discover communities and share your servers, all in one place.",
+  "HUB_EMAIL_CONNECTION_JOIN_HEADER": "Find study groups, clubs and friends in the Student Hub for your school or university!",
+  "INSTANT_INVITE_BANNED": "Oops. Looks like you've been banned.",
+  "MOBILE_HUB_EMAIL_CONNECTION_SIDEBAR_DESCRIPTION_2": "Hubs are not affiliated with or managed by schools or universities.",
+  "MOBILE_HUB_EMAIL_CONNECTION_SIDEBAR_DESCRIPTION_4": "Servers listed in the school or university's Student Hub are run by students. Users do not need to be a member of a Student Hub to be invited to join a server listed there."
+}

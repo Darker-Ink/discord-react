@@ -1,0 +1,64 @@
+.results {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: var(--background-gradient-chat, var(--background-base-low));
+}
+
+.scroller {
+  flex: 1;
+  min-width: 0;
+}
+
+.wide .scroller {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 178px;
+  align-items: start;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 44px;
+  margin-top: 24px;
+  padding-inline: 32px 24px;
+}
+
+.content {
+  padding-inline: 32px 24px;
+}
+
+.wide .content {
+  padding-inline-end: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid:not(:empty) {
+  padding-block: 32px 16px;
+}
+
+.spinner {
+  display: flex;
+  align-items: center;
+  height: 120px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  padding-inline-end: 8px;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 50px;
+  margin-bottom: 18px;
+}

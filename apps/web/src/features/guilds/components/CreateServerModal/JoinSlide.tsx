@@ -4,6 +4,7 @@ import type { AcceptedInvite } from '@discord/core';
 import { Button, Clickable, Text, TextButton, TextInput } from 'discord-mana';
 import { useFocusWhenReady } from '@/features/guilds/hooks/useFocusWhenReady';
 import { describeInviteError } from '@/features/guilds/lib/describeInviteError';
+import { openDiscovery } from '@/features/discovery/lib/openDiscovery';
 import { joinServer } from '@/features/guilds/lib/createServer';
 import { useSubmit } from '@/features/modals';
 import { DiscoverRow } from './DiscoverRow';
@@ -15,12 +16,11 @@ const EXAMPLES = ['hTKzmak', 'https://discord.gg/hTKzmak', 'https://discord.gg/w
 interface JoinSlideProps {
   isReady: boolean;
   onJoined: (invite: AcceptedInvite) => void;
-  onDiscover?: () => void;
   onBack: () => void;
   onClose: () => void;
 }
 
-export const JoinSlide = ({ isReady, onJoined, onDiscover, onBack, onClose }: JoinSlideProps) => {
+export const JoinSlide = ({ isReady, onJoined, onBack, onClose }: JoinSlideProps) => {
   const [invite, setInvite] = useState('');
   const [error, setError] = useState<ReactNode>();
   const inviteRef = useFocusWhenReady<HTMLInputElement>(isReady);
@@ -36,7 +36,7 @@ export const JoinSlide = ({ isReady, onJoined, onDiscover, onBack, onClose }: Jo
 
   const discover = () => {
     onClose();
-    onDiscover?.();
+    openDiscovery();
   };
 
   return (

@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, CompassIcon, Heading, Text, tokens } from 'discord-mana';
-import { notBuiltYet } from '@/shared/lib/notBuiltYet';
+import { openDiscovery } from '@/features/discovery/lib/openDiscovery';
 import { ArrowIcon } from './ArrowIcon';
 import styles from './OtherPlaces.module.css';
 
@@ -18,7 +18,7 @@ export const OtherPlaces = () => (
     </header>
 
     <div className={styles.places}>
-      <Clickable className={styles.place} onClick={notBuiltYet}>
+      <Clickable className={styles.place} onClick={openDiscovery}>
         <div className={styles.icon}>
           <CompassIcon color={tokens.colors.WHITE} />
         </div>

@@ -1,0 +1,69 @@
+.header {
+  z-index: 100;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: var(--custom-channel-header-height);
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.overlay {
+  --discovery-header-fill: 0;
+
+  position: absolute;
+}
+
+/* The line also shows over the banner. */
+.overlay::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background-color: var(--app-frame-border);
+  mix-blend-mode: luminosity;
+  content: '';
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--background-gradient-low, var(--background-base-lower));
+  opacity: var(--discovery-header-fill);
+}
+
+.solid {
+  position: relative;
+  background: var(--background-gradient-chat, var(--background-base-low));
+  box-shadow: var(--shadow-low);
+  clip-path: inset(0 0 -4px 0);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.back {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background-color: var(--control-secondary-background-default);
+  color: var(--control-secondary-text-default);
+  cursor: pointer;
+}
+
+.back:hover {
+  background-color: var(--control-secondary-background-hover);
+}
+
+.back:active {
+  background-color: var(--control-secondary-background-active);
+}

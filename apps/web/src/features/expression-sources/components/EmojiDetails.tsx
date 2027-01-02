@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { Button, ChevronSmallDownIcon, Clickable, Text } from 'discord-mana';
 import { useEmojiDetails } from '@/features/expression-sources/hooks/useEmojiDetails';
 import { useFittingPopout } from '@/features/expression-sources/hooks/useFittingPopout';
-import { visitGuild } from '@/features/expression-sources/lib/openGuild';
+import { visitServer } from '@/features/discovery/lib/enterServer';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import styles from './EmojiDetails.module.css';
 import { ExpressionList } from './ExpressionList';
@@ -52,7 +52,7 @@ const OpenDetails = ({ emojiId, onOpenChange, onClose, onResize }: EmojiDetailsP
 
   const visit = (guildId: string) => {
     onClose();
-    void visitGuild(guildId);
+    void visitServer(guildId);
   };
 
   return (

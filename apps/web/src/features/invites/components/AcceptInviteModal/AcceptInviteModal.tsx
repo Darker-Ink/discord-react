@@ -4,7 +4,7 @@ import { InviteFlags } from 'discord-api-types/v10';
 import { BaseModal, Button, ButtonGroup, Stack, TextButton, type ModalRenderProps } from 'discord-mana';
 import { useState, type ReactNode } from 'react';
 import { describeInviteError } from '@/features/guilds/lib/describeInviteError';
-import { hasReachedServerLimit } from '@/features/invites/lib/hasReachedServerLimit';
+import { hasReachedServerLimit } from '@/features/invites/lib/serverLimit';
 import { getDefaultJoinSettings, joinWithInvite } from '@/features/invites/lib/joinWithInvite';
 import { useSubmit } from '@/features/modals';
 import { UserAvatar } from '@/shared/components/UserAvatar';

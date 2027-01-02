@@ -1,0 +1,9 @@
+.screen {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: hidden;
+  border-top: 1px solid var(--app-frame-border);
+}

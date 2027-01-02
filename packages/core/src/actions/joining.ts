@@ -70,10 +70,10 @@ export const createJoiningActions = (context: ActionContext) => {
     /** Looks around in a public server without joining. It ends with the session, or with `stopLurking`. */
     lurk: (guildId: string) => join(guildId, { lurk: true }),
 
-    /** Leaves the servers that the user only looks around in, but for `exceptId`. */
-    stopLurking: async (exceptId?: string) => {
+    /** Leaves the servers that the user only looks around in, but for these. */
+    stopLurking: async (exceptIds: string[] = []) => {
       const lurked = Object.values(stores.guilds.getState().guilds).filter((guild) => {
-        return guild.id !== exceptId && isLurking(guild, getOwnMember(guild.id));
+        return !exceptIds.includes(guild.id) && isLurking(guild, getOwnMember(guild.id));
       });
 
       await Promise.allSettled(lurked.map(({ id }) => rest.delete(Routes.me.guild(id), { body: { lurking: true } })));

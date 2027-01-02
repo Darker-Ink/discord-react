@@ -10,6 +10,7 @@ import {
 } from '@/features/auth';
 import { RequiredActionHost } from '@/features/account';
 import { FloatingCall, SoundGate } from '@/features/call';
+import { DiscoveryScreen } from '@/features/discovery';
 import { IncomingCalls } from '@/features/direct-calls';
 import { MessageRequestsScreen } from '@/features/message-requests';
 import { PageMenuHost } from '@/features/page-menus';
@@ -20,6 +21,7 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import {
   AUTHORIZE_LOCATION_PATH,
   CHANNELS_ROUTE,
+  DISCOVERY_ROUTE,
   getChannelPath,
   LOGIN_PATH,
   MESSAGE_REQUESTS_PATH,
@@ -47,6 +49,12 @@ const LoggedInScreens = () => {
           <Route path={MESSAGE_REQUESTS_PATH}>
             <MainLayout>
               <MessageRequestsScreen />
+            </MainLayout>
+          </Route>
+
+          <Route path={DISCOVERY_ROUTE}>
+            <MainLayout>
+              <DiscoveryScreen />
             </MainLayout>
           </Route>
 

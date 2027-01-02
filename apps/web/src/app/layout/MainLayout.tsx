@@ -1,8 +1,10 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { useRoute } from 'wouter';
 import { useQuickSwitcherShortcut } from '@/features/account';
 import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
+import { DiscoverySidebar } from '@/features/discovery';
 import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
 import { ViewedRolesBar } from '@/features/server-settings';
@@ -10,6 +12,7 @@ import { ListenAlongBar, SpotifyPausedNotice } from '@/features/spotify';
 import { ONBOARDING_PAGE } from '@/features/onboarding';
 import { RejoinNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
+import { DISCOVERY_ROUTE } from '@/shared/lib/routes';
 import { CustomizePanels } from './CustomizePanels';
 import { LayoutGrid } from './LayoutGrid';
 import styles from './MainLayout.module.css';
@@ -19,6 +22,7 @@ import { usePanelsHeight } from './usePanelsHeight';
 
 export const MainLayout = ({ children }: { children: ReactNode }) => {
   const { guildId, channelId } = useCurrentRoute();
+  const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
 
   // The questions for new members take the place of everything but the server list.
   const isOnboarding = channelId === ONBOARDING_PAGE;
@@ -43,7 +47,8 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
 
       {!isOnboarding && (
         <div className={clsx(styles.channels, guildId && styles.ofServer)}>
-          {guildId ? <ChannelList guildId={guildId} /> : <PrivateChannelList />}
+          {isDiscovering && <DiscoverySidebar />}
+          {!isDiscovering && (guildId ? <ChannelList guildId={guildId} /> : <PrivateChannelList />)}
           <SidebarResizer />
         </div>
       )}

@@ -1,0 +1,21 @@
+.button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: var(--background-mod-subtle);
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: var(--interactive-background-hover);
+}
+
+.button:active {
+  background-color: var(--interactive-background-active);
+}
+
+.menu {
+  max-height: 300px;
+}

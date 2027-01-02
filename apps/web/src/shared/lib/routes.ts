@@ -10,6 +10,13 @@ export const VERIFY_EMAIL_PATH = '/verify';
 export const AUTHORIZE_LOCATION_PATH = '/authorize-ip';
 export const MESSAGE_REQUESTS_PATH = '/message-requests';
 
+export const DISCOVERY_PATH = '/discovery';
+export const DISCOVERY_SERVERS_PATH = '/discovery/servers';
+export const DISCOVERY_APPS_PATH = '/discovery/applications';
+
+/** All of the pages above. */
+export const DISCOVERY_ROUTE = '/discovery/*?';
+
 export const CHANNEL_ROUTE = '/channels/:guildId/:channelId?/:messageId?';
 
 /** A thread that's open next to its channel. */

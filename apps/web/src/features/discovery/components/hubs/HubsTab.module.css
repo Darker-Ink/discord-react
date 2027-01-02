@@ -1,0 +1,12 @@
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 32px;
+  border-top: 1px solid var(--border-subtle);
+  white-space: pre-wrap;
+}
+
+.note {
+  max-width: 400px;
+}

@@ -17,14 +17,13 @@ interface CreateServerModalProps extends ModalRenderProps {
   username: string;
 
   initialSlide?: 'template' | 'join';
-  onDiscover?: () => void;
 }
 
 /** Create a server, or join one with an invite. */
 export const CreateServerModal = ({
   username,
   initialSlide = 'template',
-  onDiscover,
+
   transitionState,
   onClose,
 }: CreateServerModalProps) => {
@@ -76,13 +75,7 @@ export const CreateServerModal = ({
         </Slide>
 
         <Slide id="join">
-          <JoinSlide
-            isReady={readySlide === 'join'}
-            onJoined={handleJoined}
-            onDiscover={onDiscover}
-            onBack={goBack}
-            onClose={onClose}
-          />
+          <JoinSlide isReady={readySlide === 'join'} onJoined={handleJoined} onBack={goBack} onClose={onClose} />
         </Slide>
       </Slides>
     </ModalRoot>

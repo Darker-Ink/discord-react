@@ -12,8 +12,8 @@ import {
   useThemeContext,
 } from 'discord-mana';
 import { ServerBadge } from '@/features/guilds/components/ServerBadge';
-import darkSplash from '@/features/server-settings/pages/access/assets/discovery-splash-dark.svg';
-import lightSplash from '@/features/server-settings/pages/access/assets/discovery-splash-light.svg';
+import darkSplash from '@/features/discovery/assets/discovery-splash-dark.svg';
+import lightSplash from '@/features/discovery/assets/discovery-splash-light.svg';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import styles from './DiscoveryCard.module.css';
 

@@ -1,11 +1,13 @@
 import { intl, t } from '@discord/i18n';
 import { ListNavigatorProvider, ScrollerNone } from 'discord-mana';
 import { useRef } from 'react';
+import { useRoute } from 'wouter';
 import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
 import { useScrollToSelected } from '@/features/guild-list/hooks/useScrollToSelected';
 import { dragHandlers } from '@/features/guild-list/lib/dragHandlers';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
+import { DISCOVERY_ROUTE } from '@/shared/lib/routes';
 import { FolderItem } from './FolderItem';
 import { GuildItem } from './GuildItem';
 import styles from './GuildList.module.css';
@@ -17,6 +19,7 @@ import { UnreadPrivateChannels } from './UnreadPrivateChannels';
 
 export const GuildList = () => {
   const { guildId, channelId } = useCurrentRoute();
+  const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
   const entries = useClientStore('guildList', (state) => state.entries);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const navigator = useListKeys(scrollerRef);
@@ -28,7 +31,7 @@ export const GuildList = () => {
       <nav aria-label={intl.string(t.GUILDS_BAR_A11Y_LABEL)} className={styles.list} {...navigator.containerProps}>
         <ScrollerNone ref={scrollerRef} className={styles.scroller}>
           <div className={styles.items} {...dragHandlers}>
-            <HomeButton isSelected={guildId === null} />
+            <HomeButton isSelected={guildId === null && !isDiscovering} />
             <UnreadPrivateChannels selectedId={channelId} />
             <hr className={styles.separator} />
 

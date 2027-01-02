@@ -1,0 +1,171 @@
+.container {
+  position: relative;
+  height: 320px;
+}
+
+.opening {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: var(--primary-800);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--background-base-low);
+  cursor: pointer;
+}
+
+.card:is(:focus, :hover) {
+  border-color: var(--border-strong);
+  background-color: var(--background-surface-high);
+  box-shadow: var(--shadow-low);
+}
+
+.disabled {
+  cursor: auto;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  flex-shrink: 0;
+  height: 146px;
+}
+
+.splash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.loaded {
+  opacity: 1;
+}
+
+.profileButton {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  opacity: 0;
+}
+
+.card:is(:focus, :hover) .profileButton,
+.profileButton:focus {
+  opacity: 1;
+}
+
+.icon {
+  position: absolute;
+  bottom: -26px;
+  inset-inline-start: 12px;
+}
+
+.iconEdge {
+  padding: 4px;
+  background-color: var(--background-base-low);
+}
+
+.card:is(:focus, :hover) .iconEdge {
+  background-color: var(--background-surface-high);
+}
+
+:global(.full-motion) :is(.card, .iconEdge) {
+  transition:
+    background 0.2s ease-out,
+    border 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    opacity 0.2s ease-in;
+}
+
+:global(.full-motion) :is(.splash, .profileButton) {
+  transition: opacity 0.2s;
+}
+
+.picture {
+  width: 100%;
+  height: 100%;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 28px 16px 16px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: -2px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  display: -webkit-box;
+  min-height: 0;
+  margin: 4px 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.counts {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.count {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 4px;
+  border-radius: 50%;
+  background-color: var(--primary-300);
+  content: '';
+}
+
+.online::before {
+  background-color: var(--green-360);
+}

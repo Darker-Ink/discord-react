@@ -1,0 +1,29 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--card-background-default);
+  box-sizing: border-box;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background-color: var(--green-360);
+}
+
+.title {
+  margin-bottom: 16px;
+}
+
+.description {
+  flex: 1;
+}

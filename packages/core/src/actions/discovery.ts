@@ -96,18 +96,21 @@ export interface DiscoverySearch {
   /** Like `en`. */
   language?: string;
 
-  limit?: number;
   offset?: number;
+
+  /** Also gets how many there are in each category. */
+  withCounts?: boolean;
 }
 
-const PAGE_SIZE = 48;
+const FEATURED_COUNT = 30;
+const PAGE_SIZE = 12;
 
 /** The public servers, and being one of them. */
 export const createDiscoveryActions = ({ rest }: ActionContext) => ({
   /** What the page starts with. With a category, the ones Discord recommends in it. */
-  getFeatured: ({ categoryId, limit = PAGE_SIZE, offset = 0 }: Omit<DiscoverySearch, 'query' | 'language'> = {}) => {
+  getFeatured: (categoryId?: number) => {
     return rest.get<{ guilds: DiscoverableGuild[]; total: number }>(Routes.discovery.guilds, {
-      query: { categories: categoryId, limit, offset },
+      query: categoryId === undefined ? { offset: 0, limit: FEATURED_COUNT } : { categories: categoryId },
     });
   },
 
@@ -120,14 +123,21 @@ export const createDiscoveryActions = ({ rest }: ActionContext) => ({
     return guilds;
   },
 
-  /** `categories` has how many were found in each. */
-  search: ({ query = '', categoryId, language, limit = PAGE_SIZE, offset = 0 }: DiscoverySearch) => {
+  /** Gets a page of them. */
+  search: ({ query = '', categoryId, language, offset = 0, withCounts = false }: DiscoverySearch) => {
     return rest.get<{
       guilds: DiscoverableGuild[];
       total_count: number;
       categories?: { id: number; count: number }[];
     }>(Routes.discovery.search, {
-      query: { query, category_id: categoryId, language_code: language, limit, offset, with_counts: offset === 0 },
+      query: {
+        query,
+        category_id: categoryId,
+        offset,
+        limit: PAGE_SIZE,
+        language_code: language,
+        with_counts: withCounts,
+      },
     });
   },
 

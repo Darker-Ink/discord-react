@@ -1,0 +1,16 @@
+.placeholder {
+  height: 320px;
+  background-color: var(--background-base-lowest);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  from,
+  to {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}

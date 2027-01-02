@@ -1,0 +1,20 @@
+.scroller {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--background-gradient-chat, var(--background-base-lower));
+}
+
+.section {
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.content {
+  width: 100%;
+  max-width: 1300px;
+}

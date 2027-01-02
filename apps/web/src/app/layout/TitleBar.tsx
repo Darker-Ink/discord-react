@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
-import { FriendsIcon, GuildIcon, Text } from 'discord-mana';
+import { CompassIcon, FriendsIcon, GuildIcon, Text } from 'discord-mana';
 import { useRoute } from 'wouter';
-import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
+import { DISCOVERY_ROUTE, MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
 import { HistoryButtons } from '@/app/window/HistoryButtons';
 import { HomeLogo } from '@/shared/components/Brand';
 import { WindowButtons } from '@/shared/components/WindowButtons';
@@ -24,6 +24,16 @@ const PrivateTitle = ({ isChannel }: { isChannel: boolean }) => {
   );
 };
 
+const DiscoveryTitle = () => (
+  <>
+    <CompassIcon size="sm" className={styles.icon} />
+
+    <Text variant="body-sm/medium" lineClamp={1}>
+      {intl.string(t.DISCOVER)}
+    </Text>
+  </>
+);
+
 const GuildTitle = ({ guildId }: { guildId: string }) => {
   const guild = useGuild(guildId);
 
@@ -43,12 +53,14 @@ const GuildTitle = ({ guildId }: { guildId: string }) => {
 export const TitleBar = () => {
   const { guildId, channelId } = useCurrentRoute();
   const [hasNoTitle] = useRoute(MESSAGE_REQUESTS_PATH);
+  const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
 
   return (
     <header className={styles.bar}>
       <div className={styles.title}>
         {guildId && <GuildTitle guildId={guildId} />}
-        {!guildId && !hasNoTitle && <PrivateTitle isChannel={channelId !== null} />}
+        {isDiscovering && <DiscoveryTitle />}
+        {!guildId && !hasNoTitle && !isDiscovering && <PrivateTitle isChannel={channelId !== null} />}
       </div>
 
       {window.desktop && <HistoryButtons />}

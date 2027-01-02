@@ -8,19 +8,27 @@ interface ListButtonProps {
   id: string;
   icon: ComponentType<IconProps<'color'>>;
   label: string;
-  onClick?: () => void;
+  isSelected?: boolean;
+  onClick: () => void;
   onContextMenu?: MouseEventHandler<HTMLElement>;
 }
 
 /** A button under the servers. */
-export const ListButton = ({ id, icon: Icon, label, onClick, onContextMenu }: ListButtonProps) => {
+export const ListButton = ({ id, icon: Icon, label, isSelected = false, onClick, onContextMenu }: ListButtonProps) => {
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(id);
 
   return (
-    <ListItem id={id} isHovered={isHovered} tooltip={label}>
+    <ListItem id={id} isSelected={isSelected} isHovered={isHovered} tooltip={label}>
       <BlobMask>
-        <NavItem {...hoverProps} {...focusProps} aria-label={label} onClick={onClick} onContextMenu={onContextMenu}>
+        <NavItem
+          {...hoverProps}
+          {...focusProps}
+          aria-label={label}
+          selected={isSelected}
+          onClick={onClick}
+          onContextMenu={onContextMenu}
+        >
           <Icon size="refresh_sm" color="currentColor" />
         </NavItem>
       </BlobMask>

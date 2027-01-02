@@ -1,7 +1,7 @@
 import { intl, t } from '@discord/i18n';
 import { Clickable, getGuildIconURL, GuildIcon, Heading, Mask, MaskIDs, OverflowTooltipText, Text } from 'discord-mana';
 import { isDiscoverable } from '@/features/expression-sources/lib/isDiscoverable';
-import { visitGuild } from '@/features/expression-sources/lib/openGuild';
+import { visitServer } from '@/features/discovery/lib/enterServer';
 import type { ExpressionGuild } from '@/features/expression-sources/lib/types';
 import { ServerBadge } from '@/features/guilds/components/ServerBadge';
 import styles from './SourceGuild.module.css';
@@ -26,7 +26,7 @@ export const SourceGuild = ({ guild, isJoined, hasJoinButton, onClose }: SourceG
 
   const visit = () => {
     onClose();
-    void visitGuild(id);
+    void visitServer(id);
   };
 
   const title = (

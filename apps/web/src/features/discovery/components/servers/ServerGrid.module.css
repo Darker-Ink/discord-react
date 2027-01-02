@@ -1,0 +1,11 @@
+.title {
+  padding-block-start: 24px;
+  padding-inline-start: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+}
