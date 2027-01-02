@@ -112,6 +112,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "明天凌晨 1 點",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "明天上午 9 點",
   "SELF_XSS_HEADER": "等一下！",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "您的訊息無法傳送，Discord 偵測到其中可能含有不允許在此對話中使用的敏感內容。",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "標記為非敏感內容",
   "SEND_MESSAGE": "傳送訊息",
   "SEVERAL_USERS_TYPING_STRONG": "**有好幾個人**正在輸入...",
   "SPOILER": "爆雷內容",

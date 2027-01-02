@@ -103,6 +103,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Amanhã às 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Amanhã às 9:00",
   "SELF_XSS_HEADER": "Calma aí!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Sua mensagem não pôde ser enviada. O Discord detectou que ela pode incluir conteúdo sensível, o que não é permitido nesta conversa.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Marcar como não sensível",
   "SEND_MESSAGE": "Enviar mensagem",
   "SEVERAL_USERS_TYPING_STRONG": "**Várias pessoas** estão digitando...",
   "STICKER_BUTTON_LABEL": "Abrir selecionador de figurinhas",

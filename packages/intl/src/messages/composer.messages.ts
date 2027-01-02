@@ -136,6 +136,9 @@ export default defineMessages({
   SCHEDULED_MESSAGES_TOMORROW_AFTERNOON: 'Tomorrow at 1:00pm',
   SCHEDULED_MESSAGES_TOMORROW_MORNING: 'Tomorrow at 9:00am',
   SELF_XSS_HEADER: 'Hold Up!',
+  SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2:
+    'Your message could not be sent. Discord detected that it may contain sensitive content, which is not allowed in this conversation.',
+  SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE: 'Mark as not sensitive',
   SEND_MESSAGE: 'Send Message',
   SEVERAL_USERS_TYPING_STRONG: '**Several people** are typing...',
   SPOILER: 'Spoiler',

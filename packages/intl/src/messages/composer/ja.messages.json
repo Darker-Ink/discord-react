@@ -109,6 +109,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "明日午後1:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "明日午前9:00",
   "SELF_XSS_HEADER": "ストップ！",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "メッセージを送信できませんでした。メッセージにセンシティブなコンテンツが含まれている可能性をDiscordが検出しました。この会話では許可されていません。",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "「センシティブではない」としてマークする",
   "SEND_MESSAGE": "メッセージを送る",
   "SEVERAL_USERS_TYPING_STRONG": "**複数人**が入力中…",
   "SPOILER": "ネタバレ",

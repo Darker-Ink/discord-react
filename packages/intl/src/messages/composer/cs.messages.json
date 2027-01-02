@@ -107,6 +107,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Zítra ve 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Zítra v 09:00",
   "SELF_XSS_HEADER": "Zadrž!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Tvoji zprávu se nepodařilo odeslat. Discord zjistil, že může zahrnovat citlivý obsah, který není v této konverzaci povolen.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Označit jako Není citlivé",
   "SEND_MESSAGE": "Odeslat zprávu",
   "SEVERAL_USERS_TYPING_STRONG": "**Několik lidí** píše…",
   "STICKER_BUTTON_LABEL": "Otevřít výběr samolepek",

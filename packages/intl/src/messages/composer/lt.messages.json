@@ -112,6 +112,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Rytoj 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Rytoj 9:00",
   "SELF_XSS_HEADER": "Pala!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Žinutės išsiųsti nepavyko. Discord aptiko, kad joje gali būti jautraus turinio, kuris šiame pokalbyje neleidžiamas.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Pažymėk, kad tai nėra neskelbtinas turinys",
   "SEND_MESSAGE": "Išsiųsti Žinutę",
   "SEVERAL_USERS_TYPING_STRONG": "**Keli žmonės** rašo...",
   "SPOILER": "Atskleidžiamas turinys",

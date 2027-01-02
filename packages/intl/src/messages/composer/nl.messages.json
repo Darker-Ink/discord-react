@@ -104,6 +104,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Morgen om 13.00 uur",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Morgen om 9.00 uur",
   "SELF_XSS_HEADER": "Ho even!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Je bericht kon niet worden verzonden. Discord heeft vastgesteld dat het gevoelige inhoud kan bevatten, wat niet is toegestaan in dit gesprek.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Markeren als niet-gevoelig",
   "SEND_MESSAGE": "Bericht sturen",
   "SEVERAL_USERS_TYPING_STRONG": "**Verschillende mensen** zijn aan het typen...",
   "STICKER_BUTTON_LABEL": "Stickerkiezer openen",

@@ -107,6 +107,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Jutro o 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Jutro o 9:00",
   "SELF_XSS_HEADER": "Zaczekaj!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Twoja wiadomość nie mogła zostać wysłana. Discord wykrył, że może zawierać wrażliwe treści, które nie są dozwolone w tej rozmowie.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Oznacz jako niewrażliwe",
   "SEND_MESSAGE": "Wyślij wiadomość",
   "SEVERAL_USERS_TYPING_STRONG": "**Kilka osób** pisze...",
   "STICKER_BUTTON_LABEL": "Otwórz wybór naklejek",

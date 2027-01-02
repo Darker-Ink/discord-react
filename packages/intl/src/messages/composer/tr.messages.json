@@ -109,6 +109,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Yarın saat 13.00'da",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Yarın saat 09.00'da",
   "SELF_XSS_HEADER": "Bekle!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Mesajın gönderilemedi. Discord, mesajının bu sohbette izin verilmeyen hassas içerik barındırabileceğini tespit etti.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Hassas değil olarak işaretle",
   "SEND_MESSAGE": "Mesaj Gönder",
   "SEVERAL_USERS_TYPING_STRONG": "**Birkaç kişi** yazıyor...",
   "STICKER_BUTTON_LABEL": "Çıkartma seçiciyi aç",

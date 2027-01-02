@@ -111,6 +111,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Завтра в 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Завтра в 09:00",
   "SELF_XSS_HEADER": "Стоп-стоп-стоп!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Ваше сообщение не было отправлено. Discord обнаружил, что оно может содержать откровенный контент, запрещённый в этой беседе.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Отметить как обычный контент",
   "SEND_MESSAGE": "Отправить сообщение",
   "SEVERAL_USERS_TYPING_STRONG": "**Несколько человек** печатают...",
   "SPOILER": "Спойлер",

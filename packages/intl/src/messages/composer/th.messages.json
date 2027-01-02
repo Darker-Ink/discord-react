@@ -111,6 +111,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "พรุ่งนี้ เวลา 13:00 น.",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "พรุ่งนี้ เวลา 9:00 น.",
   "SELF_XSS_HEADER": "รอเดี๋ยว!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "ไม่สามารถส่งข้อความของคุณได้ Discord ตรวจพบว่าอาจมีเนื้อหาละเอียดอ่อน ซึ่งไม่อนุญาตให้ใช้ในการสนทนานี้",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "ทำเครื่องหมายว่าไม่ใช่เนื้อหาละเอียดอ่อน",
   "SEND_MESSAGE": "ส่งข้อความ",
   "SEVERAL_USERS_TYPING_STRONG": "**หลายคน**กำลังพิมพ์อยู่...",
   "SPOILER": "สปอยล์",

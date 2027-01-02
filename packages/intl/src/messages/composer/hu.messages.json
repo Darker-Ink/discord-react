@@ -112,6 +112,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Holnap 13:00 óra",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Holnap 9:00 óra",
   "SELF_XSS_HEADER": "Várj!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Az üzeneted nem küldhető el. A Discord észlelte, hogy potenciálisan kényes tartalmat foglalhat magában, ami nem engedélyezett ebben a beszélgetésben.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Megjelölés nem érzékenyként",
   "SEND_MESSAGE": "Üzenet küldése",
   "SEVERAL_USERS_TYPING_STRONG": "**Számos ember** gépel…",
   "STICKER_BUTTON_LABEL": "Matricaválogató megnyitása",

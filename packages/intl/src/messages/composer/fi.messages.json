@@ -108,6 +108,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Huomenna klo 13.00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Huomenna klo 9.00",
   "SELF_XSS_HEADER": "Odotas hetki!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Viestiäsi ei voitu lähettää. Discord havaitsi, että se voi sisältää arkaluonteista sisältöä, jota ei sallita tässä keskustelussa.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Merkitse vaarattomaksi",
   "SEND_MESSAGE": "Lähetä viesti",
   "SEVERAL_USERS_TYPING_STRONG": "**Usea ihminen** kirjoittaa...",
   "SPOILER": "Spoileri",

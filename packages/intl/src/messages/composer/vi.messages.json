@@ -109,6 +109,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Ngày mai lúc 01:00 chiều",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Ngày mai lúc 9:00 sáng",
   "SELF_XSS_HEADER": "Chờ Đã!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Bạn không thể gửi tin nhắn. Discord phát hiện tin nhắn này có thể chứa nội dung nhạy cảm không được cho phép trong cuộc trò chuyện này.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Đánh dấu không phải nhạy cảm",
   "SEND_MESSAGE": "Gửi Tin Nhắn",
   "SEVERAL_USERS_TYPING_STRONG": "**Nhiều người** đang nhập...",
   "SPOILER": "Nội Dung Ẩn",

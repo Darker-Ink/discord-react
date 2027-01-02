@@ -107,6 +107,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Mâine, ora 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Mâine la 9 dimineața",
   "SELF_XSS_HEADER": "Stai puțin!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Mesajul tău nu s-a putut trimite. Discord a detectat faptul că s-ar putea să includă conținut sensibil, care nu este permis în această conversație.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Marchează ca nefiind sensibil",
   "SEND_MESSAGE": "Trimite un mesaj",
   "SEVERAL_USERS_TYPING_STRONG": "**Mai multe persoane** scriu...",
   "STICKER_BUTTON_LABEL": "Deschide selectorul de stickere",

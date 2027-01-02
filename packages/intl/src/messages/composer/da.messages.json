@@ -103,6 +103,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "I morgen klokken 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "I morgen klokken 9:00",
   "SELF_XSS_HEADER": "Stop!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Din besked kunne ikke sendes. Discord registrerede, at den kan indeholde følsomt indhold, som ikke er tilladt i denne samtale.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Markér som ikke-følsomt",
   "SEND_MESSAGE": "Send besked",
   "SEVERAL_USERS_TYPING_STRONG": "**Flere personer** skriver...",
   "STICKER_BUTTON_LABEL": "Åbn sticker-vælgeren",

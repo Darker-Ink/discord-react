@@ -301,6 +301,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
           onRemoveAttachment={attachmentActions?.onRemove}
         />
       ) : null}
+      {resolvers.renderAction?.()}
       {(message.sticker_items?.length ?? 0) > 0 ? <MessageStickers stickers={message.sticker_items ?? []} /> : null}
       {accessories === undefined && message.poll != null ? (
         <div className={accessoriesStyles.pollContainer}>

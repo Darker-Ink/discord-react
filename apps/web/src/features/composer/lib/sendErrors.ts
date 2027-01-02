@@ -4,10 +4,13 @@ import {
   HelpArticle,
   DiscordURL,
   MAX_ATTACHMENTS_SIZE,
+  createSnowflake,
   ErrorCode,
+  isPrivateChannel,
   type Channel,
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { addBlockedMedia, getBlockedFiles } from '@/features/sensitive-media';
 import { client } from '@/shared/lib/client';
 import { helpArticle } from '@/shared/lib/helpArticle';
 import { sayAsClyde } from '@/shared/lib/clyde';
@@ -57,6 +60,14 @@ const EXPLANATIONS: Partial<Record<number, (channel: Channel) => string>> = {
     return intl.string(t.BOT_DM_SEND_MESSAGE_INVALID_OFFLINE_PROVISIONAL_ACCOUNT);
   },
 
+  [ErrorCode.ExplicitContent]: (channel) => {
+    return intl.string(
+      isPrivateChannel(channel)
+        ? t.SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2
+        : t.SENDER_BLOCKED_MEDIA_BOT_GUILD_MESSAGE_V2,
+    );
+  },
+
   [ErrorCode.UploadNotFound]: () => intl.string(t.ATTACHMENT_UPLOAD_ABORT_CLOUD_NOT_FOUND_BODY),
   [ErrorCode.MissingPermissions]: () => intl.string(t.MISSING_PERMISSION_ERROR_BODY),
 };
@@ -79,7 +90,16 @@ client.subscribe('MESSAGE_SEND_FAILED', ({ channelId, error }) => {
     return;
   }
 
-  if (!EXPLAINED_ELSEWHERE.has(error.code)) {
-    sayAsClyde(channelId, explain(channel, error.code));
+  if (EXPLAINED_ELSEWHERE.has(error.code)) {
+    return;
   }
+
+  const messageId = createSnowflake();
+  const blockedFiles = getBlockedFiles(error.cause);
+
+  if (blockedFiles.length > 0) {
+    addBlockedMedia(messageId, blockedFiles);
+  }
+
+  sayAsClyde(channelId, explain(channel, error.code), messageId);
 });

@@ -112,6 +112,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Утре в 13:00 ч.",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Утре в 9:00 ч. сутринта",
   "SELF_XSS_HEADER": "Задръж!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Съобщението ти не се изпрати. Discord откри, че в него може да има чувствително съдържание, което не е позволено в този разговор.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Отбележи като нечувствително",
   "SEND_MESSAGE": "Изпрати съобщение",
   "SEVERAL_USERS_TYPING_STRONG": "**Няколко души** пишат...",
   "SPOILER": "Спойлер",

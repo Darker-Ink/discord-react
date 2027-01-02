@@ -111,6 +111,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "내일 오후 1시",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "내일 오전 9시",
   "SELF_XSS_HEADER": "잠깐만요!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "메시지를 보낼 수 없어요. Discord가 민감한 콘텐츠가 포함되어 있을 수 있다고 감지했어요. 이는 이 대화에서 허용되지 않아요.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "민감하지 않음으로 표시하기",
   "SEND_MESSAGE": "메시지 보내기",
   "SEVERAL_USERS_TYPING_STRONG": "**여러 사람**이 입력 중이에요...",
   "SPOILER": "스포일러",

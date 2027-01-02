@@ -110,6 +110,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "कल दोपहर 1:00 बजे",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "कल सुबह 9:00 बजे",
   "SELF_XSS_HEADER": "रुकिये!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "आपका मैसेज भेजा नहीं जा सका. Discord को पता चला है कि इसमें संवेदनशील कॉन्टेंट हो सकता है जिसकी अनुमति इस बातचीत में नहीं है.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "\"संवेदनशील नहीं\" मार्क करें",
   "SEND_MESSAGE": "मैसेज भेजें",
   "SEVERAL_USERS_TYPING_STRONG": "**कई लोग** टाइप कर रहे हैं...",
   "SPOILER": "स्पॉयलर",

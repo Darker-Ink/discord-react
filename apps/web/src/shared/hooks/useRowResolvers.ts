@@ -3,7 +3,7 @@ import { messages } from '@discord/settings';
 import type { APIMessage, MessageResolvers } from 'discord-mana';
 import { useMemo } from 'react';
 import { renderGifts } from '@/features/gifts';
-import { useSensitiveMedia } from '@/features/sensitive-media';
+import { renderBlockedMediaButton, useSensitiveMedia } from '@/features/sensitive-media';
 import { createRowResolvers } from '@/shared/lib/createRowResolvers';
 import { getMentionedIds } from '@/shared/lib/getMentionedIds';
 import { useClientStore } from '@/shared/hooks/useClientStore';
@@ -31,6 +31,7 @@ export const useRowResolvers = (message: Message, guildId: string | null, canSen
       ...inviteResolvers,
       ...sensitiveMedia,
       renderGifts: () => renderGifts(message),
+      renderAction: () => renderBlockedMediaButton(message),
       getThreadMostRecentMessage: () => latest as APIMessage | null | undefined,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the others are only reasons to look everything up again.

@@ -14,9 +14,9 @@ const CLYDE = {
 } as User;
 
 /** Says something in a channel that only the user sees, until they dismiss it. */
-export const sayAsClyde = (channelId: string, content: string) => {
+export const sayAsClyde = (channelId: string, content: string, id = createSnowflake()) => {
   const message: Message = {
-    id: createSnowflake(),
+    id,
     channel_id: channelId,
     author: CLYDE,
     content,

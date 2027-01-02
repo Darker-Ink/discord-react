@@ -108,6 +108,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Morgen um 13:00 Uhr",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Morgen um 9:00 Uhr",
   "SELF_XSS_HEADER": "Warte!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Deine Nachricht konnte nicht gesendet werden. Discord hat festgestellt, dass sie möglicherweise sensible Inhalte enthält, die in dieser Unterhaltung nicht erlaubt sind.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Als „Nicht sensibel“ markieren",
   "SEND_MESSAGE": "Nachricht senden",
   "SEVERAL_USERS_TYPING_STRONG": "**Mehrere Personen** schreiben …",
   "STICKER_BUTTON_LABEL": "Stickerauswahl öffnen",

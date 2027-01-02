@@ -105,6 +105,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Sutra u 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Sutra u 9:00",
   "SELF_XSS_HEADER": "Čekaj malo!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Tvoja poruka nije se mogla poslati. Discord je otkrio da bi mogla sadržavati osjetljive elemente koji nisu dopušteni u ovom razgovoru.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Označi kao sadržaj koji nije osjetljiv",
   "SEND_MESSAGE": "Pošalji poruku",
   "SEVERAL_USERS_TYPING_STRONG": "**Nekoliko ljudi** piše...",
   "STICKER_BUTTON_LABEL": "Otvori picker za naljepnice",

@@ -109,6 +109,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Αύριο στις 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Αύριο στις 9:00 π.μ.",
   "SELF_XSS_HEADER": "Περίμενε!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Το μήνυμά σου δεν μπόρεσε να σταλεί. Το Discord εντόπισε ότι μπορεί να περιέχει ευαίσθητο περιεχόμενο, το οποίο δεν επιτρέπεται σε αυτή τη συζήτηση.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Επισήμανση ως μη ευαίσθητο",
   "SEND_MESSAGE": "Αποστολή μηνύματος",
   "SEVERAL_USERS_TYPING_STRONG": "**Αρκετά άτομα** πληκτρολογούν αυτή τη στιγμή...",
   "SPOILER": "Σπόιλερ",

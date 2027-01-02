@@ -9,6 +9,7 @@ import { needsTag } from '@/features/forums/lib/needsTag';
 import { openCreatedPost } from '@/features/forums/lib/openPost';
 import { openPostForm } from '@/features/forums/lib/openPostForm';
 import { rememberGuidelines } from '@/features/forums/lib/seenGuidelines';
+import { explainBlockedMedia, getBlockedFiles } from '@/features/sensitive-media';
 import { client } from '@/shared/lib/client';
 import { getPermissions } from '@/shared/lib/getPermissions';
 
@@ -76,6 +77,12 @@ export const useSubmitPost = (forum: Channel, askAboutWarning: AskAboutWarning) 
       client.threads.refresh(id);
       openCreatedPost(postId);
     } catch (error) {
+      const blockedFiles = getBlockedFiles(error);
+
+      if (blockedFiles.length > 0) {
+        explainBlockedMedia(id, blockedFiles);
+      }
+
       changePostForm(id, { isSubmitting: false, ...getPostErrors(error) });
     }
   };

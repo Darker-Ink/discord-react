@@ -105,6 +105,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "I morgen kl. 13.00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "I morgen kl. 09.00",
   "SELF_XSS_HEADER": "Stopp en hal!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Meldingen din kunne ikke sendes. Discord oppdaget at den kan inneholde sensitivt innhold, noe som ikke er tillatt i denne samtalen.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Merk som ikke støtende",
   "SEND_MESSAGE": "Send melding",
   "SEVERAL_USERS_TYPING_STRONG": "**Flere personer** skriver …",
   "STICKER_BUTTON_LABEL": "Åpne klistremerkevelger",

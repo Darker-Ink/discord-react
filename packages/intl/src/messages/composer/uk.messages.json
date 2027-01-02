@@ -111,6 +111,8 @@
   "SCHEDULED_MESSAGES_TOMORROW_AFTERNOON": "Завтра о 13:00",
   "SCHEDULED_MESSAGES_TOMORROW_MORNING": "Завтра о 9 годині ранку",
   "SELF_XSS_HEADER": "Зачекай!",
+  "SENDER_BLOCKED_MEDIA_BOT_DMS_MESSAGE_V2": "Ваше повідомлення не надіслано. Discord виявив, що воно може містити небажані матеріали, які заборонені в цій розмові.",
+  "SENDER_BLOCKED_MEDIA_MARK_FALSE_POSITIVE": "Позначити як прийнятне для всіх",
   "SEND_MESSAGE": "Надіслати повідомлення",
   "SEVERAL_USERS_TYPING_STRONG": "**Кілька користувачів** пишуть...",
   "SPOILER": "Спойлер",

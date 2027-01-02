@@ -139,6 +139,8 @@ export interface MessageResolvers
     NameplateResolvers {
   /** The cards under a message for its gift links, or null when it has none. */
   renderGifts?: () => ReactNode;
+  /** What the user can do about the message, above its embeds. */
+  renderAction?: () => ReactNode;
   /** Why media of the message, or of the one it forwards, is blurred. Null when the user wants to see it. */
   getSensitiveReason?: (media: SensitiveMedia) => ObscureReason | null;
   /** Says under the media why it's blurred, or null. */
