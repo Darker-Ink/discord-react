@@ -1,30 +1,29 @@
+import type { Channel, Message, OutgoingFile } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import {
   ForumPost,
-  MessageMarkdownRendererContext,
   Modal,
   TextButton,
-  renderMessageMarkdown,
   type APIForumChannel,
   type APIForumPostThread,
   type APIMessage,
   type ModalRenderProps,
 } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
+import { ResolversProvider } from '@/shared/components/ResolversProvider';
 import { useObjectUrl } from '@/shared/hooks/useObjectUrl';
+import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
 import styles from './AddPostMediaModal.module.css';
 
 interface AddPostMediaModalProps extends ModalRenderProps {
-  post: APIForumPostThread;
-  forum: APIForumChannel;
-  firstMessage: APIMessage;
+  post: Channel;
+  forum: Channel;
+  firstMessage: Message;
 
-  /** The image or video in the message that's about to be sent. */
-  file: File;
+  /** The first file of the message that's about to be sent. */
+  file: OutgoingFile;
 
-  isSpoiler?: boolean;
-
-  /** Uploads the file and adds it to the first message. */
+  /** Uploads the files and adds them to the first message. */
   onAdd: () => unknown;
 
   /** Sends the message as it is. */
@@ -38,8 +37,7 @@ export const AddPostMediaModal = ({
   post,
   forum,
   firstMessage,
-  file,
-  isSpoiler = false,
+  file: { file, isSpoiler = false },
   onAdd,
   onSkip,
   onClose,
@@ -47,6 +45,7 @@ export const AddPostMediaModal = ({
 }: AddPostMediaModalProps) => {
   const url = useObjectUrl(file);
   const { submit, isPending, error } = useSubmit(onAdd, onClose);
+  const resolvers = useRowResolvers(firstMessage, forum.guild_id ?? null);
 
   const skip = () => {
     onSkip();
@@ -78,12 +77,13 @@ export const AddPostMediaModal = ({
         },
       ]}
     >
-      <div inert className={styles.preview}>
-        <MessageMarkdownRendererContext.Provider value={renderMessageMarkdown}>
+      <div inert>
+        <ResolversProvider resolvers={resolvers}>
           <ForumPost
-            thread={post}
-            parentChannel={forum}
-            firstMessage={firstMessage}
+            className={styles.post}
+            thread={post as unknown as APIForumPostThread}
+            parentChannel={forum as unknown as APIForumChannel}
+            firstMessage={firstMessage as unknown as APIMessage}
             overrideMedia={
               url
                 ? {
@@ -98,7 +98,7 @@ export const AddPostMediaModal = ({
                 : undefined
             }
           />
-        </MessageMarkdownRendererContext.Provider>
+        </ResolversProvider>
       </div>
     </Modal>
   );

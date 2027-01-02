@@ -1,6 +1,5 @@
-import { NewMemberActionType } from '@discord/core';
+import { NewMemberActionType, type Channel, type Message } from '@discord/core';
 import { ChannelType, GuildFeature, OverwriteType, PermissionFlagsBits } from 'discord-api-types/v10';
-import { getDefaultAvatarURL } from 'discord-mana';
 import {
   sampleChannels,
   sampleGuild,
@@ -84,9 +83,15 @@ const newMemberTask = {
 };
 
 const createPicture = async () => {
-  const response = await fetch(getDefaultAvatarURL(sampleUsers.nelly, 128));
+  const canvas = Object.assign(document.createElement('canvas'), { width: 128, height: 128 });
+  const context = canvas.getContext('2d')!;
 
-  return new File([await response.blob()], 'soup.png', { type: 'image/png' });
+  context.fillStyle = '#5b8def';
+  context.fillRect(0, 0, 128, 128);
+
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve));
+
+  return new File([blob!], 'soup.png', { type: 'image/png' });
 };
 
 export const samples: ModalSamples = {
@@ -214,10 +219,10 @@ export const samples: ModalSamples = {
 
     'Add media to post': async () => {
       return channelModals.addPostMedia.open({
-        post: { ...threads[0].thread, parent_id: help.id, message_count: 3 },
-        forum: help,
-        firstMessage: sampleMessage,
-        file: await createPicture(),
+        post: { ...threads[0].thread, parent_id: help.id, message_count: 3 } as unknown as Channel,
+        forum: help as unknown as Channel,
+        firstMessage: sampleMessage as unknown as Message,
+        file: { file: await createPicture() },
         onAdd: save,
         onSkip: save,
       });

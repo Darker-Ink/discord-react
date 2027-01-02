@@ -36,6 +36,7 @@ import { editLastMessage } from '@/features/composer/lib/editLastMessage';
 import { focusMessages } from '@/features/composer/lib/focusMessages';
 import { getPlaceholder } from '@/features/composer/lib/getPlaceholder';
 import { MESSAGE_INPUT, PANEL_INPUT } from '@/features/composer/lib/inputType';
+import { offerPostMedia } from '@/features/composer/lib/offerPostMedia';
 import { registerEditor } from '@/features/composer/lib/openEditors';
 import { recordSentEmojis } from '@/features/composer/lib/recordSentEmojis';
 import { runTextCommand } from '@/features/composer/lib/textCommands';
@@ -213,6 +214,12 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
       return false;
     }
 
+    const files = getOutgoingFiles(id);
+
+    if (!message && !sticker && !(await offerPostMedia(channel, files))) {
+      return false;
+    }
+
     if (!hasFiles && !sticker && runTextCommand(id, content, resolvers.resolveCustomEmoji)) {
       return true;
     }
@@ -221,7 +228,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onT
       content,
       isTts: message?.isTts,
       reply: reply ?? undefined,
-      files: getOutgoingFiles(id),
+      files,
       stickers: sticker && [sticker],
     });
 

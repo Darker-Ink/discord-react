@@ -1,5 +1,4 @@
-.preview {
-  overflow: hidden;
+.post {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }

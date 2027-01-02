@@ -3,7 +3,7 @@ import type { ActionContext } from '@core/actions/context';
 import type { Uploader } from '@core/actions/uploads';
 import { MessageFlags, Routes } from '@core/constants';
 import { needsNewUrl } from '@core/lib';
-import type { Message, MessageReference } from '@core/types';
+import type { Message, MessageReference, OutgoingFile } from '@core/types';
 import type { SendQueue } from './createSendQueue';
 import { createLoadingActions } from './loading';
 import { createPinActions } from './pins';
@@ -57,6 +57,17 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
 
       await rest.patch(Routes.messages.root(channelId, id), {
         body: { attachments: attachmentIds.map((attachmentId) => ({ id: attachmentId })) },
+      });
+    },
+
+    /** Uploads files and puts them in the user's own message, after what's in it. Throws an `UploadError` like `send`. */
+    addAttachments: async ({ channel_id: channelId, id, attachments }: Message, files: OutgoingFile[]) => {
+      const added = await uploader.finish(channelId, files, () => undefined);
+
+      await unarchive(channelId);
+
+      await rest.patch(Routes.messages.root(channelId, id), {
+        body: { attachments: [...attachments.map((attachment) => ({ id: attachment.id })), ...added] },
       });
     },
 
