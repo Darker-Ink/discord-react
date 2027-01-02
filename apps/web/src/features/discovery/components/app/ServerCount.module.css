@@ -1,0 +1,10 @@
+.servers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--interactive-text-default);
+}
+
+.small {
+  gap: 4px;
+}

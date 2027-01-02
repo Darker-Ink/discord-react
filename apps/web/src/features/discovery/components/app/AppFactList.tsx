@@ -1,16 +1,13 @@
 import type { DirectoryApplication } from '@discord/core';
 import { getLanguageName, intl, LOCALES, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Clickable, FileIcon, Heading, LinkIcon, LockIcon, ServerIcon, StackedGuildIcons, Text } from 'discord-mana';
+import { Clickable, FileIcon, Heading, LinkIcon, LockIcon, Text } from 'discord-mana';
 import { GuildFeature } from 'discord-api-types/v10';
 import type { ReactNode } from 'react';
-import { useMutualServers } from '@/features/discovery/hooks/useMutualServers';
 import { openAppSearch } from '@/features/discovery/lib/appPlaces';
 import styles from './AppFactList.module.css';
+import { ServerCount } from './ServerCount';
 import { SupportServer } from './SupportServer';
-
-/** More of the user's servers than this are behind a number. */
-const MAX_SERVERS = 3;
 
 interface AppFactListProps {
   app: DirectoryApplication;
@@ -28,56 +25,6 @@ const Fact = ({ title, children }: { title: string; children: ReactNode }) => (
     {children}
   </section>
 );
-
-const getCountText = (count: number, mutual: number) => {
-  const format = new Intl.NumberFormat(intl.currentLocale, { notation: 'compact', compactDisplay: 'short' }).format;
-  const others = Math.max(0, count - mutual);
-
-  if (mutual === 0) {
-    return intl.formatToPlainString(t.APP_DIRECTORY_GUILD_COUNT, { guildCount: format(count) });
-  }
-
-  return others === 0
-    ? intl.formatToPlainString(t.APP_DIRECTORY_MUTUAL_GUILD_COUNT, { mutualGuildCount: mutual })
-    : intl.formatToPlainString(t.APP_DIRECTORY_GUILD_COUNT_WITH_MUTUALS, {
-        mutualGuildCount: mutual,
-        nonMutualGuildCount: format(others),
-      });
-};
-
-const ServerCount = ({ app }: { app: DirectoryApplication }) => {
-  const mutual = useMutualServers(app.id);
-  const count = app.directory_entry?.guild_count ?? 0;
-
-  if (count === 0 && mutual.length === 0) {
-    return null;
-  }
-
-  const more = mutual.slice(MAX_SERVERS - 1).map(({ name }) => name);
-
-  return (
-    <Fact title={intl.string(t.GLOBAL_DISCOVERY_APPS_SERVER_COUNT)}>
-      <div className={styles.servers}>
-        {mutual.length > 0 ? (
-          <StackedGuildIcons
-            guilds={mutual}
-            maxGuilds={MAX_SERVERS}
-            size="Smol"
-            overflowTooltip={intl.formatToPlainString(t.APP_DIRECTORY_GUILD_COUNT_PLUS_MUTUALS_TOOLTIP, {
-              appNames: new Intl.ListFormat(intl.currentLocale).format(more),
-            })}
-          />
-        ) : (
-          <ServerIcon size="xs" color="currentColor" />
-        )}
-
-        <Text variant="body-sm/normal" color="text-default">
-          {getCountText(count, mutual.length)}
-        </Text>
-      </div>
-    </Fact>
-  );
-};
 
 const Languages = ({ codes }: { codes: string[] }) => {
   const own = intl.currentLocale;
@@ -107,7 +54,10 @@ export const AppFactList = ({ app, isGrid = false }: AppFactListProps) => {
 
   return (
     <div className={clsx(styles.facts, isGrid && styles.grid)}>
-      <ServerCount app={app} />
+      <ServerCount
+        app={app}
+        renderAround={(count) => <Fact title={intl.string(t.GLOBAL_DISCOVERY_APPS_SERVER_COUNT)}>{count}</Fact>}
+      />
 
       {categories.length > 0 && (
         <Fact title={intl.string(t.APP_DIRECTORY_PROFILE_CATEGORIES_HEADING)}>

@@ -129,6 +129,11 @@ export interface AppCollection {
 export type DirectoryApplication = Application & {
   categories?: AppCategory[];
 
+  /** Sells something. */
+  is_monetized?: boolean;
+
+  embedded_activity_config?: { displays_advertisements?: boolean } | null;
+
   /** Where its makers help with it. */
   guild?:
     | (Pick<Guild, 'id' | 'name' | 'icon' | 'description' | 'features'> & {

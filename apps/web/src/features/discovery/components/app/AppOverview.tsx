@@ -1,17 +1,15 @@
 import type { DirectoryApplication } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import {
-  ChevronSmallDownIcon,
-  ChevronSmallUpIcon,
-  Clickable,
-  Heading,
-  Markdown,
-  markupStyles,
-  Text,
-} from 'discord-mana';
-import { useEffect, useRef, useState } from 'react';
+import { ChevronSmallDownIcon, ChevronSmallUpIcon, Clickable, Heading, Text } from 'discord-mana';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import styles from './AppOverview.module.css';
+
+const MarkdownView = lazy(async () => {
+  const { MarkdownView: default_ } = await import('@/features/text-files/components/MarkdownView');
+
+  return { default: default_ };
+});
 
 /** What the app says about itself. Of long ones it's only the start, until the user wants the rest. */
 export const AppOverview = ({ app }: { app: DirectoryApplication }) => {
@@ -50,8 +48,10 @@ export const AppOverview = ({ app }: { app: DirectoryApplication }) => {
       {/* A link that is cut off can still get the focus, and then has to be visible. */}
       <div ref={textRef} className={clsx(!isOpen && styles.cut)} onFocus={() => isCut && setOpen(true)}>
         {long ? (
-          <div className={clsx(markupStyles.markup, styles.long)}>
-            <Markdown content={long} />
+          <div className={styles.long}>
+            <Suspense>
+              <MarkdownView text={long} rest="" />
+            </Suspense>
           </div>
         ) : (
           <Text variant="body-md/normal" color="text-default">

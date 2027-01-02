@@ -19,6 +19,12 @@ interface AppHeadProps {
 export const AppHead = ({ app, buttonsRef, buttonsWidth }: AppHeadProps) => {
   const icon = getAppIconURL({ id: app.id, icon: app.icon ?? null }, ICON_SIZE);
 
+  const notes = [
+    isPartnerApp(app) && intl.string(t.APP_DIRECTORY_PARTNER),
+    app.is_monetized && intl.string(t.APP_LAUNCHER_IAP_DISCLOSURE),
+    app.embedded_activity_config?.displays_advertisements && intl.string(t.APP_LAUNCHER_ADS_DISCLOSURE),
+  ].filter(Boolean);
+
   return (
     <>
       <AppBanner key={app.id} className={styles.banner} app={app} icon={icon} />
@@ -33,11 +39,9 @@ export const AppHead = ({ app, buttonsRef, buttonsWidth }: AppHeadProps) => {
             {app.name}
           </Heading>
 
-          {isPartnerApp(app) && (
-            <Text variant="body-xs/normal" color="text-muted">
-              {intl.string(t.APP_DIRECTORY_PARTNER)}
-            </Text>
-          )}
+          <Text variant="body-xs/normal" color="text-muted">
+            {notes.join(' • ')}
+          </Text>
         </div>
 
         <div ref={buttonsRef}>

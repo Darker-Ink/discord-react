@@ -1,0 +1,50 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--background-base-lower);
+  cursor: pointer;
+}
+
+.app:is(:focus, :hover) {
+  background-color: var(--background-base-lowest);
+}
+
+:global(.full-motion) .app {
+  transition:
+    box-shadow 0.2s ease-out,
+    transform 0.2s ease-out,
+    background 0.2s ease-out;
+}
+
+:global(.full-motion) .app:is(:focus, :hover) {
+  box-shadow: var(--shadow-border), var(--shadow-high);
+  transform: translateY(-1px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon {
+  border-radius: var(--radius-md);
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
