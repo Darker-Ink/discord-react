@@ -1,4 +1,5 @@
 import { useState, type DragEvent, type HTMLAttributes, type KeyboardEvent, type RefObject } from 'react';
+import { getDragStep, isDropKey, isPickUpKey } from '@/shared/lib/keyboardDrag';
 
 interface Drag {
   from: number;
@@ -13,11 +14,6 @@ interface SortableOptions {
   count: number;
   onMove: (from: number, to: number) => void;
 }
-
-const STEPS: Record<string, -1 | 1> = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
-const DROP_KEYS = ['Enter', ' '];
-
-const isPickUp = ({ key, ctrlKey, metaKey }: KeyboardEvent) => key.toLowerCase() === 'd' && (ctrlKey || metaKey);
 
 /**
  * Lets the user put items in another order, with the mouse, or with Ctrl+D on a handle and then the arrow keys. It only
@@ -61,10 +57,10 @@ export const useSortable = ({ count, onMove }: SortableOptions) => {
   };
 
   const handleKeyDown = (index: number) => (event: KeyboardEvent) => {
-    const step = STEPS[event.key];
+    const step = getDragStep(event);
 
     if (!drag) {
-      if (isPickUp(event)) {
+      if (isPickUpKey(event)) {
         event.preventDefault();
         setDrag({ from: index, to: index, isKeyboard: true });
       }
@@ -79,7 +75,7 @@ export const useSortable = ({ count, onMove }: SortableOptions) => {
       setDrag({ ...drag, to: Math.min(Math.max((drag.to ?? index) + step, 0), count - 1) });
     } else if (event.key === 'Escape') {
       cancel();
-    } else if (isPickUp(event) || DROP_KEYS.includes(event.key)) {
+    } else if (isPickUpKey(event) || isDropKey(event)) {
       dropAt(drag.to);
     }
   };

@@ -76,5 +76,5 @@
 /* It has to stay there, or the drag would end. */
 .dragged .content > * {
   margin: -1px;
-  visibility: hidden;
+  opacity: 0;
 }
