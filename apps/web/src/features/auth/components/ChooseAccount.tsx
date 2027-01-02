@@ -1,6 +1,6 @@
 import { intl, t } from '@discord/i18n';
 import { Text, TextButton } from 'discord-mana';
-import { AccountList, switchAccount, useSavedAccounts } from '@/features/account';
+import { AccountList, logInAgain, switchAccount, useSavedAccounts } from '@/features/account';
 import { accounts } from '@/shared/lib/accounts';
 import { AuthBox } from './AuthBox';
 import { AuthHeader } from './AuthHeader';
@@ -22,9 +22,9 @@ export const ChooseAccount = ({ onDismiss }: { onDismiss: () => void }) => {
         <AccountList
           accounts={list}
           actionText={intl.string(t.SWITCH_ACCOUNTS_ACTION_LOG_IN)}
-          onSwitch={({ id }) => void switchAccount(id)}
-          onLogIn={onDismiss}
-          onLogOut={({ id }) => void accounts.logOut(id)}
+          onSwitch={({ key }) => void switchAccount(key)}
+          onLogIn={(account) => logInAgain(account, onDismiss)}
+          onLogOut={({ key }) => void accounts.logOut(key)}
         />
 
         <div className={styles.actions}>

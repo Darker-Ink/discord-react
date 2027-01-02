@@ -6,7 +6,7 @@ export * from './clientProperties';
 export * from './commands';
 export * from './createClient';
 export * from './constants';
-export * from './contentSecurityPolicy';
+export { getContentSecurityPolicy, UPLOAD_HOST } from './contentSecurityPolicy';
 export * from './endpoints';
 export * from './limitConnections';
 export * from './servers';

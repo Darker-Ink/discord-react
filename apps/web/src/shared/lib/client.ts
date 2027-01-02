@@ -4,6 +4,7 @@ import { intl } from '@discord/i18n';
 import { requestCaptcha } from './captcha';
 import { getClientProperties } from './clientProperties';
 import { currentEndpoints } from './server/currentServer';
+import { serverStorage } from './server/serverStorage';
 
 export const client = createClient({
   getProperties: getClientProperties,
@@ -22,7 +23,7 @@ export const client = createClient({
   openSpotify: () => window.desktop?.spotify.open(),
   getEarlyConnection: () => window.start?.connection,
   endpoints: currentEndpoints,
-  storage: localStorage,
+  storage: serverStorage,
 });
 
 if (window.desktop) {

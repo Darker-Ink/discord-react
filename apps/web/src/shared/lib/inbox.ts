@@ -1,6 +1,7 @@
 import type { InboxTab } from '@discord/core';
 import { createStore } from 'zustand/vanilla';
 import { client } from './client';
+import { serverStorage } from './server/serverStorage';
 
 interface InboxState {
   isOpen: boolean;
@@ -14,14 +15,14 @@ const OPENED_AT_KEY = 'discord-react:inbox-opened-at';
 /** Its own file, because messages tell the inbox what was saved and the inbox shows messages. */
 export const inboxStore = createStore<InboxState>(() => ({
   isOpen: false,
-  openedAt: Number(localStorage.getItem(OPENED_AT_KEY)),
+  openedAt: Number(serverStorage.getItem(OPENED_AT_KEY)),
 }));
 
 /** What was due until now isn't announced anymore. */
 export const dismissOverdue = () => {
   const openedAt = Date.now();
 
-  localStorage.setItem(OPENED_AT_KEY, String(openedAt));
+  serverStorage.setItem(OPENED_AT_KEY, String(openedAt));
   inboxStore.setState({ openedAt });
 };
 

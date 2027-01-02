@@ -1,4 +1,5 @@
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
+import { createServerStorage } from '@/shared/lib/server/serverStorage';
 import { createStore } from 'zustand/vanilla';
 
 interface SeenGuidelines {
@@ -9,7 +10,7 @@ interface SeenGuidelines {
 const seenStore = createStore<SeenGuidelines>()(
   persist((): SeenGuidelines => ({ ids: [] }), {
     name: 'discord-react:seen-guidelines',
-    storage: createJSONStorage(() => localStorage),
+    storage: createServerStorage(),
   }),
 );
 

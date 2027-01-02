@@ -1,11 +1,11 @@
 import type { TokenStore } from '@discord/core';
 
-const KEY = 'discord-react:token';
+export const TOKEN_KEY = 'discord-react:token';
 
 const browserStore: TokenStore = {
-  load: async () => localStorage.getItem(KEY),
-  save: async (token) => localStorage.setItem(KEY, token),
-  clear: async () => localStorage.removeItem(KEY),
+  load: async () => localStorage.getItem(TOKEN_KEY),
+  save: async (token) => localStorage.setItem(TOKEN_KEY, token),
+  clear: async () => localStorage.removeItem(TOKEN_KEY),
 };
 
 export const tokenStorage = window.desktop?.tokenStore ?? browserStore;

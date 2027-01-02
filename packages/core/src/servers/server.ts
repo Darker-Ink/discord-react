@@ -29,7 +29,8 @@ export const cleanEndpoint = (address: unknown, kind: keyof typeof PROTOCOLS): s
   const [secure, insecure] = PROTOCOLS[kind];
   const isAllowed = url.protocol === secure || (url.protocol === insecure && LOCAL_HOSTS.includes(url.hostname));
 
-  return isAllowed ? url.href.replace(/\/+$/, '') : null;
+  // These would end a part of the page's security policy.
+  return isAllowed ? url.href.replace(/\/+$/, '').replaceAll(';', '%3B').replaceAll(',', '%2C') : null;
 };
 
 /** Null when one that's needed is missing, or can't be used. */
@@ -65,5 +66,10 @@ export const parseServer = (saved: string | null): Server | null => {
   }
 };
 
-/** What saved accounts are kept with, so that their tokens never go to another server. Nothing for Discord. */
-export const getServerId = ({ api }: Endpoints) => (api === DISCORD_ENDPOINTS.api ? undefined : api);
+/**
+ * Every place that gets the tokens of a server, so that its accounts are only used with exactly these. Nothing for
+ * Discord.
+ */
+export const getServerId = ({ api, gateway }: Endpoints) => {
+  return api === DISCORD_ENDPOINTS.api && gateway === DISCORD_ENDPOINTS.gateway ? undefined : `${api} ${gateway}`;
+};

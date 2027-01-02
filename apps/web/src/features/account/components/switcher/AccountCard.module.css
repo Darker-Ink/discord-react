@@ -23,3 +23,14 @@
   flex: 1;
   min-width: 0;
 }
+
+.title {
+  display: flex;
+  gap: var(--space-8);
+  align-items: baseline;
+}
+
+.server {
+  flex: none;
+  max-width: 50%;
+}

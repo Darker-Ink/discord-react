@@ -18,6 +18,7 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { pickLoadingTip } from './loadingTips';
 import styles from './LoadingScreen.module.css';
 import { StatusPageIcon } from './StatusPageIcon';
+import { SwitchAccountLink } from './SwitchAccountLink';
 import { useLinger } from './useLinger';
 
 const SUPPORT_URL = 'https://twitter.com/discord_support';
@@ -93,6 +94,8 @@ const Content = ({ isLeaving }: { isLeaving: boolean }) => {
         </Text>
 
         <div className={styles.links}>
+          <SwitchAccountLink />
+
           <Anchor className={styles.link} href={SUPPORT_URL}>
             <XNeutralIcon size="xs" color="currentColor" />
             {intl.string(t.TWEET_US)}

@@ -16,7 +16,14 @@ import { QrLogin } from './QrLogin';
 
 const wasPasswordReset = () => (history.state as { passwordReset?: boolean } | null)?.passwordReset === true;
 
-export const CredentialsForm = ({ login }: { login: Login }) => {
+interface CredentialsFormProps {
+  login: Login;
+
+  /** To the accounts on this device. */
+  onBack?: () => void;
+}
+
+export const CredentialsForm = ({ login, onBack }: CredentialsFormProps) => {
   const [, navigate] = useLocation();
   const passkey = usePasskeyLogin();
 
@@ -55,6 +62,8 @@ export const CredentialsForm = ({ login }: { login: Login }) => {
               text={intl.string(t.REGISTER)}
               onClick={() => navigate(REGISTER_PATH, { state: { email: login.name } })}
             />
+
+            {onBack && <AuthLink text={intl.string(t.SERVER_BACK_TO_ACCOUNTS)} onClick={onBack} />}
           </Stack>
         </form>
 

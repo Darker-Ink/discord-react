@@ -1,5 +1,6 @@
 import { useStore } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
+import { createServerStorage } from '@/shared/lib/server/serverStorage';
 import { createStore } from 'zustand/vanilla';
 import { clearOnLogout } from './clearOnLogout';
 
@@ -7,7 +8,7 @@ import { clearOnLogout } from './clearOnLogout';
 const store = createStore<Record<string, boolean>>()(
   persist(() => ({}), {
     name: 'discord-react:nsfw-agreements',
-    storage: createJSONStorage(() => localStorage),
+    storage: createServerStorage(),
   }),
 );
 

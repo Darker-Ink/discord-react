@@ -8,19 +8,19 @@ import styles from './AccountSwitcherModal.module.css';
 
 export interface AccountSwitcherModalProps extends ModalRenderProps {
   accounts: SavedAccount[];
-  currentUserId?: string;
-  onSwitch: (userId: string) => void;
+  currentKey?: string;
+  onSwitch: (key: string) => void;
 
   /** Opens the login, to add an account or to log in to one again. */
-  onLogIn: () => void;
+  onLogIn: (account?: SavedAccount) => void;
 
   /** Logs the account out and forgets it. */
-  onLogOut: (userId: string) => Promise<unknown>;
+  onLogOut: (key: string) => Promise<unknown>;
 }
 
 export const AccountSwitcherModal = ({
   accounts,
-  currentUserId,
+  currentKey,
   onSwitch,
   onLogIn,
   onLogOut,
@@ -28,9 +28,9 @@ export const AccountSwitcherModal = ({
 }: AccountSwitcherModalProps) => {
   const [notice, setNotice] = useState<Pick<InlineNoticeProps, 'type' | 'message' | 'role'>>();
 
-  const logIn = () => {
+  const logIn = (account?: SavedAccount) => {
     props.onClose();
-    onLogIn();
+    onLogIn(account);
   };
 
   const addAccount = () => {
@@ -47,16 +47,16 @@ export const AccountSwitcherModal = ({
     });
   };
 
-  const logOut = async ({ id, username }: SavedAccount) => {
+  const logOut = async ({ key, username }: SavedAccount) => {
     try {
-      await onLogOut(id);
+      await onLogOut(key);
     } catch (error) {
       setNotice({ type: 'critical', message: errorMessage(error), role: 'alert' });
 
       return;
     }
 
-    if (id === currentUserId) {
+    if (key === currentKey) {
       props.onClose();
 
       return;
@@ -86,11 +86,11 @@ export const AccountSwitcherModal = ({
 
       <AccountList
         accounts={accounts}
-        currentUserId={currentUserId}
+        currentKey={currentKey}
         actionText={intl.string(t.SWITCH_ACCOUNTS_ACTION_SWITCH)}
-        onSwitch={({ id }) => {
+        onSwitch={({ key }) => {
           props.onClose();
-          onSwitch(id);
+          onSwitch(key);
         }}
         onLogIn={logIn}
         onLogOut={(account) => void logOut(account)}

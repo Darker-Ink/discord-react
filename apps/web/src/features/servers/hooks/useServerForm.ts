@@ -2,7 +2,7 @@ import { cleanEndpoints, findServer, type Endpoints, type Server, type ServerPro
 import { intl, t, type PlainMessage } from '@discord/i18n';
 import { useState } from 'react';
 import { FormError, useFormSubmit } from '@/features/modals';
-import { switchServer } from '@/shared/lib/server/switchServer';
+import { logInTo } from '@/features/servers/lib/addingAccount';
 
 const PROBLEMS: Record<ServerProblem, PlainMessage> = {
   address: t.SERVER_PROBLEM_ADDRESS,
@@ -30,7 +30,7 @@ export const useServerForm = () => {
       return fail('endpoints', t.SERVER_PROBLEM_ENDPOINTS);
     }
 
-    await switchServer({ name: new URL(cleaned.api).host, endpoints: cleaned });
+    await logInTo({ name: new URL(cleaned.api).host, endpoints: cleaned });
   };
 
   const check = async () => {
@@ -43,7 +43,7 @@ export const useServerForm = () => {
     setFound(result.server);
   };
 
-  const form = useFormSubmit(() => (isByHand ? switchByHand() : found ? switchServer(found) : check()), undefined, [
+  const form = useFormSubmit(() => (isByHand ? switchByHand() : found ? logInTo(found) : check()), undefined, [
     'address',
     'endpoints',
   ]);

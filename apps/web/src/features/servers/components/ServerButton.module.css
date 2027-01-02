@@ -17,6 +17,16 @@
   background: rgb(0 0 0 / 65%);
 }
 
+.inModal {
+  align-self: flex-start;
+  background: var(--background-mod-subtle);
+  color: var(--text-default);
+}
+
+.inModal:hover {
+  background: var(--background-mod-normal);
+}
+
 .text {
   overflow: hidden;
   line-height: 1.3;

@@ -1,6 +1,7 @@
 import {
   AnimatedAvatar,
   AvatarSizes,
+  CDN_URL,
   getAvatarDecoration,
   getAvatarSize,
   StatusTypes,
@@ -16,6 +17,9 @@ const DECORATION_SCALE = 1.2;
 interface UserAvatarProps {
   /** Pass it through `useVisibleUser` first. */
   user: APIProfileUser;
+
+  /** Where the avatar is, for someone on another server. */
+  cdn?: string;
 
   size?: AvatarSize;
 
@@ -35,6 +39,7 @@ interface UserAvatarProps {
 /** Someone's avatar with their decoration and status. It's hidden from screen readers, so put their name next to it. */
 export const UserAvatar = ({
   user,
+  cdn,
   size = AvatarSizes.SIZE_32,
   status,
   isMobile,
@@ -46,12 +51,13 @@ export const UserAvatar = ({
   const assets = useProfileAssets();
   const decoration = getAvatarDecoration(user);
   const pixels = getAvatarSize(size);
+  const url = assets.profileAvatarURL({ user, canAnimate: isAnimated, size: pixels });
 
   return (
     <AnimatedAvatar
       className={className}
       size={size}
-      src={assets.profileAvatarURL({ user, canAnimate: isAnimated, size: pixels })}
+      src={cdn ? url.replace(CDN_URL, cdn) : url}
       avatarDecoration={
         decoration &&
         assets.avatarDecorationURL({ decoration, canAnimate: isAnimated, size: pixels * DECORATION_SCALE })

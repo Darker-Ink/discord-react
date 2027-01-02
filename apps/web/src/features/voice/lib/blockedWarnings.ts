@@ -1,5 +1,6 @@
 import { DAY, HOUR } from '@discord/core';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
+import { createServerStorage } from '@/shared/lib/server/serverStorage';
 import { createStore } from 'zustand/vanilla';
 import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 
@@ -16,7 +17,7 @@ interface WarningsState {
 const store = createStore<WarningsState>()(
   persist(() => ({ acceptedAt: {} }), {
     name: 'discord-react:blocked-voice-warnings',
-    storage: createJSONStorage(() => localStorage),
+    storage: createServerStorage(),
   }),
 );
 

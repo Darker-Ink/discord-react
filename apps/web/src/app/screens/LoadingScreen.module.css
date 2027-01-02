@@ -121,3 +121,8 @@
   margin-inline-end: -2px;
   transform: translateY(-1px);
 }
+
+/* Looks like the links next to it. */
+.action {
+  color: var(--text-link);
+}

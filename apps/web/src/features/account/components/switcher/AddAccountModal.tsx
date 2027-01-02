@@ -1,6 +1,8 @@
 import { intl, t } from '@discord/i18n';
 import { BaseModal, ModalActionBar, ModalBody, ModalHeader, TextButton, type ModalRenderProps } from 'discord-mana';
 import { CredentialsFields, QrLogin, useLogin, usePasskeyLogin, useTokenLoginShortcut } from '@/features/auth';
+import { ServerButton, ServerLine } from '@/features/servers';
+import { currentServer } from '@/shared/lib/server/currentServer';
 import styles from './AddAccountModal.module.css';
 import { AddAccountStep } from './AddAccountStep';
 
@@ -41,12 +43,14 @@ export const AddAccountModal = ({ onBack, ...props }: AddAccountModalProps) => {
               login.logIn();
             }}
           >
+            <ServerButton isInModal />
+            <ServerLine />
             <CredentialsFields login={login} />
             {/* The button that the Enter key needs. The one that shows is below. */}
             <button type="submit" hidden />
           </form>
 
-          <QrLogin passkey={passkey} />
+          {!currentServer && <QrLogin passkey={passkey} />}
         </div>
       </ModalBody>
 

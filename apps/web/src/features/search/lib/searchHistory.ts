@@ -1,6 +1,7 @@
 import { omit } from '@discord/core';
 import { useStore } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
+import { createServerStorage } from '@/shared/lib/server/serverStorage';
 import { createStore } from 'zustand/vanilla';
 import { clearOnLogout } from '@/shared/lib/clearOnLogout';
 
@@ -12,7 +13,7 @@ const NO_SEARCHES: string[] = [];
 const store = createStore<Record<string, string[]>>()(
   persist(() => ({}), {
     name: 'discord-react:search-history',
-    storage: createJSONStorage(() => localStorage),
+    storage: createServerStorage(),
   }),
 );
 

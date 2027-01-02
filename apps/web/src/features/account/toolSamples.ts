@@ -95,13 +95,13 @@ const theme: SavedCustomTheme = {
 };
 
 const accounts = [sampleUsers.me, sampleUsers.nelly, sampleUsers.phibi, sampleUsers.cap, sampleUsers.locke].map(
-  (user, index) => ({ ...user, isLoggedIn: index !== 2 }) as SavedAccount,
+  (user, index) => ({ ...user, key: user.id, isLoggedIn: index !== 2 }) as SavedAccount,
 );
 
 const openAccountSwitcher = (count: number) =>
   toolModals.accountSwitcher.open({
     accounts: accounts.slice(0, count),
-    currentUserId: sampleUsers.me.id,
+    currentKey: sampleUsers.me.id,
     onSwitch: noop,
     onLogIn: noop,
     onLogOut: async () => {},

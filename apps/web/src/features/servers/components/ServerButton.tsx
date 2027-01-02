@@ -6,9 +6,20 @@ import { DISCORD_NAME } from '@/shared/lib/project';
 import { currentServer } from '@/shared/lib/server/currentServer';
 import styles from './ServerButton.module.css';
 
+interface ServerButtonProps {
+  /** In the colors of the theme, and not for the artwork of the login. */
+  isInModal?: boolean;
+
+  className?: string;
+}
+
 /** Says which server the login is for, and changes it. */
-export const ServerButton = ({ className }: { className?: string }) => (
-  <Clickable className={clsx(styles.button, className)} aria-haspopup="dialog" onClick={openPicker}>
+export const ServerButton = ({ isInModal, className }: ServerButtonProps) => (
+  <Clickable
+    className={clsx(styles.button, isInModal && styles.inModal, className)}
+    aria-haspopup="dialog"
+    onClick={openPicker}
+  >
     <GlobeEarthIcon size="sm" color="currentColor" />
 
     <span className={styles.text}>

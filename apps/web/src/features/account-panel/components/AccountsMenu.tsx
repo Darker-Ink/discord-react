@@ -2,7 +2,7 @@ import type { SavedAccount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { CircleCheckIcon, CircleErrorIcon, Menu, MenuGroup, MenuItem, Text } from 'discord-mana';
 import { useStore } from 'zustand';
-import { UserAvatar } from '@/shared/components/UserAvatar';
+import { AccountAvatar } from '@/features/account';
 import { accounts } from '@/shared/lib/accounts';
 import styles from './AccountsMenu.module.css';
 
@@ -15,11 +15,19 @@ const needsLogin = (account: SavedAccount, isActive: boolean) => !isActive && !a
 
 const AccountLabel = ({ account, isActive }: AccountLabelProps) => (
   <div className={styles.account}>
-    <UserAvatar user={account} size="SIZE_24" />
+    <AccountAvatar account={account} size="SIZE_24" />
 
-    <Text variant="body-sm/normal" color="none" lineClamp={1} className={styles.name}>
-      {account.username}
-    </Text>
+    <div className={styles.name}>
+      <Text variant="body-sm/normal" color="none" lineClamp={1}>
+        {account.username}
+      </Text>
+
+      {account.server && (
+        <Text variant="body-xs/normal" color="text-muted" lineClamp={1}>
+          {account.server.name}
+        </Text>
+      )}
+    </div>
 
     {isActive && <CircleCheckIcon size="sm" color="var(--brand-500)" secondaryColor="var(--white)" />}
 
@@ -31,21 +39,21 @@ const AccountLabel = ({ account, isActive }: AccountLabelProps) => (
 
 interface AccountsMenuProps {
   onManage: () => void;
-  onSwitch: (accountId: string) => void;
+  onSwitch: (key: string) => void;
   onClose: () => void;
 }
 
 export const AccountsMenu = ({ onManage, onSwitch, onClose }: AccountsMenuProps) => {
-  const { accounts: list, currentId } = useStore(accounts.store);
+  const { accounts: list, currentKey } = useStore(accounts.store);
 
   const getAction = (account: SavedAccount) => {
-    const isActive = account.id === currentId;
+    const isActive = account.key === currentKey;
 
     if (isActive) {
       return undefined;
     }
 
-    return needsLogin(account, isActive) ? onManage : () => onSwitch(account.id);
+    return needsLogin(account, isActive) ? onManage : () => onSwitch(account.key);
   };
 
   return (
@@ -60,9 +68,9 @@ export const AccountsMenu = ({ onManage, onSwitch, onClose }: AccountsMenuProps)
       <MenuGroup>
         {list.map((account) => (
           <MenuItem
-            key={account.id}
-            id={account.id}
-            void_label={() => <AccountLabel account={account} isActive={account.id === currentId} />}
+            key={account.key}
+            id={account.key}
+            void_label={() => <AccountLabel account={account} isActive={account.key === currentKey} />}
             action={getAction(account)}
           />
         ))}

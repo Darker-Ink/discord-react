@@ -25,7 +25,8 @@ const GIFS = [
 /** The user's own account, for what they listen to. */
 const SPOTIFY = ['https://api.spotify.com', 'wss://dealer.spotify.com'];
 
-const DIRECTIVES: Record<string, string[]> = {
+/** What Discord and the rest of the app need. */
+export const DIRECTIVES: Record<string, string[]> = {
   'default-src': ["'none'"],
 
   // The Rive animations need WebAssembly. Plugins are loaded from a blob.
@@ -67,17 +68,10 @@ const DIRECTIVES: Record<string, string[]> = {
 const LOCAL = ['http://localhost:*', 'http://127.0.0.1:*'];
 
 /** For other servers than Discord, which can be anywhere. */
-const OTHER_SERVERS: Record<string, string[]> = {
+export const OTHER_SERVERS: Record<string, string[]> = {
   'img-src': ['https:', ...LOCAL],
   'media-src': ['https:', ...LOCAL],
   'connect-src': ['https:', 'wss:', ...LOCAL, 'ws://localhost:*', 'ws://127.0.0.1:*'],
-};
-
-/** The page adds this one by itself while it's used with Discord, see `limitConnections`. */
-export const getDiscordPolicy = () => {
-  return Object.keys(OTHER_SERVERS)
-    .map((name) => [name, ...DIRECTIVES[name]!].join(' '))
-    .join('; ');
 };
 
 /**

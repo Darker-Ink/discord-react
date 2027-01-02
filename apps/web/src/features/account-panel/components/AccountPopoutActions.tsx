@@ -65,7 +65,7 @@ export const AccountPopoutActions = ({ user, status, onClose }: AccountPopoutAct
             <AccountsMenu
               {...props}
               onManage={manageAccounts}
-              onSwitch={(accountId) => closeAnd(() => void switchAccount(accountId))()}
+              onSwitch={(key) => closeAnd(() => void switchAccount(key))()}
             />
           )}
         />

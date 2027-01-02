@@ -1,7 +1,7 @@
 import type { SavedAccount } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Button, Text } from 'discord-mana';
-import { UserAvatar } from '@/shared/components/UserAvatar';
+import { AccountAvatar } from './AccountAvatar';
 import { AccountMenuButton } from './AccountMenuButton';
 import styles from './AccountCard.module.css';
 
@@ -22,12 +22,20 @@ export const AccountCard = ({ account, isActive, actionText, onSwitch, onLogIn, 
 
   return (
     <li className={styles.card}>
-      <UserAvatar user={account} size="SIZE_40" />
+      <AccountAvatar account={account} size="SIZE_40" />
 
       <div className={styles.name}>
-        <Text variant="body-md/semibold" color="text-strong" lineClamp={1}>
-          {account.username}
-        </Text>
+        <div className={styles.title}>
+          <Text variant="body-md/semibold" color="text-strong" lineClamp={1}>
+            {account.username}
+          </Text>
+
+          {account.server && (
+            <Text className={styles.server} variant="body-sm/normal" color="text-muted" lineClamp={1}>
+              {account.server.name}
+            </Text>
+          )}
+        </div>
 
         {isActive && (
           <Text variant="body-sm/semibold" color="text-feedback-positive">

@@ -1,5 +1,6 @@
 import { useStore } from 'zustand';
-import { createJSONStorage, persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
+import { createServerStorage } from '@/shared/lib/server/serverStorage';
 import { createStore } from 'zustand/vanilla';
 import { client } from '@/shared/lib/client';
 
@@ -23,7 +24,7 @@ type Flag = keyof CallScreensState;
 const store = createStore<CallScreensState>()(
   persist((): CallScreensState => ({ videoOnly: {}, hiddenRows: {}, openChats: {}, mutedToasts: {} }), {
     name: 'discord-react:call-screens',
-    storage: createJSONStorage(() => localStorage),
+    storage: createServerStorage(),
     partialize: ({ videoOnly, mutedToasts }) => ({ videoOnly, mutedToasts }),
   }),
 );

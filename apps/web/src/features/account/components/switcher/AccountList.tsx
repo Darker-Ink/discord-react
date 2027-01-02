@@ -4,7 +4,7 @@ import styles from './AccountList.module.css';
 
 export interface AccountListProps {
   accounts: SavedAccount[];
-  currentUserId?: string;
+  currentKey?: string;
 
   /** On the buttons that open an account. */
   actionText: string;
@@ -12,21 +12,21 @@ export interface AccountListProps {
   onSwitch: (account: SavedAccount) => void;
 
   /** Discord doesn't accept the saved login anymore. */
-  onLogIn: () => void;
+  onLogIn: (account: SavedAccount) => void;
 
   onLogOut: (account: SavedAccount) => void;
 }
 
-export const AccountList = ({ accounts, currentUserId, actionText, ...actions }: AccountListProps) => (
+export const AccountList = ({ accounts, currentKey, actionText, ...actions }: AccountListProps) => (
   <ul className={styles.list}>
     {accounts.map((account) => (
       <AccountCard
-        key={account.id}
+        key={account.key}
         account={account}
-        isActive={account.id === currentUserId}
+        isActive={account.key === currentKey}
         actionText={actionText}
         onSwitch={() => actions.onSwitch(account)}
-        onLogIn={actions.onLogIn}
+        onLogIn={() => actions.onLogIn(account)}
         onLogOut={() => actions.onLogOut(account)}
       />
     ))}
