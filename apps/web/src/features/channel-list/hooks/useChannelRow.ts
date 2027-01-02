@@ -1,4 +1,4 @@
-import type { Channel } from '@discord/core';
+import { isCategory, type Channel } from '@discord/core';
 import clsx from 'clsx';
 import { useDraggedChannel, useDropSide } from '@/features/channel-list/lib/draggedChannel';
 import { isSameKind } from '@/features/channel-list/lib/dropPlace';
@@ -18,7 +18,7 @@ export const useChannelRow = (channel: Channel, { part = 'all' }: ChannelRowOpti
     dragClassName: clsx(
       side === 'before' && part !== 'people' && styles.before,
       side === 'after' && part !== 'name' && styles.after,
-      dragged && !isSameKind(dragged, channel) && styles.otherKind,
+      dragged && !isCategory(channel) && !isSameKind(dragged, channel) && styles.otherKind,
     ),
 
     dragProps: { draggable: part !== 'people', 'data-channel-row': channel.id },
