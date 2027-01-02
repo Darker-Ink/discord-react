@@ -25,6 +25,12 @@ export const messages = defineSettings({
       default: true,
     }),
 
+    quickReplies: toggle({
+      label: t.CLIENT_SETTING_QUICK_REPLIES,
+      description: t.CLIENT_SETTING_QUICK_REPLIES_DESCRIPTION,
+      default: true,
+    }),
+
     superReactions: toggle({
       label: t.CLIENT_SETTING_SUPER_REACTIONS,
       description: t.CLIENT_SETTING_SUPER_REACTIONS_DESCRIPTION,

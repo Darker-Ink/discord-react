@@ -1,3 +1,4 @@
+import { messages } from '@discord/settings';
 import { hasAnyModalOpen } from 'discord-mana';
 import { openHelp } from '@/app/openHelp';
 import { toggleKeyboardShortcuts, toggleQuickSwitcher } from '@/features/account';
@@ -24,6 +25,12 @@ const createTargetShortcut = (id: ShortcutId, options?: Omit<Shortcut, 'run'>): 
   run: (event) => void runShortcutTarget(id, event),
 });
 
+const createReplyShortcut = (id: ShortcutId): Shortcut => ({
+  canRepeat: true,
+  isForPopouts: true,
+  run: (event) => messages.get('quickReplies') && !isCovered() && runShortcutTarget(id, event),
+});
+
 const createPickerShortcut = (id: ShortcutId): Shortcut => ({
   isForPopouts: true,
   run: (event) => !hasLayer() && runShortcutTarget(id, event),
@@ -47,6 +54,11 @@ export const SHORTCUTS: Partial<Record<ShortcutId, Shortcut>> = {
       }
     },
   },
+
+  replyUp: createReplyShortcut('replyUp'),
+  replyDown: createReplyShortcut('replyDown'),
+  editUp: createReplyShortcut('editUp'),
+  editDown: createReplyShortcut('editDown'),
 
   toggleEmojis: createPickerShortcut('toggleEmojis'),
   toggleGifs: createPickerShortcut('toggleGifs'),

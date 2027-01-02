@@ -13,6 +13,7 @@ import { useViewerOptions } from '@/features/page-menus';
 import { handleJumpToTop } from '@/features/messages/lib/jumpRequests';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
 import { useNavigation } from '@/shared/hooks/useNavigation';
+import { useQuickReplies } from '@/features/messages/hooks/useQuickReplies';
 import { useReading } from '@/features/messages/hooks/useReading';
 import { useStream } from '@/features/messages/hooks/useStream';
 import { useUnread } from '@/features/messages/hooks/useUnread';
@@ -100,6 +101,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   }, [readEverything, goToPresent]);
 
   useEscapeKey(channelId, onEscape);
+  useQuickReplies({ channelId, messages: history.messages, abilities: channelAbilities, viewerId: userId, jumpTo });
 
   const context = useMemo(
     (): MessageContextValue => ({

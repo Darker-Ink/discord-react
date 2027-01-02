@@ -149,6 +149,9 @@ export default defineMessages({
   CLIENT_SETTING_PROFILE_FRAMES_DESCRIPTION: "Show the frames around people's profiles.",
   CLIENT_SETTING_QUICK_REACTIONS: 'Quick reactions',
   CLIENT_SETTING_QUICK_REACTIONS_DESCRIPTION: 'Show your most used emoji when you hover over a message.',
+  CLIENT_SETTING_QUICK_REPLIES: 'Reply with the arrow keys',
+  CLIENT_SETTING_QUICK_REPLIES_DESCRIPTION:
+    'Ctrl or Command with the up and down arrows picks the message to reply to. With Shift too, it picks one of yours to edit.',
   CLIENT_SETTING_ROLE_GRADIENTS: 'Gradient role colors',
   CLIENT_SETTING_ROLE_GRADIENTS_DESCRIPTION: 'When off, roles with more than one color only have the first one.',
   CLIENT_SETTING_ROLE_ICONS: 'Role icons',
