@@ -120,7 +120,6 @@ export const FavoriteList = ({ groups, selectedId }: FavoriteListProps) => {
         items={items}
         selectedId={selectedId}
         renderRow={renderRow}
-        hasFreeRow
         mover={mover}
         onContextMenu={openContextMenu}
       />

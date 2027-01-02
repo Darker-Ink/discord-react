@@ -22,9 +22,6 @@ interface ChannelScrollerProps {
   /** What's over the start of the list. */
   paddingTop?: number;
 
-  /** There's always a place at the end to right click. */
-  hasFreeRow: boolean;
-
   mover?: ChannelMover;
   onContextMenu: (event: MouseEvent<HTMLElement>) => void;
   onScroll?: (scrollTop: number) => void;
@@ -36,7 +33,6 @@ export const ChannelScroller = ({
   selectedId,
   renderRow,
   paddingTop = 0,
-  hasFreeRow,
   mover,
   onContextMenu,
   onScroll,
@@ -113,7 +109,7 @@ export const ChannelScroller = ({
             return item ? renderRow(item, getHeight(row)) : null;
           }}
           paddingTop={paddingTop}
-          paddingBottom={getBottomPadding(density, hasFreeRow)}
+          paddingBottom={getBottomPadding(density)}
           onResize={update}
           onScroll={({ currentTarget }) => {
             update();

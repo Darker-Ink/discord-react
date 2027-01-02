@@ -1,9 +1,8 @@
-import { isVocal, Permissions, type Guild } from '@discord/core';
+import { isVocal, type Guild } from '@discord/core';
 import { useLocation } from 'wouter';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
-import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
 import { usePageShortcuts } from '@/shared/hooks/usePageShortcuts';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
@@ -43,7 +42,6 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   const [, navigate] = useLocation();
   const items = useListItems(guild.id, channelId);
   const connectedId = useClientStore('ownVoice', (state) => state.channelId);
-  const { can } = useGuildPermissions(guild.id);
 
   const browseMenu = useContextMenu(({ onClose }) => <BrowseChannelsMenu guild={guild} onClose={onClose} />);
 
@@ -141,7 +139,6 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
         selectedId={channelId}
         renderRow={renderRow}
         paddingTop={bannerHeight}
-        hasFreeRow={can(Permissions.ManageChannels)}
         onContextMenu={openContextMenu}
         onScroll={onScroll}
       />

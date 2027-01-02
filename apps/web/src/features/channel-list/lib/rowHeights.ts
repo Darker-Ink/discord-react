@@ -55,6 +55,4 @@ export const getItemHeight = (item: ListItem, density: Density) => {
 /** Below everything else in the list. */
 const END_PADDING = 16;
 
-/** Who can add channels gets a free row at the end, so there's a place to right click. */
-export const getBottomPadding = (density: Density, canManageChannels: boolean) =>
-  END_PADDING + SIZES[density].gap + (canManageChannels ? SIZES[density].row : 0);
+export const getBottomPadding = (density: Density) => END_PADDING + SIZES[density].gap;
