@@ -8,14 +8,14 @@ import {
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Clickable, MoreVerticalIcon, Popout, Text, Tooltip, type APIProfileUser } from 'discord-mana';
-import { useRef } from 'react';
+import { Clickable, MoreVerticalIcon, Text, Tooltip, type APIProfileUser } from 'discord-mana';
 import { NameCell } from '@/features/members/components/table/NameCell';
 import rowStyles from '@/features/members/components/table/MemberRow.module.css';
 import { isAnswered, openApplication, useApplicationsView } from '@/features/members/lib/applications';
 import { useModView } from '@/features/mod-view';
 import { openFullProfile } from '@/features/user-profile';
 import { stop } from '@/features/members/lib/stop';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { ApplicantMenu } from './ApplicantMenu';
 import tableStyles from './ApplicationTable.module.css';
 
@@ -34,10 +34,14 @@ const formatDate = (time: number) => {
 
 /** Someone who applied. A click opens what they wrote. */
 export const ApplicationRow = ({ guild, request }: ApplicationRowProps) => {
-  const menuRef = useRef<HTMLDivElement>(null);
   const isOpen = useApplicationsView(guild.id).openId === getJoinRequestId(request);
   const isInModView = useModView(guild.id)?.userId === request.user_id;
   const user = request.user as User | null | undefined;
+
+  const { openContextMenu, contextMenu } = useContextMenu(
+    ({ onClose }) => user && <ApplicantMenu guild={guild} user={user} onClose={onClose} />,
+    { placement: 'bottom-end' },
+  );
 
   if (!user) {
     return null;
@@ -65,29 +69,21 @@ export const ApplicationRow = ({ guild, request }: ApplicationRowProps) => {
 
       <td className={tableStyles.more}>
         {request.application_status === 'SUBMITTED' && (
-          <Popout
-            targetElementRef={menuRef}
-            position="bottom"
-            align="right"
-            renderPopout={({ closePopout }) => <ApplicantMenu guild={guild} user={user} onClose={closePopout} />}
-          >
-            {({ onClick, ...props }) => (
-              <Tooltip asContainer text={intl.string(t.MEMBER_SAFETY_TABLE_OVERFLOW_TOOLTIP)}>
-                <Clickable
-                  {...props}
-                  innerRef={menuRef}
-                  className={rowStyles.button}
-                  aria-label={intl.string(t.MEMBER_SAFETY_TABLE_OVERFLOW_TOOLTIP)}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    onClick(event);
-                  }}
-                >
-                  <MoreVerticalIcon size="custom" width={ICON_SIZE} height={ICON_SIZE} color="currentColor" />
-                </Clickable>
-              </Tooltip>
-            )}
-          </Popout>
+          <>
+            <Tooltip asContainer text={intl.string(t.MEMBER_SAFETY_TABLE_OVERFLOW_TOOLTIP)}>
+              <Clickable
+                className={rowStyles.button}
+                aria-label={intl.string(t.MEMBER_SAFETY_TABLE_OVERFLOW_TOOLTIP)}
+                aria-haspopup="menu"
+                onClick={openContextMenu}
+              >
+                <MoreVerticalIcon size="custom" width={ICON_SIZE} height={ICON_SIZE} color="currentColor" />
+              </Clickable>
+            </Tooltip>
+
+            {/* Clicks in the menu would open the application too. */}
+            <div onClick={(event) => event.stopPropagation()}>{contextMenu}</div>
+          </>
         )}
       </td>
     </tr>
