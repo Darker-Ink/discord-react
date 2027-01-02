@@ -2,6 +2,7 @@ import { streamerMode, type Keybind } from '@discord/settings';
 import { t, type PlainMessage } from '@discord/i18n';
 import { toggleQuickSwitcher } from '@/features/account';
 import { toggleCallChat } from '@/features/call';
+import { toggleGameStream } from '@/features/screen-share';
 import { client } from '@/shared/lib/client';
 
 /** A new keybind has nothing to do yet. */
@@ -105,6 +106,7 @@ export const KEYBIND_ACTIONS: KeybindAction[] = [
           id: 'toggle-go-live-streaming',
           label: t.KEYBIND_TOGGLE_GO_LIVE_STREAMING,
           description: t.KEYBIND_DESCRIPTION_TOGGLE_GO_LIVE_STREAMING,
+          onPress: () => void toggleGameStream(),
         },
       ]
     : []),

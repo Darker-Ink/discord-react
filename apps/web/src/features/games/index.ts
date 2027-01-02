@@ -1,3 +1,3 @@
 export { AddedGames } from './components/AddedGames';
 export { CurrentGame } from './components/CurrentGame';
-export { startGames } from './lib/runningGames';
+export { runningGames, startGames } from './lib/runningGames';

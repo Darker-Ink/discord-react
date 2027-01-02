@@ -1,4 +1,5 @@
 import type { AddedProgram, DesktopGames, KnownGame, RunningProgram } from '@discord/core';
+import type { ProcessFinder } from '@desktop/preload/voice/desktopSource';
 import type { GameFinder, ModuleProgram } from './module';
 
 const SECOND = 1000;
@@ -29,10 +30,16 @@ const toOverride = ({ gameId, name, exePath, cmdLine }: AddedProgram) => ({
 });
 
 /** Discord's module knows which programs are open. It counts the games, so their ids stay here. */
-export const createGames = (getFinder: () => GameFinder | null): DesktopGames => {
+export const createGames = (getFinder: () => (GameFinder & ProcessFinder) | null): DesktopGames => {
   let ids: string[] = [];
 
   return {
+    getWindowProcess: (sourceId) => {
+      const [, handle] = sourceId.split(':');
+
+      return getFinder()?.getPidFromWindowHandle?.(handle) ?? null;
+    },
+
     watch: (games: KnownGame[], onChange) => {
       const finder = getFinder();
 

@@ -21,7 +21,8 @@ export const screenShareUnavailable = defineAlert(() => ({
   onConfirm: () => void downloadApps.open(),
 }));
 
-const isSharing = () => {
+/** Whether the user shares something from this device. */
+export const isSharing = () => {
   const { userId } = client.stores.ownVoice.getState();
 
   return Object.values(client.stores.streams.getState().streams).some(({ ownerId }) => ownerId === userId);

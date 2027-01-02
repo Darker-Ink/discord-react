@@ -203,6 +203,9 @@ export type AddedProgram = Pick<RunningProgram, 'gameId' | 'name' | 'exePath' | 
 
 /** Finds the games that the user plays. */
 export interface DesktopGames {
+  /** The program of a window, from its id in `screens.list`. Null when that isn't known. */
+  getWindowProcess: (sourceId: string) => number | null;
+
   /** Looks for these every few seconds. In place of the ones from before. */
   watch: (games: KnownGame[], onChange: (running: RunningProgram[]) => void) => void;
 
