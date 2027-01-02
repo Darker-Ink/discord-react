@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Obrócono o {degrees} stopni",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Obróć zgodnie z ruchem wskazówek zegara",
   "BANS": "Bany",
+  "CONTINUE_TO_BROWSER": "Kontynuuj $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopiuj ID serwera",
   "CUSTOM_COLOR": "Własny kolor",
   "DATE": "Data",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Nie udało się załadować obrazka.\nSpróbuj ponownie.",
   "MEMBERS_LIST_LANDMARK_LABEL": "{channel} (kanał) – lista członków",
   "PREMIUM_ALERT_ERROR_TITLE": "Ups, coś poszło nie tak...",
+  "RETRY_IN_BROWSER": "Ponów $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Konfiguracja zabezpieczeń",
   "SEARCH_ROLES": "Wyszukaj role",
   "TIME": "Czas",
+  "TRY_AGAIN_IN_BROWSER": "Spróbuj ponownie $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Nie można przetworzyć obrazu"
 }

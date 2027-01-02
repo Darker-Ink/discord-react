@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Roterad till {degrees} grader",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Rotera medurs",
   "BANS": "Bannlysningar",
+  "CONTINUE_TO_BROWSER": "Fortsätt $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopiera server-ID",
   "CUSTOM_COLOR": "Egen färg",
   "DATE": "Datum",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Det gick inte att läsa in bilden.\nFörsök igen.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Medlemslista för {channel} (kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Oj då, något gick snett ...",
+  "RETRY_IN_BROWSER": "Försök igen $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Säkerhetsinställningar",
   "SEARCH_ROLES": "Sök roller",
   "TIME": "Tidpunkt",
+  "TRY_AGAIN_IN_BROWSER": "Försök igen $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Kunde inte bearbeta bild"
 }

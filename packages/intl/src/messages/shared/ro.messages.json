@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Rotit la {degrees} de grade",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Rotește în sensul acelor de ceasornic",
   "BANS": "Interdicții",
+  "CONTINUE_TO_BROWSER": "Continuă $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Copiază ID-ul serverului",
   "CUSTOM_COLOR": "Culoare personalizată",
   "DATE": "Data",
@@ -32,8 +33,10 @@
   "LOAD_IMAGE_ERROR": "Încărcarea imaginii a eșuat.\nÎncearcă din nou.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Lista membrilor pentru canalul {channel}",
   "PREMIUM_ALERT_ERROR_TITLE": "Ups, ceva nu a mers bine...",
+  "RETRY_IN_BROWSER": "Reîncearcă $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Configurare siguranță",
   "SEARCH_ROLES": "Caută roluri",
   "TIME": "Ora",
+  "TRY_AGAIN_IN_BROWSER": "Încearcă din nou $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Nu s-a putut procesa imaginea"
 }

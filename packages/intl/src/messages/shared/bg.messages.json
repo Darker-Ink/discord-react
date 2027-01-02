@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Завъртяно на {degrees} градуса",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Завъртане в посока по часовниковата стрелка",
   "BANS": "Банове",
+  "CONTINUE_TO_BROWSER": "Продължаване $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Копиране на ID на сървър",
   "CUSTOM_COLOR": "Персонализиран цвят",
   "DATE": "Дата",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Неуспешно зареждане на изображението.\nМоля, опитай пак.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Списък с членове за {channel} (канал)",
   "PREMIUM_ALERT_ERROR_TITLE": "Опа, нещо се обърка...",
+  "RETRY_IN_BROWSER": "Опитай пак $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Настройване на безопасността",
   "SEARCH_ROLES": "Търсене на роли",
   "TIME": "Час",
+  "TRY_AGAIN_IN_BROWSER": "Опитай отново $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Изображението не може да се обработи"
 }

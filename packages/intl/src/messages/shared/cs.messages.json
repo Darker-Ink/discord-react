@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Otočeno o {degrees} stupňů",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Otočit doprava",
   "BANS": "Bany",
+  "CONTINUE_TO_BROWSER": "Pokračovat $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopírovat ID serveru",
   "CUSTOM_COLOR": "Vlastní barva",
   "DATE": "Datum",
@@ -32,8 +33,10 @@
   "LOAD_IMAGE_ERROR": "Obrázek se nepodařilo nahrát.\nZkus to znovu.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Seznam členů kanálu {channel}",
   "PREMIUM_ALERT_ERROR_TITLE": "Jej, něco se pokazilo…",
+  "RETRY_IN_BROWSER": "Zkusit znovu $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Nastavení bezpečnosti",
   "SEARCH_ROLES": "Hledat role",
   "TIME": "Čas",
+  "TRY_AGAIN_IN_BROWSER": "Zkusit znovu $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Nepodařilo se připravit obrázek"
 }

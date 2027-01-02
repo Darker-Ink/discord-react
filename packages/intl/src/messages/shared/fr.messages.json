@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Tourné à {degrees} degrés",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Faire pivoter dans le sens des aiguilles d'une montre",
   "BANS": "Bannissements",
+  "CONTINUE_TO_BROWSER": "Continuer $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Copier l'identifiant du serveur",
   "CUSTOM_COLOR": "Couleurs personnalisées",
   "FORM_LABEL_DEFAULT_CATEGORY": "Utiliser la catégorie par défaut",
@@ -31,8 +32,10 @@
   "LOAD_IMAGE_ERROR": "Échec du chargement de l'image.\nRessaie, s'il te plaît.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Liste des membres pour {channel} (salon)",
   "PREMIUM_ALERT_ERROR_TITLE": "Oups, une erreur s'est produite...",
+  "RETRY_IN_BROWSER": "Réessayer $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Configuration de Sécurité",
   "SEARCH_ROLES": "Rechercher des rôles",
   "TIME": "Heure",
+  "TRY_AGAIN_IN_BROWSER": "Réessayer $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Impossible de traiter l'image"
 }

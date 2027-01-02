@@ -1,4 +1,19 @@
 {
+  "AUTHORIZE_AND_CONTINUE": "Authorise and Continue",
+  "CONNECTED_ACCOUNT_VERIFY_FAILURE_PSN_CHILD_ACCOUNT_DETAILS": "This PlayStation™Network account requires communication features to be enabled by a parent account.",
+  "CONNECTIONS_PLAYSTATION_LINK_DESCRIPTION": "Sign in to your PlayStation™Network account to start using Discord on your PlayStation. [Learn more]({helpdeskArticleUrl}).",
+  "CONNECTIONS_PLAYSTATION_NETWORK_LINK_TITLE": "Link your PlayStation™Network account",
+  "CONNECTIONS_PLAYSTATION_NETWORK_SIGN_IN_DESCRIPTION": "You’ll be redirected to the official PlayStation™Network sign-in page. Log in and click ‘accept’.",
+  "CONNECTIONS_PLAYSTATION_NETWORK_SIGN_IN_TITLE": "Sign in with PlayStation™Network",
+  "CONNECTIONS_PLAYSTATION_UPSELL_GAME_PLAYING": "Display the game you’re playing on Discord",
+  "CONNECTIONS_XBOX_SIGN_IN_DESCRIPTION": "You’ll be redirected to the official Xbox sign-in page. Log in and click ‘accept’.",
+  "CONNECTIONS_XBOX_UPSELL_GAME_PLAYING": "Display the Xbox game you’re playing on Discord",
+  "CONNECT_CONSOLE_LANDING_BODY_LEARN_MORE": "[Learn more at the Discord Help Centre.]({helpCenterLink})",
+  "CONNECT_CRUNCHYROLL_SUCCESS_BODY": "Start watching your favourite anime on Crunchyroll to try it out.",
+  "CONNECT_CRUNCHYROLL_SUCCESS_TITLE": "You’re ready to go!",
+  "CONNECT_PS_ERROR_BODY": "We were unable to link your account for PlayStation™Network. Please try again or contact support if the issue persists.",
+  "CRUNCHYROLL_DETAILS_BODY_WAITING": "Sign in to Crunchyroll in your browser and return here when you’re done.",
+  "CRUNCHYROLL_DETAILS_TITLE": "First let’s sign in with Crunchyroll",
   "DEAUTHORIZE": "Deauthorise",
   "DEAUTHORIZE_APP": "Deauthorise Application",
   "DELETE_ACCOUNT_TEAM_OWNERSHIP_BODY": "In order to delete or disable your account, you must first transfer ownership of all developer teams that you own. Manage your teams in the [Developer Portal]({devPortalLink}).",
@@ -18,6 +33,9 @@
   "PASSKEY_SETUP_CTA_DESCRIPTION": "Skip passwords entirely. Sign in with your face, fingerprint, device PIN or password manager for the ultimate convenience and security.",
   "PLATFORM_MACOS": "macOS",
   "POMELO_EXISTING_FLOW_ERROR_LIMIT": "This must be {minNum}–{maxNum} characters.",
+  "PS_LINK_SUCCESS_BODY": "Head over to a voice channel to try it out! Chat with Discord voice chat on your PS5. Show which games you’re playing with rich presence and more.",
+  "PS_LINK_SUCCESS_TITLE": "That’s it!",
+  "PS_PRECONNECT_BODY_WAITING": "Sign in to PlayStation™Network in your browser and return here when you’re done",
   "PTT_LIMITED_BODY": "Push-to-talk (Limited) will only work when this browser tab has focus. Download the desktop application\nto get system-wide Push-to-talk.",
   "PTT_LIMITED_TITLE": "Hey, just a quick heads-up",
   "QUICKSWITCHER_EMPTY_TEXT": "Can't seem to find what you're looking for?",
@@ -33,5 +51,6 @@
   "USER_SETTINGS_ACCOUNT_CHANGE_EMAIL_CONFIRM_SUBTITLE": "Check your email: we’ve sent you a verification code. Enter it here to verify you’re really you.",
   "USER_SETTINGS_CONFIRM_LOGOUT": "Are you sure you want to log out?",
   "VERIFICATION_PHONE_DESCRIPTION": "Enter the 6-digit code we sent to your phone.",
-  "VERIFY_EMAIL_BODY": "Please check your email and follow the instructions to verify your account. If you did not receive an email or if it has expired, you can resend one."
+  "VERIFY_EMAIL_BODY": "Please check your email and follow the instructions to verify your account. If you did not receive an email or if it has expired, you can resend one.",
+  "XBOX_DETAILS_BODY_WAITING": "Sign in to Xbox in your browser and return here when you’re done."
 }

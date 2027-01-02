@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "{degrees} dereceye döndürüldü",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Saat yönünde döndür",
   "BANS": "Yasaklar",
+  "CONTINUE_TO_BROWSER": "Devam Et $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Sunucu ID'sini Kopyala",
   "CUSTOM_COLOR": "Özel renk",
   "DATE": "Tarih",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Görüntü yüklenemedi.\nLütfen tekrar dene.",
   "MEMBERS_LIST_LANDMARK_LABEL": "{channel} (kanal) için üye listesi",
   "PREMIUM_ALERT_ERROR_TITLE": "Tüh, bir şey yanlış gitti...",
+  "RETRY_IN_BROWSER": "Yeniden Dene $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Güvenlik Kurulumu",
   "SEARCH_ROLES": "Rolleri Ara",
   "TIME": "Saat",
+  "TRY_AGAIN_IN_BROWSER": "Tekrar Dene $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Görsel işlenemiyor"
 }

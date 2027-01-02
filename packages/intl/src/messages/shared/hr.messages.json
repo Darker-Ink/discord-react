@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Zaokrenuto na {degrees} stupnjeva",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Okreni u smjeru kazaljke na satu",
   "BANS": "Banovi",
+  "CONTINUE_TO_BROWSER": "Nastavi $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopiraj ID servera",
   "CUSTOM_COLOR": "Prilagođena boja",
   "DATE": "Datum",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Učitavanje slike nije uspjelo.\nMolimo pokušaj ponovno.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Popis članova za {channel} (kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ups, nešto je pošlo po zlu...",
+  "RETRY_IN_BROWSER": "Pokušaj ponovno $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Postavljanje sigurnosti",
   "SEARCH_ROLES": "Pretraži uloge",
   "TIME": "Vrijeme",
+  "TRY_AGAIN_IN_BROWSER": "Pokušaj ponovno $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Nije moguće obraditi sliku"
 }

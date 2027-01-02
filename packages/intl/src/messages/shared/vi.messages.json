@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Đã xoay {degrees} độ",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Xoay theo chiều kim đồng hồ",
   "BANS": "Chặn",
+  "CONTINUE_TO_BROWSER": "Tiếp tục $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Sao chép ID Máy Chủ",
   "CUSTOM_COLOR": "Màu Tùy Chọn",
   "DATE": "Ngày",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Không thể tải hình ảnh.\nVui lòng thử lại.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Danh sách thành viên cho {channel} (kênh)",
   "PREMIUM_ALERT_ERROR_TITLE": "Chà, Có gì đó không ổn...",
+  "RETRY_IN_BROWSER": "Thử Lại $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Thiết lập An toàn",
   "SEARCH_ROLES": "Tìm kiếm vai trò",
   "TIME": "Thời điểm",
+  "TRY_AGAIN_IN_BROWSER": "Thử Lại $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Không xử lý được hình ảnh này"
 }

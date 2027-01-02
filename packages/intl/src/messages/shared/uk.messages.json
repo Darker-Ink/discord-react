@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Повернуто на {degrees} градусів",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Повернути за годинниковою стрілкою",
   "BANS": "Блокування",
+  "CONTINUE_TO_BROWSER": "Продовжити $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Копіювати ID сервера",
   "CUSTOM_COLOR": "Користувацький колір",
   "DATE": "Дата",
@@ -34,8 +35,10 @@
   "LOAD_IMAGE_ERROR": "Не вдалося завантажити зображення.\nСпробуй ще раз",
   "MEMBERS_LIST_LANDMARK_LABEL": "Список учасників {channel} (канал)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ой, щось пішло не так...",
+  "RETRY_IN_BROWSER": "Повторити $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Налаштування безпеки",
   "SEARCH_ROLES": "Пошук ролей",
   "TIME": "Час",
+  "TRY_AGAIN_IN_BROWSER": "Спробувати знову $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Не вдалося обробити зображення"
 }

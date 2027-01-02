@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "{degrees} डिग्री तक घुमाया गया",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "क्लॉकवाइज़ घुमाएं",
   "BANS": "बैन",
+  "CONTINUE_TO_BROWSER": "$[{popoutWindowIcon}](popoutWindowIconHook) पर जारी रखें",
   "COPY_ID_GUILD": "सर्वर ID कॉपी करें",
   "CUSTOM_COLOR": "कस्टम कलर",
   "DATE": "तारीख",
@@ -32,8 +33,10 @@
   "LOAD_IMAGE_ERROR": "इमेज लोड करने में फ़ेल हुआ.\nकृपया फिर से कोशिश करें.",
   "MEMBERS_LIST_LANDMARK_LABEL": "{channel} (चैनल) के लिए मेम्बर्स लिस्ट",
   "PREMIUM_ALERT_ERROR_TITLE": "ओह, कुछ गड़बड़ी हो गई...",
+  "RETRY_IN_BROWSER": "फिर से कोशिश करें $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "सेफ़्टी सेटअप",
   "SEARCH_ROLES": "रोल्स सर्च करें",
   "TIME": "टाइम",
+  "TRY_AGAIN_IN_BROWSER": "फिर से कोशिश करें $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "इमेज का प्रोसेस नहीं हो सकता"
 }

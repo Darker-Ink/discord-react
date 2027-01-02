@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Περιστράφηκε κατά {degrees} μοίρες",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Περιστροφή δεξιόστροφα",
   "BANS": "Αποκλεισμοί",
+  "CONTINUE_TO_BROWSER": "Συνέχεια $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Αντιγραφή αναγνωριστικού διακομιστή",
   "CUSTOM_COLOR": "Προσαρμοσμένο χρώμα",
   "DATE": "Ημ/νία",
@@ -32,8 +33,10 @@
   "LOAD_IMAGE_ERROR": "Αποτυχία φόρτωσης της εικόνας.\nΠροσπάθησε ξανά.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Λίστα μελών του {channel} (κανάλι)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ωχ! Κάτι πήγε στραβά...",
+  "RETRY_IN_BROWSER": "Νέα προσπάθεια $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Ρυθμίσεις ασφαλείας",
   "SEARCH_ROLES": "Αναζήτηση ρόλων",
   "TIME": "Ώρα",
+  "TRY_AGAIN_IN_BROWSER": "Προσπάθησε ξανά $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Αδυναμία επεξεργασίας εικόνας"
 }

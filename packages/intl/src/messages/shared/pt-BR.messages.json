@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Rotacionado para {degrees} graus",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Gire no sentido horário",
   "BANS": "Banimentos",
+  "CONTINUE_TO_BROWSER": "Continuar $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Copiar ID do servidor",
   "CUSTOM_COLOR": "Cor personalizada",
   "DATE": "Data",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Falha ao carregar a imagem.\nTente novamente.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Lista de membros para {channel} (canal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ops, algo deu errado...",
+  "RETRY_IN_BROWSER": "Tentar novamente $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Configurações de Segurança",
   "SEARCH_ROLES": "Buscar cargos",
   "TIME": "Hora",
+  "TRY_AGAIN_IN_BROWSER": "Tente novamente $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Não foi possível processar a imagem"
 }

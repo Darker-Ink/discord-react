@@ -4,9 +4,11 @@ export const meta = { translationsPath: './account' };
 
 export default defineMessages({
   AGREE: 'Agree',
+  AUTHORIZE_AND_CONTINUE: 'Authorize and Continue',
   AVATAR_UPLOAD_APPLY: 'Apply',
   AVATAR_UPLOAD_CANCEL: 'Cancel',
   AVATAR_UPLOAD_EDIT_MEDIA: 'Edit Image',
+  BIDIRECTIONAL_STEP_HEADER: 'Step {number} of {total}',
   CHANGELOG_CONTENT_LABEL: 'Changelog content',
   CHANGE_EMAIL_SHORT: 'Change Email',
   CLAIM_ACCOUNT: 'Claim Account',
@@ -16,7 +18,53 @@ export default defineMessages({
   CLAIM_ACCOUNT_PROMOTE_APP_2021_04:
     'Now that you have an account, download the Discord desktop app for better performance and more features!',
   COMMUNITY_GUIDELINES: '[Community Guidelines]({url})',
+  CONNECTED_ACCOUNT_VERIFY_FAILURE_PSN_CHILD_ACCOUNT_DETAILS:
+    'This PlayStation Network account requires communication features to be enabled by a parent account.',
+  CONNECTIONS_PLAYSTATION_LINK_DESCRIPTION:
+    'Sign in to your PlayStation Network account to start using Discord on your PlayStation. [Learn more]({helpdeskArticleUrl}).',
+  CONNECTIONS_PLAYSTATION_NETWORK_LINK_TITLE: 'Link your PlayStation Network account',
+  CONNECTIONS_PLAYSTATION_NETWORK_SIGN_IN_DESCRIPTION:
+    "You'll be redirected to the official PlayStation Network sign in page. Log in and click “accept.”",
+  CONNECTIONS_PLAYSTATION_NETWORK_SIGN_IN_TITLE: 'Sign in with PlayStation Network',
+  CONNECTIONS_PLAYSTATION_UPSELL_GAME_PLAYING: "Display the game you're playing on Discord",
+  CONNECTIONS_PLAYSTATION_UPSELL_JOIN_VOICE_CALLS: 'Join voice calls directly from PlayStation',
+  CONNECTIONS_PLAYSTATION_UPSELL_ONLY_ON_PS5: 'Only available on PS5',
+  CONNECTIONS_XBOX_SIGN_IN_DESCRIPTION:
+    "You'll be redirected to the official Xbox sign in page. Log in and click “accept.”",
+  CONNECTIONS_XBOX_SIGN_IN_TITLE: 'Sign in with Xbox',
+  CONNECTIONS_XBOX_UPSELL_DESCRIPTION:
+    'Sign in to your Xbox account to start using Discord on your Xbox. [Learn more]({helpdeskArticleUrl}).',
+  CONNECTIONS_XBOX_UPSELL_GAME_PLAYING: "Display the Xbox game you're playing on Discord",
+  CONNECTIONS_XBOX_UPSELL_JOIN_VOICE_CALLS: 'Join voice calls directly from Xbox',
+  CONNECTIONS_XBOX_UPSELL_SEE_FRIEND_ACTIVITY: 'See what Discord friends are currently doing on your Xbox',
+  CONNECTIONS_XBOX_UPSELL_STREAM: 'Stream and watch streams on Xbox',
+  CONNECTIONS_XBOX_UPSELL_TITLE: 'Link your Xbox account',
+  CONNECT_CONSOLE_ERROR_TITLE: 'Oops, something went wrong...',
+  CONNECT_CONSOLE_LANDING_BODY_LEARN_MORE: '[Learn more at the Discord Help Center.]({helpCenterLink})',
+  CONNECT_CRUNCHYROLL_DISPLAY_SHOW_VALUE_PROP: 'Display the Crunchyroll show you’re watching on Discord.',
+  CONNECT_CRUNCHYROLL_ERROR_BODY:
+    'We were unable to link your Crunchyroll account. Please try again or contact support if the issue persists.',
+  CONNECT_CRUNCHYROLL_ERROR_TITLE: 'Oops, something went wrong...',
+  CONNECT_CRUNCHYROLL_LANDING_BODY: 'It’s anime time! Sign in to Crunchyroll to connect your accounts.',
+  CONNECT_CRUNCHYROLL_LANDING_TITLE: 'Crunchyroll is now on Discord!',
+  CONNECT_CRUNCHYROLL_SUCCESS_BODY: 'Start watching your favorite anime on Crunchyroll to try it out.',
+  CONNECT_CRUNCHYROLL_SUCCESS_TITLE: "You're ready to go!",
+  CONNECT_PS_ERROR_BODY:
+    'We were unable to link your account for PlayStation Network. Please try again or contact support if the issue persists.',
+  CONNECT_XBOX_ERROR_BODY:
+    'We were unable to link your Xbox account. Please try again or contact support if the issue persists.',
+  CONNECT_XBOX_ERROR_TITLE: 'Oops, something went wrong...',
+  CONNECT_XBOX_SUCCESS_APP_BODY: 'In order to enable voice chat on console, please have the Xbox Mobile app installed.',
+  CONNECT_XBOX_SUCCESS_BODY: 'Head over to a voice channel to try it out.',
+  CONNECT_XBOX_SUCCESS_TITLE: "You're all set up!",
+  CONSOLE_PRECONNECT_TITLE_WAITING: 'Waiting for connection...',
+  CONSOLE_REDIRECT_NOTICE: 'You will be redirected to: {redirectUrl}',
+  CONTINUE_IN_BROWSER: 'Continue in Browser',
   COUNTRY_CODE: 'Country Code',
+  CRUNCHYROLL_DETAILS_BODY: 'We’ll use this to display what show you’re watching on Crunchyroll',
+  CRUNCHYROLL_DETAILS_BODY_WAITING: "Sign in to Crunchyroll in your browser and return here when you're done.",
+  CRUNCHYROLL_DETAILS_TITLE: "First let's sign in with Crunchyroll",
+  CRUNCHYROLL_DETAILS_TITLE_WAITING: 'Waiting for connection...',
   CUSTOM_THEME_SHARE_TO_HEADING: 'Share custom theme',
   DEAUTHORIZE: 'Deauthorize',
   DEAUTHORIZE_APP: 'Deauthorize Application',
@@ -93,6 +141,7 @@ export default defineMessages({
   FORM_LABEL_NEWS_CHANNEL: 'Announcement Channel',
   FORM_LABEL_NEW_PASSWORD_MISMATCH: 'Passwords do not match!',
   FORUM_CHANNEL: 'Forum Channel',
+  GET_XBOX_APP: 'Get the Xbox App',
   INSTAGRAM: 'Instagram',
   KEYBINDS: 'Keybinds',
   KEYBIND_DESCRIPTION_MODAL_CALL_ACCEPT: 'Answer incoming call',
@@ -184,6 +233,10 @@ export default defineMessages({
   PRIVACY_POLICY: '[Privacy Policy]({url})',
   PRIVATE_THREAD: 'Private Thread',
   PROFILE_CUSTOMIZATION_NITRO_ICON_TOOLTIP: 'Exclusive to Nitro',
+  PS_LINK_SUCCESS_BODY:
+    "Head over to a voice channel to try it out! Chat with Discord voice chat on your PS5. Show which games you're playing with rich presence, and more.",
+  PS_LINK_SUCCESS_TITLE: "That's it!",
+  PS_PRECONNECT_BODY_WAITING: "Sign in to PlayStation Network in your browser and return here when you're done",
   PTT_LIMITED_BODY:
     'Push to Talk (Limited) will only work when this browser tab has focus. Download the desktop application\nto get system-wide Push to Talk.',
   PTT_LIMITED_TITLE: 'Hey, just a quick heads up',
@@ -235,6 +288,8 @@ export default defineMessages({
     'You can hold down shift when removing an avatar to bypass this confirmation entirely.',
   RECENT_AVATARS_REMAINING_A11Y_HINT: 'You have room for {numberOfEmptyAvatarSlots} more avatars.',
   RECENT_AVATAR_BUTTON_ARIA_LABEL: 'Select avatar {orderNumber}: {description}',
+  RECONNECT_PS_LANDING_TITLE: 'Reconnect PlayStation to enable new features!',
+  RECONNECT_XBOX_LANDING_TITLE: 'Relink Xbox to get new features!',
   RESEND_CODE: 'Resend Code',
   RESEND_EMAIL_SHORT: 'Resend Email',
   SEARCH_NO_RESULTS: 'We searched far and wide. Unfortunately, no results were found.',
@@ -379,6 +434,8 @@ export default defineMessages({
   VOICE_CHANNEL: 'Voice Channel',
   WHATS_NEW: "What's New",
   WHATS_NEW_DATE: '{date, date, long}',
+  XBOX_DETAILS_BODY_WAITING: "Sign in to Xbox in your browser and return here when you're done.",
+  XBOX_DETAILS_TITLE_WAITING: 'Waiting for connection...',
   YES_TEXT: 'Yes',
   _MFA_SMS_CONFIRM_REMOVE_BODY:
     'This removes the ability to log in with an authentication code through SMS. Are you sure you want to remove this?',

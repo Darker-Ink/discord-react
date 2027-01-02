@@ -2,6 +2,7 @@ import type { SavedAccount } from '@discord/core';
 import type { SavedCustomTheme } from '@discord/settings';
 import { AppsIcon, SettingsIcon } from 'discord-mana';
 import { sampleChannels, sampleGuild, sampleUsers, type ModalSamples } from '@/features/modal-gallery';
+import { openTwoWayLink } from '@/features/two-way-link';
 import { sampleDestinations } from '@/features/message-modals/sampleMessages';
 import type { Changelog } from './lib/changelog';
 import { readLink } from './lib/quickSwitcher/readLink';
@@ -122,6 +123,9 @@ export const toolSamples: ModalSamples['modals'] = {
 
   'Connect Mastodon': () => toolModals.connectHandle.open({ platform: 'mastodon' }),
   'Connect Bluesky': () => toolModals.connectHandle.open({ platform: 'bluesky' }),
+  'Connect Xbox': () => openTwoWayLink('xbox'),
+  'Connect PlayStation': () => openTwoWayLink('playstation'),
+  'Connect Crunchyroll': () => openTwoWayLink('crunchyroll'),
   'Connect domain': () => toolModals.connectDomain.open(),
   'Connect domain, proof': () => toolModals.connectDomain.open({ initialStep: 'proof' }),
 

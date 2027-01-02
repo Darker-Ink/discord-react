@@ -2,6 +2,7 @@
   "AVATAR_UPLOAD_ROTATE": "Drehen",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Im Uhrzeigersinn drehen",
   "BANS": "Gebannte Mitglieder",
+  "CONTINUE_TO_BROWSER": "$[{popoutWindowIcon}](popoutWindowIconHook) fortsetzen",
   "COPY_ID_GUILD": "Server-ID kopieren",
   "CUSTOM_COLOR": "Benutzerdefinierte Farbe",
   "DATE": "Datum",
@@ -30,8 +31,10 @@
   "LOAD_IMAGE_ERROR": "Das Bild konnte nicht geladen werden.\nBitte versuche es erneut.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Mitgliederliste von {channel} (Kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ups, da ist etwas schiefgelaufen …",
+  "RETRY_IN_BROWSER": "$[{popoutWindowIcon}](popoutWindowIconHook) erneut versuchen",
   "SAFETY_SETUP": "Sicherheitseinrichtung",
   "SEARCH_ROLES": "Rollen suchen",
   "TIME": "Zeit",
+  "TRY_AGAIN_IN_BROWSER": "$[{popoutWindowIcon}](popoutWindowIconHook) erneut versuchen",
   "UNABLE_TO_PROCESS_IMAGE": "Bild kann nicht verarbeitet werden."
 }

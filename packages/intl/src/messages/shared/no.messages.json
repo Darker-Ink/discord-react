@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Rotert til {degrees} grader",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Roter med klokken",
   "BANS": "Utestengelser",
+  "CONTINUE_TO_BROWSER": "Fortsett $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopier server-ID",
   "CUSTOM_COLOR": "Egendefinert farge",
   "DATE": "Dato",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Kunne ikke laste inn bildet.\nPrøv igjen.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Medlemsliste for {channel} (kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Oops, noe gikk galt …",
+  "RETRY_IN_BROWSER": "Prøv igjen $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Sikkerhetsoppsett",
   "SEARCH_ROLES": "Søk etter roller",
   "TIME": "Klokkeslett",
+  "TRY_AGAIN_IN_BROWSER": "Prøv på nytt $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Kan ikke behandle bilde"
 }

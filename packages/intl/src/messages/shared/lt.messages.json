@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Pasukta {degrees, plural, one {# laipsniu} few {# laipsniais} other {# laipsnių}}",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Pasukti pagal laikrodžio rodyklę",
   "BANS": "Draudimai",
+  "CONTINUE_TO_BROWSER": "Tęsti $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopijuoti serverio ID",
   "CUSTOM_COLOR": "Pasirinktina spalva",
   "DATE": "Data",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Nepavyko užkrauti nuotraukos.\nPabandyk iš naujo.",
   "MEMBERS_LIST_LANDMARK_LABEL": "{channel} (kanalo) narių sąrašas",
   "PREMIUM_ALERT_ERROR_TITLE": "Oi, kažkas įvyko ne taip...",
+  "RETRY_IN_BROWSER": "Kartoti $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Saugos sąranka",
   "SEARCH_ROLES": "Ieškoti Rolių",
   "TIME": "Laikas",
+  "TRY_AGAIN_IN_BROWSER": "Bandyti dar kartą $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Nepavyko apdoroti vaizdo"
 }

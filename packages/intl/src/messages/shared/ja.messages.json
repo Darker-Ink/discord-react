@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "{degrees}度回転しました",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "時計回りに回転",
   "BANS": "BANしたユーザー",
+  "CONTINUE_TO_BROWSER": "続行$[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "サーバーIDをコピー",
   "CUSTOM_COLOR": "カスタムカラー",
   "DATE": "日付",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "画像の読み込みに失敗しました。\nもう一度やり直してください。",
   "MEMBERS_LIST_LANDMARK_LABEL": "{channel}（チャンネル）のメンバーリスト",
   "PREMIUM_ALERT_ERROR_TITLE": "おっと、問題が起きたようです…",
+  "RETRY_IN_BROWSER": "再試行$[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "安全設定",
   "SEARCH_ROLES": "ロールを検索",
   "TIME": "時間",
+  "TRY_AGAIN_IN_BROWSER": "やり直す$[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "画像を処理できません"
 }

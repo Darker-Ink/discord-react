@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Käännetty {degrees} asteeseen",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Kierrä myötäpäivään",
   "BANS": "Porttikiellot",
+  "CONTINUE_TO_BROWSER": "Jatka $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopioi palvelimen tunniste",
   "CUSTOM_COLOR": "Mukautettu väri",
   "DATE": "Päiväys",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "Kuvan lataus epäonnistui.\nYritä uudelleen.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Jäsenluettelo: {channel} (kanava)",
   "PREMIUM_ALERT_ERROR_TITLE": "Hups, jokin meni pieleen...",
+  "RETRY_IN_BROWSER": "Yritä uudelleen $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Turvallisuusasetukset",
   "SEARCH_ROLES": "Etsi rooleja",
   "TIME": "Ajankohta",
+  "TRY_AGAIN_IN_BROWSER": "Yritä uudelleen $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Kuvan käsittely ei onnistunut"
 }

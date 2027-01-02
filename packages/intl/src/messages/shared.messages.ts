@@ -7,6 +7,7 @@ export default defineMessages({
   AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT: 'Rotated to {degrees} degrees',
   AVATAR_UPLOAD_ROTATE_ARIA_LABEL: 'Rotate clockwise',
   BANS: 'Bans',
+  CONTINUE_TO_BROWSER: 'Continue $[{popoutWindowIcon}](popoutWindowIconHook)',
   COPY_ID_GUILD: 'Copy Server ID',
   CUSTOM_COLOR: 'Custom Color',
   DATE: 'Date',
@@ -39,8 +40,10 @@ export default defineMessages({
   LOAD_IMAGE_ERROR: 'Failed to load the image.\nPlease try again.',
   MEMBERS_LIST_LANDMARK_LABEL: 'Members list for {channel} (channel)',
   PREMIUM_ALERT_ERROR_TITLE: 'Oops, something went wrong...',
+  RETRY_IN_BROWSER: 'Retry $[{popoutWindowIcon}](popoutWindowIconHook)',
   SAFETY_SETUP: 'Safety Setup',
   SEARCH_ROLES: 'Search Roles',
   TIME: 'Time',
+  TRY_AGAIN_IN_BROWSER: 'Try Again $[{popoutWindowIcon}](popoutWindowIconHook)',
   UNABLE_TO_PROCESS_IMAGE: 'Unable to process image',
 });

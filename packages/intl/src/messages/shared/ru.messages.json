@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Повернут на {degrees} градусов",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Повернуть по часовой стрелке",
   "BANS": "Баны",
+  "CONTINUE_TO_BROWSER": "Продолжить $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Копировать ID сервера",
   "CUSTOM_COLOR": "Пользовательский цвет",
   "DATE": "Дата",
@@ -34,8 +35,10 @@
   "LOAD_IMAGE_ERROR": "Не удалось загрузить изображение.\nПовторите попытку.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Список участников «{channel}» (канал)",
   "PREMIUM_ALERT_ERROR_TITLE": "Ой, что-то пошло не так...",
+  "RETRY_IN_BROWSER": "Повторить $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Настройка безопасности",
   "SEARCH_ROLES": "Поиск роли",
   "TIME": "Время",
+  "TRY_AGAIN_IN_BROWSER": "Попробовать снова $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Не удаётся обработать изображение"
 }

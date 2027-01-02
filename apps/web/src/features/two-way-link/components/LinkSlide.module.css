@@ -1,0 +1,47 @@
+.slide {
+  display: flex;
+  flex-direction: column;
+  max-height: clamp(200px, calc(100vh - 80px), 720px);
+}
+
+.header {
+  flex-grow: 0;
+  padding: var(--space-24) var(--space-16) 0;
+  overflow: hidden;
+}
+
+.step {
+  margin-bottom: var(--space-16);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.picture {
+  margin-bottom: var(--space-16);
+}
+
+.title {
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 1;
+}
+
+.body {
+  padding-bottom: var(--space-16);
+  text-align: center;
+}
+
+.body p {
+  margin: var(--space-8) 0;
+}
+
+.footer {
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: var(--background-base-lowest);
+}

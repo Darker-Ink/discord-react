@@ -1,0 +1,31 @@
+.benefits {
+  margin-top: var(--space-24);
+  border-radius: var(--radius-sm);
+  background-color: var(--background-base-lower);
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  padding: var(--space-12);
+  text-align: start;
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+  margin-inline-end: var(--space-12);
+  padding: var(--space-4);
+  color: var(--interactive-text-default);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.divider {
+  height: 1px;
+  margin-inline: 56px 12px;
+  background-color: var(--border-subtle);
+}

@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "Roteret til {degrees} grader",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Drej med uret",
   "BANS": "Udelukkelser",
+  "CONTINUE_TO_BROWSER": "Fortsæt $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Kopiér Server-ID",
   "CUSTOM_COLOR": "Brugerdefineret farve",
   "DATE": "Dato",
@@ -31,8 +32,10 @@
   "LOAD_IMAGE_ERROR": "Det var ikke muligt at indlæse billedet.\nPrøv igen.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Medlemsliste for {channel} (kanal)",
   "PREMIUM_ALERT_ERROR_TITLE": "Hovsa, noget gik galt…",
+  "RETRY_IN_BROWSER": "Prøv igen $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Sikkerhedsopsætning",
   "SEARCH_ROLES": "Søg efter roller",
   "TIME": "Tidspunkt",
+  "TRY_AGAIN_IN_BROWSER": "Prøv igen $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "Kan ikke behandle billede"
 }

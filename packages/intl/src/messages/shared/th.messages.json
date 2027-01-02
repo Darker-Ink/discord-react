@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "หมุนไปที่ {degrees} องศา",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "หมุนตามเข็มนาฬิกา",
   "BANS": "แบน",
+  "CONTINUE_TO_BROWSER": "ดำเนินการต่อ $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "คัดลอก ID เซิร์ฟเวอร์",
   "CUSTOM_COLOR": "สีที่กำหนดเอง",
   "DATE": "วันที่",
@@ -33,8 +34,10 @@
   "LOAD_IMAGE_ERROR": "ไม่สามารถโหลดภาพได้\nโปรดลองใหม่อีกครั้ง",
   "MEMBERS_LIST_LANDMARK_LABEL": "รายชื่อสมาชิกสำหรับ {channel} (ช่อง)",
   "PREMIUM_ALERT_ERROR_TITLE": "อ่อย เกิดข้อผิดพลาด...",
+  "RETRY_IN_BROWSER": "ลองใหม่ $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "การตั้งค่าความปลอดภัย",
   "SEARCH_ROLES": "ค้นหาบทบาท",
   "TIME": "เวลา",
+  "TRY_AGAIN_IN_BROWSER": "ลองอีกครั้ง $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "ไม่สามารถประมวลผลรูปภาพได้"
 }

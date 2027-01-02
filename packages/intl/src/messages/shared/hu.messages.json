@@ -3,6 +3,7 @@
   "AVATAR_UPLOAD_ROTATE_ANNOUNCEMENT": "{degrees} fokban elforgatva",
   "AVATAR_UPLOAD_ROTATE_ARIA_LABEL": "Elforgatás az óramutató járásával megegyező irányban",
   "BANS": "Kitiltások",
+  "CONTINUE_TO_BROWSER": "Folytatás $[{popoutWindowIcon}](popoutWindowIconHook)",
   "COPY_ID_GUILD": "Szerverazonosító másolása",
   "CUSTOM_COLOR": "Egyéni szín",
   "DATE": "Dátum",
@@ -32,8 +33,10 @@
   "LOAD_IMAGE_ERROR": "Kép betöltése sikertelen.\nKérlek, próbálkozz újra.",
   "MEMBERS_LIST_LANDMARK_LABEL": "Taglista: {channel} (csatorna)",
   "PREMIUM_ALERT_ERROR_TITLE": "Hoppá, valami hiba történt...",
+  "RETRY_IN_BROWSER": "Újrapróbálkozás $[{popoutWindowIcon}](popoutWindowIconHook)",
   "SAFETY_SETUP": "Biztonsági beállítás",
   "SEARCH_ROLES": "Rangok keresése",
   "TIME": "Idő",
+  "TRY_AGAIN_IN_BROWSER": "Ismételt próbálkozás $[{popoutWindowIcon}](popoutWindowIconHook)",
   "UNABLE_TO_PROCESS_IMAGE": "A kép feldolgozása sikertelen"
 }
