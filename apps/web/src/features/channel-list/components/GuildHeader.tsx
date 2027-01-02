@@ -14,7 +14,10 @@ import {
 import { useRef, useState, type Ref } from 'react';
 import { useShownMemberCount } from '@/features/channel-list/hooks/useShownMemberCount';
 import { setServerMenuOpen, useIsServerMenuOpen } from '@/features/channel-list/lib/serverMenu';
+import { renderMoveItem } from '@/features/guild-list';
 import { openInvite } from '@/features/invites';
+import { GuildMenu } from '@/shared/components/GuildMenu';
+import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { getBadgeGuild } from '@/shared/lib/getBadgeGuild';
 import { getGuildBannerURL } from '@/shared/lib/cdn';
 import { GuildBanner } from './GuildBanner';
@@ -41,6 +44,12 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
   const memberCount = useShownMemberCount(guild.id);
   const banner = isBannerShown && getGuildBannerURL(guild, BANNER_SIZE, isHovered);
 
+  const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
+    <GuildMenu guildId={guild.id} onClose={onClose}>
+      {renderMoveItem(guild.id)}
+    </GuildMenu>
+  ));
+
   const badge = (
     <GuildBadge className={styles.badge} guild={getBadgeGuild(guild)} tooltipColor="primary" tooltipPosition="bottom" />
   );
@@ -52,6 +61,7 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
       data-has-banner={Boolean(banner)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onContextMenu={openContextMenu}
     >
       <div ref={contentRef} className={styles.content}>
         <Popout
@@ -107,6 +117,7 @@ export const GuildHeader = ({ guild, isBannerShown, ref }: GuildHeaderProps) => 
       </div>
 
       {banner && <GuildBanner src={banner} />}
+      {contextMenu}
     </header>
   );
 };
