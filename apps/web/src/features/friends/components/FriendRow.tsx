@@ -5,6 +5,7 @@ import { type Person } from '@/features/friends/lib/people';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { usePresence } from '@/shared/hooks/usePresence';
 import { getDisplayName, isProvisional } from '@/shared/lib/names';
+import { getPlainStatus } from '@/shared/lib/getPlainStatus';
 import { FriendMenu } from './FriendMenu';
 import styles from './FriendRow.module.css';
 import { PersonAction } from './PersonAction';
@@ -16,7 +17,7 @@ import { PersonStatus } from './PersonStatus';
 export const FriendRow = ({ person }: { person: Person }) => {
   const { user, relationship, game } = person;
   const presence = usePresence(user.id);
-  const { status, isMobileOnline } = getPresenceStatus(presence);
+  const { isMobileOnline } = getPresenceStatus(presence);
   const name = relationship?.nickname ?? getDisplayName(user);
 
   const message = intl.string(t.SEND_DM);
@@ -39,7 +40,7 @@ export const FriendRow = ({ person }: { person: Person }) => {
           <>
             <PersonInfo
               user={user}
-              status={status}
+              status={getPlainStatus(presence)}
               isMobile={isMobileOnline}
               isHighlighted={isHighlighted}
               hasUsername={!game && !isProvisional(user)}
