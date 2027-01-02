@@ -1,0 +1,63 @@
+.card {
+  position: relative;
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+  padding: 20px var(--space-16);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--border-muted);
+}
+
+.met,
+.met:hover {
+  border-color: var(--background-base-lowest);
+  background-color: var(--background-base-lowest);
+  cursor: default;
+}
+
+.closed {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.notMet {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: 20px;
+  padding: var(--space-4) var(--space-8);
+  border-radius: 12px;
+  background-color: var(--background-feedback-mod-critical);
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+}
+
+.texts {
+  flex: 1;
+}
+
+.name {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.tag {
+  margin-top: -1px !important;
+  margin-inline-start: 4px;
+}
+
+.rule {
+  margin-top: var(--space-4);
+}
+
+.retry:hover {
+  text-decoration: underline;
+}

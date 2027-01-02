@@ -2,12 +2,8 @@ import type { RoleRequirement } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { HiddenVisually, NumberInput, Switch, Text } from 'discord-mana';
 import { useId, useState } from 'react';
-import {
-  fromLinkValue,
-  getMinCount,
-  toLinkValue,
-  type LinkRule,
-} from '@/features/server-settings/pages/roles/lib/linkRules';
+import { fromLinkValue, getMinCount, toLinkValue } from '@/features/linked-roles/lib/linkOperators';
+import type { LinkRule } from '@/features/server-settings/pages/roles/lib/linkRules';
 import styles from './LinkRuleRow.module.css';
 
 export interface LinkRuleValue {

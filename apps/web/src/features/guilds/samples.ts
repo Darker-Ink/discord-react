@@ -52,16 +52,6 @@ const applicationForm: VerificationForm = {
   ],
 };
 
-const linkedRoles = [
-  { ...sampleRoles[2], tags: { guild_connections: null } },
-  { ...sampleRoles[3], tags: { guild_connections: null } },
-];
-
-const createRequirement = (roleId: string, ...connections: string[]) => ({
-  role_id: roleId,
-  rules: [connections.map((connection_type) => ({ connection_type }))],
-});
-
 const username = sampleUsers.me.global_name;
 
 export const samples: ModalSamples = {
@@ -154,17 +144,6 @@ export const samples: ModalSamples = {
     'Resolve a raid': () => guildModals.resolveRaid.open({ guildId: guild.id, messageId: '500' }),
 
     'Adopt server tag': () => guildModals.adoptTag.open({ guild, tag: { tag: 'SOUP', badge: null } }),
-
-    'Linked roles': () =>
-      guildModals.linkedRoles.open({
-        guildId: guild.id,
-        roles: linkedRoles,
-        memberRoleIds: [linkedRoles[1].id],
-        requirements: [
-          createRequirement(linkedRoles[0].id, 'github', 'steam'),
-          createRequirement(linkedRoles[1].id, 'youtube'),
-        ],
-      }),
 
     'Required permissions': () => guildModals.requiredPermissions.open({ permissions: '1099511627814' }),
     'Limited features': () => guildModals.limitedFeatures.open({ guildName: guild.name }),

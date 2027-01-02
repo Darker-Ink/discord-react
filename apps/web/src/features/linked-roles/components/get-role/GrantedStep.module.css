@@ -1,0 +1,41 @@
+.role {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  margin-top: var(--space-16);
+  padding: var(--space-12) var(--space-8);
+  border-radius: 4px 4px 0 0;
+  background-color: var(--background-base-lowest);
+}
+
+.roleName,
+.channelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: 200px;
+  margin-bottom: var(--space-24);
+  padding: var(--space-16);
+  border-radius: 0 0 4px 4px;
+  background-color: var(--background-mod-normal);
+}
+
+.channel {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.icon {
+  min-width: 24px;
+  color: var(--text-muted);
+}
+
+.channelName {
+  white-space: nowrap;
+}

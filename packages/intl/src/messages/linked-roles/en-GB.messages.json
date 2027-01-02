@@ -1,0 +1,7 @@
+{
+  "CONNECTIONS_CONNECT_ACCOUNTS_MODAL_ACCOUNT_CONNECTED_TOOLTIP": "This will only appear on your profile in channels where this role has been added to permissions",
+  "CONNECTIONS_CONNECT_ACCOUNTS_MODAL_USAGE_SETTINGS": "This information will be used to verify your identity to the server and in accordance with Discord’s [Privacy Policy]({privacyPolicyUrl}). You can manage apps and connections by going to [Authorised Apps](onAuthorizedApplicationsClick) or [Connections](onConnectionsClick) in user settings.",
+  "CONNECTIONS_ROLE_RULE_ACCOUNT_AGE": "{days, number}-day-old account",
+  "CONNECTIONS_ROLE_RULE_GENERIC": "{description} – **{count, number}**",
+  "CONNECTIONS_ROLE_RULE_STEAM_DOTA2_ITEMS": "{count, plural, one {# Dota 2 item} other {# Dota 2 items}} in inventory"
+}

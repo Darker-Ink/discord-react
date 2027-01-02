@@ -1,0 +1,10 @@
+.parts {
+  display: flex;
+  gap: var(--space-32);
+  align-items: flex-start;
+  margin: var(--space-24) 0;
+}
+
+.loading {
+  margin: auto;
+}

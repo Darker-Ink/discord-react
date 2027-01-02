@@ -1,0 +1,13 @@
+.detail {
+  margin-top: var(--space-4);
+}
+
+.detail > strong {
+  font-weight: inherit;
+}
+
+.tag {
+  padding: 1px 8px;
+  border-radius: 12px;
+  background-color: var(--background-mod-subtle);
+}

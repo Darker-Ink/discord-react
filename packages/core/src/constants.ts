@@ -278,6 +278,9 @@ export const Routes = {
     refreshConnection: (type: string, id: string) => route`/users/@me/connections/${type}/${id}/refresh`,
     connectionToken: (type: string, id: string) => route`/users/@me/connections/${type}/${id}/access-token`,
 
+    /** What apps say about the user, for roles that ask for it. */
+    roleConnections: '/users/@me/applications/role-connections',
+
     applicationIdentity: (applicationId: string, identityId: string) => {
       return route`/users/@me/application-identities/${applicationId}/${identityId}/config`;
     },

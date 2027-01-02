@@ -38,7 +38,6 @@ export const guildModals = {
   ),
 
   adoptTag: defineModal(() => import('./components/AdoptTagModal').then((module) => module.AdoptTagModal)),
-  linkedRoles: defineModal(() => import('./components/LinkedRolesModal').then((module) => module.LinkedRolesModal)),
   application: defineModal(() => import('./components/ApplicationModal').then((module) => module.ApplicationModal)),
 
   applicationDenied: defineModal(() =>

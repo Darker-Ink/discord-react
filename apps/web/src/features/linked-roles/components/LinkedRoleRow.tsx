@@ -1,23 +1,14 @@
+import type { Guild, Role } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import type { APIRole } from 'discord-api-types/v10';
 import clsx from 'clsx';
-import {
-  CheckmarkSmallIcon,
-  Clickable,
-  LinkedRoleIcon,
-  Mask,
-  MaskIDs,
-  Menu,
-  MenuGroup,
-  MenuItem,
-  Text,
-  int2hex,
-} from 'discord-mana';
+import { CheckmarkSmallIcon, Clickable, Mask, MaskIDs, Menu, MenuGroup, MenuItem, Text } from 'discord-mana';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
+import { LinkedRoleMark } from './LinkedRoleMark';
 import styles from './LinkedRoleRow.module.css';
 
 interface LinkedRoleRowProps {
-  role: APIRole & { description?: string | null };
+  guild: Guild;
+  role: Role & { description?: string | null };
   hasRole: boolean;
 
   /** Logos of what the role needs. */
@@ -30,7 +21,7 @@ interface LinkedRoleRowProps {
 const MAX_ICONS = 3;
 const ICON_SIZE = 24;
 
-export const LinkedRoleRow = ({ role, hasRole, icons, onConnect, onLeave }: LinkedRoleRowProps) => {
+export const LinkedRoleRow = ({ guild, role, hasRole, icons, onConnect, onLeave }: LinkedRoleRowProps) => {
   const shownIcons = icons.slice(0, icons.length > MAX_ICONS ? MAX_ICONS - 1 : MAX_ICONS);
 
   const hiddenCount = icons.length - shownIcons.length;
@@ -66,7 +57,7 @@ export const LinkedRoleRow = ({ role, hasRole, icons, onConnect, onLeave }: Link
           </span>
         )}
 
-        <LinkedRoleIcon color={role.color ? int2hex(role.color) : undefined} size={24} />
+        <LinkedRoleMark guild={guild} role={role} size={24} />
 
         <div className={styles.nameContainer}>
           <Text className={styles.name} variant="body-md/medium" color="text-strong">
