@@ -17,6 +17,15 @@ import styles from './Message.module.css';
 
 const ICON_SIZE = 20;
 
+/** System messages that are about their author: the line has an arrow and the text, without avatar and name. */
+const SYSTEM_TYPES = new Set<number>([MessageType.UserJoin, MessageType.RoleSubscriptionPurchase]);
+
+const JoinIcon = () => (
+  <svg className={styles.replyJoinIcon} width="18" height="18" viewBox="0 0 18 18">
+    <path fill="#3ba55c" d="M0 8h14.2l-3.6-3.6L12 3l6 6-6 6-1.4-1.4 3.6-3.6H0" />
+  </svg>
+);
+
 /**
  * The replied message's preview text, or a placeholder and icon when it has no text (the client's
  * `getReplyContent`). The thread card's last message uses it with its own classes.
@@ -116,9 +125,11 @@ export const RepliedMessage = ({
 
   const channel = resolver.channel(message.channel_id);
   const guildId = message.guild_id ?? channel?.guild_id ?? null;
+  const hidden = referenced?.hidden_reply;
+  const isSystem = referenced != null && SYSTEM_TYPES.has(referenced.type);
 
   let avatar: ReactNode;
-  if (referenced == null || compact)
+  if (referenced == null || compact || hidden?.hasAvatar === false)
     avatar = isContextCommand ? (
       <div className={styles.replyChatIconContainer}>
         <ChatIcon size="xs" />
@@ -128,6 +139,7 @@ export const RepliedMessage = ({
         <ReplyIcon className={styles.replyIcon} />
       </div>
     );
+  else if (isSystem) avatar = <JoinIcon />;
   else
     avatar = (
       <MessageUserPopout message={message} user={repliedUser as APIUser} guildId={guildId} targetElementRef={avatarRef}>
@@ -144,7 +156,7 @@ export const RepliedMessage = ({
     );
 
   let username: ReactNode = null;
-  if (referenced != null && repliedAuthor != null) {
+  if (referenced != null && repliedAuthor != null && !isSystem) {
     const tagType = getBotTagType(referenced);
     const mentionsAuthor = (message.mentions ?? []).some((user) => user.id === referenced.author.id);
     username = (
@@ -194,7 +206,10 @@ export const RepliedMessage = ({
             channelId: referenced.channel_id,
           })
         : null;
-    const { placeholder, rendered, trailingIcon } = getReplyPreview(referenced, content, i18n);
+    const { placeholder, rendered, trailingIcon } =
+      hidden != null
+        ? { placeholder: hidden.text, rendered: undefined, trailingIcon: undefined }
+        : getReplyPreview(referenced, content, i18n);
     preview = (
       <>
         <Clickable

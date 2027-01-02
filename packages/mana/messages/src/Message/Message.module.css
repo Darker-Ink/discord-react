@@ -147,6 +147,11 @@
   display: flex;
   justify-content: center;
 }
+.replyJoinIcon {
+  height: 12px;
+  margin-inline-end: var(--custom-message-meta-space);
+  width: 12px;
+}
 .replyIcon {
   height: 7.2px;
   width: 10.8px;

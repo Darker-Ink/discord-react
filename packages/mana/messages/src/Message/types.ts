@@ -333,6 +333,11 @@ export interface APIMessage {
   application?: { id: string; name?: string; icon?: string | null; bot?: APIUser };
   message_reference?: APIMessageReference;
   flags?: number;
+  /**
+   * Not from the API: shown in a reply's line instead of this message, because its author is blocked or ignored.
+   * Without the author's avatar when they're blocked.
+   */
+  hidden_reply?: { text: string; hasAvatar: boolean };
   /** The replied-to message (replies and context menu commands). */
   referenced_message?: APIMessage | null;
   message_snapshots?: APIMessageSnapshot[];
