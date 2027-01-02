@@ -9,6 +9,7 @@ import { toggleInbox } from '@/shared/lib/inbox';
 import type { ShortcutId } from '@/shared/lib/shortcutKeys';
 import { runShortcutTarget } from '@/shared/lib/shortcutTargets';
 import type { Shortcut } from './lib/types';
+import { jumpToServer, stepServer, togglePreviousPlace } from './navigation/servers';
 
 const isCovered = () => hasLayer() || hasAnyModalOpen();
 
@@ -17,12 +18,25 @@ const whenVisible = (run: Shortcut['run']): Shortcut['run'] => {
   return (event, keys) => !isCovered() && run(event, keys);
 };
 
+/** For what's on the screen and does it itself. */
+const createTargetShortcut = (id: ShortcutId, options?: Omit<Shortcut, 'run'>): Shortcut => ({
+  ...options,
+  run: (event) => void runShortcutTarget(id, event),
+});
+
 const createPickerShortcut = (id: ShortcutId): Shortcut => ({
   isForPopouts: true,
   run: (event) => !hasLayer() && runShortcutTarget(id, event),
 });
 
 export const SHORTCUTS: Partial<Record<ShortcutId, Shortcut>> = {
+  previousServer: { canRepeat: true, run: () => stepServer(-1) },
+  nextServer: { canRepeat: true, run: () => stepServer(1) },
+  jumpToServer: { run: (_event, keys) => jumpToServer(Number(keys.at(-1))) },
+  previousPlace: { run: togglePreviousPlace },
+
+  previousChannel: createTargetShortcut('previousChannel', { canRepeat: true }),
+  nextChannel: createTargetShortcut('nextChannel', { canRepeat: true }),
   goBack: { run: () => history.back() },
   goForward: { run: () => history.forward() },
 

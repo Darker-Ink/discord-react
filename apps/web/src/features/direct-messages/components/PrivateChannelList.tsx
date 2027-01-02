@@ -7,7 +7,8 @@ import { openQuickSwitcher } from '@/features/account';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { usePrivateChannels } from '@/features/direct-messages/hooks/usePrivateChannels';
-import { MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
+import { usePageShortcuts } from '@/shared/hooks/usePageShortcuts';
+import { getChannelPath, MESSAGE_REQUESTS_PATH } from '@/shared/lib/routes';
 import { FriendsRow } from './FriendsRow';
 import { ListDivider } from './ListDivider';
 import { ListPlaceholder } from './ListPlaceholder';
@@ -51,6 +52,15 @@ export const PrivateChannelList = () => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when another one is opened.
   }, [channelId]);
+
+  usePageShortcuts(
+    [
+      getChannelPath(null),
+      ...(hasRequests ? [MESSAGE_REQUESTS_PATH] : []),
+      ...channels.map(({ id }) => getChannelPath(null, id)),
+    ],
+    isRequestsOpen ? MESSAGE_REQUESTS_PATH : getChannelPath(null, channelId),
+  );
 
   const topRows = [
     <FriendsRow key="friends" isSelected={!channelId && !isRequestsOpen} height={PAGE_HEIGHT} />,

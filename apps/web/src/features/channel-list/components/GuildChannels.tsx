@@ -5,12 +5,16 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useLocation } from 'wouter';
 import { useDensity } from '@/shared/hooks/useDensity';
 import { UnreadBar } from '@/shared/components/UnreadBar';
+import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { useGuildPermissions } from '@/shared/hooks/useGuildPermissions';
+import { usePageShortcuts } from '@/shared/hooks/usePageShortcuts';
 import { client } from '@/shared/lib/client';
 import { getChannelPath } from '@/shared/lib/routes';
 import { TaskProgress } from '@/features/server-guide/components/tasks/TaskProgress';
+import { hasServerGuide } from '@/features/server-guide/lib/guideAccess';
+import { SERVER_GUIDE_PAGE } from '@/features/server-guide/lib/guidePage';
 import { BROWSER_PAGE } from '@/features/channel-browser/lib/pages';
 import { useHiddenUnread } from '@/features/channel-list/hooks/useHiddenUnread';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
@@ -47,6 +51,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
   const { channelId } = useCurrentRoute();
   const [, navigate] = useLocation();
   const items = useListItems(guild.id, channelId);
+  const connectedId = useClientStore('ownVoice', (state) => state.channelId);
   const density = useDensity();
   const { can } = useGuildPermissions(guild.id);
   const listRef = useRef<ListScrollerHandle>(null);
@@ -100,6 +105,23 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
 
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when another channel is opened.
   }, [channelId]);
+
+  // Voice channels are only in the way while going through the list, unless the user is in one.
+  const reachable = items.flatMap((item) => {
+    const isReachable =
+      item.type === 'thread' ||
+      (item.type === 'channel' && (!isVocal(item.channel) || item.id === channelId || item.id === connectedId));
+
+    return isReachable ? [item.id] : [];
+  });
+
+  usePageShortcuts(
+    [
+      ...(hasServerGuide(guild) ? [getChannelPath(guild.id, SERVER_GUIDE_PAGE)] : []),
+      ...reachable.map((id) => getChannelPath(guild.id, id)),
+    ],
+    getChannelPath(guild.id, channelId),
+  );
 
   const renderRow = ({ row }: { row: number }) => {
     const item = items[row];
