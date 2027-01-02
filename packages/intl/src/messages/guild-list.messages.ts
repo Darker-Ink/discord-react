@@ -12,6 +12,11 @@ export default defineMessages({
   GUILD_ACTIONS_MENU_LABEL: 'Server Actions',
   GUILD_FOLDER_TOOLTIP_A11Y_LABEL:
     '{folderName}, folder {mentions, plural, =0 {} one {, # unread mention} other {, # unread mentions}}',
+  GUILD_TOOLTIP_A11Y_ACTIVITY_EVENT: 'Scheduled event',
+  GUILD_TOOLTIP_A11Y_ACTIVITY_SCREENSHARE: 'Screenshare active',
+  GUILD_TOOLTIP_A11Y_ACTIVITY_STAGE: 'Live stage active',
+  GUILD_TOOLTIP_A11Y_ACTIVITY_VIDEO: 'Video call active',
+  GUILD_TOOLTIP_A11Y_ACTIVITY_VOICE: 'Voice call active',
   GUILD_TOOLTIP_A11Y_LABEL: '{mentions, plural, =0 {} one {# mention,} other {# mentions,}} {guildName}',
   GUILD_TOOLTIP_A11Y_LABEL_UNREADS: 'Unread messages, {guildName}',
   INVITES_DISABLED_TOOLTIP: 'Invites paused for this server',

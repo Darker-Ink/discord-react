@@ -4,7 +4,7 @@ import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 import type { CallBadgeKind, CallBadgeState } from '@/features/guild-list/lib/callBadge';
 
-/** What's shown when there's more than one of them, from the first. */
+/** The badge shows the first of them that goes on. */
 const KINDS: CallBadgeKind[] = ['event', 'stage', 'stream', 'video', 'voice'];
 
 const { channels, guilds, guildSettings, ownVoice, relationships, scheduledEvents, stageInstances, voiceStates } =
@@ -102,13 +102,18 @@ const describe = (guildIds: string[]) => {
       : getOtherKinds(guildId);
   });
 
-  const kind = KINDS.find((candidate) => kinds.includes(candidate));
+  const shown = KINDS.filter((candidate) => kinds.includes(candidate));
 
-  return kind ? `${isJoined ? 'joined' : 'others'} ${kind}` : '';
+  return shown.length > 0 ? [isJoined ? 'joined' : 'others', ...shown].join(' ') : '';
 };
 
+interface VoiceBadgeState extends CallBadgeState {
+  /** Everything that goes on, also what the badge has no room for. */
+  kinds: CallBadgeKind[];
+}
+
 /** Who talks in a server, or in those of a folder. Null when nobody does. */
-export const useVoiceBadge = (guildIds: string[]): CallBadgeState | null => {
+export const useVoiceBadge = (guildIds: string[]): VoiceBadgeState | null => {
   const isShown = lists.use('callIcons');
   const read = () => (isShown ? describe(guildIds) : '');
 
@@ -124,7 +129,7 @@ export const useVoiceBadge = (guildIds: string[]): CallBadgeState | null => {
     return null;
   }
 
-  const [place, kind] = text.split(' ') as ['joined' | 'others', CallBadgeKind];
+  const [place, ...kinds] = text.split(' ') as ['joined' | 'others', CallBadgeKind, ...CallBadgeKind[]];
 
-  return { kind, isJoined: place === 'joined' };
+  return { kind: kinds[0], kinds, isJoined: place === 'joined' };
 };
