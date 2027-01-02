@@ -1,6 +1,6 @@
 import type { ActionContext } from '@core/actions/context';
 import { createMute } from '@core/actions/createMute';
-import { ChannelOverrideFlags, GuildSettingsFlags, Routes, SECOND } from '@core/constants';
+import { ChannelOverrideFlags, DIRECT_MESSAGES, GuildSettingsFlags, Routes, SECOND } from '@core/constants';
 import { getOverride, isOptInEnabled } from '@core/unreads';
 import { createSettingsSaver, type OverrideChange, type SettingsChange } from './createSettingsSaver';
 
@@ -120,7 +120,9 @@ export const createGuildSettingsActions = (context: ActionContext) => {
       return replaceChannelFlags(
         guildId,
         [channelId],
-        isPinned ? { added: Favorited | OptInEnabled } : { removed: Favorited },
+        isPinned
+          ? { added: guildId === DIRECT_MESSAGES ? Favorited : Favorited | OptInEnabled }
+          : { removed: Favorited },
       );
     },
 

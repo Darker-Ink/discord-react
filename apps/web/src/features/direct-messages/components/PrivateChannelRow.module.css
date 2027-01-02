@@ -76,15 +76,16 @@
   opacity: 1;
 }
 
-.row:is(:hover, :focus-within) .close {
+.row:is(:hover, :has(:focus-visible)) .close {
   display: grid;
 }
 
-/* Makes room for the close button. */
-.row:is(:hover, :focus-within) .icon {
-  display: none;
+.icon {
+  display: flex;
+  margin-inline-end: var(--space-4);
 }
 
-.icon {
-  margin-inline-end: var(--space-4);
+/* Makes room for the close button. */
+.row:is(:hover, :has(:focus-visible)) .icon {
+  display: none;
 }

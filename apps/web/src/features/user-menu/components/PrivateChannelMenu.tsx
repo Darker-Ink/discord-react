@@ -1,4 +1,4 @@
-import { ChannelType, DIRECT_MESSAGES, getOverride, type Channel, type User } from '@discord/core';
+import { ChannelType, DIRECT_MESSAGES, getOverride, isFavorited, type Channel, type User } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ApplicationCommandType, Menu, MenuGroup, MenuItem, PinIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
@@ -35,6 +35,22 @@ const useConversationItems = (channel: Channel) => {
   const favorite = useFavoriteItems(channel);
   const place = usePlaceItems(channel);
   const isInFavorites = useIsInFavorites();
+  const isPinned = isFavorited(id, settings);
+
+  const lists = (
+    <MenuGroup key="lists">
+      {!isInFavorites && (
+        <MenuItem
+          id="pin"
+          label={intl.string(isPinned ? t.UNPIN : t.PIN)}
+          iconLeft={PinIcon}
+          action={() => void client.guilds.setChannelPinned(DIRECT_MESSAGES, id, !isPinned)}
+        />
+      )}
+
+      {favorite.add}
+    </MenuGroup>
+  );
 
   return {
     top: [
@@ -52,11 +68,10 @@ const useConversationItems = (channel: Channel) => {
         {place.nickname}
       </MenuGroup>,
 
-      <MenuGroup key="lists">
-        {!isInFavorites && <MenuItem id="pin" label={intl.string(t.PIN)} iconLeft={PinIcon} />}
-        {favorite.add}
-      </MenuGroup>,
+      lists,
     ],
+
+    lists,
 
     mute: renderMuteItem({
       target: type === ChannelType.DM ? { name: `@${name}` } : 'conversation',
@@ -72,13 +87,38 @@ const useConversationItems = (channel: Channel) => {
 };
 
 const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User }) => {
-  const { top, mute, removeFavorite, copyId, isInFavorites } = useConversationItems(channel);
+  const { top, lists, mute, removeFavorite, copyId, isInFavorites } = useConversationItems(channel);
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const invite = useInviteItem(user, null);
   const spotify = useSpotifyItems(user, channel.id);
   const apps = useCommandsItem({ type: ApplicationCommandType.USER, targetId: user.id, channel });
   const copyUserId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
+
+  const close = (
+    <MenuItem id="close-dm" label={intl.string(t.CLOSE_DM)} action={() => void leaveConversation(channel)} />
+  );
+
+  // Nobody can be blocked or called there.
+  if (user.system && !isInFavorites) {
+    return (
+      <Menu
+        navId="user-context"
+        aria-label={intl.string(t.USER_ACTIONS_MENU_LABEL)}
+        onClose={onClose}
+        onSelect={undefined}
+      >
+        {lists}
+        <MenuGroup>{close}</MenuGroup>
+        <MenuGroup>{removeFavorite}</MenuGroup>
+
+        <MenuGroup>
+          {copyUserId}
+          {copyId}
+        </MenuGroup>
+      </Menu>
+    );
+  }
 
   // Everything that isn't about the favorite is in the list of DMs.
   if (isInFavorites) {
@@ -117,7 +157,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
         {person.call}
         {person.note}
         {relationship.friendNickname}
-        <MenuItem id="close-dm" label={intl.string(t.CLOSE_DM)} action={() => void leaveConversation(channel)} />
+        {close}
       </MenuGroup>
 
       <MenuGroup>{spotify.listenInvite}</MenuGroup>

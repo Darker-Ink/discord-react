@@ -31,5 +31,6 @@ export default defineMessages({
   PROFILE: 'Profile',
   REMOVE_FROM_GROUP: 'Remove From Group',
   START_A_CALL: 'Start a Call',
+  UNPIN: 'Unpin',
   USER_POPOUT_MESSAGE: 'Message',
 });

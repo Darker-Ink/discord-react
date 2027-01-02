@@ -1,7 +1,7 @@
-import { ChannelType, DIRECT_MESSAGES, isChannelMuted, type Channel } from '@discord/core';
+import { ChannelType, DIRECT_MESSAGES, isChannelMuted, isFavorited, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
-import { Clickable, textVariantClassNames, XSmallIcon } from 'discord-mana';
+import { Clickable, PinIcon, textVariantClassNames, XSmallIcon } from 'discord-mana';
 import type { ReactNode, Ref } from 'react';
 import { ListRow } from '@/shared/components/ListRow';
 import type { RowState } from '@/features/direct-messages/lib/rowLabels';
@@ -65,7 +65,8 @@ export const PrivateChannelRow = ({
     ({ readStates }) => (readStates.get(channel.id)?.mentionCount ?? 0) > 0,
   );
 
-  const isChannelItselfMuted = isChannelMuted(channel, useGuildSettings(DIRECT_MESSAGES));
+  const settings = useGuildSettings(DIRECT_MESSAGES);
+  const isChannelItselfMuted = isChannelMuted(channel, settings);
   const isMuted = isChannelItselfMuted || isDimmed;
   const callLabel = useCallLabel(channel.id);
 
@@ -73,6 +74,7 @@ export const PrivateChannelRow = ({
     <PrivateChannelMenu channelId={channel.id} onClose={onClose} />
   ));
 
+  const shownIcon = icon || (isFavorited(channel.id, settings) && <PinIcon size="xs" color="currentColor" />);
   const isActive = isSelected || contextMenu !== null;
 
   return (
@@ -92,7 +94,7 @@ export const PrivateChannelRow = ({
         background={background}
         trailing={
           <>
-            {icon && <div className={styles.icon}>{icon}</div>}
+            {shownIcon && <div className={styles.icon}>{shownIcon}</div>}
 
             <Clickable
               className={styles.close}
