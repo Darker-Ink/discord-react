@@ -1,7 +1,9 @@
+import { intl, t } from '@discord/i18n';
 import type { PluginCommand, PluginCommandOption, PluginHelpers } from '@discord/plugin-api';
 import type { ApplicationCommand } from 'discord-mana';
 import type { useCommands } from '@/features/commands/hooks/useCommands';
 import type { runCommand } from '@/features/commands/lib/runCommand';
+import { describePluginError } from '@/features/plugins/lib/PluginError';
 import type { AppParts } from '@/features/plugins/lib/appParts';
 import type { HelperTools } from './types';
 
@@ -50,7 +52,7 @@ const toCommand = (id: string, { name, description, options = [] }: PluginComman
 export const createAddCommand =
   (tools: HelperTools): PluginHelpers['addCommand'] =>
   (command) => {
-    const { patch, get, onFailure } = tools;
+    const { patch, get } = tools;
     const id = `plugin-${(lastId += 1)}`;
     let made: ApplicationCommand | null = null;
 
@@ -81,15 +83,23 @@ export const createAddCommand =
 
         const values = Object.fromEntries(submitted.options.map(({ name, value }) => [name, value]));
 
-        const run = async () => {
-          const answer = await command.run({ channel, values: values as never });
+        const say = (text: string) => get('@/shared/lib/clyde', 'sayAsClyde')(channel.id, text);
 
-          if (answer) {
-            get('@/shared/lib/clyde', 'sayAsClyde')(channel.id, answer);
+        const run = async () => {
+          try {
+            const answer = await command.run({ channel, values: values as never });
+
+            if (answer) {
+              say(answer);
+            }
+          } catch (error) {
+            // What it asked for can fail without the plugin being broken, so only this command did.
+            console.error(error);
+            say(intl.formatToPlainString(t.CLIENT_PLUGIN_COMMAND_FAILED, { error: describePluginError(error) }));
           }
         };
 
-        run().catch(onFailure);
+        void run();
 
         return undefined;
       },

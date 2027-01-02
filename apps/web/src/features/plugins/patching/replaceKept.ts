@@ -1,6 +1,11 @@
 /** Deep enough for pages in a list of sections, and for what `lazy` loaded. */
 const MAX_DEPTH = 4;
 
+interface Kept {
+  value: unknown;
+  write: (value: unknown) => void;
+}
+
 const isPlain = (value: object) => {
   const prototype: unknown = Object.getPrototypeOf(value);
 
@@ -35,7 +40,7 @@ const replaceIn = (container: unknown, old: unknown, next: unknown, depth: numbe
  * Modules keep some values in others when they run, like a component in `memo` or a page in a list. Changes those too, in
  * everything that modules have at their top level.
  */
-export const replaceKept = (old: unknown, next: unknown, values: Iterable<{ value: unknown }>) => {
+export const replaceKept = (old: unknown, next: unknown, values: Iterable<Kept>) => {
   // Two equal numbers don't have to be the same thing.
   if (old === next || (typeof old !== 'function' && typeof old !== 'object') || old === null) {
     return;
@@ -43,7 +48,11 @@ export const replaceKept = (old: unknown, next: unknown, values: Iterable<{ valu
 
   const seen = new Set<object>();
 
-  for (const { value } of values) {
-    replaceIn(value, old, next, 0, seen);
+  for (const { value, write } of values) {
+    if (value === old) {
+      write(next);
+    } else {
+      replaceIn(value, old, next, 0, seen);
+    }
   }
 };

@@ -174,6 +174,7 @@ export default defineMessages({
   CLIENT_SETTING_WAVE_BUTTONS_DESCRIPTION:
     'Offer to wave at people who join a server or message you for the first time.',
   CLIENT_PLUGIN_AUTHORS: 'By {authors}',
+  CLIENT_PLUGIN_COMMAND_FAILED: "That didn't work: {error}",
   CLIENT_PLUGIN_CRASHED: 'The app closed while this plugin was starting, so it was turned off.',
   CLIENT_PLUGIN_FAILED: "This plugin isn't working",
   CLIENT_PLUGIN_ID_TAKEN: 'Another plugin with the same ID is already running.',

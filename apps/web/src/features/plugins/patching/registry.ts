@@ -40,6 +40,7 @@ interface Found extends Pick<Place, 'id' | 'index'> {
   name?: string;
 
   value: unknown;
+  write: (value: unknown) => void;
 }
 
 const modules = new Map<string, Module>();
@@ -82,7 +83,13 @@ export const readAll = function* (): Generator<Found> {
     const count = Array.isArray(names) ? names.length : names;
 
     for (let index = 0; index < count; index += 1) {
-      yield { id, index, name: Array.isArray(names) ? names[index] : undefined, value: readSafely(access, index) };
+      yield {
+        id,
+        index,
+        name: Array.isArray(names) ? names[index] : undefined,
+        value: readSafely(access, index),
+        write: (value) => access(index, true, value),
+      };
     }
   }
 };
