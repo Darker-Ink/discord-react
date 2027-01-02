@@ -11,13 +11,14 @@ import { hasServerGuide } from '@/features/server-guide/lib/guideAccess';
 import { SERVER_GUIDE_PAGE } from '@/features/server-guide/lib/guidePage';
 import { BROWSER_PAGE } from '@/features/channel-browser/lib/pages';
 import { useListItems } from '@/features/channel-list/hooks/useListItems';
-import type { ListItem } from '@/features/channel-list/lib/listItems';
+import type { ListItem, ShortcutItem } from '@/features/channel-list/lib/listItems';
 import { getReachableIds } from '@/features/channel-list/lib/reachableIds';
 import { BoostGoal } from './BoostGoal';
 import { BrowseChannelsMenu } from './BrowseChannelsMenu';
 import { CategoryRow } from './CategoryRow';
 import { ChannelRow } from './ChannelRow';
 import { ChannelScroller } from './ChannelScroller';
+import { EventsMenu } from './EventsMenu';
 import { Gap } from './Gap';
 import { ListMenu } from './ListMenu';
 import { ShortcutRow } from './ShortcutRow';
@@ -45,6 +46,8 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
 
   const browseMenu = useContextMenu(({ onClose }) => <BrowseChannelsMenu guild={guild} onClose={onClose} />);
 
+  const eventsMenu = useContextMenu(({ onClose }) => <EventsMenu guildId={guild.id} onClose={onClose} />);
+
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
     <ListMenu guildId={guild.id} onClose={onClose} />
   ));
@@ -71,6 +74,14 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
     ],
     getChannelPath(guild.id, channelId),
   );
+
+  const getShortcutMenu = ({ id, pages }: ShortcutItem) => {
+    if (id === 'events') {
+      return eventsMenu.openContextMenu;
+    }
+
+    return pages?.includes(BROWSER_PAGE) ? browseMenu.openContextMenu : undefined;
+  };
 
   const renderRow = (item: ListItem, height: number) => {
     const { id } = item;
@@ -105,7 +116,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
             {...item}
             height={height}
             isSelected={channelId !== null && item.pages?.includes(channelId) === true}
-            onContextMenu={item.pages?.includes(BROWSER_PAGE) ? browseMenu.openContextMenu : undefined}
+            onContextMenu={getShortcutMenu(item)}
           />
         );
 
@@ -145,6 +156,7 @@ export const GuildChannels = ({ guild, bannerHeight, onScroll }: GuildChannelsPr
 
       {contextMenu}
       {browseMenu.contextMenu}
+      {eventsMenu.contextMenu}
     </>
   );
 };
