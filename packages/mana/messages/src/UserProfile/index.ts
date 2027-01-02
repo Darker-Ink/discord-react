@@ -168,6 +168,7 @@ export {
   GUILD_TAG_BADGE_PACKS,
   GuildTagBadgePresets,
   getDefaultConnectedAccountIconURL,
+  getPlatformGlyphURL,
   type GuildTagBadgeData,
   type GuildTagBadgePreset,
   type GuildTagBadgeTintSlot,

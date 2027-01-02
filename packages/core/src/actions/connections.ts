@@ -20,6 +20,9 @@ interface ConnectionAnswer {
 
   /** For Steam. */
   openid_params?: unknown;
+
+  /** For links that go both ways: what Discord gave the platform's app. */
+  two_way_link_code?: string;
 }
 
 /** Discord finds the user's friends there right away. */
@@ -34,6 +37,12 @@ export const createConnectionActions = ({ rest, dispatcher }: ActionContext) => 
     dispatcher.dispatch('CONNECTIONS_LOADED', { connections });
 
     return connections;
+  };
+
+  const getPage = async (type: string, query: Record<string, string | boolean | undefined>) => {
+    const { url } = await rest.get<{ url: string }>(Routes.connections.authorize(type), { query });
+
+    return url;
   };
 
   /** With what the platform's page sent back. */
@@ -54,11 +63,10 @@ export const createConnectionActions = ({ rest, dispatcher }: ActionContext) => 
     getAll,
 
     /** Resolves with the page where the user allows it. Some platforms need their `handle` first. */
-    authorize: async (type: string, handle?: string) => {
-      const { url } = await rest.get<{ url: string }>(Routes.connections.authorize(type), { query: { handle } });
+    authorize: (type: string, handle?: string) => getPage(type, { handle }),
 
-      return url;
-    },
+    /** The same for platforms whose app gets access to Discord too. `USER_CONNECTIONS_LINK_CALLBACK` says it's allowed. */
+    authorizeBothWays: (type: string) => getPage(type, { two_way_link_type: 'desktop', two_way_link: true }),
 
     finish,
 

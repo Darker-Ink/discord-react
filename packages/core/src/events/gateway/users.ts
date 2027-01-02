@@ -32,6 +32,9 @@ export interface UserEvents {
   /** The user allowed a connection on the other service's page. */
   USER_CONNECTIONS_CALLBACK: { provider: string; code: string; state: string; openid_params?: unknown };
 
+  /** The user allowed it for a link that goes both ways, where Discord's app on the other side gets access too. */
+  USER_CONNECTIONS_LINK_CALLBACK: { provider: string; callback_code: string; callback_state: string };
+
   /** What an app or a game knows of someone changed. It doesn't have all of it. */
   USER_APPLICATION_IDENTITY_UPDATE: Pick<ApplicationIdentity, 'application_id'> & { user_id: string };
 
