@@ -1,7 +1,7 @@
 import { ApplicationIntegrationType, type APIApplication, type APITeam } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
 import { chunk } from '@core/lib';
-import type { Channel, Game, User } from '@core/types';
+import type { Channel, Game, Guild, User } from '@core/types';
 import type { ActionContext } from './context';
 import { createBatch } from './createBatch';
 
@@ -100,6 +100,69 @@ interface RawDirectorySearch {
 /** How many apps one request can have. */
 const MAX_APPLICATIONS = 50;
 
+export interface DirectorySearch {
+  query: string;
+  locale: string;
+  page?: number;
+  pageSize?: number;
+  categoryId?: number;
+}
+
+/** A kind of app. */
+export interface AppCategory {
+  id: number;
+  name: string;
+}
+
+/** Apps that Discord recommends for the same reason. */
+export interface AppCollection {
+  id: string;
+  title: string;
+
+  /** 2 are pictures that turn. */
+  type: number;
+
+  application_directory_collection_items: { id: string; type: number; application?: DirectoryApplication | null }[];
+}
+
+/** An app that everybody can find, with what it says about itself there. */
+export type DirectoryApplication = Application & {
+  categories?: AppCategory[];
+
+  /** Where its makers help with it. */
+  guild?:
+    | (Pick<Guild, 'id' | 'name' | 'icon' | 'description' | 'features'> & {
+        discovery_splash?: string | null;
+        approximate_member_count?: number;
+      })
+    | null;
+
+  directory_entry?: {
+    short_description?: string | null;
+    detailed_description?: string | null;
+    external_urls?: { name: string; url: string }[] | null;
+    supported_locales?: string[] | null;
+    carousel_items?: { type: number; url: string; proxy_url?: string | null }[] | null;
+    guild_count?: number;
+    popular_application_commands?: { id: string; name: string; description: string }[] | null;
+  } | null;
+};
+
+interface RawDirectoryResults {
+  results: { type: number; data: DirectoryApplication }[];
+  result_count: number;
+  num_pages: number;
+  counts_by_category?: Record<string, number>;
+}
+
+/** In the lists of apps, other things have other numbers. */
+const APP_RESULT = 1;
+
+/** The page with the apps, and the web client. Collections are made for both. */
+const DIRECTORY_SURFACE = 1;
+const ACTIVE_COLLECTIONS = 1;
+const WEB_PLATFORM = 4;
+
 const toAuthorizeQuery = (request: AuthorizeRequest) => ({
   client_id: request.clientId,
   response_type: request.responseType,
@@ -188,6 +251,55 @@ export const createApplicationActions = ({ rest, dispatcher, stores }: ActionCon
     },
 
     /** Takes the access away. */
+    /** The apps that are in the user's servers, by server. */
+    getOfMyGuilds: () => rest.get<Record<string, string[]>>(Routes.applications.ofMyGuilds),
+
+    /** The apps that everybody can find, and what Discord says about them. `locale` is for the texts. */
+    directory: {
+      getCategories: (locale: string) => {
+        return rest.get<AppCategory[]>(Routes.applications.directoryCategories, { query: { locale } });
+      },
+
+      getCollections: (locale: string) => {
+        return rest.get<AppCollection[]>(Routes.applications.directoryCollections, {
+          query: {
+            surface: DIRECTORY_SURFACE,
+            active_state: ACTIVE_COLLECTIONS,
+            platform: WEB_PLATFORM,
+            locale,
+            cache: true,
+          },
+        });
+      },
+
+      /** Without a page it's only for how many there are in each category. Pages start at 1. */
+      search: async ({ query, locale, page, pageSize, categoryId }: DirectorySearch) => {
+        const found = await rest.get<RawDirectoryResults>(Routes.applications.directory, {
+          query: { query, page, page_size: pageSize, category_id: categoryId, locale, source: 0 },
+        });
+
+        return {
+          applications: found.results.flatMap(({ type, data }) => (type === APP_RESULT ? [data] : [])),
+          count: found.result_count,
+          pages: found.num_pages,
+          countsByCategory: found.counts_by_category ?? {},
+        };
+      },
+
+      get: (applicationId: string, locale: string) => {
+        return rest.get<DirectoryApplication>(Routes.applications.directoryEntry(applicationId), { query: { locale } });
+      },
+
+      getSimilar: async (applicationId: string, locale: string, page?: number) => {
+        const { applications, num_pages: pages } = await rest.get<{
+          applications: DirectoryApplication[];
+          num_pages: number;
+        }>(Routes.applications.similar(applicationId), { query: { page, locale } });
+
+        return { applications, pages };
+      },
+    },
+
     deauthorize: (authorizationId: string) => rest.delete(Routes.oauth2.token(authorizationId)),
 
     getAuthorizeInfo: (request: AuthorizeRequest) => {

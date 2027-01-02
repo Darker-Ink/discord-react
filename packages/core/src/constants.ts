@@ -829,6 +829,7 @@ export const Routes = {
     featuredWidgetConfigs: '/widget-configs/featured',
     disclosures: (applicationId: string) => route`/applications/${applicationId}/disclosures`,
     directory: '/application-directory-static/search',
+    ofMyGuilds: '/users/@me/guilds/integration-application-ids',
     directoryCategories: '/application-directory-static/categories',
     directoryCollections: '/application-directory-static/collections',
     directoryEntry: (applicationId: string) => route`/application-directory-static/applications/${applicationId}`,

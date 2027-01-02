@@ -1,0 +1,56 @@
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cut {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 12;
+}
+
+.long {
+  color: var(--text-default);
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.long :is(blockquote, pre, table) {
+  margin-block: 24px;
+}
+
+.long :is(blockquote, ol, ul) {
+  margin-inline-start: 24px;
+}
+
+.long img {
+  max-width: 100%;
+}
+
+/* The words are between two lines. */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  color: var(--text-default);
+  cursor: pointer;
+}
+
+.toggle::before,
+.toggle::after {
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+  content: '';
+}
+
+.toggle::before {
+  margin-inline-end: 8px;
+}
+
+.toggle::after {
+  margin-inline-start: 8px;
+}

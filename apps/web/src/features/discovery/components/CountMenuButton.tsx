@@ -20,7 +20,7 @@ export interface CountedItem {
   count: number;
 }
 
-interface CountMenuButtonProps {
+export interface CountMenuButtonProps {
   items: CountedItem[];
   selectedId: string;
   label: string;

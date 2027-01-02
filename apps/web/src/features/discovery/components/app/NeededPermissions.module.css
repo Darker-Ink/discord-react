@@ -1,0 +1,29 @@
+.section,
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.box {
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--background-base-lower);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.permission {
+  display: flex;
+}
+
+.check {
+  flex-shrink: 0;
+  margin-inline-end: 8px;
+  color: var(--status-positive);
+}

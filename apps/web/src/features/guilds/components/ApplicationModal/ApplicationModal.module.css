@@ -62,9 +62,12 @@
 }
 
 .content {
-  width: 100%;
   max-width: 640px;
   margin-bottom: var(--space-20);
+}
+
+.questions {
+  width: 100%;
 }
 
 .title {

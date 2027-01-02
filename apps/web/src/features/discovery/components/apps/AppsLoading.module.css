@@ -1,0 +1,16 @@
+.container {
+  position: relative;
+  min-width: 150px;
+  min-height: 150px;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+.old {
+  opacity: 0.2;
+}

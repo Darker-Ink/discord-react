@@ -5,7 +5,7 @@ import { openFollowChannel } from '@/features/channels';
 import { useCanFollow } from '@/shared/hooks/useCanFollow';
 import styles from './FollowButton.module.css';
 
-/** Gets the messages of an announcement channel into a server of the user's. Those who can write in it don't need that. */
+/** Gets the messages of an announcement channel into a server of the user's. */
 export const FollowButton = ({ channel }: { channel: Channel }) => {
   const canFollow = useCanFollow(channel);
 

@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { intl, t } from '@discord/i18n';
 import { useId, useState } from 'react';
 import {
@@ -108,7 +109,7 @@ export const ApplicationModal = ({
 
         <div className={styles.main}>
           <FadingScroller className={styles.centered}>
-            <div className={styles.content}>
+            <div className={clsx(styles.content, isApplication && styles.questions)}>
               <Heading id={headerId} className={styles.title} variant="heading-xxl/medium">
                 {isApplication
                   ? intl.format(t.MEMBER_VERIFICATION_APPLICATION_REFRESH_TITLE, { guildName: guild.name })

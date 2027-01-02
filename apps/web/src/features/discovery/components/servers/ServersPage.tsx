@@ -5,29 +5,24 @@ import { DiscoveryHeader } from '@/features/discovery/components/header/Discover
 import { DiscoverySearchBox } from '@/features/discovery/components/header/DiscoverySearchBox';
 import { DiscoveryTabs } from '@/features/discovery/components/header/DiscoveryTabs';
 import { HubsTab } from '@/features/discovery/components/hubs/HubsTab';
+import { useHeaderFill } from '@/features/discovery/hooks/useHeaderFill';
 import { useHeaderFit } from '@/features/discovery/hooks/useHeaderFit';
 import { openServerTab, serverDiscovery, useServerDiscovery } from '@/features/discovery/lib/serverDiscovery';
 import { closeServerSearch, searchServers } from '@/features/discovery/lib/serverLists';
 import { SERVER_TABS } from '@/features/discovery/lib/serverTabs';
 import { ServerResults } from './ServerResults';
 import { ServerTabPanel } from './ServerTabPanel';
-import styles from './ServersPage.module.css';
-
-/** After this many pixels the header isn't see-through anymore. */
-const FILL_DISTANCE = 100;
+import styles from '@/features/discovery/components/DiscoveryPage.module.css';
 
 /** The public servers: what Discord recommends, by category, and searching all of them. */
 export const ServersPage = () => {
   const headerRef = useRef<HTMLDivElement>(null);
+  const fillHeader = useHeaderFill(headerRef);
   const { tabId, text, query } = useServerDiscovery((state) => state);
   const fit = useHeaderFit(text);
   const tabs = SERVER_TABS.map(({ id, label }) => ({ id, label: getText(label) }));
   const tab = SERVER_TABS.find(({ id }) => id === tabId)!;
   const isSearching = query !== null;
-
-  const fillHeader = (scrollTop: number) => {
-    headerRef.current?.style.setProperty('--discovery-header-fill', `${Math.min(scrollTop / FILL_DISTANCE, 1)}`);
-  };
 
   return (
     <div className={styles.page}>

@@ -54,6 +54,15 @@ export const getAppIconURL = ({ id, icon }: { id: string; icon: string | null },
   return icon ? getImageURL(`app-icons/${id}`, icon, { size }) : defaultAppIcon;
 };
 
+/** Apps have the banner of their bot. */
+export const getAppBannerURL = (
+  { id, banner }: { id: string; banner?: string | null },
+  size: number,
+  isAnimated = false,
+) => {
+  return banner ? getImageURL(`banners/${id}`, banner, { size, isAnimated }) : null;
+};
+
 export const getGuildBannerURL = ({ id, banner }: Guild, size: number, isAnimated = false) => {
   return banner ? getImageURL(`banners/${id}`, banner, { size, isAnimated }) : null;
 };

@@ -1,13 +1,9 @@
 import { ChannelType, GuildFeature, type Channel } from '@discord/core';
-import { useCanSend } from './useCanSend';
 import { useGuild } from './useEntities';
 
-/** Whether it's an announcement channel that the user only reads, so that its messages could go to their own server. */
+/** Whether the channel's messages can go to other servers too. */
 export const useCanFollow = (channel: Channel) => {
   const guild = useGuild(channel.guild_id);
-  const canSend = useCanSend(channel);
 
-  return (
-    channel.type === ChannelType.GuildAnnouncement && !canSend && Boolean(guild?.features.includes(GuildFeature.News))
-  );
+  return channel.type === ChannelType.GuildAnnouncement && Boolean(guild?.features.includes(GuildFeature.News));
 };

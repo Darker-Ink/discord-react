@@ -62,3 +62,7 @@
   height: 50px;
   margin-bottom: 18px;
 }
+
+.nothing {
+  padding-block-start: 32px;
+}

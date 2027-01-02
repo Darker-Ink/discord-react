@@ -1,0 +1,77 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--background-base-low);
+  cursor: pointer;
+}
+
+.card:is(:focus, :hover) {
+  border-color: var(--border-strong);
+  background-color: var(--background-surface-high);
+  box-shadow: var(--shadow-low);
+}
+
+:global(.full-motion) .card {
+  transition:
+    background 0.2s ease-out,
+    border 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+
+.banner {
+  aspect-ratio: 16 / 9;
+}
+
+.iconRow {
+  position: relative;
+  height: 28px;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  margin-inline-start: 12px;
+  border: 4px solid var(--background-base-low);
+  border-radius: var(--radius-md);
+  background: var(--background-base-lowest);
+  transform: translateY(-50%);
+  box-sizing: content-box;
+}
+
+:global(.theme-light) .icon {
+  border-color: var(--background-base-lower);
+  background: var(--background-base-lower);
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 4px 16px 16px;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notes {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.category {
+  white-space: pre;
+}
+
+.description {
+  min-height: 0;
+  margin-top: 8px;
+}

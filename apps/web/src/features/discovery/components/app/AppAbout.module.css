@@ -1,0 +1,49 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.commands {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background-color: var(--background-base-lower);
+}
+
+.command {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.commandName {
+  padding: 2px 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background-color: var(--background-base-lowest);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.line {
+  width: 100%;
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid var(--border-strong);
+}

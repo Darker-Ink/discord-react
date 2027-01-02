@@ -1,0 +1,77 @@
+.window {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.row {
+  display: flex;
+  height: 100%;
+  transition: translate 0.3s ease;
+}
+
+.item {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.open,
+.picture,
+.video {
+  width: 100%;
+  height: 100%;
+}
+
+.open {
+  cursor: zoom-in;
+}
+
+.picture {
+  object-fit: contain;
+}
+
+.video {
+  border: none;
+}
+
+.problem {
+  width: 33%;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding-inline: 24px;
+}
+
+.arrow {
+  display: flex;
+  color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.arrow:hover {
+  color: var(--interactive-text-hover);
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--interactive-text-default);
+  cursor: pointer;
+}
+
+.current {
+  background-color: var(--interactive-text-active);
+}

@@ -1,0 +1,45 @@
+.scroller {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 178px;
+  align-items: start;
+  background: var(--background-gradient-chat, var(--background-base-lower));
+}
+
+.content {
+  max-width: 1300px;
+  padding: 32px 16px 16px 32px;
+}
+
+.filter {
+  display: none;
+  margin-bottom: 16px;
+}
+
+.categories {
+  position: sticky;
+  top: 0;
+  padding-block-start: 32px;
+  padding-inline-end: 8px;
+}
+
+/* There the categories are in a menu. */
+@media (width <= 1336px) {
+  .scroller {
+    display: block;
+  }
+
+  .content {
+    margin-inline: auto;
+    padding: 24px 32px 16px;
+    box-sizing: border-box;
+  }
+
+  .filter {
+    display: block;
+  }
+
+  .categories {
+    display: none;
+  }
+}

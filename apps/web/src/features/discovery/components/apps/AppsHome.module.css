@@ -1,0 +1,38 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  padding-block-start: 16px;
+  padding-inline-start: 32px;
+}
+
+.first {
+  padding-block-start: 24px;
+}
+
+.apps {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: minmax(200px, 1fr);
+  gap: 16px;
+  padding: 16px 32px;
+}
+
+@media (width >= 800px) {
+  .apps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1200px) {
+  .apps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.questions {
+  padding: 0 32px 32px;
+}

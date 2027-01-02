@@ -55,7 +55,7 @@ export const ComposerContent = ({ channel, isInPanel }: ComposerContentProps) =>
     return <BlockedUserNotice userId={recipientId} />;
   }
 
-  if (canFollow) {
+  if (canFollow && !canSend) {
     return <FollowBlocker channel={channel} isPreviewing={isPreviewing} />;
   }
 

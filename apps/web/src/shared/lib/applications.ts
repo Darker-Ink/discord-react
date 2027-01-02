@@ -4,6 +4,7 @@ import { hasSocialLayer } from './scopes';
 type AppFlags = Partial<Pick<Application, 'flags_new'>> & { flags?: number | string };
 
 const SOCIAL_LAYER_FLAGS = [1n << 10n, 1n << 27n];
+const PROMOTED_FLAG = 1n << 29n;
 const PARTNER_FLAG = 1n << 30n;
 const PARENT_FLAG = 1n << 33n;
 
@@ -19,6 +20,9 @@ export const isConsoleApp = (applicationId: string) => CONSOLE_APP_IDS.has(appli
 const hasFlag = ({ flags, flags_new: allFlags }: AppFlags, flag: bigint) => {
   return (BigInt(allFlags ?? flags ?? 0) & flag) === flag;
 };
+
+/** Someone pays for it to be shown. */
+export const isPromotedApp = (application: AppFlags) => hasFlag(application, PROMOTED_FLAG);
 
 export const isPartnerApp = (application: AppFlags) => hasFlag(application, PARTNER_FLAG);
 

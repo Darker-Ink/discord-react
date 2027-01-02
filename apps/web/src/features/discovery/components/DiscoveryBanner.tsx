@@ -1,8 +1,9 @@
 import { Heading, Text, isThemeLight, useThemeContext } from 'discord-mana';
+import type { ReactNode } from 'react';
 import styles from './DiscoveryBanner.module.css';
 
 interface DiscoveryBannerProps {
-  title: string;
+  title: ReactNode;
   description: string;
 }
 
