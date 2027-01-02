@@ -1,6 +1,7 @@
-import { getIncidents, GuildFeature, hasGuildFeature, isMuted, type Guild } from '@discord/core';
+import { isMuted, type Guild } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { GuildBadge, Text } from 'discord-mana';
+import { useInvitesPaused } from '@/features/guild-list/hooks/useInvitesPaused';
 import { useGuildVoice } from '@/features/guild-list/hooks/useGuildVoice';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
@@ -30,7 +31,7 @@ const GuildActivity = ({ guild }: { guild: Guild }) => {
 
 export const GuildTooltip = ({ guild }: { guild: Guild }) => {
   const isViewingRoles = useClientStore('viewedRoles', ({ roleIds }) => roleIds[guild.id] !== undefined);
-  const isPaused = hasGuildFeature(guild, GuildFeature.InvitesDisabled) || !!getIncidents(guild)?.invitesPausedUntil;
+  const isPaused = useInvitesPaused(guild);
 
   return (
     <>

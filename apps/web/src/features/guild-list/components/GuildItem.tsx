@@ -8,6 +8,8 @@ import { useDropPlace } from '@/features/guild-list/lib/dragStore';
 import { getGuildLabel } from '@/features/guild-list/lib/labels';
 import { useVoiceBadge } from '@/features/guild-list/hooks/useVoiceBadge';
 import { getCallBadge } from '@/features/guild-list/lib/callBadge';
+import { useInvitesPaused } from '@/features/guild-list/hooks/useInvitesPaused';
+import { PAUSE_BADGE } from '@/features/guild-list/lib/pauseBadge';
 import { getMentionBadge } from '@/features/guild-list/lib/mentionBadge';
 import { renderMoveItem } from '@/features/guild-list/lib/renderMoveItem';
 import { GuildMenu } from '@/shared/components/GuildMenu';
@@ -35,6 +37,7 @@ export const GuildItem = memo(({ guildId, isSelected, onLeave }: GuildItemProps)
   const lastChannelId = useLastChannel(guildId);
   const unread = useGuildsUnread([guildId]);
   const voiceBadge = useVoiceBadge([guildId]);
+  const isPaused = useInvitesPaused(guild);
   const [isHovered, hoverProps] = useHover();
   const focusProps = useRovingFocus(guildId);
   const isDropTarget = useDropPlace(guildId) === 'inside';
@@ -67,7 +70,11 @@ export const GuildItem = memo(({ guildId, isSelected, onLeave }: GuildItemProps)
         mentionCount={unread.mentionCount}
         tooltip={<GuildTooltip guild={guild} />}
       >
-        <BlobMask {...getCallBadge(voiceBadge)} {...getMentionBadge(unread.mentionCount, unread.isLowImportance)}>
+        <BlobMask
+          {...getCallBadge(voiceBadge)}
+          {...(isPaused && PAUSE_BADGE)}
+          {...getMentionBadge(unread.mentionCount, unread.isLowImportance)}
+        >
           {isDropTarget && <FolderPreview guildIds={[guildId]} isSmall />}
 
           <NavItem
