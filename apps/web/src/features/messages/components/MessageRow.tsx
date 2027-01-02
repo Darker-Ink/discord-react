@@ -8,12 +8,13 @@ import {
   useListItem,
   type MessageActions,
   type MessageProps,
+  type APIAttachment,
 } from 'discord-mana';
 import { memo, useMemo, useState, type MouseEvent } from 'react';
 import { useStore } from 'zustand';
 import { composerStore, MessageEditor } from '@/features/composer';
 import { UserError } from '@/features/modals';
-import { openJoinForPoll, openPollVotes } from '@/features/message-modals';
+import { openEditAttachment, openJoinForPoll, openPollVotes, openRemoveAttachment } from '@/features/message-modals';
 import { useMessageKeys } from '@/features/messages/hooks/useMessageKeys';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { useRowResolvers } from '@/shared/hooks/useRowResolvers';
@@ -101,6 +102,17 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
   const shown = useShownMessage(message, guildId);
   const resolvers = useRowResolvers(message, guildId, channelAbilities.canSend);
   const abilities = getAbilities(message, channelAbilities, viewer.userId);
+
+  const attachmentActions = useMemo(
+    () =>
+      abilities.canChangeAttachments
+        ? {
+            onEdit: (attachment: APIAttachment) => void openEditAttachment(message, attachment),
+            onRemove: (attachment: APIAttachment) => void openRemoveAttachment(message, attachment),
+          }
+        : undefined,
+    [abilities.canChangeAttachments, message],
+  );
 
   const isEditing = useStore(composerStore, ({ editing }) => {
     return editing?.channelId === channelId && editing.messageId === id;
@@ -217,6 +229,7 @@ export const MessageRow = memo(({ message, isGroupStart, flashKey }: MessageRowP
           )}
           addReactionButton={abilities.canReact ? <AddReactionButton message={message} /> : undefined}
           onSuppressEmbeds={abilities.canSuppressEmbeds ? (event) => suppressEmbeds(message, event) : undefined}
+          attachmentActions={attachmentActions}
           onClickReply={reference?.message_id && !isSystemMessage(message) ? openReplied : undefined}
         >
           {renderBody(message, isEditing)}

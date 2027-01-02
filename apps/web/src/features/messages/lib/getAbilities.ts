@@ -36,6 +36,7 @@ export interface MessageAbilities {
   canPublish: boolean;
   canReport: boolean;
   canSuppressEmbeds: boolean;
+  canChangeAttachments: boolean;
   canEndPoll: boolean;
   canStartThread: boolean;
 }
@@ -80,6 +81,13 @@ const isPublishable = ({ type, poll, message_reference: reference }: Message) =>
   return type === MessageType.Default && !poll && !reference;
 };
 
+/** Without its embeds it would be empty. Discord doesn't count attachments. */
+const hasMoreThanEmbeds = ({ content, activity, sticker_items, components, message_snapshots, poll }: Message) => {
+  const lists = [sticker_items, components, message_snapshots];
+
+  return Boolean(content || activity || poll) || lists.some((list) => list && list.length > 0);
+};
+
 const hasOpenPoll = ({ poll }: Message) => {
   return Boolean(poll && !poll.results?.is_finalized && (!poll.expiry || Date.parse(poll.expiry) > Date.now()));
 };
@@ -94,12 +102,13 @@ const NOTHING: MessageAbilities = {
   canPublish: false,
   canReport: false,
   canSuppressEmbeds: false,
+  canChangeAttachments: false,
   canEndPoll: false,
   canStartThread: false,
 };
 
 export const getAbilities = (message: Message, channel: ChannelAbilities, viewerId: string): MessageAbilities => {
-  const { type, author, embeds, flags = 0, sendState } = message;
+  const { type, author, attachments, embeds, flags = 0, sendState } = message;
 
   // Only the user has these, Discord doesn't know them.
   if (sendState || flags & MessageFlags.Ephemeral) {
@@ -118,7 +127,8 @@ export const getAbilities = (message: Message, channel: ChannelAbilities, viewer
     canForward: canForward(message),
     canPublish: channel.canPublish && (isOwn || channel.canManageMessages) && isPublishable(message),
     canReport: !isOwn && !isSystemMessage(message),
-    canSuppressEmbeds: canModerate && embeds.length > 0,
+    canSuppressEmbeds: canModerate && embeds.length > 0 && hasMoreThanEmbeds(message),
+    canChangeAttachments: isOwn && attachments.length > 0,
     canEndPoll: isOwn && hasOpenPoll(message),
     canStartThread: channel.canStartThreads && !isSystemMessage(message) && !(flags & MessageFlags.HasThread),
   };

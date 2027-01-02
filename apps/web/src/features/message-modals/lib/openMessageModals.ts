@@ -1,5 +1,11 @@
 import { Permissions, type Message } from '@discord/core';
-import type { APIMessage, APIPoll, MessageReaction } from 'discord-mana';
+import {
+  createMosaicItemFromAttachment,
+  type APIAttachment,
+  type APIMessage,
+  type APIPoll,
+  type MessageReaction,
+} from 'discord-mana';
 import { messageModals } from '@/features/message-modals/modals';
 import { openReport } from '@/features/users/lib/report/openReport';
 import { client } from '@/shared/lib/client';
@@ -57,6 +63,35 @@ export const openEditPublished = (message: Message, content: string) => {
 
 export const openRemoveEmbeds = (message: Message) => {
   return messageModals.removeEmbeds.open({ message: toModalMessage(message) });
+};
+
+export const openRemoveAttachment = (message: Message, attachment: APIAttachment) => {
+  return messageModals.removeAttachment.open({ message: toModalMessage(message), attachment });
+};
+
+/** The title with the file's extension, or else its name. */
+const getShownName = ({ title, filename }: APIAttachment) => {
+  return title ? title + (filename.match(/(?<=.)\.[^.]*$/)?.[0] ?? '') : filename;
+};
+
+const MEDIA_TYPES = { IMAGE: 'image', VIDEO: 'video' } as const;
+
+/** For a file in a message that was sent. */
+export const openEditAttachment = (message: Message, attachment: APIAttachment) => {
+  const { type, spoiler } = createMosaicItemFromAttachment(attachment, true);
+
+  return messageModals.editAttachment.open({
+    attachment: {
+      filename: getShownName(attachment),
+      type: type === 'IMAGE' || type === 'VIDEO' ? MEDIA_TYPES[type] : 'file',
+      url: attachment.proxy_url,
+      description: attachment.description,
+      isSpoiler: spoiler,
+    },
+
+    canRename: false,
+    onSave: (details) => void client.messages.editAttachment(message, attachment.id, details),
+  });
 };
 
 export const openForward = (message: Message, selection?: ForwardSelection, onSent?: () => void) => {

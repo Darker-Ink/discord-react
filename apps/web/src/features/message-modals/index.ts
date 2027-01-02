@@ -8,6 +8,8 @@ export {
   openPollVotes,
   openPublish,
   openReactions,
+  openEditAttachment,
+  openRemoveAttachment,
   openRemoveEmbeds,
   openReportFirstMessage,
   openReportMessage,

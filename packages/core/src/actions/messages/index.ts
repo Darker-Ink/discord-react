@@ -15,6 +15,11 @@ import { createUnarchiver } from './unarchive';
 export type { ReactionOptions } from './reactions';
 export type { ForwardOptions } from './sending';
 
+export interface AttachmentChanges {
+  description: string;
+  isSpoiler: boolean;
+}
+
 export const createMessageActions = (context: ActionContext, uploader: Uploader, queue: SendQueue) => {
   const { rest, dispatcher } = context;
   const unarchive = createUnarchiver(context);
@@ -57,6 +62,25 @@ export const createMessageActions = (context: ActionContext, uploader: Uploader,
 
       await rest.patch(Routes.messages.root(channelId, id), {
         body: { attachments: attachmentIds.map((attachmentId) => ({ id: attachmentId })) },
+      });
+    },
+
+    /** Changes the description of a file that was sent, and whether it's a spoiler. */
+    editAttachment: async (
+      { channel_id: channelId, id, attachments }: Message,
+      attachmentId: string,
+      { description, isSpoiler }: AttachmentChanges,
+    ) => {
+      await unarchive(channelId);
+
+      await rest.patch(Routes.messages.root(channelId, id), {
+        body: {
+          attachments: attachments.map((attachment) => {
+            return attachment.id === attachmentId
+              ? { id: attachment.id, description, is_spoiler: isSpoiler }
+              : { id: attachment.id };
+          }),
+        },
       });
     },
 

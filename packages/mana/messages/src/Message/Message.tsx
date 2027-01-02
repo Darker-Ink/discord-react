@@ -12,6 +12,7 @@ import {
 import clsx from 'clsx';
 import { AccessibilityPreferencesContext, FocusRing } from '@discord-mana/components';
 import { MessageAttachments } from '../attachments/MessageAttachments';
+import type { APIAttachment } from '../attachments/types';
 import { MessagePoll } from '../Poll/MessagePoll';
 import { MessageEmbeds, type RenderEmbedMarkdown } from '../Embed/MessageEmbeds';
 import type { APIEmbed } from '../Embed/types';
@@ -119,6 +120,11 @@ export const getMessageLabelledBy = (message: APIMessage) => {
 export const getMessageDescribedBy = (message: APIMessage) =>
   (message.reactions?.length ?? 0) === 0 ? undefined : `${REACTIONS_LABEL_ID} ${getMessageReactionsId(message)}`;
 
+export interface MessageAttachmentActions {
+  onEdit: (attachment: APIAttachment) => void;
+  onRemove: (attachment: APIAttachment) => void;
+}
+
 export interface MessageProps {
   /** The message, as the REST API or gateway sends it. */
   message: APIMessage;
@@ -134,6 +140,8 @@ export interface MessageProps {
   actions?: Partial<MessageActions>;
   /** Shows the remove-embeds button (the author's own message, or with Manage Messages). */
   onSuppressEmbeds?: MouseEventHandler<HTMLElement>;
+  /** Shows buttons on the attachments to edit and remove them (the author's own message). */
+  attachmentActions?: MessageAttachmentActions;
   /** Clicking a reaction (the client adds or removes the viewer's reaction). */
   onReactionClick?: ReactionsProps['onReactionClick'];
   /** Clicking the reply bar (the client jumps to the replied message). */
@@ -216,6 +224,7 @@ type AccessoriesProps = Pick<
   | 'renderEmbedMarkdown'
   | 'onInteraction'
   | 'onSuppressEmbeds'
+  | 'attachmentActions'
   | 'shouldDisableInteractiveComponents'
   | 'onReactionClick'
   | 'renderReaction'
@@ -233,6 +242,7 @@ const MessageAccessories = (props: AccessoriesProps) => {
     renderEmbedMarkdown,
     onInteraction,
     onSuppressEmbeds,
+    attachmentActions,
     shouldDisableInteractiveComponents,
     onReactionClick,
     renderReaction,
@@ -281,7 +291,13 @@ const MessageAccessories = (props: AccessoriesProps) => {
       ) : null}
       {renderCodedLinks ? resolvers.renderGifts?.() : null}
       {attachments.length > 0 && message.poll == null && !isComponentsV2 ? (
-        <MessageAttachments attachments={attachments} message={message} />
+        <MessageAttachments
+          attachments={attachments}
+          message={message}
+          canDeleteAttachments={attachmentActions !== undefined}
+          onEditAttachment={attachmentActions?.onEdit}
+          onRemoveAttachment={attachmentActions?.onRemove}
+        />
       ) : null}
       {(message.sticker_items?.length ?? 0) > 0 ? <MessageStickers stickers={message.sticker_items ?? []} /> : null}
       {accessories === undefined && message.poll != null ? (
@@ -346,6 +362,7 @@ const MessageBody = ({
   renderEmbedMarkdown,
   onInteraction,
   onSuppressEmbeds,
+  attachmentActions,
   currentUserId,
   mentioned = isMentioned(message, currentUserId),
   sendState,
@@ -541,6 +558,7 @@ const MessageBody = ({
           renderEmbedMarkdown={renderEmbedMarkdown}
           onInteraction={onInteraction}
           onSuppressEmbeds={onSuppressEmbeds}
+          attachmentActions={attachmentActions}
           shouldDisableInteractiveComponents={shouldDisableInteractiveComponents}
           onReactionClick={onReactionClick}
           renderReaction={renderReaction}
