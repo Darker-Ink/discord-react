@@ -36,6 +36,7 @@ import {
   showToast,
 } from '@discord-mana/components';
 import {
+  ArrowAngleRightUpIcon,
   ArrowLargeLeftIcon,
   ArrowLargeRightIcon,
   CopyIcon,
@@ -60,7 +61,7 @@ import { getMediaViewerMaxSize, preloadZoomedImage } from '../media/preload';
 import { hasDimensions } from '../media/sizing';
 import { getAttachmentFileName } from '../media/utils/filesize';
 import { formatRoundedFileSize } from '../media/utils/roundedFileSize';
-import type { MediaViewerItem } from '../media/mediaViewerTypes';
+import type { MediaSourceMetadata, MediaViewerItem } from '../media/mediaViewerTypes';
 import { MediaViewerChrome, MediaViewerChromeMode } from './MediaViewerChrome';
 import {
   MediaViewerMedia,
@@ -335,9 +336,11 @@ export const MediaViewerCarousel = ({
         else if (!event.repeat) playback.togglePlayback();
       } else return;
       event.preventDefault();
+      // On the document, so that the window doesn't get these keys and show focus rings for them.
+      event.stopPropagation();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, [goTo]);
 
   const item = items[currentIndex];
@@ -417,11 +420,13 @@ const ToolbarButton = ({
   tooltipText,
   icon,
   onClick,
+  loading,
   buttonRef,
 }: {
   tooltipText: string;
   icon: ComponentType<IconProps>;
   onClick: () => void;
+  loading?: boolean;
   buttonRef?: Ref<HTMLButtonElement>;
 }) => (
   <Tooltip text={tooltipText} position="bottom" asContainer>
@@ -431,6 +436,7 @@ const ToolbarButton = ({
       size="sm"
       icon={icon}
       onClick={onClick}
+      loading={loading}
       buttonRef={buttonRef}
     />
   </Tooltip>
@@ -460,12 +466,40 @@ const getSourceUrl = (item: MediaViewerItem) => {
 
 const openUrl = (href: string) => window.open(href, '_blank', 'noopener,noreferrer');
 
-// Videos can be saved on the web; images only from the desktop app's native save dialog.
-const DownloadButton = ({ item }: { item: MediaViewerItem }) => {
+/** Shares only this piece of the message. */
+const ForwardButton = ({ item, actions }: { item: MediaViewerItem; actions: MediaViewerActions }) => {
   const { i18n } = useMediaContext();
-  if (item.type !== 'VIDEO') return null;
-  const href = getOriginalMediaUrl(getSourceUrl(item), 'png');
-  return <ToolbarButton onClick={() => openUrl(href)} tooltipText={i18n.SAVE_VIDEO} icon={DownloadIcon} />;
+  const { message, identifier } = item.sourceMetadata ?? {};
+  if (message == null || identifier == null || actions.onForward == null || !actions.canForward?.(message)) return null;
+  return (
+    <ToolbarButton
+      onClick={() => actions.onForward?.(message, identifier)}
+      tooltipText={i18n.FORWARD}
+      icon={ArrowAngleRightUpIcon}
+    />
+  );
+};
+
+ForwardButton.displayName = 'MediaViewerForwardButton';
+
+// Videos can be saved on the web; images only from the desktop app's native save dialog.
+const DownloadButton = ({ item, actions }: { item: MediaViewerItem; actions: MediaViewerActions }) => {
+  const { i18n } = useMediaContext();
+  const [saving, setSaving] = useState(false);
+  const source = getSourceUrl(item);
+  if (item.type === 'VIDEO') {
+    const href = getOriginalMediaUrl(source, 'png');
+    return <ToolbarButton onClick={() => openUrl(href)} tooltipText={i18n.SAVE_VIDEO} icon={DownloadIcon} />;
+  }
+  if (actions.onSaveImage == null || item.children != null || !actions.canSaveImage?.(source)) return null;
+  const save = async () => {
+    setSaving(true);
+    await actions.onSaveImage?.(source);
+    setSaving(false);
+  };
+  return (
+    <ToolbarButton onClick={() => void save()} tooltipText={i18n.SAVE_IMAGE} icon={DownloadIcon} loading={saving} />
+  );
 };
 
 DownloadButton.displayName = 'MediaViewerDownloadButton';
@@ -500,7 +534,7 @@ const copyText = async (text: string, onSuccess?: () => void, onError?: () => vo
   }
 };
 
-export interface MediaViewerMoreMenuOptions {
+export interface MediaViewerActions {
   /** Discord's developer mode: adds "Copy Attachment ID" (and shows the More button even without other items). */
   developerMode?: boolean;
   /**
@@ -508,6 +542,12 @@ export interface MediaViewerMoreMenuOptions {
    * clipboard access); passing this enables the item.
    */
   onCopyImage?: (item: MediaViewerItem, url: string) => Promise<void> | void;
+  /** Saves the image, as only the client's desktop app can, and says itself how that went. */
+  onSaveImage?: (url: string) => Promise<void>;
+  canSaveImage?: (url: string) => boolean;
+  /** Forwards one attachment or embed of the message the media is from. */
+  onForward?: (message: unknown, identifier: NonNullable<MediaSourceMetadata['identifier']>) => void;
+  canForward?: (message: unknown) => boolean;
 }
 
 const MoreMenu = ({
@@ -516,14 +556,14 @@ const MoreMenu = ({
   canCopyLink,
   onClose,
   src,
-  options,
+  actions,
 }: {
   item: MediaViewerItem;
   canCopyImage: boolean;
   canCopyLink: boolean;
   onClose: () => void;
   src: string;
-  options: MediaViewerMoreMenuOptions;
+  actions: MediaViewerActions;
 }) => {
   const { i18n } = useMediaContext();
   const identifier = item.sourceMetadata?.identifier;
@@ -564,14 +604,13 @@ const MoreMenu = ({
       </MenuItem>
     ) : null;
   const copyId =
-    options.developerMode && attachment?.attachmentId != null ? (
+    actions.developerMode && attachment?.attachmentId != null ? (
       <MenuItem
         key={`devmode-copy-id-${attachment.attachmentId}`}
         id={`devmode-copy-id-${attachment.attachmentId}`}
         label={i18n.COPY_ATTACHMENT_ID}
         action={() => copyText(attachment.attachmentId!)}
         icon={IdIcon}
-        leadingAccessory={{ type: 'icon', icon: IdIcon }}
       />
     ) : null;
   return (
@@ -582,11 +621,10 @@ const MoreMenu = ({
             label={i18n.COPY_IMAGE}
             id="media-viewer-copy-image"
             icon={CopyIcon}
-            leadingAccessory={{ type: 'icon', icon: CopyIcon }}
             action={async () => {
               const url = getOriginalMediaUrl(src, 'png');
               try {
-                await options.onCopyImage?.(item, url);
+                await actions.onCopyImage?.(item, url);
                 showToast({ text: i18n.IMAGE_COPIED, variant: 'success' });
               } catch {
                 showToast({ text: i18n.UNABLE_TO_COPY_IMAGE, variant: 'critical' });
@@ -599,7 +637,6 @@ const MoreMenu = ({
             id="media-viewer-copy-link"
             label={i18n.COPY_MEDIA_LINK}
             icon={LinkIcon}
-            leadingAccessory={{ type: 'icon', icon: LinkIcon }}
             action={() =>
               copyText(
                 getOriginalMediaUrl(src),
@@ -619,20 +656,20 @@ const MoreMenu = ({
 MoreMenu.displayName = 'MediaViewerMoreMenu';
 
 /** The "More" button: copy the media link (and image on desktop), view the attachment's details. */
-const MoreButton = ({ item, options }: { item: MediaViewerItem; options: MediaViewerMoreMenuOptions }) => {
+const MoreButton = ({ item, actions }: { item: MediaViewerItem; actions: MediaViewerActions }) => {
   const { i18n } = useMediaContext();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const src = getSourceUrl(item);
   const canCopyImage =
-    options.onCopyImage != null &&
+    actions.onCopyImage != null &&
     item.type === 'IMAGE' &&
     item.children == null &&
     !item.animated &&
     isDiscordAssetUrl(src, item.contentType, item.originalContentType) &&
     isShareableMediaUrl(src);
   const canCopyLink = isShareableMediaUrl(src);
-  if (!(options.developerMode || canCopyImage || canCopyLink || item.sourceMetadata?.identifier?.type === 'attachment'))
+  if (!(actions.developerMode || canCopyImage || canCopyLink || item.sourceMetadata?.identifier?.type === 'attachment'))
     return null;
   return (
     <Popout
@@ -650,7 +687,7 @@ const MoreButton = ({ item, options }: { item: MediaViewerItem; options: MediaVi
           canCopyLink={canCopyLink}
           onClose={() => setOpen(false)}
           src={src}
-          options={options}
+          actions={actions}
         />
       )}
     >
@@ -668,17 +705,17 @@ const MoreButton = ({ item, options }: { item: MediaViewerItem; options: MediaVi
 
 MoreButton.displayName = 'MediaViewerMoreButton';
 
-const DEFAULT_MORE_MENU_OPTIONS: MediaViewerMoreMenuOptions = {};
+const DEFAULT_ACTIONS: MediaViewerActions = {};
 
 const Toolbar = memo(
   ({
     item,
     hideMediaOptions,
-    moreMenuOptions,
+    actions,
   }: {
     item: MediaViewerItem;
     hideMediaOptions: boolean;
-    moreMenuOptions: MediaViewerMoreMenuOptions;
+    actions: MediaViewerActions;
   }) => {
     const { keyboardModeEnabled } = useContext(AccessibilityPreferencesContext);
     const ref = useRef<HTMLDivElement>(null);
@@ -699,9 +736,10 @@ const Toolbar = memo(
             {item.type === 'IMAGE' && <ZoomButton />}
             {!hideMediaOptions && (
               <>
-                <DownloadButton item={item} />
+                <ForwardButton item={item} actions={actions} />
+                <DownloadButton item={item} actions={actions} />
                 <OpenInBrowserButton item={item} />
-                <MoreButton item={item} options={moreMenuOptions} />
+                <MoreButton item={item} actions={actions} />
               </>
             )}
           </div>
@@ -717,13 +755,13 @@ const TopBar = ({
   item,
   hideMediaOptions,
   onClose,
-  moreMenuOptions,
+  actions,
   renderAuthor,
 }: {
   item: MediaViewerItem;
   hideMediaOptions: boolean;
   onClose: () => void;
-  moreMenuOptions: MediaViewerMoreMenuOptions;
+  actions: MediaViewerActions;
   renderAuthor?: (message: unknown, className: string) => ReactNode;
 }) => {
   const { i18n } = useMediaContext();
@@ -733,7 +771,7 @@ const TopBar = ({
       {message != null && renderAuthor != null && (
         <MediaViewerChrome>{(className) => renderAuthor(message, className)}</MediaViewerChrome>
       )}
-      <Toolbar item={item} hideMediaOptions={hideMediaOptions} moreMenuOptions={moreMenuOptions} />
+      <Toolbar item={item} hideMediaOptions={hideMediaOptions} actions={actions} />
       <MediaViewerChrome mode={MediaViewerChromeMode.PINNED}>
         {(className) => (
           <NavButton
@@ -758,8 +796,8 @@ export interface MediaViewerModalProps {
   shouldHideMediaOptions?: boolean;
   transitionState?: ModalTransitionStateValue | null;
   isItemObscured?: (item: MediaViewerItem) => boolean;
-  /** Options of the "More" menu (developer mode, copying images where the platform allows it). */
-  moreMenuOptions?: MediaViewerMoreMenuOptions;
+  /** What the app can do with the media: developer mode, forwarding, and copying and saving images on desktop. */
+  actions?: MediaViewerActions;
   /**
    * Renders the author of the message the media is from (avatar, name, timestamp). The client draws it from its
    * user and channel stores; nothing renders when this is omitted.
@@ -778,7 +816,7 @@ export const MediaViewerModal = ({
   shouldHideMediaOptions = false,
   transitionState,
   isItemObscured,
-  moreMenuOptions = DEFAULT_MORE_MENU_OPTIONS,
+  actions = DEFAULT_ACTIONS,
   renderAuthor,
 }: MediaViewerModalProps) => {
   const { i18n } = useMediaContext();
@@ -878,7 +916,7 @@ export const MediaViewerModal = ({
               item={items[currentIndex]}
               hideMediaOptions={shouldHideMediaOptions}
               onClose={onClose}
-              moreMenuOptions={moreMenuOptions}
+              actions={actions}
               renderAuthor={renderAuthor}
             />
             <div style={{ display: 'none' }} />

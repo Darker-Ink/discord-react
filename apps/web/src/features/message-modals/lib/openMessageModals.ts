@@ -55,8 +55,8 @@ export const openRemoveEmbeds = (message: Message) => {
   return messageModals.removeEmbeds.open({ message: toModalMessage(message) });
 };
 
-export const openForward = (message: Message, selection?: ForwardSelection) => {
-  return messageModals.forward.open({ message: toModalMessage(message), selection });
+export const openForward = (message: Message, selection?: ForwardSelection, onSent?: () => void) => {
+  return messageModals.forward.open({ message: toModalMessage(message), selection, onSent });
 };
 
 /** Who reacted. Opens on the given reaction. */

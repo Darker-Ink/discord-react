@@ -1333,6 +1333,9 @@ export const ClientGuildFeature = {
   /** It has at least one, see `gameServers`. */
   GameServers: 'GAME_SERVERS',
 
+  /** Messages can't leave the server through "Forward". */
+  ForwardingOff: 'FORWARDING_DISABLED',
+
   GuildOnboarding: 'GUILD_ONBOARDING',
 
   /** It may be off by now. */

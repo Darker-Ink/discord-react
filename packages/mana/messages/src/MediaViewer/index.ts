@@ -10,7 +10,7 @@ export {
   MediaViewerCarousel,
   type MediaViewerModalProps,
   type MediaViewerCarouselProps,
-  type MediaViewerMoreMenuOptions,
+  type MediaViewerActions,
 } from './MediaViewerModal';
 export {
   MediaViewerMedia,
@@ -21,5 +21,6 @@ export {
   type MediaViewerMediaProps,
   type MediaViewerPlaybackHandle,
 } from './MediaViewerMedia';
+export { MediaViewerAuthor, type MediaViewerAuthorProps } from './MediaViewerAuthor';
 export { MediaViewerChrome, MediaViewerChromeMode } from './MediaViewerChrome';
 export { MediaViewerZoomContext, useMediaViewerZoom, type MediaViewerZoomContextValue } from './MediaViewerZoomContext';

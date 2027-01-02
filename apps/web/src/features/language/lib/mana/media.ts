@@ -33,6 +33,7 @@ export const createMediaText = (): MediaI18n => ({
   CLOSE: intl.string(t.CLOSE),
   ZOOM_IN: intl.string(t.MEDIA_VIEWER_CTA_ZOOM_IN),
   ZOOM_OUT: intl.string(t.MEDIA_VIEWER_CTA_ZOOM_OUT),
+  FORWARD: intl.string(t.MESSAGE_ACTION_FORWARD),
   SAVE_IMAGE: intl.string(t.SAVE_IMAGE),
   SAVE_VIDEO: intl.string(t.SAVE_VIDEO),
   OPEN_IN_BROWSER: intl.string(t.OPEN_IN_BROWSER),

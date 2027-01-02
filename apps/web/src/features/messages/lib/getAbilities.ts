@@ -1,5 +1,6 @@
 import type { Message } from '@discord/core';
 import { isSystemMessage, MessageFlags, MessageType, UndocumentedMessageType } from 'discord-mana';
+import { canForward } from './canForward';
 
 /** What the user can do in the channel. */
 export interface ChannelAbilities {
@@ -99,7 +100,7 @@ export const getAbilities = (message: Message, channel: ChannelAbilities, viewer
     canDelete: canModerate && !UNDELETABLE.has(type),
     canPin: channel.canPin && !isSystemMessage(message),
     canReact: channel.canAddReactions,
-    canForward: !isSystemMessage(message) && !message.poll,
+    canForward: canForward(message),
     canSuppressEmbeds: canModerate && embeds.length > 0,
     canEndPoll: isOwn && hasOpenPoll(message),
     canStartThread: channel.canStartThreads && !isSystemMessage(message) && !(flags & MessageFlags.HasThread),

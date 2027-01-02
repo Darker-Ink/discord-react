@@ -33,6 +33,7 @@ export const DEFAULT_MEDIA_I18N = {
   CLOSE: 'Close',
   ZOOM_IN: 'Zoom In',
   ZOOM_OUT: 'Zoom Out',
+  FORWARD: 'Forward',
   SAVE_IMAGE: 'Save Image',
   SAVE_VIDEO: 'Save Video',
   OPEN_IN_BROWSER: 'Open in Browser',

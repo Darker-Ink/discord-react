@@ -52,11 +52,14 @@ export interface ForwardModalProps extends ModalRenderProps {
   /** Forwards only a part of the message. */
   selection?: ForwardSelection;
 
+  /** Called once it's on its way. */
+  onSent?: () => void;
+
   /** Called when it goes to a single place, to go there. */
   onNavigate?: (channelId: string) => void;
 }
 
-export const ForwardModal = ({ message, destinations, selection, onNavigate, ...props }: ForwardModalProps) => {
+export const ForwardModal = ({ message, destinations, selection, onSent, onNavigate, ...props }: ForwardModalProps) => {
   const origin = useChannel(message.channel_id);
   const [draft, saveDraft] = useDraft(message.channel_id, 'forward');
   const [comment, setComment] = useState(draft);
@@ -74,6 +77,7 @@ export const ForwardModal = ({ message, destinations, selection, onNavigate, ...
       // The rest goes on in the background.
       onReady: (channelIds) => {
         void props.onClose();
+        onSent?.();
 
         if (channelIds.length === 1) {
           onNavigate?.(channelIds[0]);

@@ -32,9 +32,9 @@
 .authorAvatar {
   flex: 0 0 auto;
 }
-.timestamp {
+.author .timestamp {
   color: var(--text-muted);
-  display: inline-block;
+  display: block;
   font-size: 12px;
   height: auto;
   line-height: 16px;

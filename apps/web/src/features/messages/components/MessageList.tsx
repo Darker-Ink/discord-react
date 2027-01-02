@@ -1,6 +1,6 @@
 import { getIgnoredMentions, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { MediaViewerProvider, MessageActionsContext, MessagesWrapper, NewMessagesBar } from 'discord-mana';
+import { MessageActionsContext, MessagesWrapper, NewMessagesBar } from 'discord-mana';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { useChannelAbilities } from '@/features/messages/hooks/useChannelAbilities';
@@ -8,7 +8,6 @@ import { useHistory } from '@/features/messages/hooks/useHistory';
 import { useJump } from '@/features/messages/hooks/useJump';
 import { MessageContext, type MessageContextValue } from '@/features/messages/hooks/useMessageContext';
 import { useMessageScroll } from '@/features/messages/hooks/useMessageScroll';
-import { useViewerOptions } from '@/features/page-menus';
 import { handleJumpToTop } from '@/features/messages/lib/jumpRequests';
 import { registerListEnd } from '@/features/messages/lib/listEnds';
 import { useMessageGroupSpacing } from '@/shared/hooks/useMessageGroupSpacing';
@@ -48,7 +47,6 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   const member = useMember(guildId, userId);
   const settings = useGuildSettings(guildId);
   const name = useChannelName(channel);
-  const viewerOptions = useViewerOptions();
   const channelAbilities = useChannelAbilities(channel);
   const messageGroupSpacing = useMessageGroupSpacing();
   const [, navigate] = useLocation();
@@ -125,7 +123,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   return (
     <MessageContext.Provider value={context}>
       <MessageActionsContext.Provider value={actions}>
-        <MediaViewerProvider moreMenuOptions={viewerOptions}>
+        <>
           <MessagesWrapper
             messageGroupSpacing={messageGroupSpacing}
             newMessagesBar={
@@ -161,7 +159,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
               <MessageStream channel={channel} items={items} jump={jump} unreadDividerRef={attach.unreadDivider} />
             </MessageScroller>
           </MessagesWrapper>
-        </MediaViewerProvider>
+        </>
       </MessageActionsContext.Provider>
     </MessageContext.Provider>
   );
