@@ -1,5 +1,7 @@
-// Only types, apart from `definePlugin`. Anything else would end up in the plugin's own file a second time.
-export { definePlugin, type Plugin, type PatchName, type PluginContext, type PluginManifest } from './plugin';
+// Mostly types. Anything else ends up in the file of every plugin.
+export { app, definePlugin } from './definePlugin';
+
+export type { PatchName, Plugin, PluginContext, PluginManifest } from './plugin';
 
 export type {
   ButtonPlaces,

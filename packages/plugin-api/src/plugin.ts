@@ -95,6 +95,3 @@ export interface Plugin {
 
   stop?: () => void;
 }
-
-/** Use this as the plugin's default export. */
-export const definePlugin = (plugin: Plugin) => plugin;

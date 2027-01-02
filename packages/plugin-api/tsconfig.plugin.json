@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["../../apps/web/src/*"],
+      "@core/*": ["../core/src/*"],
+      "@intl/*": ["../intl/src/*"],
+      "@settings/*": ["../settings/src/*"],
+      "@discord/core": ["../core/src/index.ts"],
+      "@discord/plugin-api": ["./src/index.ts"],
+      "discord-mana": ["../mana/discord-mana/src/index.ts"],
+      "@discord-mana/*": ["../mana/*/src/index.ts"],
+      "react": ["../../apps/web/node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["../../apps/web/node_modules/@types/react/jsx-runtime.d.ts"]
+    }
+  },
+  "include": [
+    "${configDir}/src",
+    "../intl/types",
+    "../mana/types",
+    "../../apps/web/src/types",
+    "../mana/*/src/**/*.d.ts"
+  ]
+}

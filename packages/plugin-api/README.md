@@ -1,91 +1,144 @@
 # Plugins
 
-A plugin is one JavaScript file. Its default export is a plugin made with `definePlugin`. It gets the whole client, so it can do everything the user can.
+A plugin is one JavaScript file. It can change any function, component, hook or constant of the app, and it gets the whole client, so it can do everything the user can. Nobody has to build the app again for it.
 
 ## Making one
 
-Put your plugin in a folder next to this repo, and take the types from here:
+Put a folder next to this repo, which has its packages installed:
 
-```json
-{
-  "type": "module",
-  "dependencies": { "@discord/plugin-api": "link:../inkcord/packages/plugin-api" }
-}
+```
+inkcord/
+my-plugins/
+  tsconfig.json
+  src/
+    RelativeTimes.tsx
 ```
 
-The `tsconfig.json` extends the one of this repo, which has the paths that its types need:
+The `tsconfig.json` only needs one line. It has the types and the paths of the app:
 
 ```json
-{
-  "extends": "../inkcord/tsconfig.base.json",
-  "include": [
-    "src",
-    "../inkcord/packages/intl/types",
-    "../inkcord/packages/mana/types",
-    "../inkcord/packages/mana/*/src/**/*.d.ts"
-  ]
-}
+{ "extends": "../inkcord/packages/plugin-api/tsconfig.plugin.json" }
 ```
+
+This one shows how long ago a message was sent, and has a setting, a button and a command:
 
 ```tsx
-/** @jsxRuntime classic */
-import { definePlugin, type PluginContext } from '@discord/plugin-api';
+import { app, definePlugin } from '@discord/plugin-api';
+import type { MessageTimestampProps } from '@discord-mana/messages';
+import type { ComponentType } from 'react';
 
-let React: PluginContext['React'];
+const HOUR = 3_600_000;
 
-const Hello = ({ name }: { name: string }) => <p>{name} wrote something.</p>;
+const getAge = (time: string | Date) => `${Math.round((Date.now() - new Date(time).getTime()) / HOUR)} hours ago`;
 
 export default definePlugin({
   manifest: {
-    id: 'hello',
-    name: 'Hello',
+    id: 'relative-times',
+    name: 'RelativeTimes',
     version: '1.0.0',
-    description: 'Says who wrote something.',
+    description: 'Shows how long ago a message was sent.',
     authors: ['You'],
   },
 
-  start: (context) => {
-    const { client, mana, defineSettings, toggle, onStop } = context;
-
-    ({ React } = context);
-
+  patches: ({ patch, addButton, addCommand, defineSettings, toggle }) => {
     const settings = defineSettings({
       id: 'general',
       title: 'General',
-      settings: {
-        isLoud: toggle({ label: 'Show a message', default: true }),
-      },
+      settings: { hasButton: toggle({ label: 'Show a button on messages', default: true }) },
     });
 
-    onStop(
-      client.subscribe('MESSAGE_CREATE', ({ author }) => {
-        if (settings.get('isLoud')) {
-          mana.openModal((props) => (
-            <mana.Modal {...props} title="Hello">
-              <Hello name={author.username} />
-            </mana.Modal>
-          ));
-        }
-      }),
+    patch<ComponentType<MessageTimestampProps>>('@mana/messages/Message', 'MessageTimestamp', (Original) => (props) => (
+      <>
+        <Original {...props} /> ({getAge(props.timestamp)})
+      </>
+    ));
+
+    addButton('message', ({ message }) =>
+      settings.get('hasButton')
+        ? {
+            icon: app.mana.ClockIcon,
+            label: 'Copy Age',
+            onClick: () => void navigator.clipboard.writeText(getAge(message.timestamp)),
+          }
+        : null,
     );
+
+    addCommand({
+      name: 'servers',
+      description: 'Says how many servers you have.',
+      run: () => `You're in ${Object.keys(app.client.stores.guilds.getState().guilds).length} servers.`,
+    });
   },
 });
 ```
 
-Build it into one file with any bundler, for example:
+Build every plugin in `src` into a file of its own in `dist`:
 
 ```bash
-esbuild src/index.tsx --bundle --format=esm --outfile=dist/hello.js
+node ../inkcord/packages/plugin-api/build.mjs src dist
 ```
+
+Any other bundler works too. Point `@discord/plugin-api` and `react/jsx-runtime` to the files that [build.mjs](./build.mjs) uses.
+
+## Changing the app
+
+`patch(path, name, create)` replaces something that's at the top level of one of the app's files, exported or not. `create` gets what's there and returns what should be there. Everything that uses it gets the new one.
+
+```ts
+// A constant: messages in a row stay in one group for an hour.
+patch<number>('@/features/messages', 'LONGEST_GAP', () => 3_600_000);
+
+// A function
+patch<(user: User) => string>(
+  '@core/lib/names',
+  'getDisplayName',
+  (original) => (user) => original(user).toUpperCase(),
+);
+```
+
+`patchMethod(target, key, create)` does the same for a property of an object, like `navigator.clipboard` or an action of a store.
+
+| Path                | Where it is                   |
+| ------------------- | ----------------------------- |
+| `@/…`               | `apps/web/src`                |
+| `@core/…`           | `packages/core/src`           |
+| `@settings/…`       | `packages/settings/src`       |
+| `@intl/…`           | `packages/intl/src`           |
+| `@mana/<package>/…` | `packages/mana/<package>/src` |
+
+The path is the file where the thing is made, without its ending, or a folder around it. A folder lasts longer, because files move more often. When a name isn't in its folder anymore but is somewhere else once, the plugin still works and the console says so. Otherwise the plugin gets an error that names what's similar, and the app goes on without it.
+
+### Finding a name
+
+- `findNames('message timestamp')` lists everything with these words in its path or name.
+- `findNameOf(value)` says what a component or function is called. The React developer tools show which component something on the screen is.
+- `get(path, name)` gives what the app has there, to call or show it yourself.
+
+To try them in the console, put them on `window` in a plugin of your own.
+
+## Helpers
+
+These don't need the name of anything, so they're the safest to use.
+
+- `addButton(place, create)`: a button on messages, at the top of a channel or next to the box for writing.
+- `addMenuItems(menu, create)`: items in the menu of a message, person, channel, server and others.
+- `addCommand(command)`: a command that opens with a slash. What it returns is only shown to the user.
+- `addMessageExtra(Component)`: something under the content of messages.
+- `beforeSend(change)`: changes a message before it's sent or edited. Null stops it.
+- `beforeShow(change)`: changes how a message looks for the user. Null hides it.
+- `addStyles(css)`, `defineSettings(group)` and `onStop(cleanup)`.
 
 ## Good to know
 
-- The comment in the first line makes JSX use the `React` from the context. Every file with JSX needs it.
-- Use `React`, `mana` and `core` from the context. Don't import them, or the plugin has a second copy that doesn't work with the app. Types are fine.
-- The user may be logged in already when `start` runs, so look in `client.stores` too and don't only wait for events.
-- Styles and settings go away by themselves when the plugin stops. Give everything else to `onStop`, or clean it up in `stop`.
+- `patches` runs before the app's own code, and the app waits for it, so keep it short. `client`, `core` and `mana` aren't there yet: use them in what you return, not next to it.
+- `start` is optional. It runs when the app is ready, before it shows anything. The user may be logged in already, so look in `client.stores` too and don't only wait for events.
+- Use `app.React`, `app.mana` and `app.core`. Don't import them, or the plugin has a second copy that doesn't work with the app. Types are fine.
+- Everything you add goes away by itself when the plugin stops, and other plugins that changed the same thing keep working. Give what you did without the context to `onStop`.
+- When what you changed throws, the app stops your plugin, shows the error on its card and goes on with its own code.
 - Settings are saved under the `id` of the plugin, so keep that the same between versions.
 
 ## Installing one
 
 Settings > Plugins > Install Plugin, or drop the file on that page. In the desktop app you can also put it in the plugins folder, which that page opens. It runs once you turn it on. After a change, pick Reload in its menu, or install the file again in the browser.
+
+Only add plugins from people you trust. A plugin can read your messages and act as you.
