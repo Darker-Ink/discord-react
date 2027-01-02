@@ -1,3 +1,6 @@
+.mainContainer {
+  margin-block: 2px;
+}
 .mainContainer.compact {
   margin-inline-start: -3.95rem;
   padding-inline-start: 0;
@@ -73,7 +76,7 @@
   margin-inline-end: 4px;
 }
 .usernameContainer .systemTag {
-  margin-inline-end: 2px;
+  margin-inline-end: 4px;
   margin-top: 2px;
 }
 .usernameContainer.compact {

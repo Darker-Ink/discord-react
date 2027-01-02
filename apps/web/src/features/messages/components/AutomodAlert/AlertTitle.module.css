@@ -8,9 +8,3 @@
 .channel {
   display: flex;
 }
-
-/* Quieter than a mention in the text. */
-.channel :global(.channelMention) {
-  background-color: var(--background-base-lower);
-  color: var(--text-muted);
-}

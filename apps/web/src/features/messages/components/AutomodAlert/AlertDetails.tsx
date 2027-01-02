@@ -4,6 +4,7 @@ import { getTimeoutDurations } from '@/features/moderation/lib/timeoutDurations'
 import { describeNameKind } from '@/features/messages/lib/describeNameAlert';
 import type { AutomodAlertInfo } from '@/features/messages/lib/readAutomodAlert';
 import { DotList } from './DotList';
+import styles from './AlertDetails.module.css';
 
 /** Which rule it was, and what it found. */
 export const AlertDetails = ({ alert }: { alert: AutomodAlertInfo }) => {
@@ -11,7 +12,7 @@ export const AlertDetails = ({ alert }: { alert: AutomodAlertInfo }) => {
   const duration = getTimeoutDurations().find(({ value }) => value === timeoutDuration)?.label;
 
   return (
-    <Text tag="div" variant="body-xs/medium" color="text-muted">
+    <Text tag="div" variant="body-xs/medium" color="text-muted" className={styles.details}>
       <DotList gap={8}>
         {keyword && intl.format(t.GUILD_AUTOMOD_POST_TO_CHANNEL_KEYWORD, { keyword })}
         {ruleName && intl.format(t.GUILD_AUTOMOD_POST_TO_CHANNEL_RULE_NAME, { ruleName })}
