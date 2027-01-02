@@ -88,6 +88,9 @@ export const createSavedMessagesStore = (dispatcher: AppDispatcher, stores: Mess
 
       SAVED_MESSAGE_CREATE: (state, saved) => add(state, [saved]),
 
+      // It's the same, but it counts as overdue from now on.
+      REMINDER_DUE: ({ saved }) => ({ saved: { ...saved } }),
+
       SAVED_MESSAGE_DELETE: ({ saved, bookmarkIds }, { message_id: id }) => ({
         saved: omit(saved, id),
         bookmarkIds: omit(bookmarkIds, id),
