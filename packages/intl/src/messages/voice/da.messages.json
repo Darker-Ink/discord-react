@@ -13,6 +13,7 @@
   "CAMERA_ON": "Tænd kameraet",
   "CAMERA_PREVIEW_MENU_ITEM": "Forhåndsvis kamera",
   "CAMERA_PREVIEW_MODAL_HEADER": "Er du oppe i gear til en video-chat?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Du skal give Discord [adgang til dit kamera]({onEnableClick}) for at kunne forhåndsvise.",
   "CAMERA_UNAVAILABLE": "Kamera utilgængeligt",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Skift ikke",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Skift enhed",

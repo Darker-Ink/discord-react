@@ -13,6 +13,7 @@
   "CAMERA_ON": "Slå på kamera",
   "CAMERA_PREVIEW_MENU_ITEM": "Förhandsgranska kamera",
   "CAMERA_PREVIEW_MODAL_HEADER": "Redo att videochatta?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Du måste ge Discord [tillgång till din kamera]({onEnableClick}) för att kunna förhandsgranska.",
   "CAMERA_UNAVAILABLE": "Kamera otillgänglig",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Byt inte",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Byt enhet",

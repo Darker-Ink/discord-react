@@ -13,6 +13,7 @@
   "CAMERA_ON": "Slå på kamera",
   "CAMERA_PREVIEW_MENU_ITEM": "Forhåndsvis kamera",
   "CAMERA_PREVIEW_MODAL_HEADER": "Klar for å videochatte?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Du må gi Discord [tilgang til kameraet ditt]({onEnableClick}) for å kunne forhåndsvise.",
   "CAMERA_UNAVAILABLE": "Kameraet er utilgjengelig",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Ikke bytt",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Bytt enhet",

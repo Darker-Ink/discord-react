@@ -13,6 +13,7 @@
   "CAMERA_ON": "Ενεργοποίηση κάμερας",
   "CAMERA_PREVIEW_MENU_ITEM": "Προεπισκόπηση κάμερας",
   "CAMERA_PREVIEW_MODAL_HEADER": "Όλα έτοιμα για συνομιλία με βίντεο;",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Πρέπει να παραχωρήσεις στο Discord [πρόσβαση στην κάμερά σου]({onEnableClick}) προκειμένου να είσαι σε θέση να κάνεις προεπισκόπηση.",
   "CAMERA_UNAVAILABLE": "Η κάμερα δεν είναι διαθέσιμη",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Να μην γίνει αλλαγή",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Αλλαγή συσκευής",

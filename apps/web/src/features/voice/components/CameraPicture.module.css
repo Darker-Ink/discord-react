@@ -1,0 +1,26 @@
+.frame {
+  width: 430px;
+  max-width: 100%;
+  height: 242px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--background-mod-normal);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* People see themselves like in a mirror. */
+  transform: scaleX(-1);
+}
+
+@media (width <= 520px) {
+  .frame {
+    width: 368px;
+    height: 207px;
+  }
+}

@@ -13,6 +13,7 @@
   "CAMERA_ON": "Включить камеру",
   "CAMERA_PREVIEW_MENU_ITEM": "Предпросмотр камеры",
   "CAMERA_PREVIEW_MODAL_HEADER": "Готовы к видеочату?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Вы должны предоставить Discord [доступ к вашей камере]({onEnableClick}), чтобы использовать предпросмотр.",
   "CAMERA_UNAVAILABLE": "Камера недоступна",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Не переключаться",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Сменить устройство",

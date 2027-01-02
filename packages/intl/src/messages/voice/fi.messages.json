@@ -13,6 +13,7 @@
   "CAMERA_ON": "Kytke kamera päälle",
   "CAMERA_PREVIEW_MENU_ITEM": "Kameran esikatselu",
   "CAMERA_PREVIEW_MODAL_HEADER": "Oletko valmis videokeskusteluun?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Sinun täytyy antaa Discordille [käyttöoikeus kameraasi]({onEnableClick}), jotta voit käyttää esikatselua.",
   "CAMERA_UNAVAILABLE": "Kamera ei saatavilla",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Älä vaihda",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Vaihda laite",

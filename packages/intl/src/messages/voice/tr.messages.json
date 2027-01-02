@@ -13,6 +13,7 @@
   "CAMERA_ON": "Kamerayı Aç",
   "CAMERA_PREVIEW_MENU_ITEM": "Kamera Önizlemesi",
   "CAMERA_PREVIEW_MODAL_HEADER": "Görüntülü sohbete hazır mısın?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Ön izlemek için Discord'a [kameranın erişimini]({onEnableClick}) vermelisin.",
   "CAMERA_UNAVAILABLE": "Kamera Mevcut Değil",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Değiştirme",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Cihazı değiştir",

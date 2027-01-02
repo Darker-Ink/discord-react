@@ -13,6 +13,7 @@
   "CAMERA_ON": "Camera aanzetten",
   "CAMERA_PREVIEW_MENU_ITEM": "Voorproefje camera",
   "CAMERA_PREVIEW_MODAL_HEADER": "Klaar om te videochatten?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Je moet Discord [toegang geven tot je camera]({onEnableClick}) om een voorbeeld te kunnen zien.",
   "CAMERA_UNAVAILABLE": "Camera niet beschikbaar",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Niet overschakelen",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Apparaat overschakelen",

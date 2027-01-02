@@ -13,6 +13,7 @@
   "CAMERA_ON": "Įjungti kamerą",
   "CAMERA_PREVIEW_MENU_ITEM": "Peržiūrėti kamerą",
   "CAMERA_PREVIEW_MODAL_HEADER": "Pasiruošęs (-usi) vaizdo pokalbiui?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Norėdamas peržiūrėti, privalai suteikti Discord prieigą prie [tavo kameros]({onEnableClick}).",
   "CAMERA_UNAVAILABLE": "Kamera Negalima",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Neperjungti",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Perjungti įrenginį",

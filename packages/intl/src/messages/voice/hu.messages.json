@@ -13,6 +13,7 @@
   "CAMERA_ON": "Kamera bekapcsolása",
   "CAMERA_PREVIEW_MENU_ITEM": "Kamera előnézete",
   "CAMERA_PREVIEW_MODAL_HEADER": "Készen állsz a videocsevegésre?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "A Discord az engedélyedet kéri [hozzáférés a kamerádhoz]({onEnableClick}) az előnézethez.",
   "CAMERA_UNAVAILABLE": "A kamera nem elérhető",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Nincs váltás",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Eszköz váltása",

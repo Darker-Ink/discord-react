@@ -13,6 +13,7 @@
   "CAMERA_ON": "Pornește camera",
   "CAMERA_PREVIEW_MENU_ITEM": "Previzualizează camera",
   "CAMERA_PREVIEW_MODAL_HEADER": "Ești gata de chat video?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Trebuie să permiți ca Discord să îți [acceseze camera]({onEnableClick}) pentru a putea să previzualizezi.",
   "CAMERA_UNAVAILABLE": "Cameră indisponibilă",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Nu schimba",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Schimbă dispozitivul",

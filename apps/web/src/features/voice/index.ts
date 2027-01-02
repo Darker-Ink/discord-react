@@ -22,6 +22,7 @@ export { openVoiceChat } from './lib/openVoiceChat';
 export { useHasVideo } from './hooks/useHasVideo';
 export { useVideoLimit } from './hooks/useVideoLimit';
 export { useCameraPreview } from './hooks/useCameraPreview';
+export { useIsDeviceAllowed } from './hooks/useIsDeviceAllowed';
 export { renderCameraPreviewItem } from './lib/renderCameraPreviewItem';
 export { startSuggestingDevices } from './lib/suggestDevices';
 export { startWatchingFullStreams } from './lib/watchFullStreams';

@@ -13,6 +13,7 @@
   "CAMERA_ON": "Activar cámara",
   "CAMERA_PREVIEW_MENU_ITEM": "Vista previa de cámara",
   "CAMERA_PREVIEW_MODAL_HEADER": "¿Listo para un chat de vídeo?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Debes conceder [acceso a tu cámara]({onEnableClick}) a Discord para poder generar una vista previa.",
   "CAMERA_UNAVAILABLE": "Cámara no disponible",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "No cambiar",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Cambiar dispositivo",

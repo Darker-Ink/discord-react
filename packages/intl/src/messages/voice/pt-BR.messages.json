@@ -13,6 +13,7 @@
   "CAMERA_ON": "Ativar câmera",
   "CAMERA_PREVIEW_MENU_ITEM": "Prévia da câmera",
   "CAMERA_PREVIEW_MODAL_HEADER": "Vamos ligar a câmera?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Você deve conceder ao Discord [acesso à sua câmera]({onEnableClick}) para poder ver a prévia.",
   "CAMERA_UNAVAILABLE": "Câmera indisponível",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Não altere",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Alterar dispositivo",

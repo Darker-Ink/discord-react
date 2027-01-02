@@ -2,7 +2,7 @@ import { applyInputProfile } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { InlineNotice, Stack } from 'discord-mana';
 import { useMicrophoneLevel } from '@/features/settings/pages/voice-and-video/hooks/useMicrophoneLevel';
-import { useIsMicrophoneAllowed } from '@/features/settings/pages/voice-and-video/hooks/useIsMicrophoneAllowed';
+import { useIsDeviceAllowed } from '@/features/voice';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { client } from '@/shared/lib/client';
 import { AutomaticSensitivity } from './AutomaticSensitivity';
@@ -21,7 +21,7 @@ const allow = async () => {
 
 /** From when on others hear the user. */
 export const InputSensitivity = () => {
-  const isAllowed = useIsMicrophoneAllowed();
+  const isAllowed = useIsDeviceAllowed('input');
   const { level, isSpeaking } = useMicrophoneLevel({ isOn: isAllowed, isHeard: false, delay: OPEN_DELAY });
 
   const isDisabled = useClientStore('voiceSettings', ({ settings }) => {

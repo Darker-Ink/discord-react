@@ -13,6 +13,7 @@
   "CAMERA_ON": "Attiva la webcam",
   "CAMERA_PREVIEW_MENU_ITEM": "Anteprima webcam",
   "CAMERA_PREVIEW_MODAL_HEADER": "Pronto a video chattare?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "È necessario concedere l'[accesso della tua webcam]({onEnableClick}) a Discord per vedere l'anteprima.",
   "CAMERA_UNAVAILABLE": "Webcam non disponibile",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Non utilizzare",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Utilizza dispositivo",

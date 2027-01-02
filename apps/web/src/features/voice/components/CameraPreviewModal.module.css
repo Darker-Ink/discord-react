@@ -4,13 +4,6 @@
   gap: 20px;
 }
 
-.camera {
-  width: 100%;
-  height: 242px;
-  border-radius: var(--radius-xs);
-  background: var(--background-base-lower);
-  object-fit: cover;
-
-  /* People see themselves like in a mirror. */
-  transform: scaleX(-1);
+.note {
+  margin-top: 8px;
 }

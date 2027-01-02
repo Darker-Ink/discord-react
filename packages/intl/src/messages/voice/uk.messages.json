@@ -13,6 +13,7 @@
   "CAMERA_ON": "Увімкнути камеру",
   "CAMERA_PREVIEW_MENU_ITEM": "Попередній перегляд камери",
   "CAMERA_PREVIEW_MODAL_HEADER": "Готовий до відеочату?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Щоб мати можливість попереднього перегляду, Discord потребує [дозволу на доступ до вашої камери]({onEnableClick}).",
   "CAMERA_UNAVAILABLE": "Камера недоступна",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Не перемикатися",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Перемкнути пристрій",

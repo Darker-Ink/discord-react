@@ -19,6 +19,8 @@ export default defineMessages({
   CAMERA_ON: 'Turn On Camera',
   CAMERA_PREVIEW_MENU_ITEM: 'Preview Camera',
   CAMERA_PREVIEW_MODAL_HEADER: 'Ready to video chat?',
+  CAMERA_PREVIEW_NEEDS_ACCESS:
+    'You must grant Discord [access to your camera]({onEnableClick}) in order to be able to preview.',
   CAMERA_UNAVAILABLE: 'Camera Unavailable',
   CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON: "Don't Switch",
   CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON: 'Switch Device',

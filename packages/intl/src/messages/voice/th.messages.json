@@ -13,6 +13,7 @@
   "CAMERA_ON": "เปิดกล้อง",
   "CAMERA_PREVIEW_MENU_ITEM": "แสดงตัวอย่างกล้อง",
   "CAMERA_PREVIEW_MODAL_HEADER": "พร้อมที่จะวิดีโอแชทแล้วหรือยัง",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "คุณต้องอนุญาตให้ Discord [เข้าถึงกล้องได้]({onEnableClick})จึงจะมีสิทธิ์ดูการแสดงตัวอย่าง",
   "CAMERA_UNAVAILABLE": "ไม่สามารถใช้งานกล้อง",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "อย่าเปลี่ยน",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "เปลี่ยนอุปกรณ์",

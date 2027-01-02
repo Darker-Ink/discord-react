@@ -21,6 +21,11 @@ export const useCameraPreview = () => {
       } else if (ref.current) {
         ref.current.srcObject = preview?.stream ?? null;
       }
+
+      // Their names are only known once the user allowed one.
+      if (preview) {
+        await client.voice.loadDevices();
+      }
     };
 
     void open();

@@ -13,6 +13,7 @@
   "CAMERA_ON": "Bật Máy Ảnh",
   "CAMERA_PREVIEW_MENU_ITEM": "Xem Trước Camera",
   "CAMERA_PREVIEW_MODAL_HEADER": "Bạn đã sẵn sàng để trò chuyện video chưa?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Bạn phải cấp quyền cho Discord [truy cập vào camera]({onEnableClick}) để có thể xem trước.",
   "CAMERA_UNAVAILABLE": "Máy Ảnh Không Khả Dụng",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Không Đổi",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Đổi Thiết Bị",

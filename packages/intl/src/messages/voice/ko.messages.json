@@ -13,6 +13,7 @@
   "CAMERA_ON": "카메라 켜기",
   "CAMERA_PREVIEW_MENU_ITEM": "카메라 미리 보기",
   "CAMERA_PREVIEW_MODAL_HEADER": "영상 채팅할 준비가 되셨나요?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "미리 보기를 활성화하려면 Discord의 [카메라 액세스]({onEnableClick})를 허용해 주세요.",
   "CAMERA_UNAVAILABLE": "카메라 사용 불가능",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "바꾸지 않기",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "장치 바꾸기",

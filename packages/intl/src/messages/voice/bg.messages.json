@@ -13,6 +13,7 @@
   "CAMERA_ON": "Включи камерата",
   "CAMERA_PREVIEW_MENU_ITEM": "Визуализация на камерата",
   "CAMERA_PREVIEW_MODAL_HEADER": "Готов ли си за видео чат?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Трябва да дадеш на Discord [достъп до твоята камера]({onEnableClick}), за да можеш да визуализираш.",
   "CAMERA_UNAVAILABLE": "Камерата не е достъпна",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Не превключвай",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Превключи устройството",

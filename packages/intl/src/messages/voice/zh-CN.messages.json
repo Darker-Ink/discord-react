@@ -13,6 +13,7 @@
   "CAMERA_ON": "打开相机",
   "CAMERA_PREVIEW_MENU_ITEM": "预览相机",
   "CAMERA_PREVIEW_MODAL_HEADER": "准备好进行视频聊天了吗？",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "您必须授权 Discord [访问摄像头]({onEnableClick})才能预览。",
   "CAMERA_UNAVAILABLE": "相机不可用",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "不要切换",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "切换设备",

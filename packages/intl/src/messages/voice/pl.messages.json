@@ -13,6 +13,7 @@
   "CAMERA_ON": "Włącz kamerę",
   "CAMERA_PREVIEW_MENU_ITEM": "Podgląd kamery",
   "CAMERA_PREVIEW_MODAL_HEADER": "Gotów na czat wideo?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Musisz przyznać dostęp Discordowi [do swojej kamerki]({onEnableClick}), aby móc zobaczyć podgląd.",
   "CAMERA_UNAVAILABLE": "Kamera jest niedostępna",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Nie przełączaj",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Przełącz urządzenie",

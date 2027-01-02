@@ -13,6 +13,7 @@
   "CAMERA_ON": "カメラをオン",
   "CAMERA_PREVIEW_MENU_ITEM": "カメラのプレビュー",
   "CAMERA_PREVIEW_MODAL_HEADER": "ビデオチャットの準備はよろしいですか？",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "プレビューを利用するために、Discordに[カメラのアクセスを許可]({onEnableClick})してください。",
   "CAMERA_UNAVAILABLE": "カメラを利用できません",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "切り替えない",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "デバイスを切り替える",

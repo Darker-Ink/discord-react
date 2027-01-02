@@ -1,14 +1,17 @@
 import { intl, t } from '@discord/i18n';
-import { Checkbox, Modal, type ModalRenderProps } from 'discord-mana';
-import { useCameraPreview } from '@/features/voice/hooks/useCameraPreview';
+import { Checkbox, Modal, Text, type ModalRenderProps } from 'discord-mana';
+import { useState } from 'react';
+import { useIsDeviceAllowed } from '@/features/voice/hooks/useIsDeviceAllowed';
 import { useAccountSetting } from '@/shared/hooks/useAccountSetting';
 import { client } from '@/shared/lib/client';
+import { CameraPicture } from './CameraPicture';
 import styles from './CameraPreviewModal.module.css';
 import { CameraSelect } from './DeviceSelects';
 
 /** What others would see, before the user turns their camera on. */
 export const CameraPreviewModal = (modalProps: ModalRenderProps) => {
-  const ref = useCameraPreview();
+  const isAllowed = useIsDeviceAllowed('camera');
+  const [attempt, setAttempt] = useState(0);
   const isAlwaysShown = useAccountSetting('alwaysPreviewVideo');
 
   return (
@@ -36,7 +39,14 @@ export const CameraPreviewModal = (modalProps: ModalRenderProps) => {
       ]}
     >
       <div className={styles.content}>
-        <video ref={ref} className={styles.camera} autoPlay playsInline muted />
+        <CameraPicture key={attempt} />
+
+        {!isAllowed && (
+          <Text className={styles.note} variant="body-sm/normal" color="interactive-text-default">
+            {intl.format(t.CAMERA_PREVIEW_NEEDS_ACCESS, { onEnableClick: () => setAttempt(attempt + 1) })}
+          </Text>
+        )}
+
         <CameraSelect isLabelHidden />
       </div>
     </Modal>

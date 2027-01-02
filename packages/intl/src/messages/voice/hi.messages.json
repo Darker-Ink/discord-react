@@ -13,6 +13,7 @@
   "CAMERA_ON": "कैमरा को ऑन करें",
   "CAMERA_PREVIEW_MENU_ITEM": "कैमरे का प्रीव्यू देखें",
   "CAMERA_PREVIEW_MODAL_HEADER": "वीडियो चैट के लिए तैयार हैं?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "प्रीव्यू देखने के लिए आपको Discord को [अपने कैमरे का ऐक्सेस]({onEnableClick}) देना होगा.",
   "CAMERA_UNAVAILABLE": "कैमरा उपलब्ध नहीं है",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "स्विच न करें",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "डिवाइस स्विच करें",

@@ -13,6 +13,7 @@
   "CAMERA_ON": "Zapnout kameru",
   "CAMERA_PREVIEW_MENU_ITEM": "Náhled kamery",
   "CAMERA_PREVIEW_MODAL_HEADER": "Připraven/a na video chat?",
+  "CAMERA_PREVIEW_NEEDS_ACCESS": "Pro možnost náhledu musíš Discordu povolit [přístup k tvé kameře]({onEnableClick}).",
   "CAMERA_UNAVAILABLE": "Kamera není k dispozici",
   "CONNECTED_DEVICE_DETECTED_CANCEL_BUTTON": "Nepřepínat",
   "CONNECTED_DEVICE_DETECTED_CONFIRM_BUTTON": "Přepnout zařízení",
