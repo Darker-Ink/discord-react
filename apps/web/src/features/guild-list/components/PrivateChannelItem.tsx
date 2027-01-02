@@ -17,6 +17,7 @@ import { getPrivateChannelName } from '@/shared/lib/names';
 import { getChannelPath } from '@/shared/lib/routes';
 import { ListItem } from './ListItem';
 import styles from './PrivateChannelItem.module.css';
+import { PrivateChannelTooltip } from './PrivateChannelTooltip';
 
 const ICON_SIZE = 40;
 
@@ -58,7 +59,7 @@ export const PrivateChannelItem = ({ channel, isSelected }: PrivateChannelItemPr
         isSelected={isSelected}
         isHovered={isHovered}
         mentionCount={messageCount}
-        tooltip={name}
+        tooltip={<PrivateChannelTooltip channelId={channel.id} name={name} />}
       >
         <BlobMask
           rounded
