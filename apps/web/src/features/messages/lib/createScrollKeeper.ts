@@ -40,6 +40,9 @@ interface ScrollKeeperOptions {
   onArrive: () => void;
 }
 
+/** How far under the middle a message goes, as Discord has it. */
+const MIDDLE_OFFSET = 8;
+
 const getTop = (element: Element) => element.getBoundingClientRect().top;
 
 /** The first child that's in view or under it. They're from top to bottom, so half can be skipped every time. */
@@ -253,7 +256,7 @@ export const createScrollKeeper = ({ elements, isMessage, onEndChange, onArrive 
 
         // The start of something tall is more useful than its middle.
         return align === 'middle'
-          ? Math.min(top - (node.offsetHeight - (bottom - top)) / 2, top - padding)
+          ? Math.min(top - (node.offsetHeight - (bottom - top)) / 2 - MIDDLE_OFFSET, top - padding)
           : top - padding;
       }, isAnimated);
     },
