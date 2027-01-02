@@ -5,6 +5,7 @@ import { HeaderBar } from 'discord-mana';
 import { ChannelTitle } from './ChannelTitle';
 import { ChannelToolbar } from './ChannelToolbar';
 import { ChannelTopic } from './ChannelTopic';
+import { FollowButton } from './FollowButton';
 
 interface ChannelHeaderProps {
   channel: Channel;
@@ -29,6 +30,7 @@ export const ChannelHeader = ({ channel, isInCall = false, stream = null }: Chan
     >
       <ChannelTitle channel={channel} />
       {hasTopic && channel.topic && <ChannelTopic channel={channel} topic={channel.topic} />}
+      <FollowButton channel={channel} />
     </HeaderBar>
   );
 };

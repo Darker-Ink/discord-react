@@ -66,11 +66,14 @@ interface MessageInputProps {
   isInPanel?: boolean;
   isDisabled: boolean;
 
+  /** It's disabled because the user has to join the server first. */
+  isForMembers?: boolean;
+
   /** The user tried to send something while slow mode doesn't allow it. */
   onTooEarly: () => void;
 }
 
-export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: MessageInputProps) => {
+export const MessageInput = ({ channel, isInPanel, isDisabled, isForMembers, onTooEarly }: MessageInputProps) => {
   const { id } = channel;
   const containerRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<ChannelTextAreaHandle>(null);
@@ -292,6 +295,7 @@ export const MessageInput = ({ channel, isInPanel, isDisabled, onTooEarly }: Mes
         channelId={id}
         value={draft}
         placeholder={placeholder}
+        disabledPlaceholder={isForMembers ? placeholder : undefined}
         disabled={isDisabled}
         maxCharacterCount={limit}
         resolvers={resolvers}

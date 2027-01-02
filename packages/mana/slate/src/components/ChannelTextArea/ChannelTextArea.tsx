@@ -182,6 +182,8 @@ export interface ChannelTextAreaProps {
   rules?: MarkdownRules;
   highlightCode?: (code: string, lang: string) => CodeHighlightSpan[][] | null;
   placeholder?: string;
+  /** Shown while it's disabled, in place of the text about missing permissions. */
+  disabledPlaceholder?: string;
   accessibilityLabel?: string;
   disabled?: boolean;
   /** Keeps showing the text when disabled (otherwise a disabled input is empty with a permission notice). */
@@ -268,6 +270,7 @@ export const ChannelTextArea = ({
   rules,
   highlightCode,
   placeholder,
+  disabledPlaceholder,
   accessibilityLabel,
   disabled = false,
   showValueWhenDisabled = false,
@@ -583,7 +586,7 @@ export const ChannelTextArea = ({
   const placeholderText = disabled
     ? showValueWhenDisabled
       ? ''
-      : text.NO_SEND_MESSAGES_PERMISSION_PLACEHOLDER
+      : (disabledPlaceholder ?? text.NO_SEND_MESSAGES_PERMISSION_PLACEHOLDER)
     : placeholder;
 
   return (

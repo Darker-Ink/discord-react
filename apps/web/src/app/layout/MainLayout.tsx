@@ -10,6 +10,7 @@ import { GuildList } from '@/features/guild-list';
 import { ViewedRolesBar } from '@/features/server-settings';
 import { ListenAlongBar, SpotifyPausedNotice } from '@/features/spotify';
 import { ONBOARDING_PAGE } from '@/features/onboarding';
+import { PendingMemberBar, PreviewBar, useLeavingPreviews } from '@/features/previews';
 import { RejoinNotice, VoicePanel } from '@/features/voice';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
 import { DISCOVERY_ROUTE } from '@/shared/lib/routes';
@@ -30,6 +31,7 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
   const panelsRef = usePanelsHeight();
 
   useQuickSwitcherShortcut();
+  useLeavingPreviews(guildId);
 
   return (
     <LayoutGrid>
@@ -40,6 +42,8 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
       </div>
 
       <div className={styles.notices}>
+        <PreviewBar guildId={guildId} />
+        {!isOnboarding && <PendingMemberBar guildId={guildId} />}
         <RejoinNotice />
         <SpotifyPausedNotice />
         <ViewedRolesBar guildId={guildId} />

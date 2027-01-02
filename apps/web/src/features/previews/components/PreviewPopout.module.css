@@ -1,0 +1,25 @@
+.popout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-inline-start: var(--space-8);
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--background-surface-high);
+  box-shadow: var(--elevation-high), var(--elevation-stroke);
+}
+
+.image {
+  width: 64px;
+  height: 64px;
+}
+
+.content {
+  max-width: 320px;
+}
+
+.buttons {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+}

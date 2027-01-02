@@ -3,6 +3,8 @@ import { defineMessages } from '@discord/intl';
 export const meta = { translationsPath: './discovery' };
 
 export default defineMessages({
+  FOLLOW_NEWS_CHAT_INPUT_MESSAGE: "Follow to get this channel's updates in your own server.",
+  FOLLOW_NEWS_CHAT_INPUT_SUBTITLE: 'Over {count} other people are also following.',
   GLOBAL_DISCOVERY_SERVERS_A11Y_VIEW_SERVER: 'View server',
   GLOBAL_DISCOVERY_SERVERS_EDUCATION_CATEGORY: 'Education',
   GLOBAL_DISCOVERY_SERVERS_EDUCATION_DESCRIPTION: 'Connect with students, teachers, and learning centers.',
@@ -56,6 +58,14 @@ export default defineMessages({
   LURKER_MODE_POPOUT_SUCCESS_BUTTON: "Let's go!",
   LURKER_MODE_POPOUT_SUCCESS_HEADER: "You're now a member of {guild}!",
   LURKER_MODE_POPOUT_UPSELL_BODY: 'You have to join the community first before you can interact.',
+  MEMBER_VERIFICATION_APPLICATION_CONFIRMATION_SUBTITLE: "You'll get notified when there's an update.",
+  MEMBER_VERIFICATION_APPLICATION_CONFIRMATION_TITLE: 'Your application to join the server is awaiting review.',
+  MEMBER_VERIFICATION_CANCEL_APPLICATION: 'Withdraw Application',
+  MEMBER_VERIFICATION_CANCEL_APPLICATION_SUBTITLE: 'If you want to join in the future, you’ll have to apply again.',
+  MEMBER_VERIFICATION_LEARN_MORE: 'Learn more',
+  MEMBER_VERIFICATION_NOTICE_CTA: 'Complete',
+  MEMBER_VERIFICATION_NOTICE_TEXT: 'You must complete a few more steps before you can start talking in this server.',
+  MEMBER_VERIFICATION_REJECTED_TITLE: 'Your application to join the server has been rejected.',
   MOBILE_HUB_EMAIL_CONNECTION_SIDEBAR_DESCRIPTION_2: 'Hubs are not affiliated with or managed by schools.',
   MOBILE_HUB_EMAIL_CONNECTION_SIDEBAR_DESCRIPTION_4:
     'Servers listed in the school’s Student Hub are run by students. Users do not need to be a member of a Student Hub to be invited to join a server listed there.',

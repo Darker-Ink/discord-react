@@ -1,4 +1,4 @@
-import { getGuildPermissions } from '@discord/core';
+import { getGuildPermissions, isLurking } from '@discord/core';
 import { useMemo } from 'react';
 import { useIsLosingPerks } from '@/features/boosts';
 import { useGuideAccess } from '@/features/server-guide/hooks/useGuideAccess';
@@ -33,6 +33,7 @@ export const useShortcuts = (guildId: string) => {
       hasGuide,
       eventCount,
       isLosingPerks,
+      isPreviewing: isLurking(guild, member),
       can: (permission) => Boolean(permissions & permission),
     });
   }, [guild, settings, userId, member, hasGuide, eventCount, isLosingPerks]);

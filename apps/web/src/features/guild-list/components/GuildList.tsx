@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { useRoute } from 'wouter';
 import { useListKeys } from '@/features/guild-list/hooks/useListKeys';
 import { useScrollToSelected } from '@/features/guild-list/hooks/useScrollToSelected';
+import { useVisitedGuildIds } from '@/features/guild-list/hooks/useVisitedGuildIds';
 import { dragHandlers } from '@/features/guild-list/lib/dragHandlers';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
@@ -21,6 +22,8 @@ export const GuildList = () => {
   const { guildId, channelId } = useCurrentRoute();
   const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
   const entries = useClientStore('guildList', (state) => state.entries);
+  const visitedIds = useVisitedGuildIds();
+  const memberEntries = visitedIds.length === 0 ? entries : entries.filter(({ id }) => !visitedIds.includes(id));
   const scrollerRef = useRef<HTMLDivElement>(null);
   const navigator = useListKeys(scrollerRef);
 
@@ -33,10 +36,15 @@ export const GuildList = () => {
           <div className={styles.items} {...dragHandlers}>
             <HomeButton isSelected={guildId === null && !isDiscovering} />
             <UnreadPrivateChannels selectedId={channelId} />
+
+            {visitedIds.map((id) => (
+              <GuildItem key={id} guildId={id} isSelected={id === guildId} />
+            ))}
+
             <hr className={styles.separator} />
 
             <ul className={styles.items} aria-label={intl.string(t.SERVERS)}>
-              {entries.map((entry) => (
+              {memberEntries.map((entry) => (
                 <li key={entry.id}>
                   {entry.type === 'folder' ? (
                     <FolderItem

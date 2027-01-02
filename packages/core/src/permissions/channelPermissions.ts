@@ -88,6 +88,13 @@ export const canViewChannel = (
   return Boolean(getChannelPermissions(guild, channel, member, userId, options) & Permissions.ViewChannel);
 };
 
+/** Whether someone who just joined has it, without any role. */
+export const canEveryone = (guild: Guild, channel: Channel, permission: bigint) => {
+  const member = { roles: [] } as unknown as Member;
+
+  return (calculate(channel.permission_overwrites ?? [], { guild, member, userId: '' }) & permission) === permission;
+};
+
 /** Channels that not everyone can see, or join, get a lock on their icon. */
 export const isRestricted = (guild: Guild, channel: Channel) => {
   const everyone = channel.permission_overwrites?.find(({ id }) => id === guild.id);

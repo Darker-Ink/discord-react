@@ -3,6 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { showToast } from 'discord-mana';
 import { getServerLimit } from '@/features/invites/lib/serverLimit';
 import { onboardNewMember } from '@/features/onboarding/lib/onboardMember';
+import { greetIn } from '@/features/previews/lib/joined';
 import { client } from '@/shared/lib/client';
 import { getGuild } from '@/shared/lib/guildData';
 import { openServer } from '@/shared/lib/openServer';
@@ -58,7 +59,9 @@ export const joinServer = async (guildId: string, source?: string) => {
 
     if (joined?.show_verification_form || (await onboardNewMember(guildId)) !== 'left') {
       // From looking around they stay where they are.
-      if (!isVisiting) {
+      if (isVisiting) {
+        greetIn(guildId);
+      } else {
         await openServer(guildId);
       }
     }

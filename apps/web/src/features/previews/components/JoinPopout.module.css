@@ -1,0 +1,11 @@
+.cancel {
+  color: var(--interactive-text-default);
+}
+
+.cancel:hover {
+  color: var(--interactive-text-hover);
+}
+
+.cancel:active {
+  color: var(--interactive-text-active);
+}

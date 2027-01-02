@@ -1,0 +1,38 @@
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 40px;
+  padding: 0 8px;
+  border: solid var(--app-frame-border);
+  border-width: 1px 0 0;
+  background-color: var(--brand-600);
+  color: var(--white);
+}
+
+.button {
+  height: fit-content;
+  padding: 4px 8px;
+  border-color: var(--white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.button:hover {
+  background-color: var(--brand-530);
+}
+
+.back {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 8px;
+  height: 24px;
+  margin: auto;
+}
+
+.backLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

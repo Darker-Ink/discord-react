@@ -11,6 +11,8 @@
   "HUB_EMAIL_CONNECTION_JOIN_CARD_DESCRIPTION": "Meet classmates from your school, discover communities and share your servers, all in one place.",
   "HUB_EMAIL_CONNECTION_JOIN_HEADER": "Find study groups, clubs and friends in the Student Hub for your school or university!",
   "INSTANT_INVITE_BANNED": "Oops. Looks like you've been banned.",
+  "MEMBER_VERIFICATION_APPLICATION_CONFIRMATION_SUBTITLE": "You'll be notified when there's an update.",
+  "MEMBER_VERIFICATION_CANCEL_APPLICATION_SUBTITLE": "If you want to join in the future, you'll have to apply again.",
   "MOBILE_HUB_EMAIL_CONNECTION_SIDEBAR_DESCRIPTION_2": "Hubs are not affiliated with or managed by schools or universities.",
   "MOBILE_HUB_EMAIL_CONNECTION_SIDEBAR_DESCRIPTION_4": "Servers listed in the school or university's Student Hub are run by students. Users do not need to be a member of a Student Hub to be invited to join a server listed there."
 }
