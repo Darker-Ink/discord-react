@@ -7,4 +7,4 @@ export type { LayerPage, LayerPageGroup, LayerPageLayout } from './lib/layer/typ
 export { closeSettings, openSettings } from './lib/openSettings';
 export { openAgeCheck } from './lib/ageNotices';
 export { openAuthorizedApp } from './lib/openAuthorizedApp';
-export { loadAuthorizations, useAuthorizations } from './lib/authorizations';
+export { deauthorize, loadAuthorizations, useAuthorizations } from './lib/authorizations';

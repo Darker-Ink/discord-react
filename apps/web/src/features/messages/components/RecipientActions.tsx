@@ -8,6 +8,7 @@ import { openFullProfile, ProfileContexts, useProfileData } from '@/features/use
 import { acceptFriend, addFriend, blockUser, declineRequest, removeFriend, unblockUser } from '@/features/users';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { getDisplayName } from '@/shared/lib/names';
+import { AppActions } from './AppActions';
 import styles from './RecipientActions.module.css';
 
 interface MutualServersProps {
@@ -102,7 +103,7 @@ const StartActions = ({ channel, user }: ActionsProps) => {
   const isRecipientBlocked = useClientStore('relationships', (state) => isBlocked(state, id));
 
   if (user.bot) {
-    return null;
+    return <AppActions channel={channel} user={user} />;
   }
 
   if (relationship === RelationshipType.IncomingRequest) {
@@ -136,7 +137,7 @@ export const RecipientActions = ({ channel, user }: ActionsProps) => {
   return (
     <div className={clsx(styles.start, hasFriendRequest && styles.stacked)}>
       <ProfileContexts user={user} guildId={null}>
-        <MutualServers user={user} hasDivider={!hasFriendRequest && (isMessageRequest || !user.bot)} />
+        <MutualServers user={user} hasDivider={!hasFriendRequest} />
       </ProfileContexts>
 
       {isMessageRequest ? (

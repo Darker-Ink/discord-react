@@ -43,3 +43,13 @@ export const deauthorizeAppConfirm = defineConfirm(({ application, scopes, onCon
     ),
   };
 });
+
+/** The shorter question at the start of an app's DM. */
+export const removeAppConfirm = defineConfirm(
+  ({ application, onConfirm }: Pick<DeauthorizeProps, 'application' | 'onConfirm'>) => ({
+    title: intl.string(t.DEAUTHORIZE_APP),
+    subtitle: intl.formatToPlainString(t.DELETE_APP_CONFIRM_MSG_V2, { applicationName: application.name }),
+    confirmText: intl.string(t.DEAUTHORIZE),
+    onConfirm,
+  }),
+);

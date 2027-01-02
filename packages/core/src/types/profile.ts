@@ -51,5 +51,8 @@ export interface Profile {
   /** Only on the profiles of others. */
   profile_read_state?: ProfileReadState | null;
 
+  /** Only on the profiles of apps. */
+  application?: { id: string };
+
   [name: string]: unknown;
 }

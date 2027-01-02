@@ -7,7 +7,7 @@ import {
   ownsTeams,
   phoneVerified,
 } from './lib/accountConfirms';
-import { deauthorizeAppConfirm } from './lib/deauthorizeApp';
+import { deauthorizeAppConfirm, removeAppConfirm } from './lib/deauthorizeApp';
 import * as imageModals from './lib/imageModals';
 import {
   confirmPassword,
@@ -52,6 +52,7 @@ export const accountModals = {
 
   logOut: logOutConfirm,
   deauthorizeApp: deauthorizeAppConfirm,
+  removeApp: removeAppConfirm,
 
   directMessagesDefault: defineModal(() =>
     import('./components/question/ServerDefaultModals').then((module) => module.DirectMessagesDefaultModal),
