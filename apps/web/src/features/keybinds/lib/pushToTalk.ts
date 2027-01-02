@@ -20,8 +20,14 @@ const getKeybinds = (wanted: string) =>
 const getTalkShortcuts = () => {
   const { pushToTalkKeys } = client.stores.voiceSettings.getState().settings;
 
-  return getInputMode() === 'push-to-talk' ? [pushToTalkKeys, ...getKeybinds('push-to-talk')] : [];
+  return getInputMode() === 'push-to-talk'
+    ? [pushToTalkKeys, ...getKeybinds('push-to-talk'), ...getKeybinds('push-to-talk-priority')]
+    : [];
 };
+
+/** Makes others quieter. Who talks without a key has another one for it. */
+const getPriorityShortcuts = () =>
+  getKeybinds(getInputMode() === 'push-to-talk' ? 'push-to-talk-priority' : 'vad-priority');
 
 /** It's for who talks without a key. */
 const getMuteShortcuts = () => (getInputMode() === 'voice-activity' ? getKeybinds('push-to-mute') : []);
@@ -105,6 +111,7 @@ const createHold = (name: string, getShortcuts: () => string[][], onChange: (isH
 export const startPushToTalk = () => {
   const holds = [
     createHold('talk', getTalkShortcuts, talk),
+    createHold('priority', getPriorityShortcuts, client.voice.setPriorityActive),
     createHold('mute', getMuteShortcuts, client.voice.setPushToMuteActive),
   ];
 

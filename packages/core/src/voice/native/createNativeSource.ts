@@ -9,6 +9,9 @@ export interface NativeSourceState {
   /** For push to talk. */
   isKeyHeld: boolean;
 
+  /** For priority speaker: others get quieter. */
+  isPriorityKeyHeld: boolean;
+
   /** When the microphone is heard, see `getInputOptions`. */
   input: NativeOptions;
 

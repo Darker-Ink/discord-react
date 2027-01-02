@@ -14,6 +14,7 @@ import { PICKED_SOURCE, type NativeVoice } from './types';
 const NOTHING: NativeSourceState = {
   isMuted: true,
   isKeyHeld: false,
+  isPriorityKeyHeld: false,
   input: SCREEN_INPUT_OPTIONS,
   isVideoOn: false,
   format: CAMERA_FORMAT,

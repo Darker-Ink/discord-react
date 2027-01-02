@@ -14,6 +14,9 @@ export interface KeybindAction {
   label: PlainMessage;
   description?: PlainMessage;
 
+  /** Does nothing while another app is in front. */
+  isForFront?: boolean;
+
   /** What the client can't do yet has none. */
   onPress?: (keybind: Keybind) => void;
 }
@@ -110,6 +113,7 @@ export const KEYBIND_ACTIONS: KeybindAction[] = [
     id: 'navigate-back',
     label: t.KEYBIND_NAVIGATE_BACK,
     description: t.KEYBIND_DESCRIPTION_NAVIGATE_BACK,
+    isForFront: true,
     onPress: () => history.back(),
   },
 
@@ -117,10 +121,11 @@ export const KEYBIND_ACTIONS: KeybindAction[] = [
     id: 'navigate-forward',
     label: t.KEYBIND_NAVIGATE_FORWARD,
     description: t.KEYBIND_DESCRIPTION_NAVIGATE_FORWARD,
+    isForFront: true,
     onPress: () => history.forward(),
   },
 
-  { id: 'toggle-quickswitcher', label: t.KEYBIND_TOGGLE_QUICKSWITCHER, onPress: toggleQuickSwitcher },
+  { id: 'toggle-quickswitcher', label: t.KEYBIND_TOGGLE_QUICKSWITCHER, isForFront: true, onPress: toggleQuickSwitcher },
 
   {
     id: 'switch-to-voice-channel',
@@ -134,6 +139,9 @@ export const KEYBIND_ACTIONS: KeybindAction[] = [
     onPress: () => client.voice.leave(),
   },
 ];
+
+/** If it works while another app is in front too. */
+export const isGlobal = (keybind: Keybind) => !KEYBIND_ACTIONS.find(({ id }) => id === keybind.action)?.isForFront;
 
 export const runKeybind = (keybind: Keybind) =>
   KEYBIND_ACTIONS.find(({ id }) => id === keybind.action)?.onPress?.(keybind);

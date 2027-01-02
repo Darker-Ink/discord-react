@@ -19,6 +19,9 @@ export interface Microphone {
 
   /** For push to talk. */
   setKeyHeld: (isHeld: boolean) => void;
+
+  /** Others get quieter while this is on. Only the desktop app can do it. */
+  setPriorityKeyHeld?: (isHeld: boolean) => void;
 }
 
 /** A camera or capture card that's shared like a screen. */

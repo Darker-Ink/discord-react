@@ -1,5 +1,5 @@
 import { keybinds, type Keybind } from '@discord/settings';
-import { runKeybind, UNASSIGNED } from './actions';
+import { isGlobal, runKeybind, UNASSIGNED } from './actions';
 import { isBuiltInShortcut } from './conflicts';
 import { setGlobalShortcuts } from './globalShortcuts';
 import { watchPressedKeys } from './pressedKeys';
@@ -56,7 +56,10 @@ const onGlobalPress = (id: string) => {
 
 const updateGlobalShortcuts = () => {
   setGlobalShortcuts('keybinds', {
-    shortcuts: getActive().map(({ id, shortcut }) => ({ id, keys: shortcut })),
+    shortcuts: getActive()
+      .filter(isGlobal)
+      .map(({ id, shortcut }) => ({ id, keys: shortcut })),
+
     isAlways: false,
     onChange: (id, isPressed) => isPressed && onGlobalPress(id),
   });

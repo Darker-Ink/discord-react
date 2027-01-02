@@ -170,8 +170,11 @@ export const createNativeConnection = (
       connection.setTransportOptions(state.input);
     }
 
-    if (state.isKeyHeld !== (old?.isKeyHeld ?? false)) {
-      connection.setPTTActive(state.isKeyHeld, false, false);
+    const hadKey = old?.isKeyHeld ?? false;
+    const hadPriorityKey = old?.isPriorityKeyHeld ?? false;
+
+    if (state.isKeyHeld !== hadKey || state.isPriorityKeyHeld !== hadPriorityKey) {
+      connection.setPTTActive(state.isKeyHeld, state.isPriorityKeyHeld, false);
     }
 
     if (state.format !== old?.format) {

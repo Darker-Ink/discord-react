@@ -38,6 +38,7 @@ export const createNativeMicrophone = (context: ActionContext, voice: NativeVoic
   const source = createNativeSource({
     isMuted: isMuted(),
     isKeyHeld: false,
+    isPriorityKeyHeld: false,
     input: getInputOptions(getSettings()),
     isVideoOn: false,
     format: CAMERA_FORMAT,
@@ -167,6 +168,7 @@ export const createNativeMicrophone = (context: ActionContext, voice: NativeVoic
     },
 
     setKeyHeld: (isKeyHeld) => source.set({ isKeyHeld }),
+    setPriorityKeyHeld: (isPriorityKeyHeld) => source.set({ isPriorityKeyHeld }),
   };
 
   return { source, microphone, updateMute, getSettings };

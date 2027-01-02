@@ -112,6 +112,9 @@ export const createVoiceDeviceActions = (
     /** While the user holds or lets go of their key. */
     setPushToTalkActive: (isActive: boolean) => session?.engine.microphone.setKeyHeld(isActive),
 
+    /** While the user holds or lets go of their key for priority speaker. */
+    setPriorityActive: (isActive: boolean) => session?.engine.microphone.setPriorityKeyHeld?.(isActive),
+
     /** The other way around: others don't hear the user while this is on. */
     setPushToMuteActive: (isActive: boolean) => session?.engine.microphone.setMuteKeyHeld(isActive),
 
