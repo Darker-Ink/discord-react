@@ -11,8 +11,7 @@ const SIZES = {
 
 const SUBTITLE_HEIGHT = 16;
 const TASK_PROGRESS_HEIGHT = 55;
-const BOOST_GOAL_HEIGHT = 57;
-const BOOST_GOAL_MARGIN = 12;
+const BOOST_GOAL_HEIGHT = 55;
 const VOICE_USER_HEIGHT = 32;
 const VOICE_TOGGLE_HEIGHT = 44;
 
@@ -38,7 +37,7 @@ export const getItemHeight = (item: ListItem, density: Density) => {
   }
 
   if (item.type === 'boostGoal') {
-    return BOOST_GOAL_HEIGHT + (item.hasShortcuts ? BOOST_GOAL_MARGIN : 0);
+    return BOOST_GOAL_HEIGHT;
   }
 
   if (item.type === 'title') {

@@ -22,9 +22,6 @@ export interface TaskProgressItem {
 export interface BoostGoalItem {
   type: 'boostGoal';
   id: string;
-
-  /** There are more rows under it. */
-  hasShortcuts: boolean;
 }
 
 export interface RowUnread {

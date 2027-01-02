@@ -35,7 +35,7 @@ const createShortcutItems = (shortcuts: Shortcut[], hasTasks: boolean, hasBoosts
   return [
     { type: 'gap', id: 'shortcuts-gap' },
     ...(hasTasks ? [{ type: 'taskProgress' as const, id: 'task-progress' }] : []),
-    ...(hasBoostGoal ? [{ type: 'boostGoal' as const, id: 'boost-goal', hasShortcuts }] : []),
+    ...(hasBoostGoal ? [{ type: 'boostGoal' as const, id: 'boost-goal' }] : []),
     ...shortcuts.map((shortcut): ShortcutItem => ({ type: 'shortcut', ...shortcut })),
     ...(hasShortcuts ? [{ type: 'divider' as const, id: 'shortcuts-divider' }] : []),
   ];
