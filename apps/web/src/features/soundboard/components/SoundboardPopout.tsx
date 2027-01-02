@@ -1,6 +1,6 @@
 import type { Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Popout } from 'discord-mana';
+import { Dialog, Popout } from 'discord-mana';
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { useOwnAudio } from '@/features/voice/hooks/useOwnAudio';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
@@ -115,7 +115,9 @@ export const SoundboardPopout = ({
           wrap(
             <div onMouseEnter={enter} onMouseLeave={leave} onMouseDown={() => setPinned(true)}>
               {view === 'full' ? (
-                <SoundPicker channel={channel} onOpenVolume={openContextMenu} />
+                <Dialog aria-label={intl.string(t.SOUNDBOARD)}>
+                  <SoundPicker channel={channel} onOpenVolume={openContextMenu} />
+                </Dialog>
               ) : (
                 <QuickSounds channel={channel} onSeeAll={() => open('full', true)} />
               )}
