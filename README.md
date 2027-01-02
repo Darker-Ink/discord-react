@@ -49,23 +49,23 @@ The apps aren't signed, so Windows shows a warning and macOS blocks the first st
 
 **35%, which is 7 of 20 areas.** An area only counts once it looks and works like Discord's, within 5% of the pixels. Most of the others work already and are somewhere between "usable" and "last differences". The checklist is in [PROGRESS.md](PROGRESS.md).
 
-|     | Area                               | What works                                                                | What's left                                                                          |
-| --- | ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| ✅  | **Login**                          | Email, phone, QR code, passkeys, two-factor, register, password reset     |                                                                                      |
-| 🟡  | **Servers and channels**           | Folders, menus, Browse Channels, Server Guide, onboarding                 | Last comparisons with Discord                                                        |
-| 🟡  | **Messages**                       | Reading, sending, editing, replies, files, polls, voice messages, GIFs    | Message Details, the place of the "new messages" line                                |
-| ✅  | **Reactions, emoji, stickers**     | Everything                                                                |                                                                                      |
-| 🟡  | **DMs and friends**                | DMs, groups, requests, friends list                                       | Last comparisons with Discord                                                        |
-| 🟡  | **Threads and forums**             | Threads, forum and media channels, new posts                              | Opened forum posts aren't compared yet                                               |
-| ✅  | **Member list**                    | Everything                                                                |                                                                                      |
-| 🟡  | **Profiles**                       | Popouts, full profile, editor, roles, Mod View                            | Reacting and replying to a status                                                    |
-| ✅  | **Unreads, notifications, search** | Everything                                                                |                                                                                      |
-| 🟡  | **Bots and commands**              | Slash commands with every option type, app launcher, right-click commands | Activities can't be started                                                          |
-| ✅  | **User settings**                  | All pages, in all of Discord's languages                                  | Compact messages and media filters save, but do nothing yet                          |
-| 🟡  | **Server settings**                | Nearly every page, members, bans, boosts                                  | Raid alerts                                                                          |
-| 🟡  | **Themes**                         | Discord's color themes and the editor                                     | Last comparisons with Discord                                                        |
-| ✅  | **Plugins**                        | Import, settings, full access to the client, changing any part of the app |                                                                                      |
-| 🟡  | **Voice and video**                | Calls, stages, camera, screen share, encryption                           | Only tried on a fake voice server so far. Krisp can't work outside Discord's own app |
+|     | Area                               | What works                                                                | What's left                                                                              |
+| --- | ---------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ✅  | **Login**                          | Email, phone, QR code, passkeys, two-factor, register, password reset     |                                                                                          |
+| 🟡  | **Servers and channels**           | Folders, menus, Browse Channels, Server Guide, onboarding                 | Last comparisons with Discord                                                            |
+| 🟡  | **Messages**                       | Reading, sending, editing, replies, files, polls, voice messages, GIFs    | Message Details, the place of the "new messages" line                                    |
+| ✅  | **Reactions, emoji, stickers**     | Everything                                                                |                                                                                          |
+| 🟡  | **DMs and friends**                | DMs, groups, requests, friends list                                       | Last comparisons with Discord                                                            |
+| 🟡  | **Threads and forums**             | Threads, forum and media channels, new posts                              | Opened forum posts aren't compared yet                                                   |
+| ✅  | **Member list**                    | Everything                                                                |                                                                                          |
+| 🟡  | **Profiles**                       | Popouts, full profile, editor, roles, Mod View                            | Reacting and replying to a status                                                        |
+| ✅  | **Unreads, notifications, search** | Everything                                                                |                                                                                          |
+| 🟡  | **Bots and commands**              | Slash commands with every option type, app launcher, right-click commands | Activities can't be started                                                              |
+| ✅  | **User settings**                  | All pages, in all of Discord's languages                                  | Compact messages and media filters save, but do nothing yet                              |
+| 🟡  | **Server settings**                | Nearly every page, members, bans, boosts                                  | Raid alerts                                                                              |
+| 🟡  | **Themes**                         | Discord's color themes and the editor                                     | Last comparisons with Discord                                                            |
+| ✅  | **Plugins**                        | Import, settings, full access to the client, changing any part of the app |                                                                                          |
+| 🟡  | **Voice and video**                | Calls, stages, camera, screen share, encryption                           | Krisp, whose module only runs in an app signed by Discord. Last comparisons with Discord |
 
 The desktop app also has push to talk in the background, games in your status, the tray and its own updates. Overlay and clips are missing.
 
