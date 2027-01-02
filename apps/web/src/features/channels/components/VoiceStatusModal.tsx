@@ -26,10 +26,6 @@ export const VoiceStatusModal = ({ channel, status = '', onClose, ...props }: Vo
   const isTooLong = value.length > MaxLength.VoiceStatus;
 
   const save = async () => {
-    if (value === status) {
-      return;
-    }
-
     try {
       await client.channels.setVoiceStatus(channel.id, value);
     } catch (error) {
