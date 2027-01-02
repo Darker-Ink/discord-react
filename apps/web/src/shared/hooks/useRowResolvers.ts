@@ -7,6 +7,7 @@ import { renderBlockedMediaButton, useSensitiveMedia } from '@/features/sensitiv
 import { createRowResolvers } from '@/shared/lib/createRowResolvers';
 import { getMentionedIds } from '@/shared/lib/getMentionedIds';
 import { useClientStore } from '@/shared/hooks/useClientStore';
+import { useForwardOrigin } from '@/shared/hooks/useForwardOrigin';
 import { useGuild } from '@/shared/hooks/useEntities';
 import { useMessageInvites } from '@/shared/hooks/useMessageInvites';
 import { useVisibleUserParts } from '@/shared/hooks/useVisibleUser';
@@ -21,6 +22,7 @@ export const useRowResolvers = (message: Message, guildId: string | null, canSen
   const members = useClientStore('members', (state) => ids.users.map((id) => state.members[guildId ?? '']?.[id]));
   const channelNames = useClientStore('channels', ({ channels }) => ids.channels.map((id) => channels[id]?.name));
 
+  const origin = useForwardOrigin(message);
   const sensitiveMedia = useSensitiveMedia(message);
   const inviteResolvers = useMessageInvites(message);
   const latest = useClientStore('messagePreviews', (state) => state.latest[message.id]);
@@ -35,6 +37,19 @@ export const useRowResolvers = (message: Message, guildId: string | null, canSen
       getThreadMostRecentMessage: () => latest as APIMessage | null | undefined,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the others are only reasons to look everything up again.
-    [message, guildId, parts, canWave, roles, users, members, channelNames, inviteResolvers, sensitiveMedia, latest],
+    [
+      message,
+      guildId,
+      parts,
+      canWave,
+      roles,
+      users,
+      members,
+      channelNames,
+      inviteResolvers,
+      sensitiveMedia,
+      latest,
+      origin,
+    ],
   );
 };

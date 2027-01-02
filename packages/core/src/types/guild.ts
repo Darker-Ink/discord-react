@@ -33,6 +33,9 @@ export interface GuildProperties extends Omit<APIGuild, 'roles' | 'emojis' | 'st
   linked_game_organization?: { application_id: string; game_organization_id: string } | null;
 }
 
+/** All that there is to know about a server from outside. */
+export type BasicGuild = Pick<GuildProperties, 'id' | 'name' | 'icon'>;
+
 export interface Guild extends GuildProperties {
   /** Null while the user only looks around in it. */
   joined_at: string | null;

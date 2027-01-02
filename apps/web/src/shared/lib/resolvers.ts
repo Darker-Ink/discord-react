@@ -1,5 +1,6 @@
 import { canViewChannel, getPresence, isThread, type Channel } from '@discord/core';
 import type { APIResolvedChannel, MessageResolvers } from 'discord-mana';
+import { basicGuilds } from './basicGuilds';
 import { client } from './client';
 import { lookUp } from './missingNames';
 import { filterUsers, getMentionableUsers, searchChannels, searchRoles } from './searchMentions';
@@ -61,7 +62,7 @@ export const createResolvers = (guildId: string | null): MessageResolvers => ({
   resolveUser: (id) => lookUp('users', id),
   resolveMember: (id) => lookUp('members', id, guildId),
   resolveRole: (id) => guilds.getState().guilds[guildId ?? '']?.roles[id],
-  resolveGuild: (id) => guilds.getState().guilds[id],
+  resolveGuild: (id) => guilds.getState().guilds[id] ?? basicGuilds.getState()[id] ?? undefined,
 
   resolveChannel: (id) => {
     const channel = lookUp('channels', id);

@@ -8,7 +8,7 @@ import type {
 } from 'discord-api-types/v10';
 import { Routes } from '@core/constants';
 import { toLoaded } from '@core/lib';
-import type { GameActivity, GuildProfile, GuildProfileChanges } from '@core/types';
+import type { BasicGuild, GameActivity, GuildProfile, GuildProfileChanges } from '@core/types';
 import type { ActionContext } from './context';
 
 /** The ids only have to be unique within the request, Discord replaces them. */
@@ -82,6 +82,9 @@ export const createGuildManagementActions = ({ rest, dispatcher }: ActionContext
 
   /** Whether moderators need two-factor authentication. */
   setMfaLevel: (guildId: string, level: GuildMFALevel) => rest.post(Routes.guilds.mfa(guildId), { body: { level } }),
+
+  /** The name and icon of a server that the user isn't in. */
+  getBasic: (guildId: string) => rest.get<BasicGuild>(Routes.guilds.basic(guildId)),
 
   /** What people who aren't in it see. */
   getPreview: (guildId: string) => rest.get<APIGuildPreview>(Routes.guilds.preview(guildId)),
