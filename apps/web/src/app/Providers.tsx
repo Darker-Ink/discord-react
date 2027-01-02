@@ -10,6 +10,7 @@ import {
   MediaViewerProvider,
   MessageActionsContext,
   MessageTimestampContext,
+  ProfileThemeSyncContext,
 } from 'discord-mana';
 import { useLocation } from 'wouter';
 import { ManaLanguage, useManaLanguage } from '@/features/language';
@@ -40,6 +41,7 @@ export const Providers = ({ children }: ProvidersProps) => {
   const [path] = useLocation();
   const theme = appearance.use('theme');
   const clientTheme = useClientTheme();
+  const syncsProfileThemes = appearance.use('syncProfileThemes');
   const density = useDensity();
   const accessibilityProps = useAccessibilityProps();
   const mediaSettings = useMediaSettings();
@@ -67,24 +69,26 @@ export const Providers = ({ children }: ProvidersProps) => {
         <MediaViewerProvider actions={mediaActions} renderAuthor={renderMediaAuthor}>
           <EmojiProvider set={emojiSet} getMissingImage={getMissingEmojiImage}>
             <DisplayNameStylesContext.Provider value={displayNameStylesContext}>
-              <DecorationsContext value={decorations}>
-                <MessageTimestampContext value={timestampDisplay}>
-                  <MessageActionsContext value={LINK_ACTIONS}>
-                    <AppRoot
-                      key={intlRevision}
-                      theme={theme}
-                      clientTheme={clientTheme}
-                      density={density}
-                      platform={PLATFORM}
-                      isFirstTabMoving={FORM_PATHS.has(path)}
-                      {...accessibilityProps}
-                      manaContext={manaLanguage}
-                    >
-                      {children}
-                    </AppRoot>
-                  </MessageActionsContext>
-                </MessageTimestampContext>
-              </DecorationsContext>
+              <ProfileThemeSyncContext value={syncsProfileThemes}>
+                <DecorationsContext value={decorations}>
+                  <MessageTimestampContext value={timestampDisplay}>
+                    <MessageActionsContext value={LINK_ACTIONS}>
+                      <AppRoot
+                        key={intlRevision}
+                        theme={theme}
+                        clientTheme={clientTheme}
+                        density={density}
+                        platform={PLATFORM}
+                        isFirstTabMoving={FORM_PATHS.has(path)}
+                        {...accessibilityProps}
+                        manaContext={manaLanguage}
+                      >
+                        {children}
+                      </AppRoot>
+                    </MessageActionsContext>
+                  </MessageTimestampContext>
+                </DecorationsContext>
+              </ProfileThemeSyncContext>
             </DisplayNameStylesContext.Provider>
           </EmojiProvider>
         </MediaViewerProvider>

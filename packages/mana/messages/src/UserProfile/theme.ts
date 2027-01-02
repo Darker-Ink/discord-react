@@ -89,6 +89,11 @@ export const useUserProfileThemeContext = (): UserProfileThemeContextValue => {
   return value ?? { theme, themeType: null, primaryColor: null, secondaryColor: null, userId: null };
 };
 
+/** Whether profiles keep the viewer's theme, and only have their own colors. */
+export const ProfileThemeSyncContext = createContext(false);
+
+ProfileThemeSyncContext.displayName = 'ProfileThemeSyncContext';
+
 const PRIMARY_530 = tokens.unsafe_rawColors.PRIMARY_530.resolve({ saturation: 1 }).hex();
 
 /** The dominant colors of an image, `[fallback, fallback]` until it's analyzed (or when it can't be). */
@@ -112,7 +117,8 @@ export const useImagePalette = (src: string | null | undefined, fallback: string
 
 /**
  * The colors a profile is themed with: a Nitro profile's theme colors, falling back to its avatar's palette,
- * and the theme its primary color reads best on. Profiles that can't be themed keep the viewer's theme.
+ * and the theme its primary color reads best on. Profiles that can't be themed keep the viewer's theme, and with
+ * `ProfileThemeSyncContext` the others do too.
  */
 export const useProfileThemeColors = ({
   displayProfile,
@@ -126,12 +132,17 @@ export const useProfileThemeColors = ({
   isPreview?: boolean;
 }) => {
   const { theme } = useThemeContext();
+  const isSynced = useContext(ProfileThemeSyncContext);
   const [paletteFirst, paletteSecond] = useImagePalette(avatarSrc, PRIMARY_530);
   if (displayProfile?.canEditThemes !== true && !isPreview) return { theme, primaryColor: null, secondaryColor: null };
   const themeColors = pendingThemeColors ?? displayProfile?.themeColors;
   const primaryColor = themeColors?.[0] ?? hexToInt(paletteFirst!);
   const secondaryColor = themeColors?.[1] ?? hexToInt(paletteSecond!);
-  return { theme: getProfileThemeForColor(primaryColor) ?? theme, primaryColor, secondaryColor };
+  return {
+    theme: isSynced ? theme : (getProfileThemeForColor(primaryColor) ?? theme),
+    primaryColor,
+    secondaryColor,
+  };
 };
 
 const DEFAULT_PROFILE_THEME_STYLE = Object.freeze({
@@ -148,7 +159,7 @@ export const useProfileThemeStyle = ({
   themeType,
   primaryColor,
   secondaryColor,
-  forceUserTheme = false,
+  forceUserTheme: isForced = false,
 }: {
   theme: Theme;
   themeType: UserProfileThemeType | null | undefined;
@@ -157,6 +168,7 @@ export const useProfileThemeStyle = ({
   forceUserTheme?: boolean;
 }) => {
   const { saturation } = useThemeContext();
+  const forceUserTheme = useContext(ProfileThemeSyncContext) || isForced;
   const overlay = useMemo(() => {
     const context = { theme, saturation };
     return forceUserTheme

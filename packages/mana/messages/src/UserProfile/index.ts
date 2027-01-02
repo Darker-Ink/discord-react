@@ -15,6 +15,7 @@ export { UserProfileRoleList, type UserProfileRoleEditing, type UserProfileRoleL
 export { darkenForWhiteText, getImagePalette, rgbToHex } from './colors';
 export { useProfileAssets, type ProfileAssets, type UserProfileResolvers } from './resolvers';
 export {
+  ProfileThemeSyncContext,
   USER_PROFILE_SPECS,
   UserProfileThemeContext,
   UserProfileThemeTypes,
