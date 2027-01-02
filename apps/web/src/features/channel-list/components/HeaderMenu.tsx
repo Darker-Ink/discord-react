@@ -4,6 +4,7 @@ import {
   AnalyticsIcon,
   AppsIcon,
   BellIcon,
+  BoostGemIcon,
   CalendarPlusIcon,
   ChatIcon,
   DoorExitIcon,
@@ -17,6 +18,7 @@ import {
   SettingsIcon,
   ShieldIcon,
 } from 'discord-mana';
+import { openBoosts } from '@/features/boosts';
 import { renderCreateChannelItems } from '@/features/channels';
 import { openApps } from '@/features/discovery';
 import { openCreateEvent } from '@/features/events';
@@ -75,6 +77,13 @@ export const HeaderMenu = ({ guild, onClose }: HeaderMenuProps) => {
             action={() => openServerTag(guild)}
           />
         )}
+
+        <MenuItem
+          id="boost"
+          label={intl.string(t.PREMIUM_GUILD_HEADER_DROPDOWN_NITRO_SERVER_SUBSCRIBE)}
+          icon={BoostGemIcon}
+          action={() => openBoosts(guild.id)}
+        />
       </MenuGroup>
 
       <MenuGroup>
