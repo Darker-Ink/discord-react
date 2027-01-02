@@ -63,7 +63,8 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
     return stage !== undefined && !stage.guild_scheduled_event_id;
   });
 
-  const isVoice = isVocal(channel);
+  const isVocalChannel = isVocal(channel);
+  const isVoice = channel.type === ChannelType.GuildVoice;
   const canEndStage = hasStage && can(STAGE_MODERATOR_PERMISSIONS);
   const canManage = can(Permissions.ManageChannels);
   const canCreateSame = isVoice || channel.type === ChannelType.GuildText;
@@ -111,9 +112,12 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
       </MenuGroup>
 
       <MenuGroup>
-        {isVoice && <MenuItem id="open-chat" label={intl.string(t.OPEN_CHAT)} action={() => openVoiceChat(channel)} />}
+        {isVocalChannel && (
+          <MenuItem id="open-chat" label={intl.string(t.OPEN_CHAT)} action={() => openVoiceChat(channel)} />
+        )}
+
         {renderStatusItem(channel, { status, isConnected, canManage })}
-        {isVoice && renderHideNamesItem(channel.id, hasHiddenNames)}
+        {isVocalChannel && renderHideNamesItem(channel.id, hasHiddenNames)}
       </MenuGroup>
 
       {/* Voice channels don't have messages that make a sound. */}
