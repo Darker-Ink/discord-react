@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Добавлено {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Вы уверены, что хотите прекратить синхронизацию сообщений с приложением **{applicationName}**? Позже её можно будет включить снова.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Удалить подключение к каналу",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "У вас нет прав для отключения этого канала.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ой! Что-то пошло не так при попытке отключить этот канал. Повторите попытку через некоторое время.",
   "MEDIA_CHANNEL_TYPE": "Медиаконтент",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Вложение в сообщении, {name}",

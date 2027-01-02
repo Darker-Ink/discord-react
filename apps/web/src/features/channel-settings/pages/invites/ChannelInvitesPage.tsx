@@ -13,6 +13,7 @@ import styles from './ChannelInvitesPage.module.css';
 export const ChannelInvitesPage = () => {
   const { channel, guild } = useOpenChannel();
   const { invites, isLoading } = useManagedInvites(guild.id, channel.id);
+  const linkedChannels = channel.linked_lobby ? [channel] : [];
   const { isPaused, canPause, openPause } = useInvitePause(guild);
   const canCreate = usePermissions(channel.id).can(Permissions.CreateInstantInvite);
 
@@ -46,7 +47,11 @@ export const ChannelInvitesPage = () => {
       </div>
 
       <Divider className={styles.divider} />
-      {(isLoading || invites.length > 0) && <InviteTable guild={guild} invites={invites} hidesChannels />}
+
+      {(isLoading || invites.length > 0 || linkedChannels.length > 0) && (
+        <InviteTable guild={guild} invites={invites} linkedChannels={isLoading ? [] : linkedChannels} hidesChannels />
+      )}
+
       {isLoading && <Spinner type="spinningCircle" className={styles.spinner} />}
     </>
   );

@@ -184,6 +184,7 @@
   "LINKED_LOBBY_LINKED_ON": "Integrare adăugată pe {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Sigur vrei să oprești sincronizarea mesajelor cu **{applicationName}**? Poți asocia din nou un canal mai târziu.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Eliminarea asocierii cu un canal",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Nu ai permisiunea să elimini asocierea cu acest canal.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Hopa! Ceva n-a mers bine când am încercat să dezasociem canalul. Încearcă din nou mai târziu.",
   "MEDIA_CHANNEL_TYPE": "Fișiere media",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Atașament mesaj, {name}",

@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "{linkedAtDate, date, medium} पर जोड़ा गया",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "क्या आप वाकई **{applicationName}**के साथ मैसेज सिंक करना बंद करना चाहते हैं? आप बाद में फिर से चैनल लिंक सेट कर सकते हैं.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "चैनल लिंक रिमूव करें",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "आपको इस चैनल को अनलिंक करने की परमिशन नहीं है.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "ओह! इस चैनल को अनलिंक करने की कोशिश करते समय कुछ गलत हो गया. कृपया बाद में दुबारा कोशिश करें.",
   "MEDIA_CHANNEL_TYPE": "मीडिया",
   "MESSAGE_ATTACHMENT_WITH_NAME": "मैसेज के अटैचमेंट, {name}",

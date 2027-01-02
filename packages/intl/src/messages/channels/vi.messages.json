@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Được thêm vào ngày {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Bạn có chắc muốn ngừng đồng bộ tin nhắn với **{applicationName}** không? Bạn có thể thiết lập lại liên kết kênh trong tương lai.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Gỡ Bỏ Liên Kết Dẫn Đến Kênh",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Bạn không có quyền hạn để gỡ liên kết kênh này.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Rất tiếc! Đã xảy ra lỗi trong quá trình gỡ bỏ liên kết kênh này. Vui lòng thử lại sau.",
   "MEDIA_CHANNEL_TYPE": "Đa phương tiện",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Phần đính kèm tin nhắn, {name}",

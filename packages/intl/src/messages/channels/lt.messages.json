@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Pridėta {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Ar tikrai nori stabdyti žinučių su **{applicationName}** sinchronizavimą? Kanalo susiejimą galėsi vėl nustatyti vėliau.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Panaikinti nuorodą į kanalą",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Neturi leidimo atsieti šio kanalo.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Oi! Įvyko kažkas negero mėginant atsieti šį kanalą. Bandyk dar kartą vėliau.",
   "MEDIA_CHANNEL_TYPE": "Medija",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Žinutės priedas, {name}",

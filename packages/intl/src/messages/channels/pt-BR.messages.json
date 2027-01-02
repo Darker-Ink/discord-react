@@ -183,6 +183,7 @@
   "LINKED_LOBBY_LINKED_ON": "Adicionado em {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Você tem certeza de que deseja parar de sincronizar mensagens com **{applicationName}**? Você pode configurar um link de canal novamente mais tarde.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Remover link do canal",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Você não tem permissões para desvincular este canal.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Opa! Algo deu errado ao tentar desvincular este canal. Tente novamente mais tarde.",
   "MEDIA_CHANNEL_TYPE": "Mídia",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Anexo da mensagem, {name}",

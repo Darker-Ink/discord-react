@@ -184,6 +184,7 @@
   "LINKED_LOBBY_LINKED_ON": "Tilføjet d. {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Er du sikker på, at du vil stoppe med at synkronisere beskeder med **{applicationName}**? Du kan oprette en kanalforbindelse igen senere.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Fjern kanalforbindelse",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Du har ikke tilladelse til at frakoble denne kanal.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ups! Noget gik galt under forsøget på at fjerne forbindelsen til denne kanal. Prøv igen senere.",
   "MEDIA_CHANNEL_TYPE": "Medier",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Vedhæftet fil til besked, {name}",

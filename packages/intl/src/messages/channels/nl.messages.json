@@ -182,6 +182,7 @@
   "LINKED_LOBBY_LINKED_ON": "Toegevoegd op {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Weet je zeker dat je wilt stoppen met het synchroniseren van berichten met **{applicationName}**? Je kunt later opnieuw een kanaallink instellen.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Kanaallink verwijderen",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Je hebt geen machtiging om dit kanaal te ontkoppelen.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ai! Er is iets verkeerd gegaan met het ontkoppelen van dit kanaal. Probeer het later nog eens.",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Berichtbijlage, {name}",
   "MUTE_APP_NOTIFICATIONS": "Dempmeldingen",

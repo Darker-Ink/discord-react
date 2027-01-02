@@ -236,6 +236,7 @@ export default defineMessages({
   LINKED_LOBBY_STOP_SYNCING_ALERT_BODY:
     'Are you sure you want to stop syncing messages with **{applicationName}**? You can set up a channel link again later.',
   LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE: 'Remove Channel Link',
+  LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION: "You don't have permission to unlink this channel.",
   LINKED_LOBBY_STOP_SYNCING_ERROR:
     'Oops! Something went wrong while trying to unlink this channel. Please try again later.',
   LINKED_LOBBY_UNLINK_CHANNEL: 'Unlink Channel',

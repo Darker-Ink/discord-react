@@ -180,6 +180,7 @@
   "LINKED_LOBBY_LINKED_ON": "เพิ่มเมื่อ {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "คุณแน่ใจหรือไม่ว่าต้องการหยุดการซิงค์ข้อความกับ **{applicationName}** คุณสามารถตั้งค่าการเชื่อมโยงช่องได้อีกครั้งในภายหลัง",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "ลบการเชื่อมโยงช่อง",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "คุณไม่มีสิทธิ์ในการยกเลิกการเชื่อมโยงช่องนี้",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "โอ๊ะ! เกิดข้อผิดพลาดขึ้นขณะพยายามยกเลิกการเชื่อมโยงกับช่องนี้ โปรดลองอีกครั้งในภายหลัง",
   "MEDIA_CHANNEL_TYPE": "สื่อ",
   "MESSAGE_ATTACHMENT_WITH_NAME": "ไฟล์ที่แนบไว้กับข้อความ {name}",

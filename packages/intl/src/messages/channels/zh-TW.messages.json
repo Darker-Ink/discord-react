@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "於 {linkedAtDate, date, medium} 新增",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "您確定要停止與 **{applicationName}** 同步訊息嗎？您可以稍後重新設定頻道連結。",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "移除頻道連結",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "您沒有權限取消連結此頻道。",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "哎呀！嘗試取消此頻道的連結時出現錯誤，請稍後重試。",
   "MEDIA_CHANNEL_TYPE": "媒體",
   "MESSAGE_ATTACHMENT_WITH_NAME": "訊息附件，{name}",

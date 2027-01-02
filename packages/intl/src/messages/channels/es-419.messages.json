@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Añadida el {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "¿Realmente quieres dejar de sincronizar los mensajes con **{applicationName}**? Puedes volver a configurar un enlace del canal más tarde.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Eliminar enlace al canal",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "No tienes permiso para desvincular este canal.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "¡Ups! Algo salió mal al intentar desvincular este canal. Inténtalo de nuevo más tarde.",
   "MEDIA_CHANNEL_TYPE": "Archivo multimedia",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Adjunto del mensaje, {name}",

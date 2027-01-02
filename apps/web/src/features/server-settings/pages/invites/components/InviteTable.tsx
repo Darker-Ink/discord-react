@@ -1,10 +1,11 @@
-import type { Guild, ManagedInvite } from '@discord/core';
+import type { Channel, Guild, ManagedInvite } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { Text } from 'discord-mana';
 import { useInvitePause } from '@/features/server-settings/pages/invites/hooks/useInvitePause';
 import { useStreamerMode } from '@/shared/lib/streamerMode';
 import columns from './InviteColumns.module.css';
 import styles from './InviteTable.module.css';
+import { LinkedChannelRow } from './LinkedChannelRow';
 import { ServerInviteRow } from './ServerInviteRow';
 
 const COLUMNS = [
@@ -19,11 +20,14 @@ interface InviteTableProps {
   guild: Guild;
   invites: ManagedInvite[];
 
+  /** They're listed too, because people get in through them. */
+  linkedChannels: Channel[];
+
   /** For when all of them are for the same one. */
   hidesChannels?: boolean;
 }
 
-export const InviteTable = ({ guild, invites, hidesChannels = false }: InviteTableProps) => {
+export const InviteTable = ({ guild, invites, linkedChannels, hidesChannels = false }: InviteTableProps) => {
   const { isPaused } = useInvitePause(guild);
   const isHidden = useStreamerMode('hidesInvites');
 
@@ -47,6 +51,20 @@ export const InviteTable = ({ guild, invites, hidesChannels = false }: InviteTab
           hidesChannel={hidesChannels}
         />
       ))}
+
+      {linkedChannels.map((channel) => {
+        return (
+          channel.linked_lobby && (
+            <LinkedChannelRow
+              key={channel.id}
+              channel={channel}
+              link={channel.linked_lobby}
+              isPaused={isPaused}
+              hidesChannel={hidesChannels}
+            />
+          )
+        );
+      })}
     </div>
   );
 };

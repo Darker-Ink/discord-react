@@ -26,6 +26,14 @@ export interface SafetyWarning {
 export interface LinkedLobby {
   application_id: string;
   lobby_id: string;
+
+  /** The id of who linked it. */
+  linked_by?: string;
+
+  linked_at?: string;
+
+  /** What the chat is called in the game. */
+  lobby_name?: string | null;
 }
 
 /** Every kind of channel in one flat type. */

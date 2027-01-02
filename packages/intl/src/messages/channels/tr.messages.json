@@ -184,6 +184,7 @@
   "LINKED_LOBBY_LINKED_ON": "{linkedAtDate, date, medium} tarihinde eklendi",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "**{applicationName}** ile mesajları senkronize etmeyi bırakmak istediğinden emin misin? Daha sonra tekrar bir kanal bağlantısı kurabilirsin.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Kanal Bağlantısını Kaldır",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Bu kanalın bağlantısını kesme iznin yok.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Hay aksi! Bu kanalın bağlantısı kaldırılırken bir hata oluştu. Lütfen daha sonra tekrar dene.",
   "MEDIA_CHANNEL_TYPE": "Medya",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Mesaj Eki, {name}",

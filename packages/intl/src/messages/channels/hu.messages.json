@@ -186,6 +186,7 @@
   "LINKED_LOBBY_LINKED_ON": "Hozzáadás időpontja: {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Biztosan le szeretnéd állítani az üzenetek szinkronizálását a következővel: **{applicationName}**? Később ismételten beállíthatod a csatorna hozzákapcsolását.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Csatorna hozzákapcsolásának eltávolítása",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Nem vagy jogosult a csatorna leválasztására.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Hoppá! Hiba történt, miközben megpróbáltuk leválasztani a csatornát. Próbáld újra később.",
   "MEDIA_CHANNEL_TYPE": "Média",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Üzenetmellékletek, {name}",

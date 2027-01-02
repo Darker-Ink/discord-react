@@ -87,6 +87,11 @@ export const channelModals = {
     import('./components/UnlinkChannelModal').then((module) => module.UnlinkChannelModal),
   ),
 
+  cannotUnlink: defineAlert(() => ({
+    title: intl.string(t.LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE),
+    subtitle: intl.string(t.LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION),
+  })),
+
   removeChannelLink: defineConfirm(
     ({ channel, application }: { channel: { id: string }; application: { name: string } }) => ({
       title: intl.string(t.LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE),

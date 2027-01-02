@@ -184,6 +184,7 @@
   "LINKED_LOBBY_LINKED_ON": "Dodano {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Czy na pewno chcesz zatrzymać synchronizację wiadomości z aplikacją **{applicationName}**? Możesz ponownie skonfigurować połączenie kanału później.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Usuń połączenie kanału",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Nie masz uprawnienia do odłączenia tego kanału.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ups! Coś poszło nie tak podczas próby odłączenia tego kanału. Spróbuj ponownie później.",
   "MEDIA_CHANNEL_TYPE": "Multimedia",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Załącznik do wiadomości, {name}",

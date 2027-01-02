@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Προστέθηκε στις {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Σίγουρα θέλεις να σταματήσεις τον συγχρονισμό μηνυμάτων με το **{applicationName}**; Μπορείς να ρυθμίσεις ξανά τη σύνδεση με το κανάλι αργότερα.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Αφαίρεση σύνδεσης με το κανάλι",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Δεν έχεις άδεια να αποσυνδέσεις αυτό το κανάλι.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ωχ! Κάτι πήγε στραβά κατά την προσπάθεια διακοπής της σύνδεσης αυτού του καναλιού. Προσπάθησε ξανά αργότερα.",
   "MEDIA_CHANNEL_TYPE": "Πολυμέσα",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Συνημμένο μηνύματος, {name}",

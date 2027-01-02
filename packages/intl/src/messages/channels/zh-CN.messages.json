@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "于{linkedAtDate, date, medium}添加",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "您确定要停止同步 **{applicationName}** 上的消息吗？您可以稍后再次设置频道链接。",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "移除频道链接",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "您没有权限解除此频道的关联。",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "哎呀！尝试取消链接此频道时出错了。请稍后重试。",
   "MEDIA_CHANNEL_TYPE": "媒体",
   "MESSAGE_ATTACHMENT_WITH_NAME": "消息附件，{name}",

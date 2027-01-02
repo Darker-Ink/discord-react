@@ -181,6 +181,7 @@
   "LINKED_LOBBY_LINKED_ON": "Ajoutée le {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Veux-tu vraiment arrêter de synchroniser les messages avec **{applicationName}** ? Tu pourras reconfigurer un lien du salon plus tard.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Supprimer le lien du salon",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Tu n'as pas la permission de déconnecter ce salon.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Oups ! Une erreur s'est produite en essayant de déconnecter le lien de ce salon. Merci de réessayer plus tard.",
   "MEDIA_CHANNEL_TYPE": "Contenu multimédia",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Pièce jointe du message, {name}",

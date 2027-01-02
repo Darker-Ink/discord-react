@@ -183,6 +183,7 @@
   "LINKED_LOBBY_LINKED_ON": "Aggiunta in data {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Vuoi davvero interrompere la sincronizzazione dei messaggi con **{applicationName}**? Potrai collegare il canale nuovamente in un secondo momento.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Rimuovi collegamento del canale",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Non hai il permesso di scollegare questo canale.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ops! Qualcosa è andato storto durante il tentativo di rimuovere il collegamento di questo canale. Riprova più tardi.",
   "MEDIA_CHANNEL_TYPE": "Contenuti multimediali",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Allegato messaggio, {name}",

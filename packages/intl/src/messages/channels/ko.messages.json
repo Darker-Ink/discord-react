@@ -186,6 +186,7 @@
   "LINKED_LOBBY_LINKED_ON": "{linkedAtDate, date, medium}에 추가함",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "**{applicationName}** 애플리케이션과의 메시지 동기화를 중단하시겠어요? 나중에 채널 링크를 다시 설정할 수 있어요.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "채널 링크 제거하기",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "이 채널을 연결 해제할 권한이 없어요.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "이런! 이 채널을 연결 해제하는 중에 오류가 발생했어요. 나중에 다시 시도해주세요.",
   "MEDIA_CHANNEL_TYPE": "미디어",
   "MESSAGE_ATTACHMENT_WITH_NAME": "메시지 첨부 파일, {name}",

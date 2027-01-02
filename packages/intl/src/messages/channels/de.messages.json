@@ -182,6 +182,7 @@
   "LINKED_LOBBY_LINKED_ON": "Hinzugefügt am {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Bist du sicher, dass du die Synchronisierung von Nachrichten mit **{applicationName}** beenden möchtest? Du kannst später erneut eine Kanalverknüpfung einrichten.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Kanalverknüpfung entfernen",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Du hast keine Berechtigung, diesen Kanal zu trennen.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ups! Etwas ist beim Trennen dieses Kanals schiefgelaufen. Bitte versuche es später erneut.",
   "MEDIA_CHANNEL_TYPE": "Medien",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Nachrichtenanhang, {name}",

@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Přidáno dne {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Opravdu chceš přestat synchronizovat zprávy s aplikací **{applicationName}**? Později můžeš znovu nastavit odkaz na kanál.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Odebrat odkaz na kanál",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Nemáš oprávnění odpojit tento kanál.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Jejda! Při pokusu o odpojení tohoto kanálu se něco pokazilo. Zkus to prosím znovu později.",
   "MEDIA_CHANNEL_TYPE": "Média",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Přílohy zprávy, {name}",

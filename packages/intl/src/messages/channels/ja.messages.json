@@ -186,6 +186,7 @@
   "LINKED_LOBBY_LINKED_ON": "{linkedAtDate, date, medium}に追加",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "**{applicationName}**とのメッセージの同期を停止しますか？後でまたチャンネルリンクを設定できます。",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "チャンネルリンクを削除",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "このチャンネルのリンクを解除する権限がありません。",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "おっと！このチャンネルのリンクを解除する際にエラーが発生しました。後でもう一度お試しください。",
   "MEDIA_CHANNEL_TYPE": "メディア",
   "MESSAGE_ATTACHMENT_WITH_NAME": "メッセージアタッチメント、{name}",

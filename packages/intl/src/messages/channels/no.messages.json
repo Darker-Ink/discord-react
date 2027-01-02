@@ -184,6 +184,7 @@
   "LINKED_LOBBY_LINKED_ON": "Lagt til {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Er du sikker på at du vil avslutte synkronisering av meldinger med **{applicationName}**? Du kan angi en kanallenke igjen senere.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Fjern kanallenke",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Du har ikke tillatelse til å fjerne tilknytningen til denne kanalen.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Oi da! Det oppsto en feil da lenken skulle fjernes fra kanalen. Prøv senere.",
   "MEDIA_CHANNEL_TYPE": "Medieinnhold",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Meldingsvedlegg, {name}",

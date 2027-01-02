@@ -183,6 +183,7 @@
   "LINKED_LOBBY_LINKED_ON": "Додано {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Ви впевнені, що хочете припинити синхронізацію повідомлень з програмою «**{applicationName}**»? Ви можете знову налаштувати прив'язку до каналу пізніше.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Видалити підключення до каналу",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "У вас немає дозволу від'єднати цей канал.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ой! Під час спроби відв'язати цей канал сталася помилка. Спробуйте пізніше.",
   "MEDIA_CHANNEL_TYPE": "Медіаконтент",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Вкладення у повідомленні, {name}",

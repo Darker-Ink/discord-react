@@ -186,6 +186,7 @@
   "LINKED_LOBBY_LINKED_ON": "Lisätty {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Haluatko varmasti lopettaa viestien synkronoinnin sovelluksen **{applicationName}** kanssa? Voit määrittää kanavalinkin myöhemmin uudelleen.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Poista kanavalinkki",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Sinulla ei ole tämän kanavan linkityksen poisto-oikeutta.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Hups! Jokin meni vikaan tämän kanavan linkitystä poistettaessa. Yritä myöhemmin uudelleen.",
   "MEDIA_CHANNEL_TYPE": "Mediasisältö",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Viestin liite, {name}",

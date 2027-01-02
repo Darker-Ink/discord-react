@@ -44,5 +44,6 @@
   "GUILD_SETTINGS_DEPRIVATE_EXPLAINER_1": "Default Channels need $[View Channel permission for @everyone.](emphasisHook) Members can’t be opted into channels they don’t have access to.",
   "GUILD_SETTINGS_DEPRIVATE_EXPLAINER_3": "Don’t worry, new members still need to $[agree to the rules](emphasisHook) before chatting in your server.",
   "GUILD_SETTINGS_ONBOARDING_ACTION_TITLE_PLACEHOLDER": "e.g.: Post a photo of your pet",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "You don’t have permission to unlink this channel.",
   "VOICE_CHANNEL_STATUS_MODAL_SUBTITLE": "Let others know what you’re up to in the voice channel!"
 }

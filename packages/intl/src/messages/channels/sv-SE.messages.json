@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Tillagd {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Är du säker på att du vill sluta synka meddelanden med **{applicationName}**? Du kan ställa in en kanallänk igen senare.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Ta bort kanallänk",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Du har inte behörighet att koppla bort den här kanalen.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Hoppsan! Något gick fel när du försökte koppla bort den här kanalen. Försök igen senare.",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Meddelande med bilaga, {name}",
   "MUTE_APP_NOTIFICATIONS": "Tysta aviseringar",

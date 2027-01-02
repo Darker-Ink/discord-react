@@ -184,6 +184,7 @@
   "LINKED_LOBBY_LINKED_ON": "Dodano {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Želiš li zaista zaustaviti sinkronizaciju poruka s aplikacijom **{applicationName}**? Sinkronizaciju možeš ponovno postaviti kasnije.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Ukloni poveznicu kanala",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Nemaš dozvolu za uklanjanje veze za ovaj kanal.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "Ups! Nešto je pošlo krivo dok smo pokušavali prekinuti vezu s ovim kanalom. Pokušaj ponovno kasnije.",
   "MEDIA_CHANNEL_TYPE": "Mediji",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Prilog uz poruku, {name}",

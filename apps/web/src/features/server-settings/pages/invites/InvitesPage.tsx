@@ -4,12 +4,15 @@ import { openInvite } from '@/features/invites';
 import { useOpenGuild } from '@/features/server-settings/hooks/useOpenGuild';
 import { InviteTable } from './components/InviteTable';
 import { useInvitePause } from './hooks/useInvitePause';
+import { useLinkedChannels } from './hooks/useLinkedChannels';
 import { useManagedInvites } from './hooks/useManagedInvites';
 import styles from './InvitesPage.module.css';
 
 export const InvitesPage = () => {
   const guild = useOpenGuild();
   const { invites } = useManagedInvites(guild.id);
+  const linkedChannels = useLinkedChannels(guild.id);
+  const hasInvites = invites.length > 0 || linkedChannels.length > 0;
   const { isPaused, canPause, openPause } = useInvitePause(guild);
 
   return (
@@ -24,7 +27,7 @@ export const InvitesPage = () => {
 
       <div className={styles.actions}>
         <Heading variant="body-xs/semibold" color="text-muted" className={styles.count}>
-          {intl.string(invites.length > 0 ? t.INVITES_ACTIVE : t.INVITES_NO_ACTIVE)}
+          {intl.string(hasInvites ? t.INVITES_ACTIVE : t.INVITES_NO_ACTIVE)}
         </Heading>
 
         <ButtonGroup>
@@ -39,7 +42,7 @@ export const InvitesPage = () => {
         </ButtonGroup>
       </div>
 
-      {invites.length > 0 && <InviteTable guild={guild} invites={invites} />}
+      {hasInvites && <InviteTable guild={guild} invites={invites} linkedChannels={linkedChannels} />}
     </div>
   );
 };

@@ -1,51 +1,5 @@
-.row {
-  display: flex;
-  gap: 20px;
-  height: 62px;
-  padding-inline-end: 10px;
-  color: var(--text-default);
-  box-shadow: 0 1px var(--border-subtle);
-}
-
-.paused {
-  opacity: 0.8;
-}
-
-.cell {
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-}
-
-.author {
-  display: flex;
-  align-items: center;
-}
-
-.avatar {
-  flex-shrink: 0;
-  margin-inline-end: 12px;
-}
-
-.names {
-  min-width: 0;
-  line-height: 20px;
-}
-
-.cut {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.code,
-.number {
-  font-family: var(--font-code);
-}
-
 .code {
+  font-family: var(--font-code);
   user-select: text;
 }
 
@@ -57,24 +11,4 @@
 
 .infoIcon {
   margin-inline-start: 4px;
-}
-
-.revoke {
-  position: absolute;
-  top: -12px;
-  z-index: 2;
-  color: var(--icon-subtle);
-  inset-inline-end: -31px;
-  opacity: 0;
-  transition:
-    color 0.2s,
-    opacity 0.1s;
-}
-
-.revoke:hover {
-  color: var(--icon-strong);
-}
-
-.row:is(:hover, :focus-within) .revoke {
-  opacity: 1;
 }

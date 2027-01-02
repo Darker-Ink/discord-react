@@ -185,6 +185,7 @@
   "LINKED_LOBBY_LINKED_ON": "Добавено на {linkedAtDate, date, medium}",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_BODY": "Наистина ли искаш да спреш синхронизирането на съобщения с(ъс) **{applicationName}**? Можеш да конфигурираш линк за канала отново по-късно.",
   "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE": "Премахване на връзка за канала",
+  "LINKED_LOBBY_STOP_SYNCING_ALERT_TITLE_NO_PERMISSION": "Нямаш разрешение да прекъсваш връзката към този канал.",
   "LINKED_LOBBY_STOP_SYNCING_ERROR": "О, не! Нещо се обърка при опит за премахване на линка към този канал. Моля, опитай отново по-късно.",
   "MEDIA_CHANNEL_TYPE": "Мултимедия",
   "MESSAGE_ATTACHMENT_WITH_NAME": "Приложение към съобщение, {name}",
