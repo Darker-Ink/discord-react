@@ -10,13 +10,20 @@ import {
   type Guild,
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
-import { Menu, MenuCheckboxItem, MenuGroup, MenuItem } from 'discord-mana';
+import { Menu, MenuGroup, MenuItem } from 'discord-mana';
 import { openChannelSettings } from '@/features/channel-settings';
-import { moveChannel, openCreateChannel, openDeleteChannel, openDuplicateChannel } from '@/features/channels';
+import {
+  moveChannel,
+  renderMoveItem,
+  openCreateChannel,
+  openDeleteChannel,
+  openDuplicateChannel,
+} from '@/features/channels';
 import { useFavoriteItems } from '@/features/favorites/hooks/useFavoriteItems';
 import { openInvite } from '@/features/invites';
 import { renderEndStageItem } from '@/features/stages';
 import { openVoiceChat } from '@/features/voice';
+import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useDeveloperMode } from '@/shared/hooks/useDeveloperMode';
 import { useGuildSettings } from '@/shared/hooks/useEntities';
@@ -27,7 +34,8 @@ import { renderCopyItem } from '@/shared/lib/renderCopyItem';
 import { getChannelLink } from '@/shared/lib/routes';
 import { useChannelSiblings } from '@/features/channel-list/hooks/useChannelSiblings';
 import { useIsUnread } from '@/features/channel-list/hooks/useIsUnread';
-import { setNamesHidden, useHiddenNames } from '@/features/channel-list/lib/hiddenNames';
+import { useHiddenNames } from '@/features/channel-list/lib/hiddenNames';
+import { renderHideNamesItem } from '@/features/channel-list/lib/renderHideNamesItem';
 import { renderStatusItem } from '@/features/channel-list/lib/renderStatusItem';
 
 interface ChannelMenuProps {
@@ -42,7 +50,7 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
   const settings = useGuildSettings(guild.id);
   const isUnread = useIsUnread(channel);
   const isDeveloper = useDeveloperMode();
-  const { categories, hasSiblings, isFirst, isLast } = useChannelSiblings(channel, guild.id);
+  const siblings = useChannelSiblings(channel, useChannelGroups(guild.id));
 
   const favorite = useFavoriteItems(channel);
   const isPinned = isFavorited(channel.id, settings);
@@ -105,71 +113,19 @@ export const ChannelMenu = ({ channel, guild, onClose }: ChannelMenuProps) => {
       <MenuGroup>
         {isVoice && <MenuItem id="open-chat" label={intl.string(t.OPEN_CHAT)} action={() => openVoiceChat(channel)} />}
         {renderStatusItem(channel, { status, isConnected, canManage })}
-
-        {isVoice && (
-          <MenuCheckboxItem
-            id="hide-names"
-            label={intl.string(t.VOICE_CHANNEL_HIDE_NAMES)}
-            checked={hasHiddenNames}
-            action={() => setNamesHidden(channel.id, !hasHiddenNames)}
-          />
-        )}
+        {isVoice && renderHideNamesItem(channel.id, hasHiddenNames)}
       </MenuGroup>
 
       {/* Voice channels don't have messages that make a sound. */}
       <MenuGroup>{isVoice ? notificationItems[0] : notificationItems}</MenuGroup>
 
       <MenuGroup>
-        {canManage && (
-          <MenuItem id="move" label={intl.string(t.MOVE_TO_MENU)}>
-            <MenuGroup>
-              {categories.length > 0 && (
-                <MenuItem id="move-category" label={intl.string(t.MOVE_TO_CATEGORY)}>
-                  <MenuGroup>
-                    <MenuItem
-                      id="move-uncategorized"
-                      label={intl.string(t.UNCATEGORIZED)}
-                      disabled={!channel.parent_id}
-                      action={() => moveChannel(channel, 'last', null)}
-                    />
-                  </MenuGroup>
-
-                  <MenuGroup>
-                    {categories.map(({ id, name }) => (
-                      <MenuItem
-                        key={id}
-                        id={`move-${id}`}
-                        label={name ?? ''}
-                        disabled={id === channel.parent_id}
-                        action={() => moveChannel(channel, 'last', id)}
-                      />
-                    ))}
-                  </MenuGroup>
-                </MenuItem>
-              )}
-            </MenuGroup>
-
-            <MenuGroup>
-              {hasSiblings && (
-                <MenuItem
-                  id="move-first"
-                  label={intl.string(channel.parent_id ? t.MOVE_TO_CATEGORY_FIRST : t.MOVE_TO_LIST_FIRST)}
-                  disabled={isFirst}
-                  action={() => moveChannel(channel, 'first')}
-                />
-              )}
-
-              {hasSiblings && (
-                <MenuItem
-                  id="move-last"
-                  label={intl.string(channel.parent_id ? t.MOVE_TO_CATEGORY_LAST : t.MOVE_TO_LIST_LAST)}
-                  disabled={isLast}
-                  action={() => moveChannel(channel, 'last')}
-                />
-              )}
-            </MenuGroup>
-          </MenuItem>
-        )}
+        {canManage &&
+          renderMoveItem({
+            channel,
+            ...siblings,
+            onMove: (place, parentId) => moveChannel(channel, place, parentId),
+          })}
       </MenuGroup>
 
       <MenuGroup>

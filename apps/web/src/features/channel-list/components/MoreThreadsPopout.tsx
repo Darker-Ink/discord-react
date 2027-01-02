@@ -3,7 +3,7 @@ import { intl, t } from '@discord/i18n';
 import { Clickable, ForumIcon, Text, ThreadIcon } from 'discord-mana';
 import { navigate } from 'wouter/use-browser-location';
 import { threadModals } from '@/features/threads';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import styles from './MoreThreadsPopout.module.css';
 import { MoreThreadsRow } from './MoreThreadsRow';
 
@@ -24,7 +24,7 @@ export const MoreThreadsPopout = ({ channel, threads, onClose }: MoreThreadsPopo
     onClose();
 
     if (isForumChannel) {
-      navigate(getChannelPath(channel.guild_id, channel.id));
+      navigate(getNearestPath(channel.guild_id, channel.id));
     } else {
       void threadModals.browser.open({ channel });
     }

@@ -9,7 +9,7 @@ import { readAutomodAlert } from '@/features/messages/lib/readAutomodAlert';
 import { AlertDetails } from './AlertDetails';
 import { AlertFooter } from './AlertFooter';
 import { AlertTitle } from './AlertTitle';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import styles from './AutomodAlert.module.css';
 
 /** What AutoMod tells the moderators about a message that it found, with that message in it. */
@@ -44,7 +44,7 @@ export const AutomodAlert = ({ message }: { message: Message }) => {
     if (canOpen) {
       event.preventDefault();
       event.stopPropagation();
-      navigate(getChannelPath(guildId, channelId, messageId));
+      navigate(getNearestPath(guildId, channelId, messageId));
     }
   };
 

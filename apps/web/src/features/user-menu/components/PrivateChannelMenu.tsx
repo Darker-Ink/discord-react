@@ -3,7 +3,9 @@ import { intl, t } from '@discord/i18n';
 import { ApplicationCommandType, Menu, MenuGroup, MenuItem, PinIcon } from 'discord-mana';
 import { leaveConversation, openEditGroup, openInviteList } from '@/features/dms';
 import { useSpotifyItems } from '@/features/spotify';
+import { useIsInFavorites } from '@/features/channel-list/lib/listPlace';
 import { useFavoriteItems } from '@/features/favorites/hooks/useFavoriteItems';
+import { usePlaceItems } from '@/features/favorites/hooks/usePlaceItems';
 import { useCommandsItem } from '@/features/commands';
 import { useInviteItem } from '@/features/user-menu/hooks/useInviteItem';
 import { usePersonItems } from '@/features/user-menu/hooks/usePersonItems';
@@ -31,6 +33,8 @@ const useConversationItems = (channel: Channel) => {
 
   const name = useChannelName(channel);
   const favorite = useFavoriteItems(channel);
+  const place = usePlaceItems(channel);
+  const isInFavorites = useIsInFavorites();
 
   return {
     top: [
@@ -43,8 +47,13 @@ const useConversationItems = (channel: Channel) => {
         />
       </MenuGroup>,
 
+      <MenuGroup key="place">
+        {place.move}
+        {place.nickname}
+      </MenuGroup>,
+
       <MenuGroup key="lists">
-        <MenuItem id="pin" label={intl.string(t.PIN)} iconLeft={PinIcon} />
+        {!isInFavorites && <MenuItem id="pin" label={intl.string(t.PIN)} iconLeft={PinIcon} />}
         {favorite.add}
       </MenuGroup>,
     ],
@@ -55,6 +64,7 @@ const useConversationItems = (channel: Channel) => {
       onChange: (muted, duration) => void client.guilds.setChannelMuted(DIRECT_MESSAGES, id, muted, duration),
     }),
 
+    isInFavorites,
     removeFavorite: favorite.remove,
 
     copyId: useCopyIdItem(intl.string(t.COPY_ID_CHANNEL), id),
@@ -62,13 +72,36 @@ const useConversationItems = (channel: Channel) => {
 };
 
 const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User }) => {
-  const { top, mute, removeFavorite, copyId } = useConversationItems(channel);
+  const { top, mute, removeFavorite, copyId, isInFavorites } = useConversationItems(channel);
   const person = usePersonItems(user, null);
   const relationship = useRelationshipItems(user);
   const invite = useInviteItem(user, null);
   const spotify = useSpotifyItems(user, channel.id);
   const apps = useCommandsItem({ type: ApplicationCommandType.USER, targetId: user.id, channel });
   const copyUserId = useCopyIdItem(intl.string(t.COPY_ID_USER), user.id);
+
+  // Everything that isn't about the favorite is in the list of DMs.
+  if (isInFavorites) {
+    return (
+      <Menu
+        navId="user-context"
+        aria-label={intl.string(t.USER_ACTIONS_MENU_LABEL)}
+        onClose={onClose}
+        onSelect={undefined}
+      >
+        {top}
+        <MenuGroup>{relationship.friendNickname}</MenuGroup>
+        <MenuGroup>{person.call}</MenuGroup>
+        <MenuGroup>{mute}</MenuGroup>
+        <MenuGroup>{removeFavorite}</MenuGroup>
+
+        <MenuGroup>
+          {copyUserId}
+          {copyId}
+        </MenuGroup>
+      </Menu>
+    );
+  }
 
   return (
     <Menu
@@ -110,7 +143,7 @@ const DirectMessageMenu = ({ channel, user, onClose }: MenuProps & { user: User 
 };
 
 const GroupMenu = ({ channel, onClose }: MenuProps) => {
-  const { top, mute, removeFavorite, copyId } = useConversationItems(channel);
+  const { top, mute, removeFavorite, copyId, isInFavorites } = useConversationItems(channel);
   const isOwner = useCurrentUser()?.id === channel.owner_id;
 
   return (
@@ -139,12 +172,14 @@ const GroupMenu = ({ channel, onClose }: MenuProps) => {
       <MenuGroup>
         {removeFavorite}
 
-        <MenuItem
-          id="leave-channel"
-          label={intl.string(t.LEAVE_GROUP_DM)}
-          color="danger"
-          action={() => void leaveConversation(channel)}
-        />
+        {!isInFavorites && (
+          <MenuItem
+            id="leave-channel"
+            label={intl.string(t.LEAVE_GROUP_DM)}
+            color="danger"
+            action={() => void leaveConversation(channel)}
+          />
+        )}
       </MenuGroup>
 
       <MenuGroup>{copyId}</MenuGroup>

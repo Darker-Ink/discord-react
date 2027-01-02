@@ -1,3 +1,4 @@
+import { hasFavoritesPage } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { ListNavigatorProvider, ScrollerThin, useJumpSectionProps } from 'discord-mana';
 import { useRef } from 'react';
@@ -8,7 +9,8 @@ import { useVisitedGuildIds } from '@/features/guild-list/hooks/useVisitedGuildI
 import { dragHandlers } from '@/features/guild-list/lib/dragHandlers';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentRoute } from '@/shared/hooks/useCurrentRoute';
-import { DISCOVERY_ROUTE } from '@/shared/lib/routes';
+import { DISCOVERY_ROUTE, FAVORITES } from '@/shared/lib/routes';
+import { FavoritesButton } from '@/features/favorites/components/FavoritesButton';
 import { FolderItem } from './FolderItem';
 import { GuildItem } from './GuildItem';
 import styles from './GuildList.module.css';
@@ -20,7 +22,9 @@ import { UnavailableServers } from './UnavailableServers';
 import { UnreadPrivateChannels } from './UnreadPrivateChannels';
 
 export const GuildList = () => {
-  const { guildId, channelId } = useCurrentRoute();
+  const { guildId: openGuildId, channelId, isFavorites } = useCurrentRoute();
+  const guildId = isFavorites ? FAVORITES : openGuildId;
+  const hasFavorites = useClientStore('userSettings', ({ settings }) => hasFavoritesPage(settings?.favorites));
   const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
   const entries = useClientStore('guildList', (state) => state.entries);
   const visitedIds = useVisitedGuildIds();
@@ -47,6 +51,7 @@ export const GuildList = () => {
               <GuildItem key={id} guildId={id} isSelected={id === guildId} />
             ))}
 
+            {(hasFavorites || isFavorites) && <FavoritesButton isSelected={isFavorites} />}
             <hr className={styles.separator} />
 
             <ul className={styles.items} aria-label={intl.string(t.SERVERS)}>

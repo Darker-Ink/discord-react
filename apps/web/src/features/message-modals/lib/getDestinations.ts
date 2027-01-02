@@ -23,6 +23,14 @@ const WRITABLE_TYPES = new Set<ChannelType>([
   ChannelType.AnnouncementThread,
 ]);
 
+/** Posts can be written in these, but not messages. */
+const FORUM_TYPES = new Set<ChannelType>([ChannelType.GuildForum, ChannelType.GuildMedia]);
+
+interface DestinationOptions {
+  /** On unless it's turned off. Without it, it's everything that they can read. */
+  isForWriting?: boolean;
+}
+
 const { channels, currentUser, guilds, members, presences, relationships, users } = client.stores;
 
 const getUsers = (ids: string[] = []) => {
@@ -52,7 +60,7 @@ const toPrivateDestination = (channel: Channel): Destination | null => {
   return toUserDestination(user, channel.id);
 };
 
-const toChannelDestination = (channel: Channel): Destination | null => {
+const toChannelDestination = (channel: Channel, isForWriting: boolean): Destination | null => {
   const guild = guilds.getState().guilds[channel.guild_id ?? ''];
   const parent = channels.getState().channels[channel.parent_id ?? ''];
   const userId = currentUser.getState().user?.id ?? '';
@@ -64,7 +72,8 @@ const toChannelDestination = (channel: Channel): Destination | null => {
   }
 
   const permissions = getChannelPermissions(guild, source, members.getState().members[guild.id]?.[userId], userId);
-  const needed = Permissions.ViewChannel | (isInChannel ? Permissions.SendMessagesInThreads : Permissions.SendMessages);
+  const writing = isInChannel ? Permissions.SendMessagesInThreads : Permissions.SendMessages;
+  const needed = Permissions.ViewChannel | (isForWriting ? writing : 0n);
 
   if ((permissions & needed) !== needed) {
     return null;
@@ -73,13 +82,13 @@ const toChannelDestination = (channel: Channel): Destination | null => {
   return { type: 'channel', channel, guild, permissions, parent: isInChannel ? parent : undefined };
 };
 
-const toDestination = (channel: Channel) => {
-  if (!WRITABLE_TYPES.has(channel.type)) {
+const toDestination = (channel: Channel, isForWriting: boolean) => {
+  if (!WRITABLE_TYPES.has(channel.type) && (isForWriting || !FORUM_TYPES.has(channel.type))) {
     return null;
   }
 
   if (channel.guild_id) {
-    return toChannelDestination(channel);
+    return toChannelDestination(channel, isForWriting);
   }
 
   return isListedPrivateChannel(channel) ? toPrivateDestination(channel) : null;
@@ -89,9 +98,9 @@ const toDestination = (channel: Channel) => {
 const DELETED_USERNAME = /^deleted_user_[0-9a-f]{12}$/;
 
 /** Everywhere the user can write: channels and DMs with the newest message first, then everyone else they know of. */
-export const getDestinations = (): Destination[] => {
+export const getDestinations = ({ isForWriting = true }: DestinationOptions = {}): Destination[] => {
   const known = Object.values(channels.getState().channels).toSorted(compareLatestMessages);
-  const destinations = known.flatMap((channel) => toDestination(channel) ?? []);
+  const destinations = known.flatMap((channel) => toDestination(channel, isForWriting) ?? []);
   const withDirectMessage = new Set(destinations.map((entry) => (entry.type === 'user' ? entry.user.id : undefined)));
 
   const others = Object.values(users.getState().users).filter(({ id, system, username }) => {

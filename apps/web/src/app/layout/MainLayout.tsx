@@ -4,6 +4,7 @@ import { useRoute } from 'wouter';
 import { AccountPanel } from '@/features/account-panel';
 import { ChannelList } from '@/features/channel-list';
 import { DiscoverySidebar } from '@/features/discovery';
+import { FavoritesSidebar } from '@/features/favorites';
 import { PrivateChannelList } from '@/features/direct-messages';
 import { GuildList } from '@/features/guild-list';
 import { ViewedRolesBar } from '@/features/server-settings';
@@ -21,7 +22,7 @@ import { TitleBar } from './TitleBar';
 import { usePanelsHeight } from './usePanelsHeight';
 
 export const MainLayout = ({ children }: { children: ReactNode }) => {
-  const { guildId, channelId } = useCurrentRoute();
+  const { guildId, channelId, isFavorites } = useCurrentRoute();
   const [isDiscovering] = useRoute(DISCOVERY_ROUTE);
 
   // The questions for new members take the place of everything but the server list.
@@ -48,9 +49,10 @@ export const MainLayout = ({ children }: { children: ReactNode }) => {
       </div>
 
       {!isOnboarding && (
-        <div className={clsx(styles.channels, guildId && styles.ofServer)}>
+        <div className={clsx(styles.channels, (guildId || isFavorites) && styles.ofServer)}>
           {isDiscovering && <DiscoverySidebar />}
-          {!isDiscovering && (guildId ? <ChannelList guildId={guildId} /> : <PrivateChannelList />)}
+          {isFavorites && <FavoritesSidebar />}
+          {!isDiscovering && !isFavorites && (guildId ? <ChannelList guildId={guildId} /> : <PrivateChannelList />)}
           <SidebarResizer />
         </div>
       )}

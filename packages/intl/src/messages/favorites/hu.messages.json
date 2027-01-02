@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "A csatornák nem lesznek kategóriákba sorolva",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Hozzáadás a kategóriához",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Kedvencek elrejtése",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Kedvencek visszaállítása",
+  "FAVORITES_GUILD_EMPTY_BODY": "Egy helyre tömörítheted a leggyakrabban használt csatornákat és DM-eket, hogy gyorsan hozzájuk férj.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Kattints a jobb egérgombbal bármelyik csatornára vagy DM-re, és [add hozzá a Kedvencekhez](onClick), hogy gyorsan hozzájuk férj.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Töltsd meg a Kedvenceket",
+  "FAVORITES_GUILD_EMPTY_TITLE": "A kedvenc beszélgetéseid – mind egy helyen.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Ugrás a szerverre",
+  "FAVORITES_GUILD_NAME": "Kedvencek"
+}

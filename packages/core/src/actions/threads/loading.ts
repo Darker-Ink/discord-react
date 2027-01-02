@@ -53,6 +53,32 @@ export const createLoadingActions = (context: ActionContext) => {
 
   dispatcher.subscribe('READY', () => countedPosts.clear());
 
+  /** Asked for before. Ones that don't exist aren't in the answer. */
+  const requestedThreads = new Set<string>();
+
+  dispatcher.subscribe('READY', () => requestedThreads.clear());
+
+  /** Gets threads by their id. Ones that were asked for before are left out. */
+  const loadMissing = async (threadIds: string[]) => {
+    const missing = threadIds.filter((id) => !getChannel(id) && !requestedThreads.has(id));
+
+    if (missing.length === 0) {
+      return;
+    }
+
+    missing.forEach((id) => requestedThreads.add(id));
+
+    try {
+      const { items } = await rest.post<{ items: RawChannel[] }>(Routes.threads.bulk, {
+        body: { thread_ids: missing },
+      });
+
+      items.forEach((thread) => dispatcher.dispatch('THREAD_UPDATE', thread));
+    } catch {
+      missing.forEach((id) => requestedThreads.delete(id));
+    }
+  };
+
   const search = async (channelId: string, { isArchived, name, offset, tagIds = [], tagMatch }: ThreadSearch) => {
     const page = await searchIndexed<ThreadPage>({
       hasResults: ({ threads: found }) => found !== undefined,
@@ -89,6 +115,8 @@ export const createLoadingActions = (context: ActionContext) => {
   };
 
   return {
+    loadMissing,
+
     /** Finds threads of a channel and puts them in the store. With a name, it's the ones that fit best. */
     search: async (channelId: string, options: ThreadSearch) => {
       const { threads, hasMore } = await search(channelId, options);

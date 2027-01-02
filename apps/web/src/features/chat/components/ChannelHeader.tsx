@@ -5,6 +5,7 @@ import { HeaderBar } from 'discord-mana';
 import { ChannelTitle } from './ChannelTitle';
 import { ChannelToolbar } from './ChannelToolbar';
 import { ChannelTopic } from './ChannelTopic';
+import { FavoriteServer, JumpButton } from './FavoriteServer';
 import { FollowButton } from './FollowButton';
 
 interface ChannelHeaderProps {
@@ -28,7 +29,9 @@ export const ChannelHeader = ({ channel, isInCall = false, stream = null }: Chan
       transparent={isInCall}
       toolbar={<ChannelToolbar channel={channel} isInCall={isInCall} stream={stream} />}
     >
+      <FavoriteServer channel={channel} />
       <ChannelTitle channel={channel} />
+      <JumpButton channel={channel} />
       {hasTopic && channel.topic && <ChannelTopic channel={channel} topic={channel.topic} />}
       <FollowButton channel={channel} />
     </HeaderBar>

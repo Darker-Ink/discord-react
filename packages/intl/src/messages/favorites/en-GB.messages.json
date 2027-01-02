@@ -1,0 +1,9 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Channels will be uncategorised",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Hide Favourites",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Reset Favourites",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Right-click any channel or DM and [add to your Favourites](onClick) for quick access.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Fill up your Favourites",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Your favourite conversations, all in one place.",
+  "FAVORITES_GUILD_NAME": "Favourites"
+}

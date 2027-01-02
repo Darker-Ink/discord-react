@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kanalai bus be kategorijos",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Pridėti į kategoriją",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Slėpti mėgstamiausius",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Anuliuoti mėgstamiausius",
+  "FAVORITES_GUILD_EMPTY_BODY": "Susidėk dažniausiai naudojamus kanalus ir AŽ į vieną vietą, kad galėtum grietai pasiekti.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Dešiniuoju pelės klavišu spustelk bet kurį kanalą ar AŽ ir [pridėk prie mėgstamiausių](onClick), kad galėtum greitai pasiekti.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Užpildyk mėgstamiausiųjų sąrašą",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Tavo mėgstamiausi pokalbiai – viskas vienoje vietoje.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Eiti į serverį",
+  "FAVORITES_GUILD_NAME": "Mėgstamiausi"
+}

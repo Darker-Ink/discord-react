@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kanali će biti nekategorizirani",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Dodaj u kategoriju",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Sakrij favorite",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Vrati izvorne omiljene",
+  "FAVORITES_GUILD_EMPTY_BODY": "Okupi svoje najčešće korištene kanale i direktne poruke kako bi im mogao/la brzo pristupiti.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Desnom tipkom miša klikni bilo koji kanal ili direktnu poruku i [dodaj u svoje omiljene](onClick) kako bi im mogao/la brzo pristupiti.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Napuni svoje favorite",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Tvoji omiljeni razgovori svi su na jednom mjestu.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Idi na server",
+  "FAVORITES_GUILD_NAME": "Omiljeni"
+}

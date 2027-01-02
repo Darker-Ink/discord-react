@@ -8,7 +8,7 @@ import { useSearchEntry } from '@/features/search/lib/searchStore';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { client } from '@/shared/lib/client';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import { HiddenResults } from './HiddenResults';
 import { ResultGroup } from './ResultGroup';
 
@@ -67,7 +67,7 @@ export const ResultList = ({ results }: { results: SearchResults }) => {
   const jumpTo = (message: Message) => {
     const guildId = client.stores.channels.getState().channels[message.channel_id]?.guild_id;
 
-    askBeforeJump(message, () => navigate(getChannelPath(guildId, message.channel_id, message.id)));
+    askBeforeJump(message, () => navigate(getNearestPath(guildId, message.channel_id, message.id)));
   };
 
   const actions = useNavigation('', () => {});

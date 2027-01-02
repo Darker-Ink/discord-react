@@ -11,8 +11,11 @@ import { getRecentChannels } from '@/shared/lib/recentChannels';
 const MAX_SUGGESTIONS = 15;
 
 interface UseDestinationsOptions {
-  /** In the order to show them. Without it it's everywhere they can write, and where they were lately is suggested. */
+  /** In the order to show them. Without it it's everywhere they can write. */
   destinations?: Destination[];
+
+  /** Only lists where they were lately before they search. Without `destinations` it's always like that. */
+  onlySuggestsRecent?: boolean;
 
   initial?: Destination[];
 
@@ -42,6 +45,7 @@ const isIn = (destination: Destination, channelId: string) => {
 /** Searching and picking destinations. What was picked comes first once the search is empty again. */
 export const useDestinations = ({
   destinations,
+  onlySuggestsRecent = destinations === undefined,
   initial = [],
   originId,
   limit,
@@ -54,8 +58,8 @@ export const useDestinations = ({
   const suggested = useMemo(() => {
     const ids = [...new Set([...getRecentChannels(), ...frequentPlaces])];
 
-    return destinations ? known : ids.flatMap((id) => known.find((destination) => isIn(destination, id)) ?? []);
-  }, [destinations, known, frequentPlaces]);
+    return onlySuggestsRecent ? ids.flatMap((id) => known.find((destination) => isIn(destination, id)) ?? []) : known;
+  }, [onlySuggestsRecent, known, frequentPlaces]);
 
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(initial);

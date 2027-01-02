@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kategorizace kanálů bude zrušena",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Přidat do kategorie",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Skrýt oblíbené",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Obnovit oblíbené",
+  "FAVORITES_GUILD_EMPTY_BODY": "Shromáždi své nejpoužívanější kanály a PZ a získej k nim rychlý přístup.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Klikni pravým tlačítkem myši na libovolný kanál nebo PZ a [přidej je do oblíbených](onClick) – tak k nim budeš mít rychlý přístup.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Naplň své oblíbené",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Tvoje oblíbené konverzace, všechny na jednom místě.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Přejít na server",
+  "FAVORITES_GUILD_NAME": "Oblíbené"
+}

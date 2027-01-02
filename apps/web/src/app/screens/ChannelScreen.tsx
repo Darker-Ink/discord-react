@@ -27,7 +27,8 @@ import { client } from '@/shared/lib/client';
 import { getLastChannel, setLastChannel } from '@/shared/lib/lastChannels';
 import { loadChannel } from '@/shared/lib/loadChannel';
 import { addRecentChannel } from '@/shared/lib/recentChannels';
-import { getChannelPath } from '@/shared/lib/routes';
+import { FAVORITES, getChannelPath } from '@/shared/lib/routes';
+import { NoFavoriteScreen } from './NoFavoriteScreen';
 import { NoChannelsScreen } from './NoChannelsScreen';
 import { useLoadedChannel } from './useLoadedChannel';
 import { useLeaveRemovedGuild } from './useLeaveRemovedGuild';
@@ -43,7 +44,7 @@ const useFirstChannel = (guildId: string | null) => {
 
 /** What's next to the channel list. */
 export const ChannelScreen = () => {
-  const { guildId, channelId, threadId, messageId } = useCurrentRoute();
+  const { guildId, channelId, threadId, messageId, isFavorites } = useCurrentRoute();
   const channel = useChannel(channelId);
   const guild = useGuild(guildId);
   const first = useFirstChannel(guildId);
@@ -60,7 +61,7 @@ export const ChannelScreen = () => {
 
   useEffect(() => {
     if (isOpen && channelId) {
-      setLastChannel(guildId, channelId);
+      setLastChannel(isFavorites ? FAVORITES : guildId, channelId);
       addRecentChannel(channelId);
     }
 
@@ -70,7 +71,7 @@ export const ChannelScreen = () => {
 
     client.subscriptions.openGuild(guildId, isOpen ? channelId : null);
     client.calls.openChannel(isOpen && !guildId ? channelId : null);
-  }, [isOpen, guildId, channelId]);
+  }, [isOpen, isFavorites, guildId, channelId]);
 
   useEffect(() => {
     if (guildId && channelId) {
@@ -115,6 +116,10 @@ export const ChannelScreen = () => {
 
   if (isLoading) {
     return null;
+  }
+
+  if (isFavorites) {
+    return <NoFavoriteScreen />;
   }
 
   if (!guildId) {

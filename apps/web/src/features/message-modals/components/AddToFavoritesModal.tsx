@@ -13,12 +13,21 @@ interface AddToFavoritesModalProps extends ModalRenderProps {
   /** Channels and DMs that aren't favorites yet, in the order to show them. */
   destinations: Destination[];
 
+  /** Only lists where they were lately before they search. */
+  onlySuggestsRecent?: boolean;
+
   onAdd: (channelIds: string[]) => unknown;
 }
 
-export const AddToFavoritesModal = ({ destinations, onAdd, ...props }: AddToFavoritesModalProps) => {
+export const AddToFavoritesModal = ({
+  destinations,
+  onlySuggestsRecent = false,
+  onAdd,
+  ...props
+}: AddToFavoritesModalProps) => {
   const { searchProps, matches, selected, isSelected, isFull, toggle } = useDestinations({
     destinations,
+    onlySuggestsRecent,
     limit: MAX_AT_ONCE,
   });
 

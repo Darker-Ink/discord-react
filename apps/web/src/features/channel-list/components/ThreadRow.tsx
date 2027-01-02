@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { MentionBadge } from '@/shared/components/MentionBadge';
 import { ListRow } from '@/shared/components/ListRow';
 import { useContextMenu } from '@/shared/hooks/useContextMenu';
-import { getChannelPath } from '@/shared/lib/routes';
+import { useChannelPath } from '@/features/channel-list/lib/listPlace';
 import type { ThreadItem } from '@/features/channel-list/lib/listItems';
 import { getRowLabel } from '@/features/channel-list/lib/rowLabel';
 import { ChannelName } from './ChannelName';
@@ -30,6 +30,7 @@ export const ThreadRow = memo(
     isLowImportance,
     height,
   }: ThreadRowProps) => {
+    const getPath = useChannelPath();
     const name = channel.name ?? '';
 
     const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
@@ -46,7 +47,7 @@ export const ThreadRow = memo(
             isUnread && !isMuted && styles.unread,
             isMuted && !isSelected && styles.muted,
           )}
-          href={getChannelPath(channel.guild_id, channel.id)}
+          href={getPath(channel)}
           label={getRowLabel({ channel, isUnread, mentionCount })}
           height={height}
           isSelected={isSelected}

@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Les salons ne seront pas catégorisés",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Ajouter à la catégorie",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Masquer les favoris",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Réinitialiser les favoris",
+  "FAVORITES_GUILD_EMPTY_BODY": "Regroupe tes salons et MP les plus utilisés au même endroit pour un accès rapide.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Fais un clic droit sur n'importe quel salon ou MP et [ajoute-le à tes favoris](onClick) pour un accès rapide.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Remplis tes favoris",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Tes conversations favorites, toutes au même endroit.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Aller sur le serveur",
+  "FAVORITES_GUILD_NAME": "Favoris"
+}

@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "今後、チャンネルは分類されなくります",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "カテゴリーに追加",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "お気に入りを非表示",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "お気に入りをリセット",
+  "FAVORITES_GUILD_EMPTY_BODY": "よく利用するチャンネルとDMをまとめておくと、すぐにアクセスできます。",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "チャンネルまたはDMを右クリックして[お気に入りに追加](onClick)しておくと、すぐにアクセスできます。",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "お気に入りを埋めましょう",
+  "FAVORITES_GUILD_EMPTY_TITLE": "お気に入りの会話をすべて１ヵ所に。",
+  "FAVORITES_GUILD_GO_TO_SERVER": "サーバーへ移動",
+  "FAVORITES_GUILD_NAME": "お気に入り"
+}

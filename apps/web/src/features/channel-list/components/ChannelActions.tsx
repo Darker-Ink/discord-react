@@ -1,9 +1,10 @@
-import { ChannelType, isVocal, Permissions, type Channel } from '@discord/core';
+import { ChannelType, isThread, isVocal, Permissions, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import clsx from 'clsx';
 import { ChatIcon, SettingsIcon, UserPlusIcon } from 'discord-mana';
 import type { ReactNode } from 'react';
 import { openChannelSettings } from '@/features/channel-settings';
+import { useIsInFavorites } from '@/features/channel-list/lib/listPlace';
 import { openInvite } from '@/features/invites';
 import { openVoiceChat } from '@/features/voice';
 import { RowAction } from '@/shared/components/RowAction';
@@ -37,6 +38,7 @@ export const ChannelActions = ({
   info,
 }: ChannelActionsProps) => {
   const { can } = usePermissions(channel.id);
+  const isInFavorites = useIsInFavorites();
   const isVoice = isVocal(channel);
   const isHighlighted = isSelected || isConnected;
   const { tabIndex } = useRovingFocus(channel.id);
@@ -65,7 +67,7 @@ export const ChannelActions = ({
           />
         )}
 
-        {can(Permissions.CreateInstantInvite) && (
+        {can(Permissions.CreateInstantInvite) && !isThread(channel) && (
           <RowAction
             tabIndex={actionTabIndex}
             className={styles.action}
@@ -75,7 +77,7 @@ export const ChannelActions = ({
           />
         )}
 
-        {EDITING.some(can) && (
+        {EDITING.some(can) && !isInFavorites && (
           <RowAction
             tabIndex={actionTabIndex}
             className={styles.action}

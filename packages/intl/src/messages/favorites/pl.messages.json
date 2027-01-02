@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kanały nie będą przypisane do kategorii",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Dodaj do kategorii",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Ukryj ulubione",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Zresetuj ulubione",
+  "FAVORITES_GUILD_EMPTY_BODY": "Zbierz najczęściej używane kanały i PW w jednym miejscu, aby mieć do nich szybki dostęp.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Kliknij prawym przyciskiem myszy dowolny kanał lub PW i [dodaj go do ulubionych](onClick), aby mieć szybki dostęp.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Wypełnij ulubione",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Twoje ulubione rozmowy w jednym miejscu.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Przejdź do serwera",
+  "FAVORITES_GUILD_NAME": "Ulubione"
+}

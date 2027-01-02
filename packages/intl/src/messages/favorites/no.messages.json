@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kategorier fjernes fra kanaler",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Legg til i kategori",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Skjul favoritter",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Tilbakestill favoritter",
+  "FAVORITES_GUILD_EMPTY_BODY": "Samle kanalene og DM-ene du bruker oftest, så du får rask tilgang.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Høyreklikk på en kanal eller DM og [legg den til som favoritt](onClick) for å få rask tilgang.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Fyll opp med favoritter",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Favorittsamtalene dine samlet på ett sted.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Gå til server",
+  "FAVORITES_GUILD_NAME": "Favoritter"
+}

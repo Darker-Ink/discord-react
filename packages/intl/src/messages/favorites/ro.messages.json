@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Canalele vor fi necategorizate",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Adaugă la categorie",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Ascunde favoritele",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Resetează favoritele",
+  "FAVORITES_GUILD_EMPTY_BODY": "Adu-ți laolaltă cele mai utilizate canale și DM-uri pentru a le accesa mai rapid.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Dă clic dreapta pe orice canal sau DM și [adaugă-l la favorite](onClick) pentru a-l accesa rapid.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Adună-ți favoritele",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Toate conversațiile tale favorite, într-un singur loc.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Mergi la server",
+  "FAVORITES_GUILD_NAME": "Favorite"
+}

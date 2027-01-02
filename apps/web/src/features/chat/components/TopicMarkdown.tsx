@@ -10,7 +10,7 @@ import { useMemo } from 'react';
 import { useLocation } from 'wouter';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { useResolvers } from '@/shared/hooks/useResolvers';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 
 interface TopicMarkdownProps {
   channel: Channel;
@@ -26,7 +26,7 @@ interface TopicMarkdownProps {
 export const TopicMarkdown = ({ channel, topic, isInline = false, onNavigate }: TopicMarkdownProps) => {
   const { id, guild_id: guildId } = channel;
   const [, navigate] = useLocation();
-  const navigation = useNavigation(id, (messageId) => navigate(getChannelPath(guildId, id, messageId)));
+  const navigation = useNavigation(id, (messageId) => navigate(getNearestPath(guildId, id, messageId)));
 
   const emojiResolvers = useMessageResolvers();
   const channelResolvers = useResolvers(guildId);

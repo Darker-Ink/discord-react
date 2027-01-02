@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Каналите ще бъдат некатегоризирани",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Добави към категория",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Скриване на „Любими“",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Нулирай „Любими“",
+  "FAVORITES_GUILD_EMPTY_BODY": "Събери най-използваните си канали и директни съобщения заедно за бърз достъп.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Кликни с десен бутон върху който и да е канал или ДС и [добави към „Любими“](onClick) за бърз достъп.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Попълни своите „Любими“",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Твоите любими разговори, всичко на едно място.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Към сървъра",
+  "FAVORITES_GUILD_NAME": "Любими"
+}

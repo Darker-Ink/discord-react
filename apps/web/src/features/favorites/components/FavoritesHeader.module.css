@@ -1,0 +1,4 @@
+.star {
+  flex: none;
+  margin-inline-end: var(--space-xs);
+}

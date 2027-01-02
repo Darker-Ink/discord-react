@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Канали не матимуть категорії",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Додати до категорії",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Приховати обране",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Скинути обране",
+  "FAVORITES_GUILD_EMPTY_BODY": "Об'єднайте найчастіше використовувані канали та ПП для швидкого доступу.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Натисніть правою кнопкою миші на будь-який канал або ПП та [додайте його до обраного](onClick) для швидкого доступу.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Заповніть своє обране",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Ваші улюблені розмови — в одному місці.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "На сервер",
+  "FAVORITES_GUILD_NAME": "Обране"
+}

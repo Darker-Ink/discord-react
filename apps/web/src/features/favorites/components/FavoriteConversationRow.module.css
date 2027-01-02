@@ -1,0 +1,6 @@
+.avatar {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: var(--space-xs);
+}

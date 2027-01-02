@@ -11,7 +11,7 @@ import { usePermissions } from '@/shared/hooks/usePermissions';
 import { client } from '@/shared/lib/client';
 import { AlertRecord } from './AlertRecord';
 import { DotList } from './DotList';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import styles from './AlertFooter.module.css';
 
 interface AlertFooterProps {
@@ -78,7 +78,7 @@ export const AlertFooter = ({ alert, message }: AlertFooterProps) => {
         {channelId && (
           <div className={styles.action}>
             {renderButton(intl.string(t.GUILD_AUTOMOD_JUMP_TO_SURROUNDING), () => {
-              navigate(getChannelPath(guildId, channelId, message.id));
+              navigate(getNearestPath(guildId, channelId, message.id));
             })}
           </div>
         )}

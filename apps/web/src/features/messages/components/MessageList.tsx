@@ -21,7 +21,7 @@ import { useIsPost } from '@/shared/hooks/useIsPost';
 import { useChannel, useCurrentUser, useGuildSettings, useMember } from '@/shared/hooks/useEntities';
 import { useShortcutTarget } from '@/shared/hooks/useShortcutTarget';
 import { client } from '@/shared/lib/client';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import { HistoryBar } from './HistoryBar';
 import { MessageScroller } from './MessageScroller';
 import { MessageStream } from './MessageStream';
@@ -86,7 +86,7 @@ const ChannelMessages = ({ channel, messageId, isPage = false }: ChannelMessages
   /** The address can have a message in it, which isn't what the user is looking at anymore. */
   const goToPresent = useCallback(() => {
     if (messageId) {
-      navigate(getChannelPath(guildId, channelId), { replace: true });
+      navigate(getNearestPath(guildId, channelId), { replace: true });
     }
 
     goToEnd(true);

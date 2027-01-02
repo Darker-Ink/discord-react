@@ -17,10 +17,10 @@ import { useVerificationGate } from '@/shared/hooks/useVerificationGate';
 import { client } from '@/shared/lib/client';
 import { getChannelIcon } from '@/shared/lib/channelIcon';
 import { ChannelActions } from './ChannelActions';
-import { ChannelMenu } from './ChannelMenu';
 import { ChannelName } from './ChannelName';
 import styles from './ChannelRow.module.css';
 import { DropHighlight } from './DropHighlight';
+import { RowMenu } from './RowMenu';
 import { VoiceSubtitleLine } from './VoiceSubtitleLine';
 
 interface VoiceChannelRowProps extends ChannelItem {
@@ -53,7 +53,7 @@ export const VoiceChannelRow = memo((props: VoiceChannelRowProps) => {
   const { Icon, label } = getChannelIcon(channel, guild, isLocked);
 
   const { openContextMenu, contextMenu } = useContextMenu(({ onClose }) => (
-    <ChannelMenu channel={channel} guild={guild} onClose={onClose} />
+    <RowMenu channelId={channel.id} guild={guild} onClose={onClose} />
   ));
 
   const click = () => {

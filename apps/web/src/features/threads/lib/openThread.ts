@@ -1,7 +1,7 @@
 import type { Channel } from '@discord/core';
 import { navigate } from 'wouter/use-browser-location';
 import { client } from '@/shared/lib/client';
-import { getChannelPath, getThreadPath } from '@/shared/lib/routes';
+import { getNearestPath, getThreadPath } from '@/shared/lib/routes';
 import { getThreadPanel, hideThreadPanel, showThreadPanel } from './threadPanels';
 
 interface OpenThreadOptions {
@@ -17,7 +17,7 @@ export const openThread = (thread: Channel, { messageId, isFullView = false }: O
 
   if (!parentId || isFullView || !client.settings.get('useThreadSidebar')) {
     hideThreadPanel(parentId ?? '');
-    navigate(getChannelPath(guildId, id, messageId));
+    navigate(getNearestPath(guildId, id, messageId));
 
     return;
   }
@@ -26,9 +26,9 @@ export const openThread = (thread: Channel, { messageId, isFullView = false }: O
   navigate(getThreadPath(guildId, parentId, id, messageId));
 };
 
-export const closeThread = ({ guild_id: guildId, parent_id: parentId = '' }: Channel) => {
+export const closeThread = ({ guild_id: guildId, parent_id: parentId }: Channel) => {
   hideThreadPanel(parentId ?? '');
-  navigate(getChannelPath(guildId, parentId));
+  navigate(getNearestPath(guildId, parentId ?? ''));
 };
 
 /** For a thread that was just made, unless the user went somewhere else in the meantime. */

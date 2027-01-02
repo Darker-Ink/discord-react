@@ -10,7 +10,7 @@ import { NavigableScroller } from '@/shared/components/NavigableScroller';
 import { useLoadNearEnd } from '@/shared/hooks/useLoadNearEnd';
 import { useNavigation } from '@/shared/hooks/useNavigation';
 import { client } from '@/shared/lib/client';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import { NoPins } from './NoPins';
 import { PinTip } from './PinTip';
 import { PinnedMessage } from './PinnedMessage';
@@ -38,7 +38,7 @@ export const PinsPopout = ({ channel, onClose }: PinsPopoutProps) => {
 
   const jumpTo = (messageId: string) => {
     onClose();
-    navigate(getChannelPath(guildId, channelId, messageId));
+    navigate(getNearestPath(guildId, channelId, messageId));
   };
 
   const actions = useNavigation(channelId, jumpTo);

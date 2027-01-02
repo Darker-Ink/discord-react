@@ -408,6 +408,7 @@ export const Routes = {
       `/attachments/${uploadName.split('/').map(encodeURIComponent).join('/')}` as Path,
 
     refreshUrls: '/attachments/refresh-urls',
+
     /** Asks Discord to look for sensitive media. */
     scanMedia: (channelId: string) => route`/channels/${channelId}/explicit-media`,
 
@@ -468,6 +469,9 @@ export const Routes = {
 
   threads: {
     all: (channelId: string) => route`/channels/${channelId}/threads`,
+
+    /** By id, without knowing their channels. */
+    bulk: '/threads/bulk',
 
     fromMessage: (channelId: string, messageId: string) => {
       return route`/channels/${channelId}/messages/${messageId}/threads`;

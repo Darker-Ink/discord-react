@@ -1,0 +1,11 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "चैनल को कैटेगरी से हटा दिया जाएगा",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "कैटेगरी में ऐड करें",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "पसंदीदा छिपाएं",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "पसंदीदा को रीसेट करें",
+  "FAVORITES_GUILD_EMPTY_BODY": "जल्दी ऐक्सेस के लिए अपने सबसे ज़्यादा इस्तेमाल होने वाले चैनल और DM को एक साथ लाएं.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "अपनी पसंद भरें",
+  "FAVORITES_GUILD_EMPTY_TITLE": "आपकी पसंदीदा बातचीत, सब एक ही जगह पर.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "सर्वर पर जाएं",
+  "FAVORITES_GUILD_NAME": "पसंदीदा"
+}

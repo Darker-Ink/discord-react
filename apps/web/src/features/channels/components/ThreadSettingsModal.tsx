@@ -1,26 +1,17 @@
+import type { FavoriteThreadRules } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { useState } from 'react';
 import { Divider, Modal, RadioGroup, Stack, Text, type ModalRenderProps, type RadioGroupOption } from 'discord-mana';
 import { useSubmit } from '@/features/modals';
 
-export interface FavoriteThreadSettings {
-  /** Where threads go when you join them. */
-  autoAdd: 'per-guild' | 'own-category' | 'never';
-
-  /** Days without activity before a thread is removed. 0 waits until it's archived, null never removes one. */
-  removeAfterDays: number | null;
-
-  removeFrom: 'auto-added' | 'all';
-}
-
 interface ThreadSettingsModalProps extends ModalRenderProps {
-  settings: FavoriteThreadSettings;
-  onSave: (settings: FavoriteThreadSettings) => unknown;
+  settings: FavoriteThreadRules;
+  onSave: (settings: FavoriteThreadRules) => unknown;
 }
 
 const NEVER = -1;
 
-const getAutoAddOptions = (): RadioGroupOption<FavoriteThreadSettings['autoAdd']>[] => [
+const getAutoAddOptions = (): RadioGroupOption<FavoriteThreadRules['autoAdd']>[] => [
   {
     name: intl.string(t.FAVORITES_GUILD_AUTO_ADD_THREADS_PER_SERVER_CATEGORY),
     desc: intl.string(t.FAVORITES_GUILD_AUTO_ADD_THREADS_PER_SERVER_CATEGORY_DESCRIPTION),
@@ -45,12 +36,12 @@ const getRemoveOptions = () => [
   { name: intl.string(t.FAVORITES_GUILD_PRUNE_NEVER), value: NEVER },
 ];
 
-const getRemoveFromOptions = (): RadioGroupOption<FavoriteThreadSettings['removeFrom']>[] => [
+const getRemoveFromOptions = (): RadioGroupOption<FavoriteThreadRules['removeFrom']>[] => [
   { name: intl.string(t.FAVORITES_GUILD_CLEANUP_AUTO_ADDED), value: 'auto-added' },
   { name: intl.string(t.FAVORITES_GUILD_CLEANUP_ALL), value: 'all' },
 ];
 
-const hasChanged = (current: FavoriteThreadSettings, saved: FavoriteThreadSettings) => {
+const hasChanged = (current: FavoriteThreadRules, saved: FavoriteThreadRules) => {
   if (current.autoAdd !== saved.autoAdd || current.removeAfterDays !== saved.removeAfterDays) {
     return true;
   }
@@ -62,7 +53,7 @@ const hasChanged = (current: FavoriteThreadSettings, saved: FavoriteThreadSettin
 export const ThreadSettingsModal = ({ settings, onSave, ...props }: ThreadSettingsModalProps) => {
   const [draft, setDraft] = useState(settings);
 
-  const update = (changes: Partial<FavoriteThreadSettings>) => setDraft((current) => ({ ...current, ...changes }));
+  const update = (changes: Partial<FavoriteThreadRules>) => setDraft((current) => ({ ...current, ...changes }));
 
   const { submit, isPending, error } = useSubmit(() => onSave(draft), props.onClose);
 

@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Каналы будут исключены из категорий",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Добавить в категорию",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Скрыть избранное",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Сбросить избранное",
+  "FAVORITES_GUILD_EMPTY_BODY": "Соберите в одном месте самые используемые каналы и беседы для быстрого доступа.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Щёлкните правой кнопкой мыши по любому каналу или личному сообщению, чтобы [добавить его в избранное](onClick) для быстрого доступа.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Добавьте что-нибудь в избранное",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Все важные беседы в одном месте.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Перейти на сервер",
+  "FAVORITES_GUILD_NAME": "Избранное"
+}

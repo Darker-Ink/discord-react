@@ -4,11 +4,11 @@ import { channelModals } from '@/features/channels';
 import { openStageFull } from '@/features/stages';
 import { voiceModals } from '@/features/voice/modals';
 import { client } from '@/shared/lib/client';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import { findSpaceGate } from '@/shared/lib/spaceGate';
 import { acceptBlocked, shouldWarnAbout } from './blockedWarnings';
 
-const openChannel = ({ guild_id: guildId, id }: Channel) => navigate(getChannelPath(guildId, id));
+const openChannel = ({ guild_id: guildId, id }: Channel) => navigate(getNearestPath(guildId, id));
 
 /** The people in a channel that the user would rather not meet. */
 const getUnwanted = ({ id, guild_id: guildId = '' }: Channel) => {

@@ -3,7 +3,7 @@ import { MessageListItem } from 'discord-mana';
 import { useLocation } from 'wouter';
 import { useMessageContext } from '@/features/messages/hooks/useMessageContext';
 import { JumpButton } from '@/shared/components/JumpButton';
-import { getChannelPath } from '@/shared/lib/routes';
+import { getNearestPath } from '@/shared/lib/routes';
 import { StaticMessage } from './StaticMessage';
 import styles from './ThreadStarter.module.css';
 
@@ -25,7 +25,7 @@ export const ThreadStarter = ({ message, original }: ThreadStarterProps) => {
       <div className={styles.starter}>
         <JumpButton
           className={styles.jump}
-          onClick={() => navigate(getChannelPath(guildId, original.channel_id, original.id))}
+          onClick={() => navigate(getNearestPath(guildId, original.channel_id, original.id))}
         />
 
         <StaticMessage message={original} hasThread={false} />

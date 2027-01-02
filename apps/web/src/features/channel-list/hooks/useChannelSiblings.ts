@@ -1,10 +1,8 @@
-import { isVocal, type Channel } from '@discord/core';
-import { useChannelGroups } from '@/shared/hooks/useChannelGroups';
+import { isVocal, type Channel, type ChannelGroup } from '@discord/core';
 
 /** Where a channel is, to tell where it can move. */
-export const useChannelSiblings = (channel: Channel, guildId: string) => {
+export const useChannelSiblings = (channel: Channel, groups: ChannelGroup[]) => {
   const { id, parent_id: parentId } = channel;
-  const groups = useChannelGroups(guildId);
   const group = groups.find(({ category }) => (category?.id ?? null) === (parentId ?? null));
 
   // Voice channels are always under the others.

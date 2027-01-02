@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kanavat muuttuvat luokittelemattomiksi",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Lisää luokkaan",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Piilota suosikit",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Nollaa suosikit",
+  "FAVORITES_GUILD_EMPTY_BODY": "Kokoa eniten käyttämäsi kanavat ja yksityisviestiketjut samaan paikkaan, josta pääset niihin nopeasti.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "[Voit lisätä suosikkeihisi](onClick) pikakäyttöä varten minkä tahansa kanavan tai yksityisviestiketjun napsauttamalla sitä hiiren kakkospainikkeella.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Täytä suosikkisi",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Kaikki suosikkikeskustelusi yhdessä paikassa.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Siirry palvelimelle",
+  "FAVORITES_GUILD_NAME": "Suosikit"
+}

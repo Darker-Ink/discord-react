@@ -1,9 +1,13 @@
 import { useRoute } from 'wouter';
-import { CHANNEL_ROUTE, DIRECT_MESSAGES, THREAD_ROUTE } from '@/shared/lib/routes';
+import { useChannel } from '@/shared/hooks/useEntities';
+import { CHANNEL_ROUTE, DIRECT_MESSAGES, FAVORITES, THREAD_ROUTE } from '@/shared/lib/routes';
 
 export interface CurrentRoute {
-  /** Null in direct messages. */
+  /** Null in direct messages. On the Favorites page it's the server of the open channel. */
   guildId: string | null;
+
+  /** The channel is open on the Favorites page. */
+  isFavorites: boolean;
 
   channelId: string | null;
 
@@ -22,8 +26,14 @@ export const useCurrentRoute = (): CurrentRoute => {
   const [, threadParams] = useRoute<RouteParams>(THREAD_ROUTE);
   const params = threadParams ?? channelParams;
 
+  const isFavorites = params?.guildId === FAVORITES;
+  const channel = useChannel(isFavorites ? params.channelId : null);
+
+  const ownGuildId = params?.guildId === DIRECT_MESSAGES ? null : (params?.guildId ?? null);
+
   return {
-    guildId: !params || params.guildId === DIRECT_MESSAGES ? null : (params.guildId ?? null),
+    guildId: isFavorites ? (channel?.guild_id ?? null) : ownGuildId,
+    isFavorites,
     channelId: params?.channelId ?? null,
     threadId: params?.threadId ?? null,
     messageId: params?.messageId ?? null,

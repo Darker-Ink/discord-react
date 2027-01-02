@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kanalen worden niet gecategoriseerd",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Toevoegen aan categorie",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Favorieten verbergen",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Favorieten resetten",
+  "FAVORITES_GUILD_EMPTY_BODY": "Breng je meestgebruikte kanalen en pb's samen voor snelle toegang.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Klik met de rechtermuisknop op een kanaal of privébericht om het [toe te voegen aan je favorieten](onClick), zodat je er snel heen kunt.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Vul je favorieten aan",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Je favoriete gesprekken, allemaal op één plek.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Naar server",
+  "FAVORITES_GUILD_NAME": "Favorieten"
+}

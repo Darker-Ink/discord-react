@@ -1,0 +1,15 @@
+.server {
+  display: flex;
+  flex: none;
+  align-items: center;
+  cursor: pointer;
+}
+
+.icon {
+  margin-inline-end: var(--space-4);
+}
+
+.jump {
+  flex: none;
+  margin-inline-start: var(--space-lg);
+}

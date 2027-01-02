@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Τα κανάλια δεν θα έχουν κατηγορία",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Προσθήκη στην Κατηγορία",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Απόκρυψη Αγαπημένων",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Επαναφορά Αγαπημένων",
+  "FAVORITES_GUILD_EMPTY_BODY": "Συγκέντρωσε τα κανάλια και τα ΑM που χρησιμοποιείς περισσότερο για γρήγορη πρόσβαση.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Κάνε δεξί κλικ σε οποιοδήποτε κανάλι ή ΑM και [πρόσθεσέ το στα Αγαπημένα σου](onClick) για γρήγορη πρόσβαση.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Γέμισε τα Αγαπημένα σου",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Οι αγαπημένες σου συζητήσεις, όλες σε ένα μέρος.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Μετάβαση στον διακομιστή",
+  "FAVORITES_GUILD_NAME": "Αγαπημένα"
+}

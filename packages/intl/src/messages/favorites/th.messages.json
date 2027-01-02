@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "ช่องจะไม่ถูกจัดเป็นหมวดหมู่",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "เพิ่มไปยังหมวดหมู่",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "ซ่อนรายการโปรด",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "รีเซ็ตรายการโปรด",
+  "FAVORITES_GUILD_EMPTY_BODY": "นำช่องและ DM ที่คุณใช้งานบ่อยที่สุดมาไว้ด้วยกันเพื่อเปิดอย่างรวดเร็ว",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "คลิกขวาที่ช่องหรือข้อความส่วนตัว แล้ว[เพิ่มไปยังรายการโปรด](onClick)เพื่อให้เข้าถึงได้อย่างรวดเร็ว",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "เพิ่มรายการโปรดของคุณ",
+  "FAVORITES_GUILD_EMPTY_TITLE": "รวมการสนทนาที่คุณคุยบ่อยไว้ในที่เดียว",
+  "FAVORITES_GUILD_GO_TO_SERVER": "ไปที่เซิร์ฟเวอร์",
+  "FAVORITES_GUILD_NAME": "สิ่งที่ชอบ"
+}

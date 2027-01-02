@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Los canales estarán sin categorizar",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Añadir a categoría",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Ocultar favoritos",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Restablecer favoritos",
+  "FAVORITES_GUILD_EMPTY_BODY": "Junta tus canales y MD más usados para acceder rápidamente.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Haz clic derecho en cualquier canal o MD y [añádelo a tus favoritos](onClick) para acceder rápidamente.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Llena tus favoritos",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Tus conversaciones marcadas como favoritas, todas en el mismo lugar.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Ir al servidor",
+  "FAVORITES_GUILD_NAME": "Favoritos"
+}

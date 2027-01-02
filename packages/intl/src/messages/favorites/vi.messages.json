@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Các kênh sẽ bị đưa ra khỏi danh mục",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Thêm vào Danh mục",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Ẩn Mục Ưa thích",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Đặt lại Ưa thích",
+  "FAVORITES_GUILD_EMPTY_BODY": "Tập hợp các kênh và DM bạn dùng nhiều nhất lại với nhau để truy cập nhanh.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Nhấp chuột phải vào bất kỳ kênh hoặc DM nào và [thêm vào Ưa thích](onClick) để truy cập nhanh.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Lấp đầy Mục Ưa Thích của bạn",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Tất cả các cuộc trò chuyện yêu thích của bạn, quy tụ tại cùng một nơi.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Đi tới Máy chủ",
+  "FAVORITES_GUILD_NAME": "Ưa thích"
+}

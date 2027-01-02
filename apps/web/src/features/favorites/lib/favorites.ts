@@ -1,7 +1,10 @@
-import type { Channel } from '@discord/core';
+import { getFavoriteThreadRules, type Channel } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { showToast, StarIcon } from 'discord-mana';
 import { channelModals } from '@/features/channels/modals';
+import type { Destination } from '@/features/message-modals/lib/destinations';
+import { getDestinations } from '@/features/message-modals/lib/getDestinations';
+import { messageModals } from '@/features/message-modals/modals';
 import { client } from '@/shared/lib/client';
 import { favoriteLimit } from '@/shared/lib/favoriteLimit';
 
@@ -20,6 +23,38 @@ export const addFavorites = (channelIds: string[], parentId: string | null = nul
   }
 
   showToast({ text: intl.string(t.FAVORITE_ADDED), icon: StarIcon });
+};
+
+/** Lets the user pick the channels and DMs to add, in a category if there's one. */
+export const openAddFavorites = (parentId: string | null = null) => {
+  const favorites = client.stores.userSettings.getState().settings?.favorites?.favoriteChannels ?? {};
+
+  const isNew = (destination: Destination) => {
+    const id = destination.type === 'user' ? destination.channelId : destination.channel.id;
+
+    return id === undefined || !(id in favorites);
+  };
+
+  messageModals.addToFavorites.open({
+    destinations: getDestinations({ isForWriting: false }).filter(isNew),
+    onlySuggestsRecent: true,
+    onAdd: (channelIds) => addFavorites(channelIds, parentId),
+  });
+};
+
+export const openRenameFavorite = (channel: Channel, nickname: string | null) => {
+  channelModals.favoriteName.open({
+    channel,
+    nickname: nickname ?? undefined,
+    onSave: (name) => client.settings.setFavoriteNickname(channel.id, name),
+  });
+};
+
+export const openFavoriteThreadSettings = () => {
+  channelModals.favoriteThreads.open({
+    settings: getFavoriteThreadRules(client.stores.userSettings.getState().settings),
+    onSave: client.settings.setFavoriteThreadRules,
+  });
 };
 
 export const openCreateFavoriteCategory = () => {

@@ -1,0 +1,12 @@
+{
+  "DELETE_CATEGORY_SUBTEXT": "Kanallar kategorize edilmemiş olacak",
+  "FAVORITES_GUILD_ADD_TO_CATEGORY": "Kategoriye ekle",
+  "FAVORITES_GUILD_CONTEXT_MENU_HIDE_SERVER": "Favorileri gizle",
+  "FAVORITES_GUILD_CONTEXT_MENU_RESET_SERVER": "Favorileri Sıfırla",
+  "FAVORITES_GUILD_EMPTY_BODY": "Hızlı erişim için en çok kullandığın kanalları ve DM'leri bir araya getir.",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_BODY_V2": "Herhangi bir Kanal veya DM'ye sağ tıklayarak hızlı erişim için [Favorilerine ekle](onClick).",
+  "FAVORITES_GUILD_EMPTY_SIDEBAR_TITLE": "Favorilerini doldur",
+  "FAVORITES_GUILD_EMPTY_TITLE": "Favori sohbetlerinin hepsi tek bir yerde.",
+  "FAVORITES_GUILD_GO_TO_SERVER": "Sunucuya git",
+  "FAVORITES_GUILD_NAME": "Favoriler"
+}
