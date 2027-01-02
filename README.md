@@ -17,13 +17,17 @@ An open-source client for Discord, rebuilt from scratch in React.
 </div>
 
 > [!WARNING]
-> Do NOT actually use this, you'll likely get your account disabled. I just want to get it into a funny usable state, whenever I run out of duet credits I'm probably going to stop <3
+> Inkcord copies Discord's API and gateway behavior as closely as it can, but it's not _perfect_, and there's always a risk of your account getting terminated when you use a custom client.
+>
+> This is more of a fun thing I wanted, since everyone was rushing to make a Rust version. I make no promises that the code is going to be perfect.
 
 ## Why
 
-Everyone was slopping up rust client HERE rust client THERE rust client EVERYWHERE, even the Discord themselves decided to slop up a rust client, so fuck that, I am slopping up a react client using my discord-mana library. I'll probably get bored of this within a few days.
+Everyone was slopping up rust clients. Rust client HERE, rust client THERE, rust client EVERYWHERE. Even Discord themselves decided to slop up their own rust client. So I decided to say fuck that, bring back react, and slopped up my own using my discord-mana library as a base.
 
-_Everything below is written by AI._
+I'll personally probably get bored of this once I add the features I want, and only add stuff as I see fit / want it.
+
+- _Everything below is written by ai_
 
 ## What's different
 
