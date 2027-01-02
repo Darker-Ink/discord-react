@@ -5,9 +5,9 @@ import { openApps } from '@/features/discovery';
 import { openServerSettings } from '@/features/server-settings';
 import {
   canOpenPage,
+  getPageMenuLabel,
   isPageBuilt,
   SERVER_PAGE_KEYS,
-  SERVER_PAGES,
   type ServerPageKey,
 } from '@/features/server-settings/lib/pageList';
 
@@ -23,7 +23,7 @@ export const renderGuildSettingsItem = (guild: Guild, canAny: (...permissions: b
     <MenuItem
       key={key}
       id={`settings-${key}`}
-      label={intl.string(SERVER_PAGES[key].label)}
+      label={getPageMenuLabel(key)}
       action={isPageBuilt(key) ? () => openServerSettings(guild.id, key) : undefined}
     />
   );

@@ -31,6 +31,9 @@ export interface ServerPageInfo {
   /** Instead of `label`, in a community. */
   communityLabel?: PlainMessage;
 
+  /** In the menu of the server, for every kind of server. */
+  menuLabel?: PlainMessage;
+
   icon: ComponentType<IconProps<'color'>>;
 
   /** Any of them shows it. Without this, everyone who can open the settings sees it. */
@@ -94,6 +97,7 @@ export const SERVER_PAGES = {
   community: {
     label: t.GUILD_SETTINGS_COMMUNITY_ENABLE_COMMUNITY,
     communityLabel: t.GUILD_SETTINGS_COMMUNITY_OVERVIEW,
+    menuLabel: t.GUILD_SETTINGS_COMMUNITY,
     icon: ServerIcon,
     needs: MANAGE,
   },
@@ -129,6 +133,12 @@ export const getPageLabel = (key: ServerPageKey, guild: Guild) => {
   const { label, communityLabel }: ServerPageInfo = SERVER_PAGES[key];
 
   return intl.string((isCommunity(guild) && communityLabel) || label);
+};
+
+export const getPageMenuLabel = (key: ServerPageKey) => {
+  const { label, menuLabel = label }: ServerPageInfo = SERVER_PAGES[key];
+
+  return intl.string(menuLabel);
 };
 
 /** The others don't show yet. Their content is in `pages.ts`. */
