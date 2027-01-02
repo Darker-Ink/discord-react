@@ -43,10 +43,13 @@ interface ScopeListProps {
 
   /** By scope. */
   errors: Record<string, string>;
+
+  /** For apps that everyone knows, whose name isn't put in quotes. */
+  isTrusted?: boolean;
 }
 
 /** What the app will be able to do, and one thing that it won't. */
-export const ScopeList = ({ application, scopes, integrationType, errors }: ScopeListProps) => {
+export const ScopeList = ({ application, scopes, integrationType, errors, isTrusted }: ScopeListProps) => {
   const [joke] = useState(pickJoke);
   const listedScopes = getListedScopes(scopes);
 
@@ -59,7 +62,7 @@ export const ScopeList = ({ application, scopes, integrationType, errors }: Scop
   return (
     <div className={styles.scopes}>
       <Heading variant="heading-xs/medium" color="text-default" className={styles.label}>
-        {intl.format(isParentApp(application) ? t.OAUTH2_SCOPES_LABEL_TRUSTED_NAME : t.OAUTH2_SCOPES_LABEL, {
+        {intl.format(isTrusted || isParentApp(application) ? t.OAUTH2_SCOPES_LABEL_TRUSTED_NAME : t.OAUTH2_SCOPES_LABEL, {
           application: application.name,
         })}
       </Heading>

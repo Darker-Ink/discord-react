@@ -1,0 +1,16 @@
+.heading {
+  padding: var(--space-32) 0;
+}
+
+.loading {
+  min-height: 398px;
+}
+
+.spinner {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%);
+}

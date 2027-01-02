@@ -11,6 +11,9 @@ interface AppFactsProps {
   info: AuthorizeInfo;
   scopes: string[];
   disclosures: number[];
+
+  /** The user stays in the client afterwards. */
+  isEmbedded?: boolean;
 }
 
 interface FactProps {
@@ -75,9 +78,9 @@ const describePolicies = (application: Application) => {
 };
 
 /** Where the user is sent, whose rules apply, how old the app is and how many use it. */
-export const AppFacts = ({ info, scopes, disclosures }: AppFactsProps) => {
+export const AppFacts = ({ info, scopes, disclosures, isEmbedded = false }: AppFactsProps) => {
   const { application, bot } = info;
-  const origin = getRedirectOrigin(info);
+  const origin = isEmbedded ? null : getRedirectOrigin(info);
   const guildCount = application.approximate_guild_count ?? bot?.approximate_guild_count;
 
   return (
