@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Eiti į serverį",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Prisijungti prie kanalo",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** ir {extras, plural, one {# kitas} few {# kiti} other {# kitų}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** ir **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Balso kanale",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Klausosi {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Žaidžia kelis žaidimus",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Transliuojama per Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# žmogus} few {# žmonės} other {# žmonių}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}d.",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}val.",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}min.",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – ką tik",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} praėjo",
+  "WATCH_USER_STREAM": "Stebėti, ką transliuoja {streamerName}"
+}

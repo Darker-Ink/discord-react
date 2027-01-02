@@ -1,0 +1,35 @@
+.section {
+  padding: var(--space-16);
+}
+
+.section:not(:last-child) {
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.long {
+  align-items: flex-start;
+}
+
+.image {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.people {
+  display: flex;
+  flex: none;
+}

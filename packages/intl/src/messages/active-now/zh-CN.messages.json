@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "前往服务器",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "加入频道",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**、 **{user2}**和{extras, number}位其他用户",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** 和**{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "正在语音频道中",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "正在听 {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "正在玩多个游戏",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "正在 Twitch 上直播",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, =1 {# 人} other {#人}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}天",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}小时",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}分钟",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - 现在",
+  "USER_ACTIVITY_TIMESTAMP_START": "经过了 {duration}",
+  "WATCH_USER_STREAM": "观看 {streamerName} 的直播"
+}

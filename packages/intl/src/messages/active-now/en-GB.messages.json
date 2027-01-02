@@ -1,0 +1,4 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** and {extras, plural, one {# other} other {# others}}",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – just now"
+}

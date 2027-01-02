@@ -1,0 +1,9 @@
+.card {
+  margin-block-start: var(--space-12);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--background-base-low);
+  box-shadow: 0 1px 4px 0 rgb(0 0 0 / 14%);
+  cursor: pointer;
+}

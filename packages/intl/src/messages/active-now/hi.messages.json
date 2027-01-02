@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "सर्वर पर जाएं",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "चैनल को जॉइन करें",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, और {extras, plural, one {# दूसरे} other {#  दूसरे सभी}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** और **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "वॉयस चैनल में",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "{name} को सुन रहे हैं",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "एक से ज़्यादा गेम खेल रहे हैं",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Twitch पर स्ट्रीम हो रहा है",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {#व्यक्ति} other {# लोग}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}दिन",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}घंटे",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}मिनट",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - अभी-अभी",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} बीत चुका है",
+  "WATCH_USER_STREAM": "{streamerName} की स्ट्रीम देखें"
+}

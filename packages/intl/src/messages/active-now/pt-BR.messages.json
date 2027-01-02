@@ -1,0 +1,14 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Ir para o Servidor",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Entrar no Canal",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** e {extras, plural, one {# outro} other {# outros}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** e **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Em um canal de voz",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Ouvindo {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Jogando vários jogos",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Transmitindo no Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# pessoa} other {# pessoas}}",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - agora",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} decorridos",
+  "WATCH_USER_STREAM": "Assista à transmissão de {streamerName}"
+}

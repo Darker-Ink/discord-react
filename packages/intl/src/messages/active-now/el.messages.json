@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Μετάβαση στον διακομιστή",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Συμμετοχή στο κανάλι",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, και {extras, plural, one {# άλλα} other {# άλλοι}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** και **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Σε κανάλι ομιλίας",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Ακούει {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Παίζουν πολλαπλά παιχνίδια",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Ζωντανά στο Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# Άτομο} other {# Άτομα}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}μέρες",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}ώρες",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}λεπτά",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - μόλις τώρα",
+  "USER_ACTIVITY_TIMESTAMP_START": "πέρασαν {duration}",
+  "WATCH_USER_STREAM": "Παρακολουθείστε τη ζωντανή μετάδοση του {streamerName}"
+}

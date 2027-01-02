@@ -1,3 +1,4 @@
+import { ActiveNow } from '@/features/active-now';
 import { RelationshipType } from '@discord/core';
 import { intl, t } from '@discord/i18n';
 import { layout } from '@discord/settings';
@@ -5,7 +6,6 @@ import { useEffect, useId } from 'react';
 import { setFriendsTab, useFriendsTab } from '@/features/friends/lib/friendsTab';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { usePageTitle } from '@/shared/hooks/usePageTitle';
-import { ActiveNow } from './ActiveNow';
 import { AddFriend } from './AddFriend';
 import { FriendsHeader } from './FriendsHeader';
 import styles from './FriendsScreen.module.css';

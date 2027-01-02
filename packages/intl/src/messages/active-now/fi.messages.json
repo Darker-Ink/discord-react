@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Siirry palvelimelle",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Liity kanavalle",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** ja {extras, plural, one {# muu} other {# muuta}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** ja **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Puhekanavalla",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Kuuntelee: {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Pelaa useita pelejä",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Striimaa Twitchiin",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# henkilö} other {# henkilöä}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time} p",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time} t",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time} m",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – juuri nyt",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} kulunut",
+  "WATCH_USER_STREAM": "Katsele, kun {streamerName} striimaa"
+}

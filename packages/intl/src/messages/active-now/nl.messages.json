@@ -1,0 +1,15 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Naar server gaan",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Deelnemen aan kanaal",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** en {extras, plural, one {# andere} other {# anderen}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** en **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Op een spraakkanaal",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Luistert naar {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Speelt meerdere games",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Streamt op Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# Persoon} other {# Personen}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}u",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - zojuist",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} voorbij",
+  "WATCH_USER_STREAM": "Bekijk de stream van {streamerName}"
+}

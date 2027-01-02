@@ -1,0 +1,16 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Mergi la server",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Asociază-te canalului",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, şi {extras, plural, one {# altul} other {# alţii}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** şi **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Într-un canal de voce",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Ascultă pe {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Joacă jocuri multiple",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Transmite live pe Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# Persoană} other {# Persoane}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}z",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}o",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - chiar în momentul ăsta",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} scurs",
+  "WATCH_USER_STREAM": "Urmărește stream-ul lui {streamerName}"
+}

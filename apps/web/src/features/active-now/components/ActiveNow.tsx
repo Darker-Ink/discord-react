@@ -1,7 +1,9 @@
 import { intl, t } from '@discord/i18n';
 import { Heading, ScrollerThin, Text } from 'discord-mana';
 import { useId } from 'react';
+import { useParties } from '@/features/active-now/hooks/useParties';
 import styles from './ActiveNow.module.css';
+import { PartyCard } from './PartyCard';
 
 const NothingActive = () => (
   <div className={styles.empty}>
@@ -18,6 +20,7 @@ const NothingActive = () => (
 /** What friends are playing, and the voice channels they're in. */
 export const ActiveNow = () => {
   const titleId = useId();
+  const parties = useParties();
 
   return (
     <div className={styles.column}>
@@ -27,7 +30,7 @@ export const ActiveNow = () => {
             {intl.string(t.GAME_FEED_CURRENT_HEADER_TITLE)}
           </Heading>
 
-          <NothingActive />
+          {parties.length > 0 ? parties.map((party) => <PartyCard key={party.id} party={party} />) : <NothingActive />}
         </ScrollerThin>
       </aside>
     </div>

@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Přejít na server",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Připojit se ke kanálu",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** a {extras, plural, one {# další} other {# dalších}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** a **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "V hlasovém kanálu",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Poslouchá {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Hrají více her",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Streamuje na Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# osoba} other {# osoby}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time} d",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time} h",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time} m",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – právě teď",
+  "USER_ACTIVITY_TIMESTAMP_START": "uběhlo {duration}",
+  "WATCH_USER_STREAM": "Sledovat stream {streamerName}"
+}

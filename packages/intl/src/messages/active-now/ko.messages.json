@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "서버로 가기",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "채널 참가",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, {extras, plural, =1 {#명과} other {#명}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}**, **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "음성 채널 참여 중",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "{name} 듣는 중",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "여러 게임 플레이 중",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Twitch에서 방송 중",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, number}명",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}일",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}시간",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}분",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - 방금",
+  "USER_ACTIVITY_TIMESTAMP_START": "경과 시간: {duration}",
+  "WATCH_USER_STREAM": "{streamerName}님 방송 보기"
+}

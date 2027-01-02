@@ -1,0 +1,14 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Idi na server",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Pridruži se kanalu",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, i još {extras, number}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** i **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "U glasovnom kanalu",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Sluša {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Igra više igara",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Streaming na Twitchu",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, number} osoba",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – upravo sad",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} proteklo",
+  "WATCH_USER_STREAM": "Gledaj prijenos korisnika {streamerName}"
+}

@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "ไปที่เซิร์ฟเวอร์",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "เข้าร่วมช่อง",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}****{user2}** และ {extras, number}อื่น ๆ",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** และ **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "ในช่องสำหรับพูด",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "กำลังฟัง {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "กำลังเล่นเกมหลายเกม",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "กำลังถ่ายทอดสดบน Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, =1 {# คน} other {#คน}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}วัน",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}ชม.",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}น.",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – เพิ่งมา",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} ผ่านไป",
+  "WATCH_USER_STREAM": "ดูการถ่ายทอดสดของ {streamerName}"
+}

@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Zum Server",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Kanal beitreten",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** und {extras, plural, one {# weiterer} other {# weitere}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** und **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "In einem Sprachkanal",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Hört {name} zu",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Spielt verschiedene Spiele",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Streamt auf Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# Person} other {# Leute}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time} Tag(e)",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time} Std.",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time} Min.",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – spielt gerade",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} abgelaufen",
+  "WATCH_USER_STREAM": "Stream von {streamerName} anschauen"
+}

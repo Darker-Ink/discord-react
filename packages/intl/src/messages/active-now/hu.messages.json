@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Ugrás a szerverre",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Csatlakozás a csatornához",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, és további{extras, plural, one {# további} other {#}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** és **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Egy hangcsatornán",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Hallgatja: {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Több játékkal játszik",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Twitchen közvetít",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# Személy} other {# Személyek}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}n",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}ó",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}p",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – épp most",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} telt el",
+  "WATCH_USER_STREAM": "{streamerName} élő közvetítésének megtekintése"
+}

@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Aller sur le serveur",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Rejoindre le salon",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, et {extras, plural, one {# autre} other {# autres}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** et **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Dans un salon vocal",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Écoute {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Jouent à des jeux différents",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Streame en direct sur Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# Personne } other {# Personnes}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} - {time} j",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} - {time} h",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} - {time} m",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - à l'instant",
+  "USER_ACTIVITY_TIMESTAMP_START": "Temps écoulé : {duration}",
+  "WATCH_USER_STREAM": "Regarder le stream de {streamerName}"
+}

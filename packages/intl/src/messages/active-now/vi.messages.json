@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Đi tới máy chủ",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Tham Gia Kênh",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}**, và {extras, number} khác",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** và **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Trên Kênh Thoại",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Cùng lắng nghe {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Đang Chơi Nhiều Tựa Game",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Streaming trên Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, number} Người",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time} ngày",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time} giờ",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time} phút",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – vừa bắt đầu",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} đã trôi qua",
+  "WATCH_USER_STREAM": "Xem Stream của {streamerName}"
+}

@@ -1,0 +1,15 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Gå till servern",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Gå med i kanal",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** och {extras, plural, one {# annan} other {# andra}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** och **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "I en röstkanal",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Lyssnar på {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Spelar ett flera olika spel",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Streamar på Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# person} other {# personer}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time} h",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – började precis spela",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} har förflutit",
+  "WATCH_USER_STREAM": "Titta på {streamerName}s stream"
+}

@@ -1,0 +1,15 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Gå til server",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Bli med i kanal",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** og {extras, plural, one {# annen} other {# andre}}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** og **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "I en talekanal",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Hører på {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Spiller flere spill",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Strømmer på Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# Person} other {# Personer}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}t",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} – akkurat nå",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} brukt",
+  "WATCH_USER_STREAM": "Se på strømmen til {streamerName}"
+}

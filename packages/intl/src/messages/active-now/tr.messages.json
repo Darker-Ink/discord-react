@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Sunucuya git",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Kanala katıl",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** ve {extras, number} kişi daha",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** ve **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "Bir Ses Kanalında",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "{name} dinliyor",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Birden fazla oyun oynuyor",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Twitch'te yayın yapıyor",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, number} Kişi",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} – {time}g",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} – {time}s",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} – {time}dk",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} - az önce",
+  "USER_ACTIVITY_TIMESTAMP_START": "{duration} geçti",
+  "WATCH_USER_STREAM": "{streamerName} Yayınını İzle"
+}

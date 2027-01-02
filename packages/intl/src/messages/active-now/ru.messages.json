@@ -1,0 +1,17 @@
+{
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_GO_TO_SERVER": "Перейти на сервер",
+  "ACTIVITY_FEED_NOW_PLAYING_ACTION_JOIN_CHANNEL": "Присоединиться к каналу",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN": "**{user1}**, **{user2}** и ещё {extras, number}",
+  "ACTIVITY_FEED_NOW_PLAYING_HEADER_TWO_KNOWN_ONLY": "**{user1}** и **{user2}**",
+  "ACTIVITY_FEED_NOW_PLAYING_IN_A_VOICE_CHANNEL": "В голосовом канале",
+  "ACTIVITY_FEED_NOW_PLAYING_LISTENING": "Слушает {name}",
+  "ACTIVITY_FEED_NOW_PLAYING_MULTIPLE_GAMES": "Играют в разные игры",
+  "ACTIVITY_FEED_NOW_STREAMING_TWITCH": "Стримит на Twitch",
+  "ACTIVITY_FEED_SINGLE_MEMBER_LIST_HEADER": "{memberCount, plural, one {# человек } other {# чел.}}",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_DAYS": "{name} — {time} д.",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_HOURS": "{name} — {time} ч.",
+  "ACTIVITY_FEED_USER_PLAYING_FOR_MINUTES": "{name} — {time} мин.",
+  "ACTIVITY_FEED_USER_PLAYING_JUST_STARTED": "{name} — только что",
+  "USER_ACTIVITY_TIMESTAMP_START": "Прошло {duration}",
+  "WATCH_USER_STREAM": "Смотреть стрим, который ведёт {streamerName}"
+}
