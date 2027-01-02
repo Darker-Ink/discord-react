@@ -3,6 +3,9 @@ import type { ReactNode } from 'react';
 import styles from './ChatBlocker.module.css';
 
 interface ChatBlockerProps {
+  /** In front of the text. */
+  image?: string;
+
   message: ReactNode;
   subtitle?: string;
 
@@ -11,8 +14,10 @@ interface ChatBlockerProps {
 }
 
 /** Takes the place of the input when nothing can be sent. */
-export const ChatBlocker = ({ message, subtitle, action }: ChatBlockerProps) => (
+export const ChatBlocker = ({ image, message, subtitle, action }: ChatBlockerProps) => (
   <div className={styles.blocker}>
+    {image && <img src={image} alt="" />}
+
     <div className={styles.text}>
       <Heading variant="heading-sm/semibold" lineClamp={2}>
         {message}

@@ -58,17 +58,19 @@ export const ProfilePanelContent = ({ user, dataProps, onOpenProfile, footer }: 
     <div className={styles.hoverArea} {...handlers}>
       <UserProfileThemeContainer {...themeProps} profileFrame={data.profileFrame} className={styles.card}>
         <ScrollerNone className={styles.scroller}>
-          <UserProfileHeaderButtons>
-            <UserProfileRelationshipButton user={user} isCurrentUser={false} relationshipType={relationshipType} />
+          {!user.system && (
+            <UserProfileHeaderButtons>
+              <UserProfileRelationshipButton user={user} isCurrentUser={false} relationshipType={relationshipType} />
 
-            <UserProfileOverflowMenuButton
-              user={user}
-              isCurrentUser={false}
-              relationshipType={relationshipType}
-              isIgnored={data.isIgnored}
-              displayProfile={displayProfile}
-            />
-          </UserProfileHeaderButtons>
+              <UserProfileOverflowMenuButton
+                user={user}
+                isCurrentUser={false}
+                relationshipType={relationshipType}
+                isIgnored={data.isIgnored}
+                displayProfile={displayProfile}
+              />
+            </UserProfileHeaderButtons>
+          )}
 
           <div className={styles.header}>
             <UserBanner {...themeProps} className={styles.banner} animateOnHoverOrFocusOnly={!isHoveringOrFocusing} />

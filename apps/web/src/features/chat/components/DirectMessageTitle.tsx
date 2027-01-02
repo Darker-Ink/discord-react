@@ -6,6 +6,7 @@ import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useUser } from '@/shared/hooks/useEntities';
 import { useVisibleUser } from '@/shared/hooks/useVisibleUser';
+import { getUserTag } from '@/shared/lib/names';
 import { DirectMessageStatus } from './DirectMessageStatus';
 import styles from './DirectMessageTitle.module.css';
 
@@ -17,7 +18,7 @@ const RecipientAvatar = ({ user }: { user: User }) => {
       className={styles.avatar}
       user={useVisibleUser(user)}
       size={AvatarSizes.SIZE_20}
-      status={user.system ? undefined : (status ?? 'offline')}
+      status={status ?? 'offline'}
       hasStatusTooltip
     />
   );
@@ -30,10 +31,10 @@ export const DirectMessageTitle = ({ channel }: { channel: Channel }) => {
   return (
     <>
       <HiddenVisually>{intl.string(t.DIRECT_MESSAGE)}</HiddenVisually>
-      {user && <RecipientAvatar user={user} />}
+      {user && !user.system && <RecipientAvatar user={user} />}
 
       <HeaderBar.Title>
-        <Tooltip text={user?.username} position="bottom">
+        <Tooltip text={user && getUserTag(user)} position="bottom">
           <span>{name}</span>
         </Tooltip>
       </HeaderBar.Title>

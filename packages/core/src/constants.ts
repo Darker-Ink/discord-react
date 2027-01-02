@@ -2442,6 +2442,7 @@ export const HelpArticle = {
   SpotifyAutoPause: '115002872212',
   SpotifyConnection: '360000167212',
   StreamFailed: '360040816151',
+  SystemMessages: '360036118732',
   Timeouts: '4413305239191',
   TwoFactor: '219576828',
   VanityUrl: '115001542132',

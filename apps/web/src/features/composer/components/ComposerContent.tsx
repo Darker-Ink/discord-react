@@ -3,11 +3,14 @@ import {
   ChannelType,
   GuildFeature,
   hasGuildFeature,
+  HelpArticle,
   isBlocked,
   Permissions,
   type Channel,
 } from '@discord/core';
 import { intl, t } from '@discord/i18n';
+import { Button } from 'discord-mana';
+import systemMessage from '@/features/composer/assets/system-message.svg';
 import { JoinedPopout, JoinSteps, useIsPreviewing, useWelcome, WriteToJoin } from '@/features/previews';
 import { useCanFollow } from '@/shared/hooks/useCanFollow';
 import { useCanSend } from '@/shared/hooks/useCanSend';
@@ -15,6 +18,7 @@ import { useEmphasis } from '@/shared/hooks/useEmphasis';
 import { useClientStore } from '@/shared/hooks/useClientStore';
 import { useCurrentUser, useGuild, useMember, useUser } from '@/shared/hooks/useEntities';
 import { useVerificationGate } from '@/shared/hooks/useVerificationGate';
+import { helpArticle } from '@/shared/lib/helpArticle';
 import { BlockedUserNotice } from './BlockedUserNotice';
 import { ChatBlocker } from './ChatBlocker';
 import { FollowBlocker } from './FollowBlocker';
@@ -47,8 +51,17 @@ export const ComposerContent = ({ channel, isInPanel }: ComposerContentProps) =>
   if (recipient?.system) {
     return (
       <ChatBlocker
+        image={systemMessage}
         message={intl.string(t.SYSTEM_DM_CHANNEL_DESCRIPTION)}
         subtitle={intl.string(t.SYSTEM_DM_CHANNEL_DESCRIPTION_SUBTEXT)}
+        action={
+          <Button
+            size="sm"
+            variant="secondary"
+            text={intl.string(t.LEARN_MORE)}
+            onClick={() => window.open(helpArticle(HelpArticle.SystemMessages))}
+          />
+        }
       />
     );
   }

@@ -4,6 +4,7 @@ import { getSearchPlace } from '@/features/search/lib/searchPlace';
 import { useAccountSetting } from '@/shared/hooks/useAccountSetting';
 import { useChannelName } from '@/shared/hooks/useChannelName';
 import { useGuild, useUser } from '@/shared/hooks/useEntities';
+import { getUserTag } from '@/shared/lib/names';
 
 /** What a search from this channel goes through, and its name. */
 export const useSearchPlace = (channel: Channel) => {
@@ -16,7 +17,7 @@ export const useSearchPlace = (channel: Channel) => {
   // eslint-disable-next-line react-hooks/exhaustive-deps -- nothing else of the channel matters.
   const place = useMemo(() => getSearchPlace(channel, isCrossDm), [id, guildId, isCrossDm]);
 
-  const username = channel.type === ChannelType.DM ? recipient?.username : undefined;
+  const username = channel.type === ChannelType.DM && recipient ? getUserTag(recipient) : undefined;
 
   return { place, name: username ?? guild?.name ?? channelName };
 };

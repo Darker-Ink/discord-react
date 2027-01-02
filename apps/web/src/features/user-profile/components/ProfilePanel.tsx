@@ -31,7 +31,7 @@ const OpenProfilePanel = ({ user }: { user: APIProfileUser }) => {
           dataProps={data}
           onOpenProfile={openProfile}
           footer={
-            !user.bot && (
+            !user.system && (
               <Button variant="secondary" size="md" fullWidth text={i18n.VIEW_FULL_PROFILE} onClick={openProfile} />
             )
           }
